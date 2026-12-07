@@ -1,0 +1,1121 @@
+{
+  "item_rewards": [
+    [
+      "log",
+      1
+    ],
+    [
+      "planks",
+      2
+    ],
+    [
+      "stick",
+      4
+    ],
+    [
+      "crafting_table",
+      4
+    ],
+    [
+      "wooden_pickaxe",
+      8
+    ],
+    [
+      "wooden_sword",
+      8
+    ],
+    [
+      "beef",
+      16
+    ],
+    [
+      "porkchop",
+      16
+    ],
+    [
+      "mutton",
+      16
+    ],
+    [
+      "chicken",
+      16
+    ],
+    [
+      "rabbit",
+      16
+    ],
+    [
+      "coal",
+      16
+    ],
+    [
+      "torch",
+      32
+    ],
+    [
+      "cooked_beef",
+      64
+    ],
+    [
+      "cooked_porkchop",
+      64
+    ],
+    [
+      "cooked_mutton",
+      64
+    ],
+    [
+      "cooked_chicken",
+      64
+    ],
+    [
+      "cooked_rabbit",
+      64
+    ]
+  ],
+  "stages": [
+    [
+      0,
+      "基础",
+      "移动探索、砍树"
+    ],
+    [
+      1,
+      "合成与庇护",
+      "原木到工作台的合成链、挖坑封顶"
+    ],
+    [
+      2,
+      "工具与食物",
+      "工作台旁合成工具、打猎、进食"
+    ],
+    [
+      3,
+      "生存",
+      "日落前藏身、完整活过一天"
+    ],
+    [
+      4,
+      "进阶",
+      "木镐挖石头和煤、火把；扩展：夜战、烤肉"
+    ]
+  ],
+  "unlock": {
+    "success": 0.5,
+    "score": 50.0,
+    "episodes": 12
+  },
+  "tasks": [
+    {
+      "name": "explore",
+      "title": "探索移动",
+      "goal": "离开出生点，跳上台阶，走出 32 格且不受伤。学会前进、转向、跳跃。",
+      "horizon": 1600,
+      "success": "dist32",
+      "weight": 0.5,
+      "stage": 0,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "sprint",
+          "text": "800 刻内走出 32 格",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "forward",
+        "forward_jump",
+        "turn_*"
+      ],
+      "approach": null,
+      "dense": {
+        "damage": 0.3,
+        "death": 20.0
+      },
+      "milestones": [
+        {
+          "key": "dist8",
+          "text": "离出生点 8 格",
+          "points": 25.0,
+          "reward": 3.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "dist16",
+          "text": "离出生点 16 格",
+          "points": 25.0,
+          "reward": 3.0,
+          "requires": [
+            "dist8"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "dist32",
+          "text": "离出生点 32 格",
+          "points": 30.0,
+          "reward": 5.0,
+          "requires": [
+            "dist16"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "unhurt",
+          "text": "结束时生命 ≥ 18",
+          "points": 20.0,
+          "reward": 3.0,
+          "requires": [
+            "dist8"
+          ],
+          "at_end": true
+        }
+      ]
+    },
+    {
+      "name": "wood",
+      "title": "采集原木",
+      "goal": "找到树，对准树干连续挥击，收集 5 根原木。",
+      "horizon": 2400,
+      "success": "log3",
+      "weight": 1.0,
+      "stage": 0,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "speed",
+          "text": "800 刻内收集 5 根原木",
+          "reward": 2.0
+        },
+        {
+          "key": "unhurt",
+          "text": "全程无伤",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "chop",
+        "look_up",
+        "forward"
+      ],
+      "approach": "log",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.05
+      },
+      "milestones": [
+        {
+          "key": "log1",
+          "text": "收集 1 根原木",
+          "points": 40.0,
+          "reward": 10.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "log3",
+          "text": "收集 3 根原木",
+          "points": 35.0,
+          "reward": 8.0,
+          "requires": [
+            "log1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "log5",
+          "text": "收集 5 根原木",
+          "points": 25.0,
+          "reward": 6.0,
+          "requires": [
+            "log3"
+          ],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "craft",
+      "title": "基础合成",
+      "goal": "原木 -> 木板 -> 木棍 -> 工作台，并把工作台放到地上。",
+      "horizon": 3600,
+      "success": "placed",
+      "weight": 1.0,
+      "stage": 1,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "speed",
+          "text": "1500 刻内放下工作台",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "craft_planks",
+        "craft_stick",
+        "craft_table",
+        "place_table"
+      ],
+      "approach": "log",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.03
+      },
+      "milestones": [
+        {
+          "key": "log1",
+          "text": "收集 1 根原木",
+          "points": 10.0,
+          "reward": 3.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "log3",
+          "text": "收集 3 根原木",
+          "points": 10.0,
+          "reward": 3.0,
+          "requires": [
+            "log1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "planks",
+          "text": "合成 ≥4 块木板",
+          "points": 15.0,
+          "reward": 4.0,
+          "requires": [
+            "log1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "stick",
+          "text": "合成木棍",
+          "points": 15.0,
+          "reward": 4.0,
+          "requires": [
+            "planks"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "table",
+          "text": "合成工作台",
+          "points": 20.0,
+          "reward": 6.0,
+          "requires": [
+            "planks"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "placed",
+          "text": "放下工作台",
+          "points": 30.0,
+          "reward": 8.0,
+          "requires": [
+            "table"
+          ],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "tools",
+      "title": "木制工具",
+      "goal": "在放下的工作台旁合成木剑和木镐，并拿起木剑。",
+      "horizon": 6000,
+      "success": "pickaxe",
+      "weight": 1.0,
+      "stage": 2,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "speed",
+          "text": "3000 刻内做出木镐",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "craft_sword",
+        "craft_pickaxe",
+        "equip_sword"
+      ],
+      "approach": "log",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.03
+      },
+      "milestones": [
+        {
+          "key": "log3",
+          "text": "收集 3 根原木",
+          "points": 10.0,
+          "reward": 3.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "table",
+          "text": "合成工作台",
+          "points": 10.0,
+          "reward": 3.0,
+          "requires": [
+            "log3"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "placed",
+          "text": "放下工作台",
+          "points": 10.0,
+          "reward": 4.0,
+          "requires": [
+            "table"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "sword",
+          "text": "合成木剑",
+          "points": 25.0,
+          "reward": 10.0,
+          "requires": [
+            "placed"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "pickaxe",
+          "text": "合成木镐",
+          "points": 25.0,
+          "reward": 10.0,
+          "requires": [
+            "placed"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "wield",
+          "text": "手持木剑",
+          "points": 20.0,
+          "reward": 4.0,
+          "requires": [
+            "sword"
+          ],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "hunt",
+      "title": "狩猎",
+      "goal": "找到会掉肉的牛、猪、羊、鸡或兔子，靠近后挥击并捡起生肉。",
+      "horizon": 6000,
+      "success": "meat1",
+      "weight": 1.0,
+      "stage": 2,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "hunter",
+          "text": "收集 3 块肉且全程无伤",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "attack",
+        "forward",
+        "turn_*"
+      ],
+      "approach": "animal",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.05
+      },
+      "milestones": [
+        {
+          "key": "meat1",
+          "text": "获得 1 块肉",
+          "points": 50.0,
+          "reward": 20.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "meat3",
+          "text": "获得 3 块肉",
+          "points": 25.0,
+          "reward": 10.0,
+          "requires": [
+            "meat1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "healthy",
+          "text": "结束时生命 ≥ 14",
+          "points": 25.0,
+          "reward": 3.0,
+          "requires": [
+            "meat1"
+          ],
+          "at_end": true
+        }
+      ]
+    },
+    {
+      "name": "eat",
+      "title": "饥饿时进食",
+      "goal": "拿到生肉后装备到主手，按住右键吃下去。饥饿值没满就可以吃。",
+      "horizon": 7200,
+      "success": "ate",
+      "weight": 1.0,
+      "stage": 2,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "full",
+          "text": "吃过肉且结束时饥饿值满 20",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "equip_meat",
+        "eat"
+      ],
+      "approach": "animal",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "hunger": 0.05,
+        "approach": 0.04
+      },
+      "milestones": [
+        {
+          "key": "meat1",
+          "text": "获得 1 块肉",
+          "points": 30.0,
+          "reward": 10.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "hold",
+          "text": "主手拿肉",
+          "points": 15.0,
+          "reward": 4.0,
+          "requires": [
+            "meat1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "ate",
+          "text": "吃下一块肉",
+          "points": 35.0,
+          "reward": 15.0,
+          "requires": [
+            "hold"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "fed",
+          "text": "结束时饥饿 ≥ 18",
+          "points": 20.0,
+          "reward": 3.0,
+          "requires": [
+            "ate"
+          ],
+          "at_end": true
+        }
+      ]
+    },
+    {
+      "name": "shelter",
+      "title": "挖坑封顶",
+      "goal": "原地向下挖 3 格，再抬头用泥土封住头顶，在坑里待满 400 刻。",
+      "horizon": 2400,
+      "success": "sealed",
+      "weight": 1.0,
+      "stage": 1,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "quick",
+          "text": "400 刻内封顶",
+          "reward": 2.0
+        },
+        {
+          "key": "unhurt",
+          "text": "全程无伤",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "dig_down",
+        "seal_above",
+        "sneak"
+      ],
+      "approach": null,
+      "dense": {
+        "damage": 1.0,
+        "death": 20.0
+      },
+      "milestones": [
+        {
+          "key": "dig1",
+          "text": "垂直下挖 1 格",
+          "points": 15.0,
+          "reward": 4.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "dig2",
+          "text": "垂直下挖 2 格",
+          "points": 15.0,
+          "reward": 4.0,
+          "requires": [
+            "dig1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "dig3",
+          "text": "垂直下挖 3 格",
+          "points": 20.0,
+          "reward": 5.0,
+          "requires": [
+            "dig2"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "sealed",
+          "text": "头顶封住、看不见天空",
+          "points": 30.0,
+          "reward": 10.0,
+          "requires": [
+            "dig2"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "stay",
+          "text": "封顶后待满 400 刻",
+          "points": 20.0,
+          "reward": 6.0,
+          "requires": [
+            "sealed"
+          ],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "nightfall",
+      "title": "日落前进庇护所",
+      "goal": "白天砍树、做工作台，日落前挖坑封顶，安全进入夜晚。",
+      "horizon": 16000,
+      "success": "night",
+      "weight": 1.5,
+      "stage": 3,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "early",
+          "text": "6000 刻前就封顶",
+          "reward": 2.0
+        },
+        {
+          "key": "lit",
+          "text": "在封顶的庇护所里放下火把",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "chop",
+        "craft_*",
+        "dig_down",
+        "seal_above"
+      ],
+      "approach": "log",
+      "dense": {
+        "damage": 1.0,
+        "death": 40.0,
+        "night_exposed": 0.2,
+        "night_sheltered": 0.02
+      },
+      "milestones": [
+        {
+          "key": "log3",
+          "text": "收集 3 根原木",
+          "points": 5.0,
+          "reward": 3.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "table",
+          "text": "合成工作台",
+          "points": 5.0,
+          "reward": 3.0,
+          "requires": [
+            "log3"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "shelter",
+          "text": "日落前封顶（≤12600 刻）",
+          "points": 35.0,
+          "reward": 20.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "dusk",
+          "text": "活到 13000 刻（入夜）",
+          "points": 20.0,
+          "reward": 10.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "night",
+          "text": "活到 16000 刻",
+          "points": 35.0,
+          "reward": 20.0,
+          "requires": [
+            "dusk"
+          ],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "survive_day",
+      "title": "生存一天（总评任务）",
+      "goal": "从清晨活到 24000 刻：采集、合成、日落前藏身、饿了进食。",
+      "horizon": 24000,
+      "success": "t24000",
+      "weight": 2.0,
+      "stage": 3,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "flawless",
+          "text": "全天无伤",
+          "reward": 2.0
+        },
+        {
+          "key": "lit",
+          "text": "在封顶的庇护所里放下火把",
+          "reward": 2.0
+        },
+        {
+          "key": "well_fed",
+          "text": "结束时饥饿 ≥ 18",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "全部"
+      ],
+      "approach": "log",
+      "dense": {
+        "alive": 0.01,
+        "damage": 1.0,
+        "death": 40.0,
+        "hunger": 0.05,
+        "night_exposed": 0.2,
+        "night_sheltered": 0.02
+      },
+      "milestones": [
+        {
+          "key": "log1",
+          "text": "收集原木",
+          "points": 5.0,
+          "reward": 2.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "table",
+          "text": "合成工作台",
+          "points": 5.0,
+          "reward": 3.0,
+          "requires": [
+            "log1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "shelter",
+          "text": "日落前封顶",
+          "points": 10.0,
+          "reward": 15.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "t6000",
+          "text": "活到 6000 刻（正午）",
+          "points": 10.0,
+          "reward": 5.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "t12000",
+          "text": "活到 12000 刻（日落）",
+          "points": 15.0,
+          "reward": 10.0,
+          "requires": [
+            "t6000"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "t18000",
+          "text": "活到 18000 刻（午夜）",
+          "points": 20.0,
+          "reward": 20.0,
+          "requires": [
+            "t12000"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "t24000",
+          "text": "活到任务结束（≥23800 刻；Malmo 会在 24000 前几十刻按时间结束）",
+          "points": 25.0,
+          "reward": 50.0,
+          "requires": [
+            "t18000"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "fed",
+          "text": "结束时饥饿 ≥ 10",
+          "points": 10.0,
+          "reward": 5.0,
+          "requires": [
+            "t12000"
+          ],
+          "at_end": true
+        }
+      ]
+    },
+    {
+      "name": "torch",
+      "title": "煤炭与火把（进阶）",
+      "goal": "做木镐，挖到石头和煤，合成火把并放下照明。",
+      "horizon": 12000,
+      "success": "torch",
+      "weight": 0.3,
+      "stage": 4,
+      "extension": false,
+      "achievements": [
+        {
+          "key": "lit2",
+          "text": "放下 2 支火把",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "equip_pickaxe",
+        "chop",
+        "craft_torch",
+        "place_torch"
+      ],
+      "approach": "log",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.02
+      },
+      "milestones": [
+        {
+          "key": "pickaxe",
+          "text": "合成木镐",
+          "points": 20.0,
+          "reward": 8.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "cobble",
+          "text": "挖到圆石",
+          "points": 20.0,
+          "reward": 8.0,
+          "requires": [
+            "pickaxe"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "coal",
+          "text": "挖到煤炭",
+          "points": 25.0,
+          "reward": 16.0,
+          "requires": [
+            "pickaxe"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "torch",
+          "text": "合成火把",
+          "points": 20.0,
+          "reward": 16.0,
+          "requires": [
+            "coal"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "light",
+          "text": "放下火把",
+          "points": 15.0,
+          "reward": 6.0,
+          "requires": [
+            "torch"
+          ],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "homing",
+      "title": "外出回家",
+      "goal": "走到离出生点 24 格以外，再回到出生点 4 格以内。练习用“出生点方位”特征导航和记忆。",
+      "horizon": 3200,
+      "success": "home",
+      "weight": 0.8,
+      "stage": 1,
+      "extension": true,
+      "achievements": [
+        {
+          "key": "speed",
+          "text": "2000 刻内回家",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "forward",
+        "turn_*",
+        "出生点方位"
+      ],
+      "approach": null,
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0
+      },
+      "milestones": [
+        {
+          "key": "out24",
+          "text": "离出生点 24 格",
+          "points": 30.0,
+          "reward": 5.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "home",
+          "text": "回到出生点 4 格内",
+          "points": 50.0,
+          "reward": 15.0,
+          "requires": [
+            "out24"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "unhurt",
+          "text": "结束时生命 ≥ 18",
+          "points": 20.0,
+          "reward": 3.0,
+          "requires": [
+            "out24"
+          ],
+          "at_end": true
+        }
+      ]
+    },
+    {
+      "name": "combat",
+      "title": "夜战",
+      "goal": "白天做木剑，入夜后手持木剑击杀怪物（夜里经验值增加记为一次击杀），并活到 20000 刻。",
+      "horizon": 20000,
+      "success": "kill1",
+      "weight": 0.4,
+      "stage": 4,
+      "extension": true,
+      "achievements": [
+        {
+          "key": "triple_unhurt",
+          "text": "三连杀且生命 ≥ 10",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "craft_sword",
+        "equip_sword",
+        "attack"
+      ],
+      "approach": "hostile",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.02
+      },
+      "milestones": [
+        {
+          "key": "sword",
+          "text": "手持木剑",
+          "points": 15.0,
+          "reward": 5.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "armed",
+          "text": "入夜时手持木剑",
+          "points": 15.0,
+          "reward": 5.0,
+          "requires": [
+            "sword"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "kill1",
+          "text": "夜里手持木剑击杀 1 只怪物",
+          "points": 35.0,
+          "reward": 20.0,
+          "requires": [
+            "sword"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "kill3",
+          "text": "夜里手持木剑击杀 3 只怪物",
+          "points": 15.0,
+          "reward": 10.0,
+          "requires": [
+            "kill1"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "survive",
+          "text": "活到 20000 刻",
+          "points": 20.0,
+          "reward": 10.0,
+          "requires": [],
+          "at_end": false
+        }
+      ]
+    },
+    {
+      "name": "cook",
+      "title": "烤肉",
+      "goal": "木镐挖 8 块圆石，在工作台旁合成熔炉并放下，再把生肉烤熟（MineRL 物品奖励 64）。",
+      "horizon": 12000,
+      "success": "cooked",
+      "weight": 0.4,
+      "stage": 4,
+      "extension": true,
+      "achievements": [
+        {
+          "key": "chef",
+          "text": "烤出 2 块熟肉",
+          "reward": 2.0
+        }
+      ],
+      "skills": [
+        "equip_pickaxe",
+        "craft_furnace",
+        "place_furnace",
+        "smelt_meat"
+      ],
+      "approach": "animal",
+      "dense": {
+        "damage": 0.5,
+        "death": 20.0,
+        "approach": 0.02
+      },
+      "milestones": [
+        {
+          "key": "pickaxe",
+          "text": "合成木镐",
+          "points": 15.0,
+          "reward": 6.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "cobble8",
+          "text": "收集 8 块圆石",
+          "points": 20.0,
+          "reward": 8.0,
+          "requires": [
+            "pickaxe"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "furnace",
+          "text": "合成熔炉",
+          "points": 15.0,
+          "reward": 8.0,
+          "requires": [
+            "cobble8"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "placed",
+          "text": "放下熔炉",
+          "points": 15.0,
+          "reward": 6.0,
+          "requires": [
+            "furnace"
+          ],
+          "at_end": false
+        },
+        {
+          "key": "meat",
+          "text": "获得生肉",
+          "points": 15.0,
+          "reward": 6.0,
+          "requires": [],
+          "at_end": false
+        },
+        {
+          "key": "cooked",
+          "text": "烤出熟肉",
+          "points": 20.0,
+          "reward": 20.0,
+          "requires": [
+            "placed",
+            "meat"
+          ],
+          "at_end": false
+        }
+      ]
+    }
+  ]
+}

@@ -52,6 +52,11 @@ class Expert:
         self.turn_dir = 1
         self.hazard_turns = 0
         self.hazard_cooldown = 0
+        self.water_escape = False
+        self.dry_steps = 0
+        self.spawn_in_water = None
+        self.escape_heading = None
+        self.hunt_detour_steps = 0
         self.place_tries = 0
         self.mem = None
         self.shaft_anchor = None
@@ -130,14 +135,68 @@ class Expert:
         return "forward_jump"
 
     def sprint_jump(self, state, priv):
-        if self.in_danger(state) or self._hazard_ahead(state, priv):
-            return self.go_home(state, self.mem) if self.in_danger(state) else "turn_right_big"
+        if self.in_danger(state):
+            return self.go_home(state, self.mem)
+        if self._hazard_ahead(state, priv):
+            return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+        if state["stuck"] >= 2:
+            return self._go(state, priv)
         if abs(state["pitch"]) > 20:
             return "look_level"
         return "sprint_jump"
 
     def in_danger(self, state):
         return state["air"] < 290 or state["dy"] < -8
+
+    def _escaping_water(self, state, priv):
+        from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, grid_index
+
+        grid = (priv or {}).get("grid")
+        has_grid = grid is not None and len(grid) == GRID_CELLS
+        in_water = has_grid and any(
+            grid[grid_index(0, y, 0)] == BLOCK_CODES["water"] for y in (0, 1)
+        )
+        if self.spawn_in_water is None:
+            self.spawn_in_water = in_water
+        if state["air"] < 290 or in_water:
+            self.water_escape = True
+            self.dry_steps = 0
+        if self.water_escape:
+            wet = in_water or (has_grid and grid[grid_index(0, -1, 0)] == BLOCK_CODES["water"])
+            # 游泳跳出水面时空气会立刻回满，脚下仍有水时继续脱险。
+            self.dry_steps = self.dry_steps + 1 if state["air"] >= 299 and not wet else 0
+            if self.dry_steps >= (2 if has_grid else 3):
+                self.water_escape = False
+                self.dry_steps = 0
+                self.escape_heading = None
+        return self.water_escape
+
+    def swim_to_land(self, state, priv, mem):
+        """有可站立岸块时朝岸上游；水域出生且看不见岸时沿同一方向探索。"""
+        from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_SHAPE
+
+        grid = (priv or {}).get("grid")
+        if grid is not None and len(grid) == GRID_CELLS:
+            sx, sy, sz = GRID_SHAPE
+            cells = np.asarray(grid).reshape(sy, sz, sx)
+            ground = np.isin(cells[:-2], [BLOCK_CODES[name] for name in ("dirt", "stone", "sand", "log")])
+            clear = (cells[1:-1] == BLOCK_CODES["air"]) & (cells[2:] == BLOCK_CODES["air"])
+            banks = np.argwhere(ground & clear).astype(np.float64)
+            if banks.size:
+                offsets = (priv or {}).get("grid_offset", (0., 0., 0.))
+                dy = banks[:, 0] + GRID_MIN[1] + 1 + offsets[1]
+                dz = banks[:, 1] + GRID_MIN[2] + 0.5 + offsets[2]
+                dx = banks[:, 2] + GRID_MIN[0] + 0.5 + offsets[0]
+                distance = np.hypot(dx, dz)
+                usable = (distance >= 1.0) & (dy >= -1.0) & (dy <= 3.0)
+                if usable.any():
+                    best = np.argmin(np.where(usable, distance + np.abs(dy), np.inf))
+                    self.escape_heading, _, _ = target_angles(dx[best], dy[best], dz[best])
+        if self.escape_heading is None:
+            if not self.spawn_in_water:
+                return self.go_home(state, mem)
+            self.escape_heading = state["yaw"]
+        return self._turn_towards(state, self.escape_heading) or "forward_jump"
 
     def wander(self, state, priv=None):
         """没有目标时的探索：沿一个方向走，躲开水和悬崖，偶尔换方向，撞墙就跳或绕开。"""
@@ -253,7 +312,13 @@ class Expert:
         animals = [e for e in entities if e["name"] in ANIMALS]
         ray = (priv or {}).get("ray")
         if ray and ray["hit"] == "entity" and ray["type"] in ANIMALS and ray["distance"] <= 3.2:
+            self.hunt_detour_steps = 0
             return "attack"
+        if self.hunt_detour_steps:
+            if self._hazard_ahead(state, priv):
+                return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+            self.hunt_detour_steps -= 1
+            return "forward_jump" if state["stuck"] >= 2 else "forward"
         targets = drops or animals
         if not targets:
             return self.wander(state, priv)
@@ -265,11 +330,18 @@ class Expert:
         if target in drops or horiz > 2.2:
             if abs(state["pitch"]) > 30:
                 return "look_level"
-            if self._hazard_ahead(state, priv) and horiz > 3:
+            if horiz > 3 and self._hazard_ahead(state, priv):
+                # 先沿避险方向移动，再重新追踪；下一拍立刻对准原目标会抵消转向。
+                self.hunt_detour_steps = 3
                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
             return self._go(state, priv)
         look = self._pitch_towards(state, pitch, tolerance=15)
-        return look or "attack"
+        if look:
+            return look
+        # 水平距离近也可能隔着方块。让原有移动技能清障，避免对同一面墙反复短挥击。
+        if ray and ray["hit"] == "block":
+            return self._go(state, priv)
+        return "attack"
 
     def eat(self, state):
         if state["hand"] not in MEAT_ITEMS or state.get(state["hand"], 0) < 1:
@@ -288,7 +360,12 @@ class Expert:
             return "craft_table"
         if state["stick"] < (3 if want_tools else 1) and state["planks"] >= 2:
             return "craft_stick"
-        if want_table_placed and state["crafting_table"] >= 1 and not placed:
+        # 历史放置里程碑不会撤销，工具还缺时手里重新出现工作台要先放回。
+        can_craft_tool = want_tools and (
+            (state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1)
+            or (state["wooden_pickaxe"] < 1 and state["planks"] >= 3 and state["stick"] >= 2)
+        )
+        if want_table_placed and state["crafting_table"] >= 1 and (not placed or can_craft_tool):
             self.place_tries += 1
             if self.place_tries % 3 == 0:
                 return "turn_right_big" if self.place_tries % 6 == 0 else "back"
@@ -325,6 +402,12 @@ class Expert:
         """原地挖 3 格竖井并封顶。脚下是沙子、石头、水时先走到泥土地上（徒手挖不出能封顶的方块）。"""
         depth = self.shaft_depth(state)
         seal_blocks = state["dirt"] + state["cobblestone"]
+        if depth is not None and depth >= 2:
+            self.committed = True
+            if state["sky"] < 0.5 and state["sealed"] >= 1:
+                if state["food"] < self.eat_below and state["meat"] >= 1:
+                    return self.eat(state)
+                return "sneak"
         if state["wooden_pickaxe"] >= 1 and state["hand"] != "wooden_pickaxe":
             return "equip_pickaxe"
         if depth is None:
@@ -336,12 +419,6 @@ class Expert:
             self.shaft_anchor = (state["x"], state["y"], state["z"])
             self.seal_tries = 0
             return "dig_down"
-        if depth >= 2:
-            self.committed = True
-        if state["sky"] < 0.5 and depth >= 2 and state["sealed"] >= 1:
-            if state["food"] < self.eat_below and state["meat"] >= 1:
-                return self.eat(state)
-            return "sneak"
         stone_blocked = self._ground(priv) == 5 and state["wooden_pickaxe"] < 1
         if (depth < 3 and not (depth >= 2 and stone_blocked)) or seal_blocks < 1:
             return "dig_down"
@@ -459,8 +536,9 @@ class Expert:
     def act(self, state, priv, mem, tracker):
         name = self.task.name
         self.mem = mem
-        if state["air"] < 290 and name != "shelter":
-            return self.go_home(state, mem)
+        if (name != "shelter" or not self.committed) and self._escaping_water(state, priv):
+            self.hunt_detour_steps = 0
+            return self.swim_to_land(state, priv, mem)
         hungry = state["food"] < self.eat_below and state["meat"] >= 1
         if name == "explore":
             return self.wander(state, priv)
@@ -521,6 +599,36 @@ class Expert:
         有用的量：mem.ticks（当前刻）、state["dist"]（离出生点）、priv["nearest_log"/"nearest_animal"]、
         tracker.collected / tracker.events、self.committed（已经挖下去了）。
         """
-        raise NotImplementedError(
-            "TODO(学生)：设计老师的生存策略：白天在哪里做什么、什么时候躲、躲在哪里、饿了怎么办"
+        # TODO(学生)：调度已有的采集、工具、狩猎和庇护技能。
+        if self.shaft_anchor is not None or self.committed:
+            return self.shelter(state, tracker, priv)
+        if self.in_danger(state):
+            return self.go_home(state, mem)
+        if hungry:
+            return self.eat(state)
+
+        ready_for_night = (
+            self.task.name == "nightfall"
+            and tracker.collected["log"] >= 3
+            and (state["crafting_table"] >= 1 or tracker.events.get("table_placed"))
         )
+        if (mem.ticks >= self.shelter_tick or state["life"] <= 8
+                or (mem.ticks >= self.safe_shelter_tick and ready_for_night)):
+            return self.shelter(state, tracker, priv)
+
+        if state["wooden_sword"] < 1 or state["wooden_pickaxe"] < 1:
+            if tracker.collected["log"] >= 3 or state["planks"] >= 6:
+                step = self.craft_chain(state, want_tools=True, tracker=tracker, sword_first=True)
+                if step:
+                    return step
+                offset = state.get("table_offset")
+                if offset and state["table_near"] < 0.5 and state["planks"] >= 3:
+                    yaw, _, _ = target_angles(*offset)
+                    return self._turn_towards(state, yaw) or self._go(state, priv)
+            return self.chop_toward(state, priv)
+
+        if mem.ticks < self.hunt_until and state["meat"] < 2:
+            return self.hunt(state, priv)
+        if mem.ticks >= self.safe_shelter_tick:
+            return self.shelter(state, tracker, priv)
+        return self.wander(state, priv)

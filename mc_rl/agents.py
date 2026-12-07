@@ -160,7 +160,16 @@ class DaytimeScript(MacroAgent):
         self.turns = 0
 
     def choose(self, observation, state):
-        raise NotImplementedError(
-            "TODO(学生)：白天脚本：sun>0.5 时转向+挥击直到有原木；合成木板、木棍、工作台；"
-            "然后蹲下（不进食、不打怪、不挖洞）"
-        )
+        # TODO(学生)：公共白天基线，仅做基础合成。
+        if state["stick"] >= 1 and state["crafting_table"] >= 1:
+            return "sneak"
+        if state["stick"] < 1 and state["planks"] >= 2:
+            return "craft_stick"
+        if state["crafting_table"] < 1 and state["planks"] >= 4:
+            return "craft_table"
+        if state["log"] >= 1:
+            return "craft_planks"
+        if state["sun"] <= 0.5:
+            return "sneak"
+        self.turns += 1
+        return "turn_right" if self.turns % 2 else "chop"

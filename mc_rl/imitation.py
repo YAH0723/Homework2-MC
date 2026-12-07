@@ -14,7 +14,7 @@ import torch
 import torch.nn.functional as F
 
 from mc_rl.macros import MACROS, NUM_MACROS
-from mc_rl.models import ActorCritic, to_tensors
+from mc_rl.models import ActorCritic, LOOK_LEVEL_INDEX, PITCH_INDEX, to_tensors
 from mc_rl.ppo import Curriculum, parse_seeds
 from mc_rl.render import save_replay
 from mc_rl.task_env import as_batch
@@ -59,6 +59,10 @@ def collect(vec, policy, steps, tasks, seeds, beta=1.0, device="cpu", seed=0, ou
         batch = as_batch([obs_list[i] for i in indices])
         lab = np.array([labels[i] for i in indices])
         use_expert = rng.random(len(indices)) < beta
+        if getattr(policy, "zero_level_mask", False):
+            blocked = (lab == LOOK_LEVEL_INDEX) & (batch["vec"][:, PITCH_INDEX] == 0)
+            lab[blocked] = -1
+            use_expert &= ~blocked
         if policy is not None and not use_expert.all():
             with torch.no_grad():
                 student, _, _ = policy.act(to_tensors(batch, device))
@@ -169,6 +173,8 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
     keep = data["labels"] >= 0
     keep &= data["labels"] < NUM_MACROS
     keep &= data["mask"][np.arange(len(keep)), data["labels"].clip(0, NUM_MACROS - 1)]
+    if getattr(model, "zero_level_mask", False):
+        keep &= ~((data["labels"] == LOOK_LEVEL_INDEX) & (data["vec"][:, PITCH_INDEX] == 0))
     data = {key: value[keep] for key, value in data.items()}
     n = len(data["labels"])
     if n < 2 or epochs < 1 or not 0 < val_frac < 1:
@@ -219,10 +225,12 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
         acc = evaluate_bc(model, data, val_idx, device)
         history.append({"epoch": epoch + 1, "loss": float(np.mean(losses)), "split": split,
                         "train_samples": len(train_idx), "val_samples": len(val_idx), **acc})
+        rare_acc = acc["val_rare_acc"]
+        rare_display = "n/a" if rare_acc is None else f"{rare_acc:.3f}"
         log_fn(f"  BC epoch {epoch + 1:3d} loss {np.mean(losses):.3f} val_acc {acc['val_acc']:.3f} "
-               f"rare_acc {acc['val_rare_acc']:.3f}")
-        # 稀有动作（合成、放置、进食……）才是技能的关键，和总体准确率一起作为选模型的依据
-        score = acc["val_acc"] + acc["val_rare_acc"]
+               f"rare_acc {rare_display} (n={acc['val_rare_samples']})")
+        # 只有验证集实际包含稀有标签时，稀有动作准确率才参与选轮。
+        score = acc["val_acc"] + (rare_acc or 0.0)
         if score > best_score:
             best_score = score
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
@@ -230,16 +238,28 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
     if best_state is not None:
         model.load_state_dict(best_state)
         best = max((h for h in history if h.get("best")), key=lambda h: h["epoch"])
-        log_fn(f"  BC 选用第 {best['epoch']} 轮（val_acc {best['val_acc']:.3f} rare_acc {best['val_rare_acc']:.3f}）")
+        best_rare = best["val_rare_acc"]
+        rare_display = "n/a" if best_rare is None else f"{best_rare:.3f}"
+        log_fn(f"  BC 选用第 {best['epoch']} 轮（val_acc {best['val_acc']:.3f} rare_acc {rare_display}）")
     return model, history
 
 
 def bc_step(model, optimizer, obs, labels, class_w, max_grad_norm=1.0):
     """行为克隆的一步：带类别权重的交叉熵（logits 已按动作掩码处理），梯度裁剪，返回损失值。"""
-    raise NotImplementedError(
-        "TODO(学生)：logits = model(obs)[0]；带 class_w 的交叉熵；反传、裁剪梯度、更新；"
-        "返回 float 损失"
-    )
+    # TODO(学生)：类别权重在训练集上计算，由调用方传入。
+    optimizer.zero_grad()
+    logits, _ = model(obs)
+    if getattr(model, "zero_level_mask", False):
+        mask = model.policy_mask(obs)
+        valid = mask.gather(-1, labels.unsqueeze(-1)).squeeze(-1)
+        if not valid.any():
+            return 0.0
+        logits, labels = logits[valid], labels[valid]
+    loss = F.cross_entropy(logits, labels, weight=class_w)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm, error_if_nonfinite=True)
+    optimizer.step()
+    return float(loss.detach())
 
 
 @torch.no_grad()
@@ -261,7 +281,8 @@ def evaluate_bc(model, data, idx, device, batch_size=1024):
         per_class[MACROS[cls]] = float((pred[sel] == cls).mean())
     return {
         "val_acc": float((pred == labels).mean()) if len(labels) else 0.0,
-        "val_rare_acc": float((pred[rare] == labels[rare]).mean()) if rare.any() else 1.0,
+        "val_rare_acc": float((pred[rare] == labels[rare]).mean()) if rare.any() else None,
+        "val_rare_samples": int(rare.sum()),
         "per_class": per_class,
     }
 

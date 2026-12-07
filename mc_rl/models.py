@@ -9,11 +9,16 @@ import torch
 from torch import nn
 from torch.distributions import Categorical
 
+from mc_rl.features import VECTOR_NAMES
+from mc_rl.macros import MACRO_INDEX
+
 # PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
 # 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
 POV_POOL = (4, 4)
 
 NEG_INF = -1e8
+PITCH_INDEX = next(i for i, (name, _) in enumerate(VECTOR_NAMES) if name == "pitch")
+LOOK_LEVEL_INDEX = MACRO_INDEX["look_level"]
 
 
 def _init(layer, gain=1.0):
@@ -41,9 +46,13 @@ class PovEncoder(nn.Module):
 
 
 class ActorCritic(nn.Module):
-    def __init__(self, vec_dim, num_actions, arch="cnn", hidden=256, vec_hidden=128, pov_size=64):
+    def __init__(self, vec_dim, num_actions, arch="cnn", hidden=256, vec_hidden=128, pov_size=64,
+                 zero_level_mask=False):
         super().__init__()
         self.arch = arch
+        self.zero_level_mask = zero_level_mask
+        if zero_level_mask and vec_dim <= PITCH_INDEX:
+            raise ValueError("The zero-level mask requires the standard pitch feature")
         self.vec_dim = vec_dim
         self.num_actions = num_actions
         self.hidden, self.vec_hidden, self.pov_size = hidden, vec_hidden, pov_size
@@ -72,10 +81,24 @@ class ActorCritic(nn.Module):
             h = self.trunk(torch.cat([self.pov(obs["pov"]), h], dim=-1))
         return h
 
+    def policy_mask(self, obs):
+        """Restrict the student only when the standard pitch is exactly level."""
+        mask = obs.get("mask")
+        if not self.zero_level_mask:
+            return mask
+        if mask is None:
+            mask = torch.ones((*obs["vec"].shape[:-1], self.num_actions),
+                              dtype=torch.bool, device=obs["vec"].device)
+        if mask.shape[-1] <= LOOK_LEVEL_INDEX:
+            return mask
+        mask = mask.clone()
+        mask[..., LOOK_LEVEL_INDEX] &= obs["vec"][..., PITCH_INDEX] != 0
+        return mask
+
     def forward(self, obs):
         h = self.features(obs)
         logits = self.pi(h)
-        mask = obs.get("mask")
+        mask = self.policy_mask(obs)
         if mask is not None and mask.shape[-1] > logits.shape[-1]:
             # 旧模型没有后来追加的宏动作：这些动作的 logit 视为负无穷
             pad = torch.full(logits.shape[:-1] + (mask.shape[-1] - logits.shape[-1],), NEG_INF,
@@ -92,8 +115,11 @@ class ActorCritic(nn.Module):
         return action, dist.log_prob(action), value
 
     def config(self):
-        return {"vec_dim": self.vec_dim, "num_actions": self.num_actions, "arch": self.arch,
-                "hidden": self.hidden, "vec_hidden": self.vec_hidden, "pov_size": self.pov_size}
+        config = {"vec_dim": self.vec_dim, "num_actions": self.num_actions, "arch": self.arch,
+                  "hidden": self.hidden, "vec_hidden": self.vec_hidden, "pov_size": self.pov_size}
+        if self.zero_level_mask:
+            config["zero_level_mask"] = True
+        return config
 
 
 def to_tensors(batch, device):

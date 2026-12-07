@@ -36,6 +36,8 @@ DEFAULTS = dict(
     bc_coef=0.0,  # 纯 PPO 默认不使用专家；DAPG 显式传入正系数
     bc_decay=0.97,
     bc_min=0.0,
+    replay_bc_coef=0.0,
+    replay_batch=16,
     total_ticks=2_000_000,
     total_steps=100_000,  # 策略决策预算，与游戏刻数分开统计
     max_episodes=100,
@@ -192,10 +194,19 @@ def compute_gae(rewards, values, dones, last_value, gamma, lam):
     rewards = np.asarray(rewards, dtype=np.float32)
     values = np.asarray(values, dtype=np.float32)
     dones = np.asarray(dones, dtype=np.float32)
-    raise NotImplementedError(
-        "TODO(学生)：按时间倒序计算 delta_t = r_t + gamma V(s_{t+1})(1-done_t) - V(s_t)，"
-        "A_t = delta_t + gamma*lambda*(1-done_t)A_{t+1}；returns = A + V"
-    )
+    # TODO(学生)：采样器已将截断观测的自举值加进该步奖励。
+    advantages = np.empty_like(rewards)
+    next_advantage = 0.0
+    next_value = last_value
+    for t in range(len(rewards) - 1, -1, -1):
+        if dones[t]:
+            next_value = 0.0
+            next_advantage = 0.0
+        delta = rewards[t] + gamma * next_value - values[t]
+        next_advantage = delta + gamma * lam * next_advantage
+        advantages[t] = next_advantage
+        next_value = values[t]
+    return advantages, advantages + values
 
 
 def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_coef, ent_coef, bc_coef):
@@ -205,18 +216,88 @@ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_
     labels 是专家动作，-1 表示没有标签；bc_coef > 0 时加模仿交叉熵。
     统计字典至少要有 pg_loss / vf_loss / entropy / approx_kl / clip_frac，有模仿项时加 bc_loss / bc_acc。
     """
-    raise NotImplementedError(
-        "TODO(学生)：裁剪策略目标 + 价值 MSE - 熵（只对合法动作）+ 可选 BC 交叉熵；"
-        "小批量只有 1 个样本时不要除以 std"
-    )
+    # TODO(学生)：策略、价值与持续模仿共享同一批 rollout 数据。
+    if adv.numel() > 1:
+        adv = (adv - adv.mean()) / adv.std(unbiased=False).clamp_min(1e-8)
+    masked_logits = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
+    distribution = torch.distributions.Categorical(logits=masked_logits)
+    log_ratio = distribution.log_prob(actions) - old_logp
+    ratio = log_ratio.exp()
+    clipped_ratio = ratio.clamp(1.0 - clip, 1.0 + clip)
+    pg_loss = -torch.minimum(ratio * adv, clipped_ratio * adv).mean()
+    vf_loss = F.mse_loss(value, ret)
+    entropy = distribution.entropy().mean()
+    loss = pg_loss + vf_coef * vf_loss - ent_coef * entropy
+    stats = {
+        "pg_loss": pg_loss.detach().item(),
+        "vf_loss": vf_loss.detach().item(),
+        "entropy": entropy.detach().item(),
+        "approx_kl": (torch.expm1(log_ratio.detach()) - log_ratio.detach()).mean().item(),
+        "clip_frac": ((ratio.detach() - 1.0).abs() > clip).float().mean().item(),
+    }
+    if bc_coef > 0:
+        in_range = (labels >= 0) & (labels < logits.shape[-1])
+        safe_labels = labels.clamp(0, logits.shape[-1] - 1)
+        valid = in_range & mask.gather(-1, safe_labels.unsqueeze(-1)).squeeze(-1)
+        stats["bc_valid_frac"] = valid.float().mean().item()
+        if valid.any():
+            teacher_logits = masked_logits[valid]
+            teacher_labels = labels[valid]
+            bc_loss = F.cross_entropy(teacher_logits, teacher_labels)
+            loss = loss + bc_coef * bc_loss
+            stats["bc_loss"] = bc_loss.detach().item()
+            stats["bc_acc"] = (teacher_logits.argmax(dim=-1) == teacher_labels).float().mean().item()
+    return loss, stats
 
 
-def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
+class ReplayBC:
+    """Masked supervised batches, balanced by the original task condition."""
+
+    def __init__(self, data, model, device, batch_size, seed=0):
+        from mc_rl.features import task_of_vectors
+
+        self.batch_size = int(batch_size)
+        if self.batch_size < 1:
+            raise ValueError("Replay BC requires a positive batch size")
+        self.rng = np.random.default_rng(seed)
+        self.device = device
+        self.observations = {key: data[key] for key in ("vec", "pov", "mask")}
+        self.labels = np.asarray(data["labels"], dtype=np.int64)
+        available = np.zeros(len(self.labels), dtype=bool)
+        with torch.no_grad():
+            for start in range(0, len(self.labels), 128):
+                sl = slice(start, start + 128)
+                vec = torch.as_tensor(data["vec"][sl], device=device)
+                mask = torch.as_tensor(data["mask"][sl], device=device, dtype=torch.bool)
+                mask = model.policy_mask({"vec": vec, "mask": mask}).cpu().numpy()
+                y = self.labels[sl]
+                safe = y.clip(0, model.num_actions - 1)
+                available[sl] = (y >= 0) & (y < model.num_actions) & mask[np.arange(len(y)), safe]
+        tasks = task_of_vectors(data["vec"])
+        self.groups = [np.flatnonzero(available & (tasks == task)) for task in np.unique(tasks[available])]
+        if not self.groups:
+            raise ValueError("Replay BC dataset contains no legal teacher labels")
+
+    def loss(self, model):
+        order = self.rng.permutation(len(self.groups))
+        ids = [self.rng.choice(self.groups[t]) for t in np.resize(order, self.batch_size)]
+        obs = to_tensors({key: value[ids] for key, value in self.observations.items()}, self.device)
+        labels = torch.as_tensor(self.labels[ids], device=self.device)
+        logits, _ = model(obs)
+        loss = F.cross_entropy(logits, labels)
+        accuracy = (logits.detach().argmax(dim=-1) == labels).float().mean().item()
+        return loss, accuracy
+
+
+def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False, replay=None):
     """多轮小批量更新。value_only=True 时只训练价值头（共享特征 detach），用于从 BC 初始化后的预热。
     近似 KL 超过 1.5×target_kl 时跳过这一步并结束本次更新。"""
     n = len(data["actions"])
     idx = np.arange(n)
     stats = defaultdict(list)
+    replay_coef = cfg.get("replay_bc_coef", 0.0)
+    if replay_coef > 0 and replay is None and not value_only:
+        raise ValueError("Positive replay BC requires an explicit imitation dataset")
     for _ in range(cfg["epochs"]):
         np.random.shuffle(idx)
         stop = False
@@ -238,7 +319,7 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
                 stats["vf_loss"].append(float(vf.detach()))
             else:
                 logits, value = model(obs)
-                loss, part = ppo_loss(logits, value, obs["mask"], actions, old_logp, adv, ret, labels,
+                loss, part = ppo_loss(logits, value, model.policy_mask(obs), actions, old_logp, adv, ret, labels,
                                       cfg["clip"], cfg["vf_coef"], cfg["ent_coef"], bc_coef)
                 for key, val in part.items():
                     stats[key].append(val)
@@ -246,15 +327,24 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
                     stats["early_stop"].append(1.0)
                     stop = True
                     break
+                if replay_coef > 0:
+                    replay_loss, replay_accuracy = replay.loss(model)
+                    loss = loss + replay_coef * replay_loss
+                    stats["replay_bc_loss"].append(replay_loss.detach().item())
+                    stats["replay_bc_acc"].append(replay_accuracy)
                 loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"])
+            grad_norm = torch.nn.utils.clip_grad_norm_(
+                model.parameters(), cfg["max_grad_norm"], error_if_nonfinite=True
+            )
+            stats["grad_norm"].append(grad_norm.item())
             optimizer.step()
         if stop:
             break
     return {k: float(np.mean(v)) for k, v in stats.items()}
 
 
-def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
+def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print,
+              replay_data=None, should_stop=None):
     cfg = {**DEFAULTS, **cfg}
     torch.manual_seed(cfg["seed"])
     np.random.seed(cfg["seed"])
@@ -277,6 +367,11 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
     else:
         model = ActorCritic(vector_size(len(TASKS)), NUM_MACROS, arch=cfg["arch"],
                             pov_size=cfg.get("pov_size", 64)).to(device)
+    replay = None
+    if cfg["replay_bc_coef"] > 0:
+        if replay_data is None:
+            raise ValueError("Replay BC requires an explicit imitation dataset")
+        replay = ReplayBC(replay_data, model, device, cfg["replay_batch"], cfg["seed"] + 2)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"], eps=1e-5)
     logger = Logger(run_dir)
     with open(os.path.join(run_dir, "config.json"), "w") as handle:
@@ -394,7 +489,10 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
         warm = init is not None and update < cfg["critic_warmup"]
         # 这批成绩是更新前的策略打出来的：best.pt 存更新前的权重
         acting_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-        stats = ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=warm)
+        stats = ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=warm, replay=replay)
+        stats["adv_quantiles"] = np.quantile(data["adv"], [0.05, 0.5, 0.95]).tolist()
+        stats["adv_std"] = float(data["adv"].std())
+        stats["ret_quantiles"] = np.quantile(data["ret"], [0.05, 0.5, 0.95]).tolist()
         stats["value_only"] = float(warm)
         update += 1
         if not warm:
@@ -435,6 +533,8 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
             save_checkpoint(os.path.join(run_dir, "best.pt"), model,
                             {**extra, "mean_score": mean_score, "select_score": select}, state_dict=acting_state)
         logger.metric(row)
+        if should_stop is not None and should_stop(row, model):
+            break
     save_checkpoint(os.path.join(run_dir, "last.pt"), model,
                     {"update": update, "ticks": total_ticks, "decision_steps": decision_steps,
                      "episodes": episodes_done, "cfg": cfg})
