@@ -1,0 +1,58 @@
+{
+  "steps": 2304,
+  "max_episodes": 92,
+  "block": 192,
+  "plan": [
+    [
+      "wood",
+      1911
+    ],
+    [
+      "craft",
+      1912
+    ],
+    [
+      "shelter",
+      1913
+    ],
+    [
+      "wood",
+      1914
+    ],
+    [
+      "craft",
+      1915
+    ],
+    [
+      "shelter",
+      1916
+    ],
+    [
+      "wood",
+      1917
+    ],
+    [
+      "craft",
+      1918
+    ],
+    [
+      "shelter",
+      1919
+    ],
+    [
+      "wood",
+      1920
+    ],
+    [
+      "craft",
+      1921
+    ],
+    [
+      "shelter",
+      1922
+    ]
+  ],
+  "clock": 802.237328435,
+  "init": "/home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/dagger/bc.pt",
+  "zero_level_mask": true
+}

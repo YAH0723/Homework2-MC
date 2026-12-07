@@ -1,0 +1,10 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT wood-1801 {"task": "wood", "seed": 1801, "goal_met": true, "decisions": 22, "score": 75.0, "milestones": {"log1": 168, "log3": 576}, "died": false, "death_cause": null, "wall_s": 40.67, "decisions_per_s": 0.541, "peak_tree_rss_mib": 2638.7, "observed_cpu_core_seconds": 33.71, "longest_turn_streak": 2}
+ATTEMPT wood-1867 {"task": "wood", "seed": 1867, "goal_met": false, "decisions": 80, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 46.06, "decisions_per_s": 1.737, "peak_tree_rss_mib": 2702.8, "observed_cpu_core_seconds": 71.04, "longest_turn_streak": 2}
+ATTEMPT craft-1868 {"task": "craft", "seed": 1868, "goal_met": true, "decisions": 32, "score": 100.0, "milestones": {"log1": 368, "log3": 376, "planks": 384, "stick": 400, "table": 408, "placed": 552}, "died": false, "death_cause": null, "wall_s": 44.34, "decisions_per_s": 0.722, "peak_tree_rss_mib": 2729.8, "observed_cpu_core_seconds": 59.49, "longest_turn_streak": 4}
+ATTEMPT eat-1869 {"task": "eat", "seed": 1869, "goal_met": false, "decisions": 200, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 110.23, "decisions_per_s": 1.814, "peak_tree_rss_mib": 2731.0, "observed_cpu_core_seconds": 218.27, "longest_turn_streak": 5}

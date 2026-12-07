@@ -1,0 +1,55 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/ppo/replays/u0000_survive_day_0.npz
+[   1] ticks       844 eps     1 score   0.0 ent 0.00 kl 0.000 bc nan fps 23 | survive_day:0/0.00
+[   2] ticks      1396 eps     1 score   0.0 ent 1.41 kl 0.012 bc 0.10 fps 30 | survive_day:0/0.00
+[   3] ticks      1916 eps     1 score   0.0 ent 1.57 kl 0.001 bc 0.12 fps 34 | survive_day:0/0.00
+[   4] ticks      2492 eps     1 score   0.0 ent 1.66 kl 0.004 bc 0.15 fps 37 | survive_day:0/0.00
+[   5] ticks      3012 eps     1 score   0.0 ent 1.59 kl 0.003 bc 0.33 fps 40 | survive_day:0/0.00
+[   6] ticks      3548 eps     1 score   0.0 ent 1.71 kl 0.002 bc 0.34 fps 40 | survive_day:0/0.00
+[   7] ticks      4068 eps     1 score   0.0 ent 1.72 kl 0.001 bc 0.16 fps 40 | survive_day:0/0.00
+[   8] ticks      4596 eps     1 score   0.0 ent 1.68 kl 0.001 bc 0.66 fps 40 | survive_day:0/0.00
+ANCHORS step-0512 0.5350907146930695 0.19558863838513693 ticks 3952
+[   9] ticks      5228 eps     1 score   0.0 ent 1.92 kl 0.000 bc 0.23 fps 40 | survive_day:0/0.00
+[  10] ticks      5780 eps     1 score   0.0 ent 1.70 kl 0.000 bc 0.67 fps 42 | survive_day:0/0.00
+[  11] ticks      6404 eps     1 score   0.0 ent 1.91 kl 0.000 bc 0.45 fps 44 | survive_day:0/0.00
+[  12] ticks      7044 eps     1 score   0.0 ent 1.66 kl 0.001 bc 0.33 fps 45 | survive_day:0/0.00
+[  13] ticks      7636 eps     1 score   0.0 ent 1.66 kl 0.001 bc 0.53 fps 46 | survive_day:0/0.00
+[  14] ticks      8204 eps     1 score   0.0 ent 1.74 kl 0.000 bc 0.25 fps 47 | survive_day:0/0.00
+[  15] ticks      8724 eps     1 score   0.0 ent 1.56 kl 0.000 bc 0.41 fps 48 | survive_day:0/0.00
+[  16] ticks      9244 eps     1 score   0.0 ent 1.58 kl 0.000 bc 0.67 fps 48 | survive_day:0/0.00
+ANCHORS step-1024 0.5288265161216259 0.1921648383140564 ticks 8600
+[  17] ticks      9764 eps     1 score   0.0 ent 1.15 kl 0.000 bc 0.52 fps 48 | survive_day:0/0.00
+[  18] ticks     10340 eps     1 score   0.0 ent 1.28 kl 0.001 bc 0.88 fps 49 | survive_day:0/0.00
+[  19] ticks     10900 eps     1 score   0.0 ent 1.14 kl 0.000 bc 0.48 fps 49 | survive_day:0/0.00
+[  20] ticks     11420 eps     1 score   0.0 ent 1.16 kl 0.000 bc 0.56 fps 49 | survive_day:0/0.00
+[  21] ticks     11940 eps     1 score   0.0 ent 1.34 kl 0.001 bc 0.05 fps 50 | survive_day:0/0.00
+[  22] ticks     12460 eps     1 score   0.0 ent 1.31 kl 0.002 bc 0.00 fps 51 | survive_day:0/0.00
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/ppo/replays/u0022_survive_day_25.npz
+[  23] ticks     13137 eps     2 score  12.5 ent 1.74 kl 0.002 bc 0.05 fps 47 | survive_day:12/0.00
+[  24] ticks     14105 eps     2 score  12.5 ent 2.19 kl 0.000 bc 0.00 fps 44 | survive_day:12/0.00
+ANCHORS step-1536 0.5152610205113888 0.18178137143452963 ticks 12253
+[  25] ticks     15121 eps     2 score  12.5 ent 1.86 kl 0.001 bc 0.00 fps 44 | survive_day:12/0.00
+[  26] ticks     16161 eps     2 score  12.5 ent 2.14 kl 0.002 bc 0.09 fps 42 | survive_day:12/0.00
+[  27] ticks     17313 eps     2 score  12.5 ent 2.15 kl 0.001 bc 0.12 fps 40 | survive_day:12/0.00
+[  28] ticks     18161 eps     2 score  12.5 ent 2.08 kl 0.001 bc 0.23 fps 39 | survive_day:12/0.00
+[  29] ticks     19105 eps     2 score  12.5 ent 1.69 kl 0.001 bc 0.14 fps 39 | survive_day:12/0.00
+[  30] ticks     20257 eps     2 score  12.5 ent 2.21 kl 0.001 bc 0.34 fps 37 | survive_day:12/0.00
+[  31] ticks     21265 eps     2 score  12.5 ent 2.25 kl 0.000 bc 0.23 fps 36 | survive_day:12/0.00
+[  32] ticks     22297 eps     2 score  12.5 ent 2.23 kl 0.000 bc 0.39 fps 35 | survive_day:12/0.00
+ANCHORS step-2048 0.46048153191804886 0.1994717369476954 ticks 12253
+[  33] ticks     23361 eps     2 score  12.5 ent 2.06 kl 0.001 bc 0.39 fps 35 | survive_day:12/0.00
+[  34] ticks     24225 eps     2 score  12.5 ent 2.10 kl 0.001 bc 0.07 fps 34 | survive_day:12/0.00
+[  35] ticks     25233 eps     2 score  12.5 ent 2.20 kl 0.000 bc 0.00 fps 33 | survive_day:12/0.00
+[  36] ticks     26017 eps     2 score  12.5 ent 2.15 kl 0.000 bc 0.16 fps 33 | survive_day:12/0.00
+[  37] ticks     26729 eps     2 score  12.5 ent 1.89 kl 0.001 bc 0.14 fps 33 | survive_day:12/0.00
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/ppo/replays/u0037_survive_day_25.npz
+[  38] ticks     27745 eps     3 score  16.7 ent 2.13 kl 0.000 bc 0.06 fps 32 | survive_day:17/0.00
+[  39] ticks     28793 eps     3 score  16.7 ent 2.03 kl 0.000 bc 0.06 fps 33 | survive_day:17/0.00
+[  40] ticks     29825 eps     3 score  16.7 ent 2.29 kl 0.000 bc 0.05 fps 33 | survive_day:17/0.00
+ANCHORS step-2560 0.4278053194284439 0.20336195826530457 ticks 14320
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+PPO {"decisions": 2560, "ticks": 29825, "episodes": 3, "complete_days": 0, "longest_episode_observed": 14320, "objective_updates": 39, "surviving_checkpoints": ["step-0512.pt", "step-1024.pt", "step-1536.pt", "step-2048.pt", "step-2560.pt"], "stop_reason": "repeated_large_anchor_drop_without_shelter_or_day", "error": null, "seconds": 962.03, "crashes": 0, "peak_tree_rss_mib": 3362.4, "seeds": {"2011": 39, "2012": 1416, "2013": 938, "2014": 167}, "teacher": {"forward_jump": 172, "turn_left": 104, "turn_right_big": 356, "turn_left_big": 329, "turn_right": 107, "forward": 608, "look_up": 66, "chop": 157, "look_level": 296, "dig_down": 355, "look_down": 2, "sneak": 8}, "valid": 2560, "milestones": {"t6000": 2, "t12000": 2}, "actor_l2": 0.06648062373691861, "replay_coef": 0.15, "stable_budget": 4096, "total_raw_reward": -121.7700009999985}

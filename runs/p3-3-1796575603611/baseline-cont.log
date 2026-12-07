@@ -1,0 +1,9 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT start-2032 {"task": "survive_day", "seed": 2032, "goal_met": false, "decisions": 1543, "score": 25.0, "milestones": {"t6000": 6000, "t12000": 12000}, "died": true, "death_cause": "other", "wall_s": 271.14, "decisions_per_s": 5.691, "peak_tree_rss_mib": 2866.5, "observed_cpu_core_seconds": 622.05, "longest_turn_streak": 1421}
+SURVIVE {"seed": 2032, "survival_steps": 12364, "life": 0.0, "food": 20.0, "death_cause": "other", "decisions": 1543, "ended": true, "completed_day": false, "milestones": {"t6000": 6000, "t12000": 12000}, "max_inventory": {"log": 0.0, "planks": 0.0, "stick": 0.0, "crafting_table": 0.0, "wooden_pickaxe": 0.0, "wooden_sword": 0.0, "meat": 0.0, "sealed": 0.0}, "early_wall_stop": false}
+Failed to delete the temporary minecraft directory.

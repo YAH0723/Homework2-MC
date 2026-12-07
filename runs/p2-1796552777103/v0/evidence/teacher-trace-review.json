@@ -1,0 +1,150 @@
+{
+  "demo_1001": {
+    "milestone_ticks": {
+      "log1": 368,
+      "table": 648
+    },
+    "steps_after_pickaxe": 73,
+    "actions_after_pickaxe": {
+      "look_level": 1,
+      "turn_left_big": 31,
+      "chop": 1,
+      "forward_jump": 9,
+      "turn_right": 1,
+      "turn_right_big": 25,
+      "forward": 5
+    },
+    "longest_turn_streak_after_pickaxe": 15,
+    "distance_from_spawn_range_after_pickaxe": [
+      20.84,
+      28.33
+    ],
+    "meat_count_in_traced_inventory": 0,
+    "last_12_macros_and_pre_action_yaws": [
+      [
+        "turn_left_big",
+        -15.0
+      ],
+      [
+        "turn_left_big",
+        -75.0
+      ],
+      [
+        "forward_jump",
+        -135.0
+      ],
+      [
+        "turn_right_big",
+        -135.0
+      ],
+      [
+        "turn_right_big",
+        -75.0
+      ],
+      [
+        "turn_right_big",
+        -15.0
+      ],
+      [
+        "turn_left_big",
+        45.0
+      ],
+      [
+        "turn_left_big",
+        -15.0
+      ],
+      [
+        "turn_left_big",
+        -75.0
+      ],
+      [
+        "forward_jump",
+        -135.0
+      ],
+      [
+        "turn_left_big",
+        -135.0
+      ],
+      [
+        "turn_left_big",
+        165.0
+      ]
+    ]
+  },
+  "demo_1002": {
+    "milestone_ticks": {
+      "log1": 208,
+      "table": 656
+    },
+    "steps_after_pickaxe": 97,
+    "actions_after_pickaxe": {
+      "turn_right": 5,
+      "look_level": 3,
+      "look_up": 3,
+      "turn_right_big": 14,
+      "turn_left_big": 3,
+      "forward_jump": 12,
+      "forward": 38,
+      "look_down": 8,
+      "attack": 7,
+      "turn_left": 3,
+      "chop": 1
+    },
+    "longest_turn_streak_after_pickaxe": 8,
+    "distance_from_spawn_range_after_pickaxe": [
+      1.38,
+      22.35
+    ],
+    "meat_count_in_traced_inventory": 3,
+    "last_12_macros_and_pre_action_yaws": [
+      [
+        "turn_left",
+        180.0
+      ],
+      [
+        "look_up",
+        165.0
+      ],
+      [
+        "turn_right_big",
+        165.0
+      ],
+      [
+        "chop",
+        -135.0
+      ],
+      [
+        "forward_jump",
+        -135.0
+      ],
+      [
+        "forward",
+        -135.0
+      ],
+      [
+        "forward",
+        -135.0
+      ],
+      [
+        "forward",
+        -135.0
+      ],
+      [
+        "forward",
+        -135.0
+      ],
+      [
+        "forward_jump",
+        -135.0
+      ],
+      [
+        "look_up",
+        -135.0
+      ],
+      [
+        "turn_right_big",
+        -135.0
+      ]
+    ]
+  }
+}

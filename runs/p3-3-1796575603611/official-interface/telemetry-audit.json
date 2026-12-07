@@ -1,0 +1,23 @@
+{
+  "final_tick": 22643,
+  "decisions": 1421,
+  "survival_markers": {
+    "6000": {
+      "life": 20.0,
+      "food": 20.0
+    },
+    "12000": {
+      "life": 20.0,
+      "food": 20.0
+    },
+    "18000": {
+      "life": 20.0,
+      "food": 20.0
+    }
+  },
+  "raw_trace_complete_through_cutoff": true,
+  "rendering_error": "NumPy array in replay JSON metadata",
+  "pov_replay_recovered": false,
+  "cutoff": "per_attempt_wall_time",
+  "original_command_exit": 1
+}

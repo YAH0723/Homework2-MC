@@ -1,0 +1,6 @@
+weights/policy.pt: OK
+runs/p3-2-1796567629077/dagger/bc.pt: OK
+runs/p3-2-1796567629077/dagger/aggregated.npz: OK
+runs/p3-2-1796567629077/ppo/last.pt: OK
+runs/p3-1-1796564562293/dagger/bc.pt: OK
+runs/p3-1-1796564562293/ppo/last.pt: OK

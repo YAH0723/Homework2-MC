@@ -1,0 +1,16 @@
+{
+  "plan": [
+    [
+      "dagger",
+      "runs/p3-3-1796575603611/dagger/bc.pt",
+      2031
+    ],
+    [
+      "ppo",
+      "runs/p3-3-1796575603611/ppo/checkpoints/step-0512.pt",
+      2031
+    ]
+  ],
+  "ppo_checkpoint": "step-0512",
+  "rule": "0.6 historical teacher probability + 0.4 true survive_day teacher probability on fixed training probes; select a single snapshot for real development"
+}

@@ -1,0 +1,50 @@
+{
+  "task": "wood",
+  "score": 0,
+  "success": false,
+  "milestones": {},
+  "collected": {
+    "log": 0.0
+  },
+  "events": {},
+  "reward_parts": {
+    "alive": 0.0,
+    "damage": -14.0,
+    "death": -20.0,
+    "hunger": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0,
+    "approach": 0.0,
+    "milestone": 0.0,
+    "achievement": 0.0
+  },
+  "shaft_depth": 0.0,
+  "max_dist": 1.2165524923411233,
+  "achievements": {},
+  "seed": 1303,
+  "survival_steps": 631,
+  "decisions": 79,
+  "full_chain": false,
+  "died": true,
+  "death_cause": "drown",
+  "life": 0.0,
+  "food": 19.0,
+  "return_": -34.0,
+  "role": "bc",
+  "cap": 82,
+  "goal_met": false,
+  "ended": true,
+  "scripted_prefix_steps": 0,
+  "invalid": 0,
+  "longest_turn_streak": 1,
+  "actions": {
+    "forward": 73,
+    "turn_right_big": 2,
+    "look_up": 4
+  },
+  "wall_s": 55.47,
+  "decisions_per_s": 1.424,
+  "peak_tree_rss_mib": 2815.9,
+  "observed_cpu_core_seconds": 66.58,
+  "event_steps": []
+}

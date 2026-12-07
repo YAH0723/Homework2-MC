@@ -1,0 +1,8 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+{"kind": "minerl", "runtime_s": 37.96, "game_ticks": 40, "rows": 5, "actions": ["forward", "turn_right", "forward_jump", "turn_left", "forward"], "loaded_shapes": {"vec": [5, 67], "pov": [5, 64, 64, 3], "mask": [5, 33], "labels": [5], "groups": [5]}, "actual_human_input": false, "seed": 1741}

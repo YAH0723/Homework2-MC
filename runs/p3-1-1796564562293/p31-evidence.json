@@ -1,0 +1,1431 @@
+{
+  "path_a": {
+    "retained_base_rows": 469,
+    "real_rule_teacher": {
+      "craft-1868": {
+        "raw": 32,
+        "kept": 11
+      },
+      "eat-1869": {
+        "raw": 200,
+        "kept": 35
+      },
+      "wood-1801": {
+        "raw": 22,
+        "kept": 13
+      },
+      "wood-1867": {
+        "raw": 80,
+        "kept": 0
+      }
+    },
+    "postlocked_p3_food_rows": 42,
+    "new_rows": 101,
+    "combined_rows": 570,
+    "new_action_support": {
+      "turn_right": 9,
+      "forward_jump": 7,
+      "turn_left": 8,
+      "craft_planks": 12,
+      "craft_stick": 5,
+      "craft_table": 3,
+      "back": 2,
+      "place_table": 3,
+      "chop": 19,
+      "look_up": 11,
+      "craft_pickaxe": 2,
+      "craft_sword": 2,
+      "equip_sword": 2,
+      "turn_right_big": 2,
+      "turn_left_big": 2,
+      "look_down": 4,
+      "forward": 5,
+      "attack": 1,
+      "equip_meat": 1,
+      "eat": 1
+    },
+    "new_world_support": {
+      "1868": 11,
+      "1869": 35,
+      "1801": 13,
+      "1203": 42
+    },
+    "loss_first": 1.821545124053955,
+    "loss_last": 1.6979962587356567,
+    "actor_delta": 0.33359452070321943,
+    "updates": 80,
+    "runtime_s": 2.0520559830000593
+  },
+  "dagger": {
+    "segments": [
+      {
+        "task": "craft",
+        "seed": 1862,
+        "decisions": 100,
+        "valid": 100,
+        "student_executed": 82,
+        "teacher_executed": 18,
+        "complete_episodes": 0,
+        "sampling_s": 36.89
+      },
+      {
+        "task": "shelter",
+        "seed": 1823,
+        "decisions": 88,
+        "valid": 88,
+        "student_executed": 77,
+        "teacher_executed": 11,
+        "complete_episodes": 0,
+        "sampling_s": 14.49
+      },
+      {
+        "task": "wood",
+        "seed": 1821,
+        "decisions": 96,
+        "valid": 96,
+        "student_executed": 77,
+        "teacher_executed": 19,
+        "complete_episodes": 0,
+        "sampling_s": 21.31
+      },
+      {
+        "task": "wood",
+        "seed": 1861,
+        "decisions": 100,
+        "valid": 100,
+        "student_executed": 85,
+        "teacher_executed": 15,
+        "complete_episodes": 0,
+        "sampling_s": 50.24
+      }
+    ],
+    "original_path": "/home/lenovo/projects/Homework2-MC/runs/p3-0-1796561944836/data-targeted-full.npz",
+    "original_rows": 469,
+    "original_sha256": "88c5498602646eec6f9aac5efce2ddef4f6c93a62c00c1bf0940a7feb1b773eb",
+    "valid_new": 384,
+    "combined_rows": 853,
+    "valid_student_disagreements": 292,
+    "zero_level_states": 63,
+    "zero_level_student_executed": 60,
+    "matched_correction_states": 63,
+    "zero_level_teacher_hist": {
+      "turn_left_big": 8,
+      "dig_down": 55
+    },
+    "executed_corrections": 3,
+    "executed_corrections_with_effect": 3,
+    "examples": [
+      {
+        "row": 67,
+        "episode": 0,
+        "who": "teacher",
+        "student": "look_level",
+        "teacher": "turn_left_big",
+        "teacher_legal": true,
+        "executed": "turn_left_big",
+        "zero_level_state": true,
+        "before": {
+          "x": 162.21678830072182,
+          "y": 59.0,
+          "z": 142.30000001192093,
+          "yaw": 270.0,
+          "pitch": 0.0,
+          "air": 131.0,
+          "life": 20.0,
+          "food": 20.0,
+          "stuck": 13.0,
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 0.0,
+          "wooden_sword": 0.0,
+          "meat": 0.0,
+          "sealed": 0.0,
+          "hand": "air"
+        },
+        "after": {
+          "x": 162.21678830072182,
+          "y": 59.0,
+          "z": 142.30000001192093,
+          "yaw": 210.0,
+          "pitch": 0.0,
+          "air": 123.0,
+          "life": 20.0,
+          "food": 20.0,
+          "stuck": 14.0,
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 0.0,
+          "wooden_sword": 0.0,
+          "meat": 0.0,
+          "sealed": 0.0,
+          "hand": "air"
+        },
+        "ray": null,
+        "nearest_log": null,
+        "effect": {
+          "travel": 0.0,
+          "yaw": 60.0,
+          "pitch": 0.0,
+          "inventory": false,
+          "meaningful": true
+        },
+        "milestones": [],
+        "ticks": 544
+      },
+      {
+        "row": 72,
+        "episode": 0,
+        "who": "teacher",
+        "student": "look_level",
+        "teacher": "turn_left_big",
+        "teacher_legal": true,
+        "executed": "turn_left_big",
+        "zero_level_state": true,
+        "before": {
+          "x": 162.21678830072182,
+          "y": 59.0,
+          "z": 142.30000001192093,
+          "yaw": 270.0,
+          "pitch": 0.0,
+          "air": 91.0,
+          "life": 20.0,
+          "food": 20.0,
+          "stuck": 18.0,
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 0.0,
+          "wooden_sword": 0.0,
+          "meat": 0.0,
+          "sealed": 0.0,
+          "hand": "air"
+        },
+        "after": {
+          "x": 162.21678830072182,
+          "y": 59.0,
+          "z": 142.30000001192093,
+          "yaw": 210.0,
+          "pitch": 0.0,
+          "air": 83.0,
+          "life": 20.0,
+          "food": 20.0,
+          "stuck": 19.0,
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 0.0,
+          "wooden_sword": 0.0,
+          "meat": 0.0,
+          "sealed": 0.0,
+          "hand": "air"
+        },
+        "ray": null,
+        "nearest_log": null,
+        "effect": {
+          "travel": 0.0,
+          "yaw": 60.0,
+          "pitch": 0.0,
+          "inventory": false,
+          "meaningful": true
+        },
+        "milestones": [],
+        "ticks": 584
+      },
+      {
+        "row": 56,
+        "episode": 0,
+        "who": "teacher",
+        "student": "look_level",
+        "teacher": "dig_down",
+        "teacher_legal": true,
+        "executed": "dig_down",
+        "zero_level_state": true,
+        "before": {
+          "x": 513.5,
+          "y": 70.0,
+          "z": 191.5,
+          "yaw": 30.0,
+          "pitch": 0.0,
+          "air": 300.0,
+          "life": 20.0,
+          "food": 20.0,
+          "stuck": 56.0,
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 0.0,
+          "wooden_sword": 0.0,
+          "meat": 0.0,
+          "sealed": 0.0,
+          "hand": "air"
+        },
+        "after": {
+          "x": 513.5,
+          "y": 68.53584062504456,
+          "z": 191.5,
+          "yaw": 30.0,
+          "pitch": 85.0,
+          "air": 300.0,
+          "life": 20.0,
+          "food": 20.0,
+          "stuck": 57.0,
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 0.0,
+          "wooden_sword": 0.0,
+          "meat": 0.0,
+          "sealed": 0.0,
+          "hand": "other"
+        },
+        "ray": {
+          "hit": "block",
+          "type": "dirt",
+          "distance": 2.886698007583618
+        },
+        "nearest_log": 7.9096460097781875,
+        "effect": {
+          "travel": 0.0,
+          "yaw": 0.0,
+          "pitch": 85.0,
+          "inventory": true,
+          "meaningful": true
+        },
+        "milestones": [
+          "dig1"
+        ],
+        "ticks": 496
+      }
+    ],
+    "correction_train_agreement_before": 0.0,
+    "correction_train_agreement_after": 1.0,
+    "actor_delta": 0.2797555450615359,
+    "loss_first": 2.1426870822906494,
+    "loss_last": 1.276828646659851,
+    "updates": 80,
+    "offline_recovery_fit_s": 3.5
+  },
+  "look_level": {
+    "historical": {
+      "seed": 1821,
+      "steps": [
+        26,
+        75
+      ],
+      "pitch_range": [
+        0.0,
+        0.0
+      ],
+      "historical_standard_fields_distinct": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "yaw": 1,
+        "pitch": 1,
+        "life": 1,
+        "food": 1,
+        "saturation": 1,
+        "air": 1,
+        "dy": 1,
+        "dist": 1,
+        "stuck": 50,
+        "sky": 1,
+        "sealed": 1,
+        "hand": 1,
+        "log": 1,
+        "planks": 1,
+        "stick": 1,
+        "crafting_table": 1,
+        "wooden_sword": 1,
+        "wooden_pickaxe": 1,
+        "meat": 1,
+        "dirt": 1,
+        "cobblestone": 1,
+        "table_near": 1,
+        "table_offset": 1
+      },
+      "saved_frames": 17,
+      "unique_frame_hashes": 17,
+      "mean_pixel_delta_range": [
+        0.07454427083333333,
+        0.28857421875
+      ],
+      "legal_count_hist": {
+        "17": 50
+      },
+      "top1_prob_range": [
+        0.2882893979549408,
+        0.3780110776424408
+      ],
+      "top1_logit_range": [
+        1.9643256664276123,
+        2.115450620651245
+      ],
+      "sum_no_effect": 50,
+      "alignment": "Archived replay is downsampled; only top-3 logits, legal mask count and selected state fields were saved. Exact historical vector, mask bits and teacher labels were not recorded.",
+      "known_vector_changes": {
+        "ticks": 400,
+        "stuck": [
+          16.0,
+          65.0
+        ]
+      },
+      "source": "runs/p3-0-1796561944836/student-locked/selected-wood-1821",
+      "known_vector_stuck_clip": [
+        2.0,
+        2.125,
+        2.25,
+        2.375,
+        2.5,
+        2.625,
+        2.75,
+        2.875,
+        3.0,
+        3.125,
+        3.25,
+        3.375,
+        3.5,
+        3.625,
+        3.75,
+        3.875,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "number_changes_clipped_stuck": 16
+    },
+    "exact_live": {
+      "craft-1862": {
+        "rows": [
+          95,
+          99
+        ],
+        "length": 5,
+        "changed_vec_columns": 6,
+        "vec_details": [
+          {
+            "column": 0,
+            "feature": "life"
+          },
+          {
+            "column": 2,
+            "feature": "saturation"
+          },
+          {
+            "column": 3,
+            "feature": "air"
+          },
+          {
+            "column": 11,
+            "feature": "ticks"
+          },
+          {
+            "column": 14,
+            "feature": "damage_recent"
+          },
+          {
+            "column": 15,
+            "feature": "stuck"
+          }
+        ],
+        "distinct_masks": 1,
+        "legal_counts": {
+          "17": 5
+        },
+        "distinct_pov": 5,
+        "mean_pov_change": 7.838297526041667,
+        "top_prob_range": [
+          0.189342200756073,
+          0.21542604267597198
+        ],
+        "max_step_logit_change": 0.2680746614933014,
+        "zero_effect_executed": 5,
+        "teacher_counts": {
+          "turn_left_big": 5
+        }
+      },
+      "shelter-1823": {
+        "rows": [
+          2,
+          55
+        ],
+        "length": 54,
+        "changed_vec_columns": 4,
+        "vec_details": [
+          {
+            "column": 4,
+            "feature": "sun"
+          },
+          {
+            "column": 5,
+            "feature": "sky_light"
+          },
+          {
+            "column": 11,
+            "feature": "ticks"
+          },
+          {
+            "column": 15,
+            "feature": "stuck"
+          }
+        ],
+        "distinct_masks": 1,
+        "legal_counts": {
+          "17": 54
+        },
+        "distinct_pov": 54,
+        "mean_pov_change": 0.07868851955581761,
+        "top_prob_range": [
+          0.14419688284397125,
+          0.38082411885261536
+        ],
+        "max_step_logit_change": 0.18753528594970703,
+        "zero_effect_executed": 54,
+        "teacher_counts": {
+          "dig_down": 54
+        }
+      }
+    },
+    "executed_corrections": [
+      {
+        "segment": "craft-1862",
+        "row": 67,
+        "teacher": "turn_left_big",
+        "pitch_before": 0.0,
+        "effect": {
+          "travel": 0.0,
+          "yaw": 60.0,
+          "pitch": 0.0,
+          "inventory": false,
+          "meaningful": true
+        },
+        "milestones": [],
+        "after_y": 59.0
+      },
+      {
+        "segment": "craft-1862",
+        "row": 72,
+        "teacher": "turn_left_big",
+        "pitch_before": 0.0,
+        "effect": {
+          "travel": 0.0,
+          "yaw": 60.0,
+          "pitch": 0.0,
+          "inventory": false,
+          "meaningful": true
+        },
+        "milestones": [],
+        "after_y": 59.0
+      },
+      {
+        "segment": "shelter-1823",
+        "row": 56,
+        "teacher": "dig_down",
+        "pitch_before": 0.0,
+        "effect": {
+          "travel": 0.0,
+          "yaw": 0.0,
+          "pitch": 85.0,
+          "inventory": true,
+          "meaningful": true
+        },
+        "milestones": [
+          "dig1"
+        ],
+        "after_y": 68.53584062504456
+      }
+    ]
+  },
+  "ppo": {
+    "decisions": 768,
+    "ticks": 10304,
+    "episodes": 8,
+    "actor_updates": 11,
+    "value_updates": 1,
+    "actor_head_l2": 0.07905288843803829,
+    "last_rollout": 12,
+    "weight_metadata": {
+      "update": 12,
+      "ticks": 10304,
+      "decision_steps": 768,
+      "episodes": 8,
+      "cfg": {
+        "num_envs": 1,
+        "rollout_steps": 64,
+        "epochs": 2,
+        "minibatch": 32,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "clip": 0.2,
+        "lr": 0.0001,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "bc_coef": 0.55,
+        "bc_decay": 0.98,
+        "bc_min": 0.4,
+        "total_ticks": 60000,
+        "total_steps": 768,
+        "max_episodes": 10,
+        "tasks": "wood,craft,shelter",
+        "curriculum_floor": 0.15,
+        "arch": "cnn",
+        "seed": 27,
+        "train_seeds": "1863,1864,1865,1866",
+        "save_every": 10,
+        "replay_every": 1,
+        "action_repeat": 8,
+        "normalize_reward": true,
+        "critic_warmup": 1,
+        "target_kl": 0.03,
+        "staged": false,
+        "start_stage": 0,
+        "pov_size": 64,
+        "env_kind": "minerl"
+      }
+    },
+    "bc_valid_range": [
+      1.0,
+      1.0
+    ],
+    "bc_loss_range": [
+      2.3134630918502808,
+      13.766470670700073
+    ],
+    "finite": true,
+    "training_episode_count_by_task": {
+      "shelter": 5,
+      "craft": 3
+    },
+    "training_milestones_by_task": {
+      "craft": [
+        {},
+        {},
+        {}
+      ],
+      "shelter": [
+        {
+          "dig1": 496,
+          "dig2": 576
+        },
+        {},
+        {
+          "dig1": 520
+        },
+        {
+          "dig1": 480
+        },
+        {}
+      ]
+    }
+  },
+  "development": {
+    "runtime_s": 839.24,
+    "attempts": {
+      "old-bc-wood-1824": {
+        "task": "wood",
+        "seed": 1824,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_right": 42,
+          "forward_jump": 5,
+          "forward": 1,
+          "attack": 27
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 26,
+        "longest_same_action": 39,
+        "wall_s": 59.39,
+        "peak_rss_mib": 2839.5,
+        "birth": [
+          -2.5,
+          69.0,
+          241.5
+        ],
+        "input_substitutions": 0
+      },
+      "new-bc-wood-1824": {
+        "task": "wood",
+        "seed": 1824,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_right_big": 1,
+          "attack": 74
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 73,
+        "longest_same_action": 74,
+        "wall_s": 60.11,
+        "peak_rss_mib": 2875.9,
+        "birth": [
+          -3.5,
+          69.0,
+          238.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-wood-1824": {
+        "task": "wood",
+        "seed": 1824,
+        "cap": 75,
+        "decisions": 66,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_right": 3,
+          "attack": 7,
+          "forward_jump": 2,
+          "forward": 4,
+          "turn_left": 4,
+          "chop": 46
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 50,
+        "longest_same_action": 46,
+        "wall_s": 116.14,
+        "peak_rss_mib": 2883.6,
+        "birth": [
+          -4.5,
+          69.0,
+          240.5
+        ],
+        "input_substitutions": 0
+      },
+      "ppo-wood-1824": {
+        "task": "wood",
+        "seed": 1824,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "look_level": 75
+        },
+        "zero_level": 75,
+        "repeated_no_effect": 74,
+        "longest_same_action": 75,
+        "wall_s": 35.43,
+        "peak_rss_mib": 2896.1,
+        "birth": [
+          -4.5,
+          69.0,
+          239.5
+        ],
+        "input_substitutions": 0
+      },
+      "new-bc-craft-1872": {
+        "task": "craft",
+        "seed": 1872,
+        "cap": 90,
+        "decisions": 90,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0,
+          "dirt": 2.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "attack": 4,
+          "forward": 12,
+          "forward_jump": 5,
+          "turn_right_big": 3,
+          "turn_right": 14,
+          "look_down": 2,
+          "turn_left": 1,
+          "chop": 43,
+          "look_up": 4,
+          "turn_left_big": 2
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 49,
+        "longest_same_action": 33,
+        "wall_s": 73.49,
+        "peak_rss_mib": 2924.7,
+        "birth": [
+          -153.5,
+          67.0,
+          246.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-craft-1872": {
+        "task": "craft",
+        "seed": 1872,
+        "cap": 90,
+        "decisions": 90,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 19,
+          "turn_right": 2,
+          "attack": 4,
+          "look_level": 65
+        },
+        "zero_level": 65,
+        "repeated_no_effect": 67,
+        "longest_same_action": 65,
+        "wall_s": 68.86,
+        "peak_rss_mib": 2938.0,
+        "birth": [
+          -149.5,
+          69.0,
+          248.5
+        ],
+        "input_substitutions": 0
+      },
+      "ppo-craft-1872": {
+        "task": "craft",
+        "seed": 1872,
+        "cap": 90,
+        "decisions": 90,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "look_level": 90
+        },
+        "zero_level": 90,
+        "repeated_no_effect": 89,
+        "longest_same_action": 90,
+        "wall_s": 30.83,
+        "peak_rss_mib": 2944.3,
+        "birth": [
+          -152.5,
+          68.0,
+          247.5
+        ],
+        "input_substitutions": 0
+      },
+      "old-bc-craft-1872": {
+        "task": "craft",
+        "seed": 1872,
+        "cap": 90,
+        "decisions": 90,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "attack": 74,
+          "turn_right": 14,
+          "forward_jump": 1,
+          "forward": 1
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 71,
+        "longest_same_action": 35,
+        "wall_s": 68.47,
+        "peak_rss_mib": 2945.3,
+        "birth": [
+          -151.5,
+          69.0,
+          250.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-shelter-1873": {
+        "task": "shelter",
+        "seed": 1873,
+        "cap": 70,
+        "decisions": 43,
+        "reached": true,
+        "progress": true,
+        "milestones": {
+          "dig1": 88,
+          "dig2": 88,
+          "dig3": 88,
+          "sealed": 400,
+          "stay": 768
+        },
+        "collected": {
+          "dirt": 4.0
+        },
+        "score": 100.0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 6,
+          "turn_left_big": 1,
+          "dig_down": 4,
+          "turn_left": 10,
+          "turn_right_big": 2,
+          "look_up": 6,
+          "chop": 2,
+          "forward_jump": 4,
+          "look_down": 1,
+          "seal_above": 7
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 1,
+        "longest_same_action": 7,
+        "wall_s": 41.08,
+        "peak_rss_mib": 2951.8,
+        "birth": [
+          229.5,
+          72.0,
+          278.5
+        ],
+        "input_substitutions": 0
+      },
+      "ppo-shelter-1873": {
+        "task": "shelter",
+        "seed": 1873,
+        "cap": 70,
+        "decisions": 70,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {},
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 1,
+          "look_level": 69
+        },
+        "zero_level": 69,
+        "repeated_no_effect": 68,
+        "longest_same_action": 69,
+        "wall_s": 44.0,
+        "peak_rss_mib": 2960.8,
+        "birth": [
+          232.5,
+          66.0,
+          277.5
+        ],
+        "input_substitutions": 0
+      },
+      "old-bc-shelter-1873": {
+        "task": "shelter",
+        "seed": 1873,
+        "cap": 70,
+        "decisions": 70,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {},
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "attack": 35,
+          "forward_jump": 3,
+          "forward": 30,
+          "turn_right": 2
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 56,
+        "longest_same_action": 27,
+        "wall_s": 46.98,
+        "peak_rss_mib": 2959.4,
+        "birth": [
+          231.5,
+          72.0,
+          275.5
+        ],
+        "input_substitutions": 0
+      },
+      "new-bc-shelter-1873": {
+        "task": "shelter",
+        "seed": 1873,
+        "cap": 70,
+        "decisions": 70,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {},
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 6,
+          "look_up": 2,
+          "back": 1,
+          "turn_right_big": 1,
+          "chop": 16,
+          "sneak": 44
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 61,
+        "longest_same_action": 44,
+        "wall_s": 54.79,
+        "peak_rss_mib": 2961.3,
+        "birth": [
+          231.5,
+          65.0,
+          276.5
+        ],
+        "input_substitutions": 0
+      },
+      "ppo-wood-1871": {
+        "task": "wood",
+        "seed": 1871,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "dirt": 4.0,
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "dig_down": 6,
+          "seal_above": 1,
+          "sneak": 68
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 2,
+        "longest_same_action": 68,
+        "wall_s": 32.42,
+        "peak_rss_mib": 2989.0,
+        "birth": [
+          -250.5,
+          66.0,
+          226.5
+        ],
+        "input_substitutions": 0
+      },
+      "old-bc-wood-1871": {
+        "task": "wood",
+        "seed": 1871,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_left": 7,
+          "turn_right": 3,
+          "forward_jump": 9,
+          "forward": 24,
+          "look_down": 2,
+          "turn_right_big": 7,
+          "look_up": 6,
+          "chop": 11,
+          "sneak": 6
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 33,
+        "longest_same_action": 10,
+        "wall_s": 38.63,
+        "peak_rss_mib": 2977.2,
+        "birth": [
+          -250.5,
+          66.0,
+          227.5
+        ],
+        "input_substitutions": 0
+      },
+      "new-bc-wood-1871": {
+        "task": "wood",
+        "seed": 1871,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": true,
+        "milestones": {
+          "log1": 304
+        },
+        "collected": {
+          "log": 1.0,
+          "planks": 4.0,
+          "crafting_table": 1.0
+        },
+        "score": 40.0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_left_big": 3,
+          "turn_left": 11,
+          "turn_right": 7,
+          "forward_jump": 1,
+          "back": 3,
+          "forward": 1,
+          "chop": 2,
+          "look_up": 34,
+          "craft_planks": 1,
+          "craft_table": 1,
+          "place_table": 2,
+          "sneak": 9
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 9,
+        "longest_same_action": 19,
+        "wall_s": 36.18,
+        "peak_rss_mib": 2977.6,
+        "birth": [
+          -252.5,
+          66.0,
+          226.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-wood-1871": {
+        "task": "wood",
+        "seed": 1871,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 4,
+          "chop": 1,
+          "look_up": 69,
+          "look_down": 1
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 65,
+        "longest_same_action": 68,
+        "wall_s": 28.96,
+        "peak_rss_mib": 2976.9,
+        "birth": [
+          -251.5,
+          69.0,
+          230.5
+        ],
+        "input_substitutions": 0
+      }
+    }
+  },
+  "selected": {
+    "winner": "dagger",
+    "rule": "task completions, tasks with milestone progress, total official short-task score, logs, fewer deaths, lower no-effect repetition",
+    "matched_cases": [
+      [
+        "wood",
+        1824
+      ],
+      [
+        "craft",
+        1872
+      ],
+      [
+        "shelter",
+        1873
+      ],
+      [
+        "wood",
+        1871
+      ]
+    ],
+    "completed_by_model": {
+      "old-bc": 4,
+      "new-bc": 4,
+      "dagger": 4,
+      "ppo": 4
+    },
+    "statistics": {
+      "old-bc": {
+        "tasks": 4,
+        "reached": 0,
+        "progressed": 0,
+        "score": 0,
+        "log": 0.0,
+        "repeated_no_effect": 0.6,
+        "zero_level": 0,
+        "decisions": 310,
+        "deaths": 0
+      },
+      "new-bc": {
+        "tasks": 4,
+        "reached": 0,
+        "progressed": 1,
+        "score": 40.0,
+        "log": 1.0,
+        "repeated_no_effect": 0.6193548387096774,
+        "zero_level": 0,
+        "decisions": 310,
+        "deaths": 0
+      },
+      "dagger": {
+        "tasks": 4,
+        "reached": 1,
+        "progressed": 1,
+        "score": 100.0,
+        "log": 0.0,
+        "repeated_no_effect": 0.6678832116788321,
+        "zero_level": 65,
+        "decisions": 274,
+        "deaths": 0
+      },
+      "ppo": {
+        "tasks": 4,
+        "reached": 0,
+        "progressed": 0,
+        "score": 0,
+        "log": 0.0,
+        "repeated_no_effect": 0.7516129032258064,
+        "zero_level": 234,
+        "decisions": 310,
+        "deaths": 0
+      }
+    }
+  },
+  "independent": {
+    "runtime_s": 145.38,
+    "attempts": {
+      "dagger-wood-1881": {
+        "task": "wood",
+        "seed": 1881,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_right": 1,
+          "look_level": 74
+        },
+        "zero_level": 74,
+        "repeated_no_effect": 73,
+        "longest_same_action": 74,
+        "wall_s": 48.69,
+        "peak_rss_mib": 2833.9,
+        "birth": [
+          -149.5,
+          74.0,
+          246.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-craft-1882": {
+        "task": "craft",
+        "seed": 1882,
+        "cap": 90,
+        "decisions": 90,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0,
+          "dirt": 1.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "turn_left": 4,
+          "forward": 11,
+          "turn_right": 1,
+          "forward_jump": 1,
+          "dig_down": 1,
+          "seal_above": 3,
+          "turn_right_big": 35,
+          "turn_left_big": 34
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 7,
+        "longest_same_action": 9,
+        "wall_s": 32.46,
+        "peak_rss_mib": 2883.8,
+        "birth": [
+          -41.5,
+          82.0,
+          246.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-shelter-1883": {
+        "task": "shelter",
+        "seed": 1883,
+        "cap": 70,
+        "decisions": 70,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {},
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 12,
+          "turn_right": 6,
+          "attack": 10,
+          "look_level": 42
+        },
+        "zero_level": 42,
+        "repeated_no_effect": 49,
+        "longest_same_action": 42,
+        "wall_s": 34.48,
+        "peak_rss_mib": 2899.8,
+        "birth": [
+          203.5,
+          65.0,
+          211.5
+        ],
+        "input_substitutions": 0
+      },
+      "dagger-wood-1884": {
+        "task": "wood",
+        "seed": 1884,
+        "cap": 75,
+        "decisions": 75,
+        "reached": false,
+        "progress": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "score": 0,
+        "died": false,
+        "death_cause": null,
+        "actions": {
+          "forward": 4,
+          "forward_jump": 69,
+          "look_up": 2
+        },
+        "zero_level": 0,
+        "repeated_no_effect": 26,
+        "longest_same_action": 54,
+        "wall_s": 26.4,
+        "peak_rss_mib": 2916.1,
+        "birth": [
+          -196.5,
+          93.0,
+          -4.5
+        ],
+        "input_substitutions": 0
+      }
+    }
+  },
+  "independent_summary": {
+    "attempts": 4,
+    "progressed": 0,
+    "reached": 0,
+    "logs": 0.0,
+    "no_effect": 0.5,
+    "deaths": 0,
+    "decisions": 310,
+    "death_causes": {
+      "未死亡": 4
+    }
+  },
+  "phase_wall_seconds": {
+    "dagger": 212,
+    "ppo": 521,
+    "path_a": 244.75,
+    "dev": 839.24,
+    "independent": 145.38
+  },
+  "total_real_seconds": 1962.37,
+  "all_real_decisions": 3000,
+  "winner_weight": "runs/p3-1-1796564562293/dagger/bc.pt"
+}

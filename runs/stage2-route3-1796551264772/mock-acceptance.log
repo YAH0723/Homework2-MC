@@ -1,0 +1,3 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+MOCK_ACCEPTANCE_PASSED {'seconds': 0.333, 'decision_steps': 128, 'episodes': 0, 'ticks': 2144, 'warmup_updates': 1, 'updates_with_policy_and_bc': 3, 'actor_delta_l2': 0.035201545804739, 'actor_gradient_checks': 3, 'teacher_valid_min_frac': 1.0, 'bc_loss_range': [2.747957229614258, 2.856478691101074]} {'checkpoint': 'mock/ppo/last.pt', 'valid_actions': 32, 'repeat': [1, 8], 'world_kind_for_action_test': 'mock'}

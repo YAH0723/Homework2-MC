@@ -1,0 +1,2135 @@
+{
+  "phases": {
+    "dev-a": {
+      "seconds": 589.8,
+      "attempts": 6,
+      "decisions": 744,
+      "labels": 744,
+      "rss": 2755.1,
+      "rates": [
+        0.829,
+        1.529,
+        0.858,
+        1.619,
+        1.173,
+        1.48
+      ]
+    },
+    "food-final": {
+      "seconds": 196.0,
+      "attempts": 1,
+      "decisions": 288,
+      "labels": 151,
+      "rss": 2787.4,
+      "rates": [
+        1.497
+      ]
+    },
+    "student-locked": {
+      "seconds": 532.6,
+      "attempts": 12,
+      "decisions": 973,
+      "labels": 0,
+      "rss": 2932.2,
+      "rates": [
+        1.482,
+        1.947,
+        2.65,
+        1.626,
+        2.462,
+        2.423,
+        1.751,
+        1.116,
+        1.873,
+        1.969,
+        2.072,
+        1.773
+      ]
+    },
+    "train-a": {
+      "seconds": 475.8,
+      "attempts": 6,
+      "decisions": 699,
+      "labels": 697,
+      "rss": 2786.6,
+      "rates": [
+        1.687,
+        0.571,
+        0.648,
+        2.298,
+        1.14,
+        1.027
+      ]
+    },
+    "train-extra": {
+      "seconds": 510.7,
+      "attempts": 4,
+      "decisions": 914,
+      "labels": 655,
+      "rss": 2771.3,
+      "rates": [
+        1.653,
+        2.21,
+        1.561,
+        1.797
+      ]
+    }
+  },
+  "train": {
+    "train-a/eat-1203": {
+      "task": "eat",
+      "seed": 1203,
+      "decisions": 410,
+      "score": 30.0,
+      "goal_met": false,
+      "actions": {
+        "forward": 73,
+        "forward_jump": 62,
+        "turn_left": 35,
+        "turn_right_big": 82,
+        "turn_right": 28,
+        "chop": 8,
+        "look_down": 5,
+        "look_up": 8,
+        "craft_planks": 4,
+        "craft_stick": 2,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_pickaxe": 1,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "look_level": 1,
+        "turn_left_big": 88,
+        "attack": 2,
+        "sprint_jump": 7
+      },
+      "milestones": {
+        "meat1": 1424
+      },
+      "wall_s": 243.0,
+      "survival_steps": 3704,
+      "died": false,
+      "invalid": 0,
+      "source": "train-a",
+      "saved": 410,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": [
+        132,
+        1424
+      ],
+      "first_eat": null
+    },
+    "train-a/wood-1801": {
+      "task": "wood",
+      "seed": 1801,
+      "decisions": 16,
+      "score": 75.0,
+      "goal_met": true,
+      "actions": {
+        "turn_left_big": 3,
+        "turn_left": 1,
+        "forward_jump": 2,
+        "turn_right_big": 2,
+        "chop": 6,
+        "look_down": 2
+      },
+      "milestones": {
+        "log1": 208,
+        "log3": 368
+      },
+      "wall_s": 28.0,
+      "survival_steps": 368,
+      "died": false,
+      "invalid": 0,
+      "source": "train-a",
+      "saved": 16,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-a/craft-1802": {
+      "task": "craft",
+      "seed": 1802,
+      "decisions": 31,
+      "score": 100.0,
+      "goal_met": true,
+      "actions": {
+        "chop": 13,
+        "look_down": 4,
+        "look_up": 4,
+        "turn_left_big": 2,
+        "turn_right": 1,
+        "forward_jump": 1,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1
+      },
+      "milestones": {
+        "log1": 96,
+        "log3": 720,
+        "planks": 728,
+        "stick": 744,
+        "table": 752,
+        "placed": 776
+      },
+      "wall_s": 47.85,
+      "survival_steps": 776,
+      "died": false,
+      "invalid": 0,
+      "source": "train-a",
+      "saved": 31,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-a/shelter-1261": {
+      "task": "shelter",
+      "seed": 1261,
+      "decisions": 145,
+      "score": 30.0,
+      "goal_met": false,
+      "actions": {
+        "forward_jump": 46,
+        "turn_left": 9,
+        "turn_right": 9,
+        "turn_left_big": 29,
+        "turn_right_big": 30,
+        "forward": 19,
+        "chop": 1,
+        "look_up": 1,
+        "dig_down": 1
+      },
+      "milestones": {
+        "dig1": 672,
+        "dig2": 688
+      },
+      "wall_s": 63.09,
+      "survival_steps": 1256,
+      "died": false,
+      "invalid": 0,
+      "source": "train-a",
+      "saved": 145,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-a/tools-1411": {
+      "task": "tools",
+      "seed": 1411,
+      "decisions": 46,
+      "score": 100.0,
+      "goal_met": true,
+      "actions": {
+        "turn_left_big": 2,
+        "forward": 8,
+        "turn_right": 3,
+        "turn_left": 1,
+        "chop": 7,
+        "forward_jump": 2,
+        "look_down": 3,
+        "turn_right_big": 2,
+        "look_level": 1,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 7,
+        "back": 2,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "craft_pickaxe": 1
+      },
+      "milestones": {
+        "log3": 504,
+        "table": 544,
+        "placed": 680,
+        "sword": 696,
+        "wield": 712,
+        "pickaxe": 728
+      },
+      "wall_s": 40.34,
+      "survival_steps": 728,
+      "died": false,
+      "invalid": 0,
+      "source": "train-a",
+      "saved": 46,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-a/tools-1202": {
+      "task": "tools",
+      "seed": 1202,
+      "decisions": 51,
+      "score": 100.0,
+      "goal_met": true,
+      "actions": {
+        "forward": 18,
+        "forward_jump": 2,
+        "turn_right": 3,
+        "turn_left": 4,
+        "chop": 8,
+        "look_down": 2,
+        "look_up": 4,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 2,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "craft_pickaxe": 1
+      },
+      "milestones": {
+        "log3": 552,
+        "table": 592,
+        "placed": 608,
+        "sword": 736,
+        "wield": 752,
+        "pickaxe": 768
+      },
+      "wall_s": 49.68,
+      "survival_steps": 768,
+      "died": false,
+      "invalid": 0,
+      "source": "train-a",
+      "saved": 49,
+      "repicked_table": true,
+      "scripted": 2,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-extra/eat-1203": {
+      "task": "eat",
+      "seed": 1203,
+      "decisions": 435,
+      "score": 30.0,
+      "goal_met": false,
+      "actions": {
+        "forward": 57,
+        "forward_jump": 12,
+        "turn_left": 129,
+        "look_up": 16,
+        "turn_right_big": 14,
+        "chop": 19,
+        "look_level": 5,
+        "turn_right": 129,
+        "look_down": 6,
+        "craft_planks": 4,
+        "craft_stick": 2,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_pickaxe": 1,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "turn_left_big": 8,
+        "attack": 3,
+        "sprint_jump": 26
+      },
+      "milestones": {
+        "meat1": 2064
+      },
+      "wall_s": 263.16,
+      "survival_steps": 4504,
+      "died": false,
+      "invalid": 0,
+      "source": "train-extra",
+      "saved": 176,
+      "repicked_table": false,
+      "scripted": 259,
+      "first_meat": [
+        161,
+        2064
+      ],
+      "first_eat": null
+    },
+    "train-extra/eat-1805": {
+      "task": "eat",
+      "seed": 1805,
+      "decisions": 310,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 20,
+        "chop": 8,
+        "look_down": 2,
+        "craft_planks": 4,
+        "craft_stick": 2,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_pickaxe": 1,
+        "look_up": 7,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "turn_right_big": 84,
+        "look_level": 1,
+        "turn_left_big": 82,
+        "forward_jump": 84,
+        "turn_right": 9,
+        "turn_left": 2
+      },
+      "milestones": {},
+      "wall_s": 140.25,
+      "survival_steps": 2832,
+      "died": false,
+      "invalid": 0,
+      "source": "train-extra",
+      "saved": 310,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-extra/hunt-1806": {
+      "task": "hunt",
+      "seed": 1806,
+      "decisions": 115,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "turn_left_big": 8,
+        "chop": 33,
+        "turn_right": 5,
+        "look_down": 6,
+        "look_up": 16,
+        "look_level": 4,
+        "forward_jump": 6,
+        "turn_right_big": 1,
+        "turn_left": 2,
+        "forward": 23,
+        "craft_planks": 4,
+        "craft_stick": 2,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_pickaxe": 1,
+        "craft_sword": 1,
+        "equip_sword": 1
+      },
+      "milestones": {},
+      "wall_s": 73.65,
+      "survival_steps": 2272,
+      "died": false,
+      "invalid": 0,
+      "source": "train-extra",
+      "saved": 115,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "train-extra/shelter-1803": {
+      "task": "shelter",
+      "seed": 1803,
+      "decisions": 54,
+      "score": 100.0,
+      "goal_met": true,
+      "actions": {
+        "forward": 4,
+        "dig_down": 3,
+        "seal_above": 1,
+        "sneak": 46
+      },
+      "milestones": {
+        "dig1": 160,
+        "dig2": 160,
+        "dig3": 208,
+        "sealed": 240,
+        "stay": 608
+      },
+      "wall_s": 30.04,
+      "survival_steps": 608,
+      "died": false,
+      "invalid": 0,
+      "source": "train-extra",
+      "saved": 54,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    }
+  },
+  "dev": {
+    "dev-a/wood-1811": {
+      "task": "wood",
+      "seed": 1811,
+      "decisions": 79,
+      "score": 75.0,
+      "goal_met": true,
+      "actions": {
+        "forward": 57,
+        "chop": 6,
+        "look_up": 1,
+        "turn_right_big": 1,
+        "forward_jump": 6,
+        "turn_left": 3,
+        "turn_right": 2,
+        "look_down": 3
+      },
+      "milestones": {
+        "log1": 696,
+        "log3": 872
+      },
+      "wall_s": 95.27,
+      "survival_steps": 872,
+      "died": false,
+      "invalid": 0,
+      "source": "dev-a",
+      "saved": 79,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "dev-a/craft-1812": {
+      "task": "craft",
+      "seed": 1812,
+      "decisions": 108,
+      "score": 10.0,
+      "goal_met": false,
+      "actions": {
+        "turn_right": 6,
+        "chop": 17,
+        "forward_jump": 13,
+        "forward": 42,
+        "turn_left": 3,
+        "look_down": 1,
+        "look_up": 5,
+        "look_level": 2,
+        "turn_left_big": 18,
+        "turn_right_big": 1
+      },
+      "milestones": {
+        "log1": 400
+      },
+      "wall_s": 70.63,
+      "survival_steps": 1544,
+      "died": false,
+      "invalid": 0,
+      "source": "dev-a",
+      "saved": 108,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "dev-a/tools-1813": {
+      "task": "tools",
+      "seed": 1813,
+      "decisions": 43,
+      "score": 100.0,
+      "goal_met": true,
+      "actions": {
+        "turn_right_big": 3,
+        "forward": 1,
+        "chop": 13,
+        "turn_left": 2,
+        "forward_jump": 3,
+        "look_up": 7,
+        "turn_left_big": 3,
+        "look_level": 2,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "craft_pickaxe": 1
+      },
+      "milestones": {
+        "log3": 792,
+        "table": 832,
+        "placed": 848,
+        "sword": 864,
+        "wield": 880,
+        "pickaxe": 896
+      },
+      "wall_s": 50.14,
+      "survival_steps": 896,
+      "died": false,
+      "invalid": 0,
+      "source": "dev-a",
+      "saved": 43,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "dev-a/shelter-1814": {
+      "task": "shelter",
+      "seed": 1814,
+      "decisions": 49,
+      "score": 100.0,
+      "goal_met": true,
+      "actions": {
+        "dig_down": 2,
+        "seal_above": 1,
+        "sneak": 46
+      },
+      "milestones": {
+        "dig1": 48,
+        "dig2": 96,
+        "dig3": 96,
+        "sealed": 128,
+        "stay": 496
+      },
+      "wall_s": 30.26,
+      "survival_steps": 496,
+      "died": false,
+      "invalid": 0,
+      "source": "dev-a",
+      "saved": 49,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "dev-a/hunt-1815": {
+      "task": "hunt",
+      "seed": 1815,
+      "decisions": 145,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "look_down": 9,
+        "chop": 35,
+        "turn_right": 5,
+        "look_level": 5,
+        "forward_jump": 15,
+        "turn_left": 7,
+        "forward": 35,
+        "turn_right_big": 8,
+        "look_up": 6,
+        "turn_left_big": 6,
+        "craft_planks": 4,
+        "craft_stick": 2,
+        "craft_table": 1,
+        "place_table": 3,
+        "back": 1,
+        "craft_pickaxe": 1,
+        "craft_sword": 1,
+        "equip_sword": 1
+      },
+      "milestones": {},
+      "wall_s": 123.64,
+      "survival_steps": 2608,
+      "died": false,
+      "invalid": 0,
+      "source": "dev-a",
+      "saved": 145,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    },
+    "dev-a/eat-1816": {
+      "task": "eat",
+      "seed": 1816,
+      "decisions": 320,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "turn_left_big": 18,
+        "turn_left": 9,
+        "forward_jump": 56,
+        "forward": 168,
+        "chop": 47,
+        "turn_right_big": 8,
+        "look_up": 2,
+        "turn_right": 7,
+        "look_down": 3,
+        "look_level": 2
+      },
+      "milestones": {},
+      "wall_s": 216.28,
+      "survival_steps": 4440,
+      "died": false,
+      "invalid": 0,
+      "source": "dev-a",
+      "saved": 320,
+      "repicked_table": false,
+      "scripted": 0,
+      "first_meat": null,
+      "first_eat": null
+    }
+  },
+  "student": {
+    "student-locked/selected-wood-1821": {
+      "task": "wood",
+      "seed": 1821,
+      "decisions": 75,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "turn_right": 4,
+        "forward": 6,
+        "forward_jump": 1,
+        "turn_right_big": 3,
+        "attack": 11,
+        "look_level": 50
+      },
+      "milestones": {},
+      "wall_s": 50.61,
+      "survival_steps": 688,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/selected-wood-1821"
+    },
+    "student-locked/comparison-wood-1821": {
+      "task": "wood",
+      "seed": 1821,
+      "decisions": 75,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 75
+      },
+      "milestones": {},
+      "wall_s": 38.52,
+      "survival_steps": 600,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/comparison-wood-1821"
+    },
+    "student-locked/comparison-craft-1822": {
+      "task": "craft",
+      "seed": 1822,
+      "decisions": 95,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 92,
+        "turn_right": 3
+      },
+      "milestones": {},
+      "wall_s": 35.85,
+      "survival_steps": 760,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/comparison-craft-1822"
+    },
+    "student-locked/selected-craft-1822": {
+      "task": "craft",
+      "seed": 1822,
+      "decisions": 95,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "attack": 32,
+        "look_level": 63
+      },
+      "milestones": {},
+      "wall_s": 58.42,
+      "survival_steps": 1016,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/selected-craft-1822"
+    },
+    "student-locked/selected-shelter-1823": {
+      "task": "shelter",
+      "seed": 1823,
+      "decisions": 70,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "turn_right": 2,
+        "look_level": 68
+      },
+      "milestones": {},
+      "wall_s": 28.43,
+      "survival_steps": 560,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/selected-shelter-1823"
+    },
+    "student-locked/comparison-shelter-1823": {
+      "task": "shelter",
+      "seed": 1823,
+      "decisions": 70,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 51,
+        "turn_right_big": 9,
+        "look_down": 1,
+        "turn_left_big": 9
+      },
+      "milestones": {},
+      "wall_s": 28.9,
+      "survival_steps": 560,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/comparison-shelter-1823"
+    },
+    "student-locked/comparison-wood-1824": {
+      "task": "wood",
+      "seed": 1824,
+      "decisions": 75,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "turn_left": 31,
+        "forward": 27,
+        "turn_right": 1,
+        "turn_right_big": 3,
+        "look_up": 5,
+        "chop": 1,
+        "seal_above": 1,
+        "sneak": 6
+      },
+      "milestones": {},
+      "wall_s": 42.82,
+      "survival_steps": 664,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/comparison-wood-1824"
+    },
+    "student-locked/selected-wood-1824": {
+      "task": "wood",
+      "seed": 1824,
+      "decisions": 75,
+      "score": 40.0,
+      "goal_met": false,
+      "actions": {
+        "turn_right": 7,
+        "forward_jump": 4,
+        "forward": 5,
+        "attack": 1,
+        "turn_left": 8,
+        "look_down": 4,
+        "look_up": 4,
+        "chop": 10,
+        "craft_planks": 2,
+        "craft_stick": 4,
+        "sneak": 26
+      },
+      "milestones": {
+        "log1": 344
+      },
+      "wall_s": 67.22,
+      "survival_steps": 1008,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/selected-wood-1824"
+    },
+    "student-locked/selected-shelter-1825": {
+      "task": "shelter",
+      "seed": 1825,
+      "decisions": 70,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "turn_right": 20,
+        "forward_jump": 14,
+        "look_up": 3,
+        "turn_left": 1,
+        "chop": 2,
+        "look_down": 1,
+        "forward": 4,
+        "look_level": 8,
+        "turn_left_big": 1,
+        "turn_right_big": 1,
+        "attack": 15
+      },
+      "milestones": {},
+      "wall_s": 37.37,
+      "survival_steps": 760,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/selected-shelter-1825"
+    },
+    "student-locked/comparison-shelter-1825": {
+      "task": "shelter",
+      "seed": 1825,
+      "decisions": 70,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 10,
+        "turn_right": 3,
+        "look_level": 57
+      },
+      "milestones": {},
+      "wall_s": 35.55,
+      "survival_steps": 560,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/comparison-shelter-1825"
+    },
+    "student-locked/comparison-hunt-1826": {
+      "task": "hunt",
+      "seed": 1826,
+      "decisions": 110,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 99,
+        "turn_left": 11
+      },
+      "milestones": {},
+      "wall_s": 53.08,
+      "survival_steps": 880,
+      "died": false,
+      "invalid": 0,
+      "path": "student-locked/comparison-hunt-1826"
+    },
+    "student-locked/selected-hunt-1826": {
+      "task": "hunt",
+      "seed": 1826,
+      "decisions": 93,
+      "score": 0,
+      "goal_met": false,
+      "actions": {
+        "forward": 5,
+        "forward_jump": 4,
+        "look_level": 18,
+        "sneak": 66
+      },
+      "milestones": {},
+      "wall_s": 52.45,
+      "survival_steps": 743,
+      "died": true,
+      "invalid": 0,
+      "path": "student-locked/selected-hunt-1826"
+    }
+  },
+  "dataset": {
+    "historical_whole": {
+      "rows": 783,
+      "tasks": {
+        "craft": 45,
+        "hunt": 123,
+        "nightfall": 221,
+        "shelter": 50,
+        "survive_day": 236,
+        "tools": 47,
+        "wood": 61
+      },
+      "worlds": {
+        "1202": 133,
+        "1203": 123,
+        "1204": 507,
+        "1221": 20
+      },
+      "actions": {
+        "forward": 324,
+        "forward_jump": 52,
+        "turn_right": 45,
+        "turn_left": 43,
+        "chop": 63,
+        "look_down": 14,
+        "look_up": 40,
+        "craft_planks": 18,
+        "craft_stick": 6,
+        "craft_table": 5,
+        "place_table": 5,
+        "turn_right_big": 18,
+        "craft_pickaxe": 4,
+        "craft_sword": 4,
+        "equip_sword": 4,
+        "look_level": 11,
+        "attack": 10,
+        "turn_left_big": 20,
+        "equip_pickaxe": 2,
+        "dig_down": 7,
+        "seal_above": 4,
+        "sneak": 84
+      },
+      "reasons": {
+        "moving_context": 23,
+        "orientation_context": 87,
+        "tree_contact_before_pickup": 11,
+        "log_increased": 12,
+        "recipe_output_increased": 37,
+        "confirmed_table_placement": 5,
+        "expected_tool_equipped": 6,
+        "target_contact_before_pickup": 4,
+        "verified_local_displacement_after_stall": 11,
+        "meat_increased": 3,
+        "shaft_deepened": 4,
+        "sealed_no_sky": 3,
+        "shelter_wait_context": 4,
+        "verified_wait": 1
+      },
+      "sources": {
+        "p2-1796552777103": 783
+      },
+      "direct_skill_worlds": {
+        "wood": {
+          "1202": 6,
+          "1203": 3,
+          "1204": 2,
+          "1221": 1
+        },
+        "craft": {
+          "1202": 12,
+          "1203": 8,
+          "1204": 14
+        },
+        "tools": {
+          "1203": 3,
+          "1204": 8,
+          "1202": 3
+        },
+        "hunt": {
+          "1203": 1,
+          "1204": 2
+        },
+        "shelter": {
+          "1204": 8
+        }
+      }
+    },
+    "historical_fragments": {
+      "rows": 220,
+      "tasks": {
+        "eat": 45,
+        "craft": 18,
+        "hunt": 37,
+        "nightfall": 31,
+        "shelter": 8,
+        "survive_day": 35,
+        "tools": 31,
+        "wood": 15
+      },
+      "worlds": {
+        "1203": 82,
+        "1202": 48,
+        "1204": 74,
+        "1221": 16
+      },
+      "actions": {
+        "look_up": 34,
+        "chop": 31,
+        "craft_planks": 26,
+        "craft_stick": 10,
+        "craft_table": 7,
+        "place_table": 7,
+        "craft_pickaxe": 6,
+        "craft_sword": 6,
+        "equip_sword": 6,
+        "turn_right_big": 2,
+        "attack": 6,
+        "turn_left_big": 6,
+        "turn_left": 11,
+        "forward_jump": 9,
+        "turn_right": 11,
+        "forward": 15,
+        "look_down": 10,
+        "look_level": 3,
+        "equip_pickaxe": 2,
+        "dig_down": 4,
+        "seal_above": 3,
+        "sneak": 5
+      },
+      "reasons": {
+        "orientation_context": 115,
+        "tree_contact_before_pickup": 15,
+        "log_increased": 16,
+        "recipe_output_increased": 55,
+        "confirmed_table_placement": 7,
+        "expected_tool_equipped": 8,
+        "target_contact_before_pickup": 6,
+        "verified_local_displacement_after_stall": 15,
+        "meat_increased": 4,
+        "moving_context": 28,
+        "shaft_deepened": 4,
+        "sealed_no_sky": 3,
+        "shelter_wait_context": 4,
+        "verified_wait": 1
+      },
+      "sources": {
+        "p2-1796552777103": 220
+      },
+      "direct_skill_worlds": {
+        "wood": {
+          "1203": 5,
+          "1202": 6,
+          "1204": 2,
+          "1221": 3
+        },
+        "craft": {
+          "1203": 24,
+          "1202": 12,
+          "1204": 14
+        },
+        "tools": {
+          "1203": 9,
+          "1204": 8,
+          "1202": 3
+        },
+        "hunt": {
+          "1203": 2,
+          "1204": 2
+        },
+        "shelter": {
+          "1204": 8
+        }
+      }
+    },
+    "targeted_fragments": {
+      "rows": 249,
+      "tasks": {
+        "craft": 17,
+        "eat": 108,
+        "shelter": 40,
+        "tools": 38,
+        "wood": 11,
+        "hunt": 35
+      },
+      "worlds": {
+        "1802": 17,
+        "1203": 79,
+        "1261": 27,
+        "1202": 23,
+        "1411": 15,
+        "1801": 11,
+        "1805": 29,
+        "1806": 35,
+        "1803": 13
+      },
+      "actions": {
+        "chop": 42,
+        "look_down": 17,
+        "turn_left_big": 6,
+        "turn_right": 14,
+        "forward_jump": 16,
+        "craft_planks": 25,
+        "craft_stick": 11,
+        "craft_table": 7,
+        "place_table": 8,
+        "forward": 20,
+        "look_up": 35,
+        "craft_pickaxe": 6,
+        "craft_sword": 6,
+        "equip_sword": 6,
+        "turn_left": 8,
+        "attack": 2,
+        "turn_right_big": 7,
+        "dig_down": 3,
+        "look_level": 2,
+        "back": 1,
+        "seal_above": 1,
+        "sneak": 6
+      },
+      "reasons": {
+        "tree_contact_before_pickup": 21,
+        "log_increased": 22,
+        "orientation_context": 136,
+        "verified_local_displacement_after_stall": 20,
+        "recipe_output_increased": 55,
+        "confirmed_table_placement": 8,
+        "moving_context": 33,
+        "expected_tool_equipped": 6,
+        "target_contact_before_pickup": 2,
+        "meat_increased": 2,
+        "alignment_before_confirmed_dry_transition": 15,
+        "movement_before_confirmed_dry_transition": 6,
+        "confirmed_exit": 2,
+        "shaft_deepened": 3,
+        "table_repicked_then_replaced_and_tool_crafted": 1,
+        "tool_after_replacement": 2,
+        "sealed_no_sky": 1,
+        "shelter_wait_context": 5,
+        "verified_wait": 1
+      },
+      "sources": {
+        "train-a": 127,
+        "train-extra": 122
+      },
+      "direct_skill_worlds": {
+        "wood": {
+          "1802": 3,
+          "1203": 7,
+          "1202": 2,
+          "1801": 3,
+          "1805": 3,
+          "1806": 4
+        },
+        "craft": {
+          "1802": 6,
+          "1203": 16,
+          "1202": 7,
+          "1411": 6,
+          "1805": 8,
+          "1806": 8
+        },
+        "tools": {
+          "1203": 6,
+          "1202": 3,
+          "1411": 3,
+          "1805": 3,
+          "1806": 3
+        },
+        "hunt": {
+          "1203": 2
+        },
+        "water_escape": {
+          "1261": 2
+        },
+        "shelter": {
+          "1261": 1,
+          "1803": 4
+        },
+        "table_recovery": {
+          "1202": 3
+        }
+      }
+    },
+    "validation": {
+      "rows": 161,
+      "tasks": {
+        "eat": 37,
+        "hunt": 55,
+        "shelter": 17,
+        "craft": 13,
+        "tools": 23,
+        "wood": 16
+      },
+      "worlds": {
+        "1241": 46,
+        "1403": 8,
+        "1812": 13,
+        "1816": 17,
+        "1815": 29,
+        "1814": 9,
+        "1813": 23,
+        "1811": 16
+      },
+      "actions": {
+        "turn_right": 6,
+        "look_down": 15,
+        "chop": 30,
+        "craft_planks": 15,
+        "craft_stick": 7,
+        "craft_table": 4,
+        "place_table": 4,
+        "craft_pickaxe": 4,
+        "look_up": 9,
+        "forward_jump": 9,
+        "turn_left": 8,
+        "turn_left_big": 10,
+        "craft_sword": 3,
+        "equip_sword": 3,
+        "dig_down": 4,
+        "seal_above": 2,
+        "sneak": 11,
+        "forward": 13,
+        "turn_right_big": 2,
+        "back": 1,
+        "look_level": 1
+      },
+      "reasons": {
+        "orientation_context": 71,
+        "log_increased": 18,
+        "tree_contact_before_pickup": 17,
+        "recipe_output_increased": 33,
+        "confirmed_table_placement": 4,
+        "verified_local_displacement_after_stall": 10,
+        "expected_tool_equipped": 3,
+        "shaft_deepened": 4,
+        "sealed_no_sky": 2,
+        "shelter_wait_context": 9,
+        "verified_wait": 2,
+        "alignment_before_confirmed_dry_transition": 11,
+        "movement_before_confirmed_dry_transition": 4,
+        "confirmed_exit": 2,
+        "moving_context": 21
+      },
+      "sources": {
+        "p2-1796552777103": 46,
+        "p2-1-1796556569404": 8,
+        "dev-a": 107
+      },
+      "direct_skill_worlds": {
+        "wood": {
+          "1241": 7,
+          "1812": 2,
+          "1816": 1,
+          "1815": 2,
+          "1813": 3,
+          "1811": 3
+        },
+        "craft": {
+          "1241": 16,
+          "1815": 8,
+          "1813": 6
+        },
+        "tools": {
+          "1241": 4,
+          "1815": 3,
+          "1813": 3
+        },
+        "shelter": {
+          "1403": 4,
+          "1814": 4
+        },
+        "water_escape": {
+          "1812": 1,
+          "1816": 1
+        }
+      }
+    },
+    "raw_train_new": {
+      "rows": 1352,
+      "tasks": {
+        "craft": 31,
+        "eat": 896,
+        "shelter": 199,
+        "tools": 95,
+        "wood": 16,
+        "hunt": 115
+      },
+      "worlds": {
+        "1802": 31,
+        "1203": 586,
+        "1261": 145,
+        "1202": 49,
+        "1411": 46,
+        "1801": 16,
+        "1805": 310,
+        "1806": 115,
+        "1803": 54
+      },
+      "actions": {
+        "chop": 101,
+        "look_down": 30,
+        "look_up": 56,
+        "turn_left_big": 218,
+        "turn_right": 68,
+        "forward_jump": 217,
+        "craft_planks": 25,
+        "craft_stick": 11,
+        "craft_table": 7,
+        "place_table": 14,
+        "forward": 222,
+        "turn_left": 65,
+        "turn_right_big": 209,
+        "craft_pickaxe": 6,
+        "craft_sword": 6,
+        "equip_sword": 6,
+        "look_level": 12,
+        "attack": 5,
+        "sprint_jump": 21,
+        "dig_down": 4,
+        "back": 2,
+        "seal_above": 1,
+        "sneak": 46
+      },
+      "reasons": {
+        "tree_contact_before_pickup": 21,
+        "log_increased": 22,
+        "orientation_context": 136,
+        "verified_local_displacement_after_stall": 20,
+        "recipe_output_increased": 55,
+        "confirmed_table_placement": 8,
+        "moving_context": 33,
+        "expected_tool_equipped": 6,
+        "target_contact_before_pickup": 2,
+        "meat_increased": 2,
+        "alignment_before_confirmed_dry_transition": 15,
+        "movement_before_confirmed_dry_transition": 6,
+        "confirmed_exit": 2,
+        "shaft_deepened": 3,
+        "table_repicked_then_replaced_and_tool_crafted": 1,
+        "tool_after_replacement": 2,
+        "sealed_no_sky": 1,
+        "shelter_wait_context": 5,
+        "verified_wait": 1
+      },
+      "sources": {
+        "train-a": 697,
+        "train-extra": 655
+      },
+      "direct_skill_worlds": {
+        "wood": {
+          "1802": 3,
+          "1203": 7,
+          "1202": 2,
+          "1801": 3,
+          "1805": 3,
+          "1806": 4
+        },
+        "craft": {
+          "1802": 6,
+          "1203": 16,
+          "1202": 7,
+          "1411": 6,
+          "1805": 8,
+          "1806": 8
+        },
+        "tools": {
+          "1203": 6,
+          "1202": 3,
+          "1411": 3,
+          "1805": 3,
+          "1806": 3
+        },
+        "hunt": {
+          "1203": 2
+        },
+        "water_escape": {
+          "1261": 2
+        },
+        "shelter": {
+          "1261": 1,
+          "1803": 4
+        },
+        "table_recovery": {
+          "1202": 3
+        }
+      }
+    },
+    "raw_dev_new": {
+      "rows": 744,
+      "tasks": {
+        "craft": 108,
+        "eat": 320,
+        "hunt": 145,
+        "shelter": 49,
+        "tools": 43,
+        "wood": 79
+      },
+      "worlds": {
+        "1812": 108,
+        "1816": 320,
+        "1815": 145,
+        "1814": 49,
+        "1813": 43,
+        "1811": 79
+      },
+      "actions": {
+        "turn_right": 20,
+        "chop": 118,
+        "forward_jump": 93,
+        "forward": 303,
+        "turn_left": 24,
+        "look_down": 16,
+        "look_up": 21,
+        "look_level": 11,
+        "turn_left_big": 45,
+        "turn_right_big": 21,
+        "craft_planks": 7,
+        "craft_stick": 3,
+        "craft_table": 2,
+        "place_table": 4,
+        "back": 1,
+        "craft_pickaxe": 2,
+        "craft_sword": 2,
+        "equip_sword": 2,
+        "dig_down": 2,
+        "seal_above": 1,
+        "sneak": 46
+      },
+      "reasons": {
+        "orientation_context": 46,
+        "log_increased": 11,
+        "tree_contact_before_pickup": 9,
+        "alignment_before_confirmed_dry_transition": 11,
+        "movement_before_confirmed_dry_transition": 4,
+        "confirmed_exit": 2,
+        "verified_local_displacement_after_stall": 9,
+        "moving_context": 21,
+        "recipe_output_increased": 16,
+        "confirmed_table_placement": 2,
+        "expected_tool_equipped": 2,
+        "shaft_deepened": 2,
+        "sealed_no_sky": 1,
+        "shelter_wait_context": 5,
+        "verified_wait": 1
+      },
+      "sources": {
+        "dev-a": 744
+      },
+      "direct_skill_worlds": {
+        "wood": {
+          "1812": 2,
+          "1816": 1,
+          "1815": 2,
+          "1813": 3,
+          "1811": 3
+        },
+        "water_escape": {
+          "1812": 1,
+          "1816": 1
+        },
+        "craft": {
+          "1815": 8,
+          "1813": 6
+        },
+        "tools": {
+          "1815": 3,
+          "1813": 3
+        },
+        "shelter": {
+          "1814": 4
+        }
+      }
+    }
+  },
+  "bc": {
+    "whole": {
+      "size": 220,
+      "update": 80,
+      "train_loss": 1.8056117624044419,
+      "score": 0.3677083333333333,
+      "recall": 0.3588013838013838,
+      "acc": 0.30434782608695654,
+      "val_n": 161,
+      "predicted": {
+        "turn_left": 44,
+        "craft_planks": 20,
+        "craft_table": 16,
+        "place_table": 9,
+        "craft_sword": 8,
+        "look_up": 5,
+        "chop": 5,
+        "equip_sword": 3,
+        "forward": 21,
+        "seal_above": 10,
+        "sneak": 11,
+        "look_level": 3,
+        "turn_right": 2,
+        "turn_left_big": 2,
+        "craft_pickaxe": 2
+      },
+      "by_skill": {
+        "wood": {
+          "hits": 15,
+          "n": 81,
+          "direct_hits": 1,
+          "direct_n": 18
+        },
+        "craft": {
+          "hits": 13,
+          "n": 45,
+          "direct_hits": 11,
+          "direct_n": 30
+        },
+        "tools": {
+          "hits": 7,
+          "n": 14,
+          "direct_hits": 6,
+          "direct_n": 10
+        },
+        "hunt": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "eat": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "shelter": {
+          "hits": 12,
+          "n": 17,
+          "direct_hits": 3,
+          "direct_n": 8
+        },
+        "water_escape": {
+          "hits": 3,
+          "n": 15,
+          "direct_hits": 0,
+          "direct_n": 2
+        },
+        "table_recovery": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        }
+      }
+    },
+    "fragments": {
+      "size": 220,
+      "update": 120,
+      "train_loss": 1.2832274734973907,
+      "score": 0.2844464285714286,
+      "recall": 0.2936130007558579,
+      "acc": 0.3105590062111801,
+      "val_n": 161,
+      "predicted": {
+        "chop": 38,
+        "look_up": 17,
+        "look_down": 8,
+        "craft_planks": 16,
+        "craft_stick": 16,
+        "place_table": 9,
+        "craft_sword": 10,
+        "equip_sword": 3,
+        "forward": 2,
+        "turn_left": 11,
+        "sneak": 11,
+        "turn_right": 7,
+        "turn_left_big": 8,
+        "attack": 3,
+        "turn_right_big": 2
+      },
+      "by_skill": {
+        "wood": {
+          "hits": 20,
+          "n": 81,
+          "direct_hits": 10,
+          "direct_n": 18
+        },
+        "craft": {
+          "hits": 10,
+          "n": 45,
+          "direct_hits": 9,
+          "direct_n": 30
+        },
+        "tools": {
+          "hits": 6,
+          "n": 14,
+          "direct_hits": 6,
+          "direct_n": 10
+        },
+        "hunt": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "eat": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "shelter": {
+          "hits": 11,
+          "n": 17,
+          "direct_hits": 2,
+          "direct_n": 8
+        },
+        "water_escape": {
+          "hits": 3,
+          "n": 15,
+          "direct_hits": 0,
+          "direct_n": 2
+        },
+        "table_recovery": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        }
+      }
+    },
+    "targeted-matched": {
+      "size": 220,
+      "update": 120,
+      "train_loss": 1.2773033186793328,
+      "score": 0.3239722222222222,
+      "recall": 0.3221786150357579,
+      "acc": 0.3105590062111801,
+      "val_n": 161,
+      "predicted": {
+        "chop": 29,
+        "look_down": 1,
+        "craft_planks": 31,
+        "craft_stick": 12,
+        "place_table": 9,
+        "craft_sword": 8,
+        "equip_sword": 3,
+        "turn_left": 2,
+        "seal_above": 2,
+        "sneak": 11,
+        "look_up": 14,
+        "look_level": 4,
+        "forward_jump": 7,
+        "turn_right": 7,
+        "turn_left_big": 10,
+        "turn_right_big": 4,
+        "dig_down": 1,
+        "forward": 2,
+        "craft_table": 1,
+        "equip_pickaxe": 1,
+        "craft_pickaxe": 2
+      },
+      "by_skill": {
+        "wood": {
+          "hits": 17,
+          "n": 81,
+          "direct_hits": 7,
+          "direct_n": 18
+        },
+        "craft": {
+          "hits": 12,
+          "n": 45,
+          "direct_hits": 12,
+          "direct_n": 30
+        },
+        "tools": {
+          "hits": 6,
+          "n": 14,
+          "direct_hits": 6,
+          "direct_n": 10
+        },
+        "hunt": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "eat": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "shelter": {
+          "hits": 13,
+          "n": 17,
+          "direct_hits": 4,
+          "direct_n": 8
+        },
+        "water_escape": {
+          "hits": 2,
+          "n": 15,
+          "direct_hits": 0,
+          "direct_n": 2
+        },
+        "table_recovery": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        }
+      }
+    },
+    "targeted-full": {
+      "size": 469,
+      "update": 120,
+      "train_loss": 1.6556302100419997,
+      "score": 0.40221031746031743,
+      "recall": 0.37299843014128725,
+      "acc": 0.32298136645962733,
+      "val_n": 161,
+      "predicted": {
+        "forward": 13,
+        "forward_jump": 7,
+        "look_down": 5,
+        "craft_planks": 36,
+        "craft_stick": 16,
+        "place_table": 9,
+        "craft_sword": 5,
+        "look_up": 15,
+        "chop": 6,
+        "equip_sword": 3,
+        "turn_left": 5,
+        "seal_above": 2,
+        "sneak": 11,
+        "look_level": 4,
+        "turn_right": 16,
+        "attack": 3,
+        "craft_pickaxe": 5
+      },
+      "by_skill": {
+        "wood": {
+          "hits": 14,
+          "n": 81,
+          "direct_hits": 1,
+          "direct_n": 18
+        },
+        "craft": {
+          "hits": 14,
+          "n": 45,
+          "direct_hits": 13,
+          "direct_n": 30
+        },
+        "tools": {
+          "hits": 6,
+          "n": 14,
+          "direct_hits": 6,
+          "direct_n": 10
+        },
+        "hunt": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "eat": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        },
+        "shelter": {
+          "hits": 13,
+          "n": 17,
+          "direct_hits": 4,
+          "direct_n": 8
+        },
+        "water_escape": {
+          "hits": 5,
+          "n": 15,
+          "direct_hits": 0,
+          "direct_n": 2
+        },
+        "table_recovery": {
+          "hits": 0,
+          "n": 0,
+          "direct_hits": 0,
+          "direct_n": 0
+        }
+      }
+    }
+  },
+  "bc_winner": "targeted-full",
+  "bc_comparator": "whole",
+  "offline_training_time_s": 11.03,
+  "gate": {
+    "open_mixed": false,
+    "repeated_skills": [],
+    "qualifying_worlds": [
+      1824
+    ],
+    "rules": "At least two held-out worlds with actual milestones preceded by different actions and real motion/orientation, including repeatability on at least one skill.",
+    "attempts": {
+      "selected-wood-1821": {
+        "task": "wood",
+        "seed": 1821,
+        "score": 0,
+        "success": false,
+        "decisions": 75,
+        "milestones": {},
+        "action_histogram": {
+          "turn_right": 4,
+          "forward": 6,
+          "forward_jump": 1,
+          "turn_right_big": 3,
+          "attack": 11,
+          "look_level": 50
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "turn_right": 4,
+          "forward": 6,
+          "forward_jump": 1,
+          "turn_right_big": 3,
+          "attack": 11,
+          "look_level": 50
+        },
+        "qualifies": false,
+        "longest_identical_action": 50,
+        "executed_disagreements": 0
+      },
+      "comparison-wood-1821": {
+        "task": "wood",
+        "seed": 1821,
+        "score": 0,
+        "success": false,
+        "decisions": 75,
+        "milestones": {},
+        "action_histogram": {
+          "forward": 75
+        },
+        "first_progress": null,
+        "movement_before_progress": false,
+        "orientation_before_progress": false,
+        "action_histogram_through_progress": {
+          "forward": 75
+        },
+        "qualifies": false,
+        "longest_identical_action": 75,
+        "executed_disagreements": 0
+      },
+      "comparison-craft-1822": {
+        "task": "craft",
+        "seed": 1822,
+        "score": 0,
+        "success": false,
+        "decisions": 95,
+        "milestones": {},
+        "action_histogram": {
+          "forward": 92,
+          "turn_right": 3
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "forward": 92,
+          "turn_right": 3
+        },
+        "qualifies": false,
+        "longest_identical_action": 65,
+        "executed_disagreements": 0
+      },
+      "selected-craft-1822": {
+        "task": "craft",
+        "seed": 1822,
+        "score": 0,
+        "success": false,
+        "decisions": 95,
+        "milestones": {},
+        "action_histogram": {
+          "attack": 32,
+          "look_level": 63
+        },
+        "first_progress": null,
+        "movement_before_progress": false,
+        "orientation_before_progress": false,
+        "action_histogram_through_progress": {
+          "attack": 32,
+          "look_level": 63
+        },
+        "qualifies": false,
+        "longest_identical_action": 63,
+        "executed_disagreements": 0
+      },
+      "selected-shelter-1823": {
+        "task": "shelter",
+        "seed": 1823,
+        "score": 0,
+        "success": false,
+        "decisions": 70,
+        "milestones": {},
+        "action_histogram": {
+          "turn_right": 2,
+          "look_level": 68
+        },
+        "first_progress": null,
+        "movement_before_progress": false,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "turn_right": 2,
+          "look_level": 68
+        },
+        "qualifies": false,
+        "longest_identical_action": 68,
+        "executed_disagreements": 0
+      },
+      "comparison-shelter-1823": {
+        "task": "shelter",
+        "seed": 1823,
+        "score": 0,
+        "success": false,
+        "decisions": 70,
+        "milestones": {},
+        "action_histogram": {
+          "forward": 51,
+          "turn_right_big": 9,
+          "look_down": 1,
+          "turn_left_big": 9
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "forward": 51,
+          "turn_right_big": 9,
+          "look_down": 1,
+          "turn_left_big": 9
+        },
+        "qualifies": false,
+        "longest_identical_action": 39,
+        "executed_disagreements": 0
+      },
+      "comparison-wood-1824": {
+        "task": "wood",
+        "seed": 1824,
+        "score": 0,
+        "success": false,
+        "decisions": 75,
+        "milestones": {},
+        "action_histogram": {
+          "turn_left": 31,
+          "forward": 27,
+          "turn_right": 1,
+          "turn_right_big": 3,
+          "look_up": 5,
+          "chop": 1,
+          "seal_above": 1,
+          "sneak": 6
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "turn_left": 31,
+          "forward": 27,
+          "turn_right": 1,
+          "turn_right_big": 3,
+          "look_up": 5,
+          "chop": 1,
+          "seal_above": 1,
+          "sneak": 6
+        },
+        "qualifies": false,
+        "longest_identical_action": 19,
+        "executed_disagreements": 0
+      },
+      "selected-wood-1824": {
+        "task": "wood",
+        "seed": 1824,
+        "score": 40.0,
+        "success": false,
+        "decisions": 75,
+        "milestones": {
+          "log1": 344
+        },
+        "action_histogram": {
+          "turn_right": 7,
+          "forward_jump": 4,
+          "forward": 5,
+          "attack": 1,
+          "turn_left": 8,
+          "look_down": 4,
+          "look_up": 4,
+          "chop": 10,
+          "craft_planks": 2,
+          "craft_stick": 4,
+          "sneak": 26
+        },
+        "first_progress": 32,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "turn_right": 7,
+          "forward_jump": 4,
+          "forward": 5,
+          "attack": 1,
+          "turn_left": 8,
+          "look_down": 4,
+          "look_up": 1,
+          "chop": 2
+        },
+        "qualifies": true,
+        "longest_identical_action": 24,
+        "executed_disagreements": 0
+      },
+      "selected-shelter-1825": {
+        "task": "shelter",
+        "seed": 1825,
+        "score": 0,
+        "success": false,
+        "decisions": 70,
+        "milestones": {},
+        "action_histogram": {
+          "turn_right": 20,
+          "forward_jump": 14,
+          "look_up": 3,
+          "turn_left": 1,
+          "chop": 2,
+          "look_down": 1,
+          "forward": 4,
+          "look_level": 8,
+          "turn_left_big": 1,
+          "turn_right_big": 1,
+          "attack": 15
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "turn_right": 20,
+          "forward_jump": 14,
+          "look_up": 3,
+          "turn_left": 1,
+          "chop": 2,
+          "look_down": 1,
+          "forward": 4,
+          "look_level": 8,
+          "turn_left_big": 1,
+          "turn_right_big": 1,
+          "attack": 15
+        },
+        "qualifies": false,
+        "longest_identical_action": 15,
+        "executed_disagreements": 0
+      },
+      "comparison-shelter-1825": {
+        "task": "shelter",
+        "seed": 1825,
+        "score": 0,
+        "success": false,
+        "decisions": 70,
+        "milestones": {},
+        "action_histogram": {
+          "forward": 10,
+          "turn_right": 3,
+          "look_level": 57
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "forward": 10,
+          "turn_right": 3,
+          "look_level": 57
+        },
+        "qualifies": false,
+        "longest_identical_action": 57,
+        "executed_disagreements": 0
+      },
+      "comparison-hunt-1826": {
+        "task": "hunt",
+        "seed": 1826,
+        "score": 0,
+        "success": false,
+        "decisions": 110,
+        "milestones": {},
+        "action_histogram": {
+          "forward": 99,
+          "turn_left": 11
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": true,
+        "action_histogram_through_progress": {
+          "forward": 99,
+          "turn_left": 11
+        },
+        "qualifies": false,
+        "longest_identical_action": 95,
+        "executed_disagreements": 0
+      },
+      "selected-hunt-1826": {
+        "task": "hunt",
+        "seed": 1826,
+        "score": 0,
+        "success": false,
+        "decisions": 93,
+        "milestones": {},
+        "action_histogram": {
+          "forward": 5,
+          "forward_jump": 4,
+          "look_level": 18,
+          "sneak": 66
+        },
+        "first_progress": null,
+        "movement_before_progress": true,
+        "orientation_before_progress": false,
+        "action_histogram_through_progress": {
+          "forward": 5,
+          "forward_jump": 4,
+          "look_level": 18,
+          "sneak": 66
+        },
+        "qualifies": false,
+        "longest_identical_action": 66,
+        "executed_disagreements": 0
+      }
+    },
+    "selected_positive": 1,
+    "selected_complete": 0
+  },
+  "real_seconds": 2304.9,
+  "real_decisions": 3618,
+  "rss_peak_mib": 2932.2,
+  "teacher_raw_labels": 1352,
+  "teacher_dev_labels": 744,
+  "trial_median_decisions_per_s": 1.626
+}

@@ -1,0 +1,1079 @@
+{
+  "historic_1001": {
+    "steps": [
+      {
+        "decision": 80,
+        "air": 292,
+        "macro": "forward",
+        "delta_yaw": 0.0,
+        "distance": 27.17
+      },
+      {
+        "decision": 81,
+        "air": 284,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 27.95
+      },
+      {
+        "decision": 82,
+        "air": 276,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 28.28
+      },
+      {
+        "decision": 83,
+        "air": 268,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 28.33
+      },
+      {
+        "decision": 84,
+        "air": 260,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 28.33
+      },
+      {
+        "decision": 85,
+        "air": 300,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 27.87
+      },
+      {
+        "decision": 86,
+        "air": 299,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 27.6
+      },
+      {
+        "decision": 87,
+        "air": 291,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 27.56
+      },
+      {
+        "decision": 88,
+        "air": 283,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 27.56
+      },
+      {
+        "decision": 89,
+        "air": 275,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 27.56
+      },
+      {
+        "decision": 90,
+        "air": 267,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 27.56
+      },
+      {
+        "decision": 91,
+        "air": 259,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 27.56
+      },
+      {
+        "decision": 92,
+        "air": 300,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 27.11
+      },
+      {
+        "decision": 93,
+        "air": 299,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 26.84
+      },
+      {
+        "decision": 94,
+        "air": 291,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 26.8
+      },
+      {
+        "decision": 95,
+        "air": 283,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 26.8
+      },
+      {
+        "decision": 96,
+        "air": 275,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 26.8
+      },
+      {
+        "decision": 97,
+        "air": 267,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 26.8
+      },
+      {
+        "decision": 98,
+        "air": 259,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 26.8
+      },
+      {
+        "decision": 99,
+        "air": 300,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 26.34
+      },
+      {
+        "decision": 100,
+        "air": 299,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 25.86
+      },
+      {
+        "decision": 101,
+        "air": 291,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 25.71
+      },
+      {
+        "decision": 102,
+        "air": 283,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 25.71
+      },
+      {
+        "decision": 103,
+        "air": 275,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 25.71
+      },
+      {
+        "decision": 104,
+        "air": 267,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 25.71
+      },
+      {
+        "decision": 105,
+        "air": 259,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 25.71
+      },
+      {
+        "decision": 106,
+        "air": 300,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 25.47
+      },
+      {
+        "decision": 107,
+        "air": 299,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 25.32
+      },
+      {
+        "decision": 108,
+        "air": 291,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 25.3
+      },
+      {
+        "decision": 109,
+        "air": 283,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 25.3
+      },
+      {
+        "decision": 110,
+        "air": 275,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 25.3
+      },
+      {
+        "decision": 111,
+        "air": 267,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 25.3
+      },
+      {
+        "decision": 112,
+        "air": 259,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 25.3
+      },
+      {
+        "decision": 113,
+        "air": 300,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 25.06
+      },
+      {
+        "decision": 114,
+        "air": 299,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 24.92
+      },
+      {
+        "decision": 115,
+        "air": 291,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 24.9
+      },
+      {
+        "decision": 116,
+        "air": 283,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 24.9
+      },
+      {
+        "decision": 117,
+        "air": 275,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 24.9
+      },
+      {
+        "decision": 118,
+        "air": 267,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 24.9
+      },
+      {
+        "decision": 119,
+        "air": 259,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 24.9
+      },
+      {
+        "decision": 120,
+        "air": 300,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 24.66
+      },
+      {
+        "decision": 121,
+        "air": 299,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 24.52
+      },
+      {
+        "decision": 122,
+        "air": 291,
+        "macro": "turn_right_big",
+        "delta_yaw": 60.0,
+        "distance": 24.51
+      },
+      {
+        "decision": 123,
+        "air": 283,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 24.51
+      },
+      {
+        "decision": 124,
+        "air": 275,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 24.51
+      },
+      {
+        "decision": 125,
+        "air": 267,
+        "macro": "turn_left_big",
+        "delta_yaw": -60.0,
+        "distance": 24.51
+      },
+      {
+        "decision": 126,
+        "air": 259,
+        "macro": "forward_jump",
+        "delta_yaw": 0.0,
+        "distance": 24.51
+      }
+    ],
+    "air_below_290": 28,
+    "turns": 39
+  },
+  "water-route": {
+    "prefix_count": 80,
+    "autonomous_steps": 48,
+    "fully_replenished_but_still_wet": 7,
+    "water_macro_counts": {
+      "turn_right_big": 3,
+      "forward_jump": 10,
+      "turn_left_big": 3,
+      "turn_right": 1
+    },
+    "water_to_dry_displacement": 7.74,
+    "first_dry_decision": 93,
+    "dry_hunt_cycle": [
+      {
+        "decision": 103,
+        "tick": 1136,
+        "before": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 51.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 2.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "ray": {
+          "hit": "block",
+          "type": "leaves",
+          "distance": 0.38490283489227295
+        },
+        "internals": {
+          "turn_dir": 1,
+          "wander_steps": 5,
+          "committed": false,
+          "target": null,
+          "shaft_anchor": null,
+          "water_escape": false,
+          "dry_steps": 0
+        },
+        "water_column": [
+          4,
+          1,
+          1
+        ],
+        "events": [
+          [
+            "hunt",
+            [
+              {
+                "name": "Rabbit",
+                "dx": -29.799999237060547,
+                "dy": 2.0,
+                "dz": 31.91962242126465
+              }
+            ]
+          ],
+          [
+            "align",
+            43.03,
+            -8.18,
+            null
+          ],
+          [
+            "hazard",
+            true,
+            1,
+            0
+          ]
+        ],
+        "selected": "turn_right_big",
+        "executed": "turn_right_big",
+        "emitted": [
+          {
+            "camera": [
+              0.0,
+              7.5
+            ],
+            "keys": {},
+            "position": [
+              -237.69999998807907,
+              63.0,
+              -94.41962160449592
+            ],
+            "yaw": 111.21057,
+            "pitch": -2.3841858e-06,
+            "ticks": 1136
+          }
+        ],
+        "after": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 111.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 3.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "newly": []
+      },
+      {
+        "decision": 104,
+        "tick": 1144,
+        "before": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 111.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 3.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "ray": {
+          "hit": "block",
+          "type": "leaves",
+          "distance": 0.3217964768409729
+        },
+        "internals": {
+          "turn_dir": 1,
+          "wander_steps": 5,
+          "committed": false,
+          "target": null,
+          "shaft_anchor": null,
+          "water_escape": false,
+          "dry_steps": 0
+        },
+        "water_column": [
+          4,
+          1,
+          1
+        ],
+        "events": [
+          [
+            "hunt",
+            [
+              {
+                "name": "Rabbit",
+                "dx": -29.799999237060547,
+                "dy": 2.0,
+                "dz": 31.91962242126465
+              }
+            ]
+          ],
+          [
+            "align",
+            43.03,
+            -68.18,
+            "turn_left_big"
+          ]
+        ],
+        "selected": "turn_left_big",
+        "executed": "turn_left_big",
+        "emitted": [
+          {
+            "camera": [
+              0.0,
+              -7.5
+            ],
+            "keys": {},
+            "position": [
+              -237.69999998807907,
+              63.0,
+              -94.41962160449592
+            ],
+            "yaw": 51.21057,
+            "pitch": -2.3841858e-06,
+            "ticks": 1144
+          }
+        ],
+        "after": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 51.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 4.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "newly": []
+      },
+      {
+        "decision": 105,
+        "tick": 1152,
+        "before": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 51.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 4.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "ray": {
+          "hit": "block",
+          "type": "leaves",
+          "distance": 0.38490283489227295
+        },
+        "internals": {
+          "turn_dir": 1,
+          "wander_steps": 5,
+          "committed": false,
+          "target": null,
+          "shaft_anchor": null,
+          "water_escape": false,
+          "dry_steps": 0
+        },
+        "water_column": [
+          4,
+          1,
+          1
+        ],
+        "events": [
+          [
+            "hunt",
+            [
+              {
+                "name": "Rabbit",
+                "dx": -29.799999237060547,
+                "dy": 2.0,
+                "dz": 31.91962242126465
+              }
+            ]
+          ],
+          [
+            "align",
+            43.03,
+            -8.18,
+            null
+          ],
+          [
+            "hazard",
+            true,
+            2,
+            0
+          ]
+        ],
+        "selected": "turn_right_big",
+        "executed": "turn_right_big",
+        "emitted": [
+          {
+            "camera": [
+              0.0,
+              7.5
+            ],
+            "keys": {},
+            "position": [
+              -237.69999998807907,
+              63.0,
+              -94.41962160449592
+            ],
+            "yaw": 111.21057,
+            "pitch": -2.3841858e-06,
+            "ticks": 1152
+          }
+        ],
+        "after": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 111.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 5.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "newly": []
+      },
+      {
+        "decision": 106,
+        "tick": 1160,
+        "before": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 111.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 5.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "ray": {
+          "hit": "block",
+          "type": "leaves",
+          "distance": 0.3217964768409729
+        },
+        "internals": {
+          "turn_dir": 1,
+          "wander_steps": 5,
+          "committed": false,
+          "target": null,
+          "shaft_anchor": null,
+          "water_escape": false,
+          "dry_steps": 0
+        },
+        "water_column": [
+          4,
+          1,
+          1
+        ],
+        "events": [
+          [
+            "hunt",
+            [
+              {
+                "name": "Rabbit",
+                "dx": -29.799999237060547,
+                "dy": 2.0,
+                "dz": 31.91962242126465
+              }
+            ]
+          ],
+          [
+            "align",
+            43.03,
+            -68.18,
+            "turn_left_big"
+          ]
+        ],
+        "selected": "turn_left_big",
+        "executed": "turn_left_big",
+        "emitted": [
+          {
+            "camera": [
+              0.0,
+              -7.5
+            ],
+            "keys": {},
+            "position": [
+              -237.69999998807907,
+              63.0,
+              -94.41962160449592
+            ],
+            "yaw": 51.21057,
+            "pitch": -2.3841858e-06,
+            "ticks": 1160
+          }
+        ],
+        "after": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 51.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 6.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "newly": []
+      },
+      {
+        "decision": 107,
+        "tick": 1168,
+        "before": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 51.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 6.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "ray": {
+          "hit": "block",
+          "type": "leaves",
+          "distance": 0.38490283489227295
+        },
+        "internals": {
+          "turn_dir": 1,
+          "wander_steps": 5,
+          "committed": false,
+          "target": null,
+          "shaft_anchor": null,
+          "water_escape": false,
+          "dry_steps": 0
+        },
+        "water_column": [
+          4,
+          1,
+          1
+        ],
+        "events": [
+          [
+            "hunt",
+            [
+              {
+                "name": "Rabbit",
+                "dx": -29.799999237060547,
+                "dy": 2.0,
+                "dz": 31.91962242126465
+              }
+            ]
+          ],
+          [
+            "align",
+            43.03,
+            -8.18,
+            null
+          ],
+          [
+            "hazard",
+            true,
+            3,
+            0
+          ]
+        ],
+        "selected": "turn_right_big",
+        "executed": "turn_right_big",
+        "emitted": [
+          {
+            "camera": [
+              0.0,
+              7.5
+            ],
+            "keys": {},
+            "position": [
+              -237.69999998807907,
+              63.0,
+              -94.41962160449592
+            ],
+            "yaw": 111.21057,
+            "pitch": -2.3841858e-06,
+            "ticks": 1168
+          }
+        ],
+        "after": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 111.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 7.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "newly": []
+      },
+      {
+        "decision": 108,
+        "tick": 1176,
+        "before": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 111.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 7.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "ray": {
+          "hit": "block",
+          "type": "leaves",
+          "distance": 0.3217964768409729
+        },
+        "internals": {
+          "turn_dir": 1,
+          "wander_steps": 5,
+          "committed": false,
+          "target": null,
+          "shaft_anchor": null,
+          "water_escape": false,
+          "dry_steps": 0
+        },
+        "water_column": [
+          4,
+          1,
+          1
+        ],
+        "events": [
+          [
+            "hunt",
+            [
+              {
+                "name": "Rabbit",
+                "dx": -29.799999237060547,
+                "dy": 2.0,
+                "dz": 31.91962242126465
+              }
+            ]
+          ],
+          [
+            "align",
+            43.03,
+            -68.18,
+            "turn_left_big"
+          ]
+        ],
+        "selected": "turn_left_big",
+        "executed": "turn_left_big",
+        "emitted": [
+          {
+            "camera": [
+              0.0,
+              -7.5
+            ],
+            "keys": {},
+            "position": [
+              -237.69999998807907,
+              63.0,
+              -94.41962160449592
+            ],
+            "yaw": 51.21057,
+            "pitch": -2.3841858e-06,
+            "ticks": 1176
+          }
+        ],
+        "after": {
+          "x": -237.69999998807907,
+          "y": 63.0,
+          "z": -94.41962160449592,
+          "yaw": 51.21057,
+          "pitch": -2.3841858e-06,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": -1.0,
+          "dist": 24.24003559658118,
+          "stuck": 8.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "wooden_sword",
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "dirt": 1.0,
+          "cobblestone": 0.0,
+          "table_near": 1.0
+        },
+        "newly": []
+      }
+    ]
+  },
+  "v1-water-route": {
+    "prefix_count": 80,
+    "autonomous_steps": 48,
+    "fully_replenished_but_still_wet": 7,
+    "water_macro_counts": {
+      "turn_right_big": 1,
+      "turn_left": 1,
+      "forward_jump": 9
+    },
+    "water_to_dry_displacement": 7.96,
+    "first_dry_decision": 94,
+    "detour_motion_steps": 0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "init": "/home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/dagger/bc.pt",
+  "replay_data": "/home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/dagger/aggregated.npz",
+  "seeds": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "config": {
+    "num_envs": 1,
+    "pov_size": 64,
+    "tasks": "survive_day",
+    "train_seeds": "2011,2012,2013,2014,2015,2016,2017,2018",
+    "seed": 27,
+    "staged": false,
+    "rollout_steps": 64,
+    "epochs": 2,
+    "minibatch": 32,
+    "total_steps": 4096,
+    "max_episodes": 60,
+    "total_ticks": 400000,
+    "save_every": 8,
+    "replay_every": 1,
+    "critic_warmup": 1,
+    "lr": 3e-05,
+    "bc_coef": 0.55,
+    "bc_decay": 0.98,
+    "bc_min": 0.4,
+    "replay_bc_coef": 0.15,
+    "replay_batch": 16
+  },
+  "clock_seconds": 3200,
+  "initial_probe": {
+    "history": 0.5612627863883972,
+    "survive_day": 0.2344222217798233,
+    "cases": {
+      "shelter-1823": {
+        "n": 88,
+        "p": 0.8532848954200745,
+        "agreement": 79
+      },
+      "shelter-1905": {
+        "n": 63,
+        "p": 0.5657559633255005,
+        "agreement": 42
+      },
+      "wood-1902": {
+        "n": 87,
+        "p": 0.5262290835380554,
+        "agreement": 62
+      },
+      "craft-1904": {
+        "n": 90,
+        "p": 0.2997812032699585,
+        "agreement": 38
+      },
+      "survive_day-2001": {
+        "n": 160,
+        "p": 0.18008394539356232,
+        "agreement": 39
+      },
+      "survive_day-2002": {
+        "n": 139,
+        "p": 0.30518004298210144,
+        "agreement": 88
+      },
+      "survive_day-2003": {
+        "n": 160,
+        "p": 0.21800267696380615,
+        "agreement": 52
+      }
+    }
+  },
+  "stop_rule": "Two checkpoint probes lose at least 0.10 history probability and no shelter or completed day."
+}

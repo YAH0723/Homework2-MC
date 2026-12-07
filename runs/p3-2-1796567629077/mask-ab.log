@@ -1,0 +1,11 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT original-wood-1881 {"task": "wood", "seed": 1881, "goal_met": false, "decisions": 70, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 49.44, "decisions_per_s": 1.416, "peak_tree_rss_mib": 2777.8, "observed_cpu_core_seconds": 46.05, "longest_turn_streak": 1}
+ATTEMPT zero-wood-1881 {"task": "wood", "seed": 1881, "goal_met": false, "decisions": 70, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 44.04, "decisions_per_s": 1.59, "peak_tree_rss_mib": 2838.7, "observed_cpu_core_seconds": 59.48, "longest_turn_streak": 17}
+ATTEMPT zero-shelter-1883 {"task": "shelter", "seed": 1883, "goal_met": false, "decisions": 67, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 46.01, "decisions_per_s": 1.456, "peak_tree_rss_mib": 2848.6, "observed_cpu_core_seconds": 65.33, "longest_turn_streak": 1}
+ATTEMPT original-shelter-1883 {"task": "shelter", "seed": 1883, "goal_met": false, "decisions": 67, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 31.97, "decisions_per_s": 2.096, "peak_tree_rss_mib": 2863.0, "observed_cpu_core_seconds": 33.73, "longest_turn_streak": 0}
+{"adopt": true, "rule": "no progress/completion regression, and more progress or at least 10 points less no-effect repetition", "metrics": {"original": {"n": 2, "steps": 137, "progress": 0, "complete": 0, "zero": 112, "repeated": 0.8613138686131386}, "zero": {"n": 2, "steps": 137, "progress": 0, "complete": 0, "zero": 0, "repeated": 0.5474452554744526}}}

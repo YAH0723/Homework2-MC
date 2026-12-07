@@ -1,0 +1,27 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+DEMO_BEGIN kind=minerl world_seed=1002 cap=128
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+DEMO_RESULT 1002 {"samples": 128, "split": {"train": 128, "held_out": 0}, "seconds": 113.15, "decisions_per_s": 1.131, "milestones": ["log1", "table"], "last_ticks": 1784, "min_life": 20.0, "last_food": 20.0, "crashes": 0, "actions": {"turn_right_big": 7, "chop": 17, "turn_left": 16, "look_down": 5, "look_up": 6, "craft_planks": 3, "craft_stick": 1, "craft_table": 1, "place_table": 1, "craft_sword": 1, "equip_sword": 1, "craft_pickaxe": 1, "turn_left_big": 5, "look_level": 3, "forward_jump": 10, "forward": 37, "turn_right": 7, "attack": 6}, "episodes": {}, "death_causes": []}
+DEMO_BEGIN kind=minerl world_seed=1001 cap=128
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+Traceback (most recent call last):
+  File "runs/stage2-route3-1796551264772/run_route3.py", line 318, in <module>
+    run_experiment(arguments.kind, Path(__file__).resolve().parent)
+  File "runs/stage2-route3-1796551264772/run_route3.py", line 185, in run_experiment
+    data, episodes = collect(vec, None, demo_steps, [task], [seed], seed=seed,
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/imitation.py", line 92, in collect
+    ready = vec.poll(waiting)
+  File "runs/stage2-route3-1796551264772/run_route3.py", line 43, in poll
+    ready = super().poll(waiting, timeout)
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/vec_env.py", line 141, in poll
+    ready = wait([self.remotes[i] for i in waiting], timeout)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/multiprocessing/connection.py", line 931, in wait
+    ready = selector.select(timeout)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

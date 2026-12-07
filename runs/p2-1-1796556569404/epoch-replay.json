@@ -1,0 +1,1055 @@
+[
+  {
+    "epoch": 1,
+    "loss": 2.8165087898572287,
+    "matches_shipped": true,
+    "train": {
+      "n": 763,
+      "acc": 0.41546526867627787,
+      "correct": 317,
+      "class_mean_recall": 0.045454545454545456,
+      "predicted": {
+        "forward": 763
+      },
+      "actual_forward": 317,
+      "forward_valid": 763,
+      "forward_prob": [
+        0.06274,
+        0.28648,
+        0.70306
+      ],
+      "median_max_prob": 0.28648,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.6884085536003113,
+      "median_entropy": 2.5030481815338135,
+      "median_margin": 1.0144444704055786,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 317,
+          "correct": 317
+        },
+        "forward_jump": {
+          "support": 51,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 37,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 43,
+          "correct": 0
+        },
+        "turn_left_big": {
+          "support": 20,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 16,
+          "correct": 0
+        },
+        "look_up": {
+          "support": 40,
+          "correct": 0
+        },
+        "look_down": {
+          "support": 14,
+          "correct": 0
+        },
+        "look_level": {
+          "support": 11,
+          "correct": 0
+        },
+        "attack": {
+          "support": 10,
+          "correct": 0
+        },
+        "chop": {
+          "support": 61,
+          "correct": 0
+        },
+        "sneak": {
+          "support": 84,
+          "correct": 0
+        },
+        "craft_planks": {
+          "support": 18,
+          "correct": 0
+        },
+        "craft_stick": {
+          "support": 6,
+          "correct": 0
+        },
+        "craft_table": {
+          "support": 5,
+          "correct": 0
+        },
+        "place_table": {
+          "support": 5,
+          "correct": 0
+        },
+        "craft_pickaxe": {
+          "support": 4,
+          "correct": 0
+        },
+        "craft_sword": {
+          "support": 4,
+          "correct": 0
+        },
+        "equip_sword": {
+          "support": 4,
+          "correct": 0
+        },
+        "equip_pickaxe": {
+          "support": 2,
+          "correct": 0
+        },
+        "dig_down": {
+          "support": 7,
+          "correct": 0
+        },
+        "seal_above": {
+          "support": 4,
+          "correct": 0
+        }
+      }
+    },
+    "val": {
+      "n": 20,
+      "acc": 0.35,
+      "correct": 7,
+      "class_mean_recall": 0.16666666666666666,
+      "predicted": {
+        "forward": 20
+      },
+      "actual_forward": 7,
+      "forward_valid": 20,
+      "forward_prob": [
+        0.19515,
+        0.32787,
+        0.52783
+      ],
+      "median_max_prob": 0.32787,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.6339077949523926,
+      "median_entropy": 2.3542022705078125,
+      "median_margin": 1.172396183013916,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 7,
+          "correct": 7
+        },
+        "forward_jump": {
+          "support": 1,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 6,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 2,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 2,
+          "correct": 0
+        },
+        "chop": {
+          "support": 2,
+          "correct": 0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "loss": 2.563621977965037,
+    "matches_shipped": false,
+    "train": {
+      "n": 763,
+      "acc": 0.5399737876802096,
+      "correct": 412,
+      "class_mean_recall": 0.21245134991191775,
+      "predicted": {
+        "forward": 569,
+        "craft_planks": 102,
+        "place_table": 4,
+        "equip_sword": 13,
+        "sneak": 75
+      },
+      "actual_forward": 317,
+      "forward_valid": 763,
+      "forward_prob": [
+        0.05904,
+        0.15501,
+        0.32165
+      ],
+      "median_max_prob": 0.17281,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.8337218165397644,
+      "median_entropy": 2.6274304389953613,
+      "median_margin": 0.41210514307022095,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 317,
+          "correct": 311
+        },
+        "forward_jump": {
+          "support": 51,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 37,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 43,
+          "correct": 0
+        },
+        "turn_left_big": {
+          "support": 20,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 16,
+          "correct": 0
+        },
+        "look_up": {
+          "support": 40,
+          "correct": 0
+        },
+        "look_down": {
+          "support": 14,
+          "correct": 0
+        },
+        "look_level": {
+          "support": 11,
+          "correct": 0
+        },
+        "attack": {
+          "support": 10,
+          "correct": 0
+        },
+        "chop": {
+          "support": 61,
+          "correct": 0
+        },
+        "sneak": {
+          "support": 84,
+          "correct": 75
+        },
+        "craft_planks": {
+          "support": 18,
+          "correct": 18
+        },
+        "craft_stick": {
+          "support": 6,
+          "correct": 0
+        },
+        "craft_table": {
+          "support": 5,
+          "correct": 0
+        },
+        "place_table": {
+          "support": 5,
+          "correct": 4
+        },
+        "craft_pickaxe": {
+          "support": 4,
+          "correct": 0
+        },
+        "craft_sword": {
+          "support": 4,
+          "correct": 0
+        },
+        "equip_sword": {
+          "support": 4,
+          "correct": 4
+        },
+        "equip_pickaxe": {
+          "support": 2,
+          "correct": 0
+        },
+        "dig_down": {
+          "support": 7,
+          "correct": 0
+        },
+        "seal_above": {
+          "support": 4,
+          "correct": 0
+        }
+      }
+    },
+    "val": {
+      "n": 20,
+      "acc": 0.35,
+      "correct": 7,
+      "class_mean_recall": 0.16666666666666666,
+      "predicted": {
+        "forward": 20
+      },
+      "actual_forward": 7,
+      "forward_valid": 20,
+      "forward_prob": [
+        0.12417,
+        0.17247,
+        0.23026
+      ],
+      "median_max_prob": 0.17247,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.8180052042007446,
+      "median_entropy": 2.5208535194396973,
+      "median_margin": 0.2908841669559479,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 7,
+          "correct": 7
+        },
+        "forward_jump": {
+          "support": 1,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 6,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 2,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 2,
+          "correct": 0
+        },
+        "chop": {
+          "support": 2,
+          "correct": 0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "loss": 2.373548666636149,
+    "matches_shipped": false,
+    "train": {
+      "n": 763,
+      "acc": 0.5373525557011796,
+      "correct": 410,
+      "class_mean_recall": 0.2836698440010743,
+      "predicted": {
+        "forward": 520,
+        "craft_planks": 99,
+        "place_table": 7,
+        "craft_sword": 31,
+        "equip_sword": 25,
+        "seal_above": 5,
+        "sneak": 75,
+        "craft_pickaxe": 1
+      },
+      "actual_forward": 317,
+      "forward_valid": 763,
+      "forward_prob": [
+        0.06085,
+        0.29,
+        0.71743
+      ],
+      "median_max_prob": 0.34072,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.6886338591575623,
+      "median_entropy": 2.262054920196533,
+      "median_margin": 1.276233434677124,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 317,
+          "correct": 304
+        },
+        "forward_jump": {
+          "support": 51,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 37,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 43,
+          "correct": 0
+        },
+        "turn_left_big": {
+          "support": 20,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 16,
+          "correct": 0
+        },
+        "look_up": {
+          "support": 40,
+          "correct": 0
+        },
+        "look_down": {
+          "support": 14,
+          "correct": 0
+        },
+        "look_level": {
+          "support": 11,
+          "correct": 0
+        },
+        "attack": {
+          "support": 10,
+          "correct": 0
+        },
+        "chop": {
+          "support": 61,
+          "correct": 0
+        },
+        "sneak": {
+          "support": 84,
+          "correct": 75
+        },
+        "craft_planks": {
+          "support": 18,
+          "correct": 16
+        },
+        "craft_stick": {
+          "support": 6,
+          "correct": 0
+        },
+        "craft_table": {
+          "support": 5,
+          "correct": 0
+        },
+        "place_table": {
+          "support": 5,
+          "correct": 5
+        },
+        "craft_pickaxe": {
+          "support": 4,
+          "correct": 1
+        },
+        "craft_sword": {
+          "support": 4,
+          "correct": 3
+        },
+        "equip_sword": {
+          "support": 4,
+          "correct": 4
+        },
+        "equip_pickaxe": {
+          "support": 2,
+          "correct": 0
+        },
+        "dig_down": {
+          "support": 7,
+          "correct": 0
+        },
+        "seal_above": {
+          "support": 4,
+          "correct": 2
+        }
+      }
+    },
+    "val": {
+      "n": 20,
+      "acc": 0.0,
+      "correct": 0,
+      "class_mean_recall": 0.0,
+      "predicted": {
+        "seal_above": 20
+      },
+      "actual_forward": 7,
+      "forward_valid": 20,
+      "forward_prob": [
+        0.18897,
+        0.26537,
+        0.33183
+      ],
+      "median_max_prob": 0.34681,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.7268350124359131,
+      "median_entropy": 1.9866647720336914,
+      "median_margin": 0.25510841608047485,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 7,
+          "correct": 0
+        },
+        "forward_jump": {
+          "support": 1,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 6,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 2,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 2,
+          "correct": 0
+        },
+        "chop": {
+          "support": 2,
+          "correct": 0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "loss": 2.209604114294052,
+    "matches_shipped": false,
+    "train": {
+      "n": 763,
+      "acc": 0.562254259501966,
+      "correct": 429,
+      "class_mean_recall": 0.3032883523135372,
+      "predicted": {
+        "forward": 457,
+        "chop": 105,
+        "craft_planks": 53,
+        "place_table": 7,
+        "craft_sword": 29,
+        "craft_pickaxe": 4,
+        "equip_sword": 17,
+        "seal_above": 5,
+        "sneak": 86
+      },
+      "actual_forward": 317,
+      "forward_valid": 763,
+      "forward_prob": [
+        0.00503,
+        0.17472,
+        0.47152
+      ],
+      "median_max_prob": 0.27134,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.7996699213981628,
+      "median_entropy": 2.347059726715088,
+      "median_margin": 0.7265461683273315,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 317,
+          "correct": 283
+        },
+        "forward_jump": {
+          "support": 51,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 37,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 43,
+          "correct": 0
+        },
+        "turn_left_big": {
+          "support": 20,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 16,
+          "correct": 0
+        },
+        "look_up": {
+          "support": 40,
+          "correct": 0
+        },
+        "look_down": {
+          "support": 14,
+          "correct": 0
+        },
+        "look_level": {
+          "support": 11,
+          "correct": 0
+        },
+        "attack": {
+          "support": 10,
+          "correct": 0
+        },
+        "chop": {
+          "support": 61,
+          "correct": 34
+        },
+        "sneak": {
+          "support": 84,
+          "correct": 84
+        },
+        "craft_planks": {
+          "support": 18,
+          "correct": 13
+        },
+        "craft_stick": {
+          "support": 6,
+          "correct": 0
+        },
+        "craft_table": {
+          "support": 5,
+          "correct": 0
+        },
+        "place_table": {
+          "support": 5,
+          "correct": 5
+        },
+        "craft_pickaxe": {
+          "support": 4,
+          "correct": 1
+        },
+        "craft_sword": {
+          "support": 4,
+          "correct": 3
+        },
+        "equip_sword": {
+          "support": 4,
+          "correct": 4
+        },
+        "equip_pickaxe": {
+          "support": 2,
+          "correct": 0
+        },
+        "dig_down": {
+          "support": 7,
+          "correct": 0
+        },
+        "seal_above": {
+          "support": 4,
+          "correct": 2
+        }
+      }
+    },
+    "val": {
+      "n": 20,
+      "acc": 0.0,
+      "correct": 0,
+      "class_mean_recall": 0.0,
+      "predicted": {
+        "seal_above": 20
+      },
+      "actual_forward": 7,
+      "forward_valid": 20,
+      "forward_prob": [
+        0.06971,
+        0.09464,
+        0.118
+      ],
+      "median_max_prob": 0.64227,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.9070277214050293,
+      "median_entropy": 1.4361512660980225,
+      "median_margin": 1.8206636905670166,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 7,
+          "correct": 0
+        },
+        "forward_jump": {
+          "support": 1,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 6,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 2,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 2,
+          "correct": 0
+        },
+        "chop": {
+          "support": 2,
+          "correct": 0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "loss": 2.0209431250890098,
+    "matches_shipped": false,
+    "train": {
+      "n": 763,
+      "acc": 0.5714285714285714,
+      "correct": 436,
+      "class_mean_recall": 0.3185177915578184,
+      "predicted": {
+        "forward": 480,
+        "chop": 103,
+        "place_table": 7,
+        "craft_planks": 38,
+        "craft_pickaxe": 10,
+        "craft_sword": 13,
+        "equip_sword": 15,
+        "craft_table": 1,
+        "seal_above": 5,
+        "sneak": 91
+      },
+      "actual_forward": 317,
+      "forward_valid": 763,
+      "forward_prob": [
+        0.00124,
+        0.23691,
+        0.65592
+      ],
+      "median_max_prob": 0.34896,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.7407771348953247,
+      "median_entropy": 2.0575976371765137,
+      "median_margin": 0.9060088396072388,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 317,
+          "correct": 289
+        },
+        "forward_jump": {
+          "support": 51,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 37,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 43,
+          "correct": 0
+        },
+        "turn_left_big": {
+          "support": 20,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 16,
+          "correct": 0
+        },
+        "look_up": {
+          "support": 40,
+          "correct": 0
+        },
+        "look_down": {
+          "support": 14,
+          "correct": 0
+        },
+        "look_level": {
+          "support": 11,
+          "correct": 0
+        },
+        "attack": {
+          "support": 10,
+          "correct": 0
+        },
+        "chop": {
+          "support": 61,
+          "correct": 36
+        },
+        "sneak": {
+          "support": 84,
+          "correct": 84
+        },
+        "craft_planks": {
+          "support": 18,
+          "correct": 10
+        },
+        "craft_stick": {
+          "support": 6,
+          "correct": 0
+        },
+        "craft_table": {
+          "support": 5,
+          "correct": 1
+        },
+        "place_table": {
+          "support": 5,
+          "correct": 5
+        },
+        "craft_pickaxe": {
+          "support": 4,
+          "correct": 4
+        },
+        "craft_sword": {
+          "support": 4,
+          "correct": 1
+        },
+        "equip_sword": {
+          "support": 4,
+          "correct": 4
+        },
+        "equip_pickaxe": {
+          "support": 2,
+          "correct": 0
+        },
+        "dig_down": {
+          "support": 7,
+          "correct": 0
+        },
+        "seal_above": {
+          "support": 4,
+          "correct": 2
+        }
+      }
+    },
+    "val": {
+      "n": 20,
+      "acc": 0.0,
+      "correct": 0,
+      "class_mean_recall": 0.0,
+      "predicted": {
+        "seal_above": 20
+      },
+      "actual_forward": 7,
+      "forward_valid": 20,
+      "forward_prob": [
+        0.05438,
+        0.14348,
+        0.24776
+      ],
+      "median_max_prob": 0.57056,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.8446256518363953,
+      "median_entropy": 1.5356550216674805,
+      "median_margin": 1.3371326923370361,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 7,
+          "correct": 0
+        },
+        "forward_jump": {
+          "support": 1,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 6,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 2,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 2,
+          "correct": 0
+        },
+        "chop": {
+          "support": 2,
+          "correct": 0
+        }
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "loss": 1.8784518837928772,
+    "matches_shipped": false,
+    "train": {
+      "n": 763,
+      "acc": 0.5858453473132372,
+      "correct": 447,
+      "class_mean_recall": 0.3525663693353873,
+      "predicted": {
+        "forward": 481,
+        "chop": 76,
+        "craft_planks": 51,
+        "look_up": 9,
+        "craft_stick": 10,
+        "place_table": 7,
+        "craft_pickaxe": 9,
+        "craft_sword": 12,
+        "equip_sword": 15,
+        "seal_above": 5,
+        "sneak": 88
+      },
+      "actual_forward": 317,
+      "forward_valid": 763,
+      "forward_prob": [
+        0.00013,
+        0.22924,
+        0.59797
+      ],
+      "median_max_prob": 0.35182,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.7600927948951721,
+      "median_entropy": 1.9578564167022705,
+      "median_margin": 0.7827699184417725,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 317,
+          "correct": 291
+        },
+        "forward_jump": {
+          "support": 51,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 37,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 43,
+          "correct": 0
+        },
+        "turn_left_big": {
+          "support": 20,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 16,
+          "correct": 0
+        },
+        "look_up": {
+          "support": 40,
+          "correct": 7
+        },
+        "look_down": {
+          "support": 14,
+          "correct": 0
+        },
+        "look_level": {
+          "support": 11,
+          "correct": 0
+        },
+        "attack": {
+          "support": 10,
+          "correct": 0
+        },
+        "chop": {
+          "support": 61,
+          "correct": 32
+        },
+        "sneak": {
+          "support": 84,
+          "correct": 84
+        },
+        "craft_planks": {
+          "support": 18,
+          "correct": 13
+        },
+        "craft_stick": {
+          "support": 6,
+          "correct": 4
+        },
+        "craft_table": {
+          "support": 5,
+          "correct": 0
+        },
+        "place_table": {
+          "support": 5,
+          "correct": 5
+        },
+        "craft_pickaxe": {
+          "support": 4,
+          "correct": 4
+        },
+        "craft_sword": {
+          "support": 4,
+          "correct": 1
+        },
+        "equip_sword": {
+          "support": 4,
+          "correct": 4
+        },
+        "equip_pickaxe": {
+          "support": 2,
+          "correct": 0
+        },
+        "dig_down": {
+          "support": 7,
+          "correct": 0
+        },
+        "seal_above": {
+          "support": 4,
+          "correct": 2
+        }
+      }
+    },
+    "val": {
+      "n": 20,
+      "acc": 0.0,
+      "correct": 0,
+      "class_mean_recall": 0.0,
+      "predicted": {
+        "seal_above": 19,
+        "forward": 1
+      },
+      "actual_forward": 7,
+      "forward_valid": 20,
+      "forward_prob": [
+        0.03197,
+        0.13953,
+        0.30252
+      ],
+      "median_max_prob": 0.59081,
+      "median_legal_actions": 18.0,
+      "mean_alt_sample_prob": 0.8338198661804199,
+      "median_entropy": 1.5348976850509644,
+      "median_margin": 1.4632103443145752,
+      "masked_probability_max": 0.0,
+      "invalid_prediction": 0,
+      "nonfinite_legal_logits": 0,
+      "observed_classes": {
+        "forward": {
+          "support": 7,
+          "correct": 0
+        },
+        "forward_jump": {
+          "support": 1,
+          "correct": 0
+        },
+        "turn_left": {
+          "support": 6,
+          "correct": 0
+        },
+        "turn_right": {
+          "support": 2,
+          "correct": 0
+        },
+        "turn_right_big": {
+          "support": 2,
+          "correct": 0
+        },
+        "chop": {
+          "support": 2,
+          "correct": 0
+        }
+      }
+    }
+  }
+]

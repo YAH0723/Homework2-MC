@@ -1,0 +1,1552 @@
+{
+  "included": [
+    {
+      "path": "teacher-train/craft-1202/demo.npz",
+      "task": "craft",
+      "seed": 1202,
+      "decisions": 45,
+      "milestones": {
+        "log1": 304,
+        "log3": 552,
+        "planks": 560,
+        "stick": 576,
+        "table": 584,
+        "placed": 608
+      },
+      "removed_opposite_turn_decisions": [],
+      "removed_blocked_attack_decisions": []
+    },
+    {
+      "path": "teacher-train/hunt-1203/demo.npz",
+      "task": "hunt",
+      "seed": 1203,
+      "decisions": 125,
+      "milestones": {
+        "meat1": 1368
+      },
+      "removed_opposite_turn_decisions": [
+        112,
+        113
+      ],
+      "removed_blocked_attack_decisions": []
+    },
+    {
+      "path": "teacher-train/nightfall-1204/demo.npz",
+      "task": "nightfall",
+      "seed": 1204,
+      "decisions": 230,
+      "milestones": {
+        "log3": 944,
+        "table": 984,
+        "shelter": 2544
+      },
+      "removed_opposite_turn_decisions": [
+        85,
+        86,
+        104,
+        105,
+        106,
+        107,
+        117,
+        118
+      ],
+      "removed_blocked_attack_decisions": [
+        79
+      ]
+    },
+    {
+      "path": "teacher-train/shelter-1204/demo.npz",
+      "task": "shelter",
+      "seed": 1204,
+      "decisions": 50,
+      "milestones": {
+        "dig1": 48,
+        "dig2": 96,
+        "dig3": 96,
+        "sealed": 160,
+        "stay": 528
+      },
+      "removed_opposite_turn_decisions": [],
+      "removed_blocked_attack_decisions": []
+    },
+    {
+      "path": "teacher-train/survive_day-1204/demo.npz",
+      "task": "survive_day",
+      "seed": 1204,
+      "decisions": 240,
+      "milestones": {
+        "log1": 568,
+        "table": 648,
+        "shelter": 2664
+      },
+      "removed_opposite_turn_decisions": [
+        92,
+        93,
+        106,
+        107
+      ],
+      "removed_blocked_attack_decisions": []
+    },
+    {
+      "path": "teacher-train/tools-1202/demo.npz",
+      "task": "tools",
+      "seed": 1202,
+      "decisions": 47,
+      "milestones": {
+        "log3": 544,
+        "table": 584,
+        "placed": 600,
+        "sword": 616,
+        "wield": 632,
+        "pickaxe": 648
+      },
+      "removed_opposite_turn_decisions": [],
+      "removed_blocked_attack_decisions": []
+    },
+    {
+      "path": "teacher-train/wood-1202/demo.npz",
+      "task": "wood",
+      "seed": 1202,
+      "decisions": 41,
+      "milestones": {
+        "log1": 288,
+        "log3": 648
+      },
+      "removed_opposite_turn_decisions": [],
+      "removed_blocked_attack_decisions": []
+    },
+    {
+      "path": "teacher-val/wood-1221/demo.npz",
+      "task": "wood",
+      "seed": 1221,
+      "decisions": 80,
+      "milestones": {
+        "log1": 952
+      },
+      "reason": "skill criterion not reached",
+      "witness_steps": [
+        60,
+        79
+      ],
+      "inclusion": "validated milestone window from an incomplete held-out attempt",
+      "removed_opposite_turn_decisions": [],
+      "removed_blocked_attack_decisions": []
+    }
+  ],
+  "excluded": [
+    {
+      "path": "teacher-eat-recheck/eat-1203/demo.npz",
+      "task": "eat",
+      "seed": 1203,
+      "decisions": 215,
+      "milestones": {
+        "meat1": 1456
+      },
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-train/eat-1203/demo.npz",
+      "task": "eat",
+      "seed": 1203,
+      "decisions": 190,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/craft-1221/demo.npz",
+      "task": "craft",
+      "seed": 1221,
+      "decisions": 90,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/eat-1241/demo.npz",
+      "task": "eat",
+      "seed": 1241,
+      "decisions": 190,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/hunt-1241/demo.npz",
+      "task": "hunt",
+      "seed": 1241,
+      "decisions": 150,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/nightfall-1261/demo.npz",
+      "task": "nightfall",
+      "seed": 1261,
+      "decisions": 230,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/shelter-1261/demo.npz",
+      "task": "shelter",
+      "seed": 1261,
+      "decisions": 95,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/survive_day-1261/demo.npz",
+      "task": "survive_day",
+      "seed": 1261,
+      "decisions": 240,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val/tools-1221/demo.npz",
+      "task": "tools",
+      "seed": 1221,
+      "decisions": 110,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val-extra/craft-1281/demo.npz",
+      "task": "craft",
+      "seed": 1281,
+      "decisions": 95,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val-extra/tools-1281/demo.npz",
+      "task": "tools",
+      "seed": 1281,
+      "decisions": 105,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    },
+    {
+      "path": "teacher-val-extra/wood-1281/demo.npz",
+      "task": "wood",
+      "seed": 1281,
+      "decisions": 75,
+      "milestones": {},
+      "reason": "skill criterion not reached"
+    }
+  ],
+  "distribution": {
+    "rows": 783,
+    "groups": {
+      "1202": 133,
+      "1203": 123,
+      "1204": 507,
+      "1221": 20
+    },
+    "tasks": {
+      "craft": 45,
+      "hunt": 123,
+      "nightfall": 221,
+      "shelter": 50,
+      "survive_day": 236,
+      "tools": 47,
+      "wood": 61
+    },
+    "classes": {
+      "noop": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "forward": {
+        "n": 324,
+        "pct": 41.379
+      },
+      "forward_jump": {
+        "n": 52,
+        "pct": 6.641
+      },
+      "back": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "turn_left": {
+        "n": 43,
+        "pct": 5.492
+      },
+      "turn_right": {
+        "n": 45,
+        "pct": 5.747
+      },
+      "turn_left_big": {
+        "n": 20,
+        "pct": 2.554
+      },
+      "turn_right_big": {
+        "n": 18,
+        "pct": 2.299
+      },
+      "look_up": {
+        "n": 40,
+        "pct": 5.109
+      },
+      "look_down": {
+        "n": 14,
+        "pct": 1.788
+      },
+      "look_level": {
+        "n": 11,
+        "pct": 1.405
+      },
+      "attack": {
+        "n": 10,
+        "pct": 1.277
+      },
+      "chop": {
+        "n": 63,
+        "pct": 8.046
+      },
+      "use": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "sneak": {
+        "n": 84,
+        "pct": 10.728
+      },
+      "craft_planks": {
+        "n": 18,
+        "pct": 2.299
+      },
+      "craft_stick": {
+        "n": 6,
+        "pct": 0.766
+      },
+      "craft_table": {
+        "n": 5,
+        "pct": 0.639
+      },
+      "craft_torch": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "place_table": {
+        "n": 5,
+        "pct": 0.639
+      },
+      "craft_pickaxe": {
+        "n": 4,
+        "pct": 0.511
+      },
+      "craft_sword": {
+        "n": 4,
+        "pct": 0.511
+      },
+      "equip_sword": {
+        "n": 4,
+        "pct": 0.511
+      },
+      "equip_pickaxe": {
+        "n": 2,
+        "pct": 0.255
+      },
+      "equip_meat": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "dig_down": {
+        "n": 7,
+        "pct": 0.894
+      },
+      "seal_above": {
+        "n": 4,
+        "pct": 0.511
+      },
+      "place_torch": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "sprint_jump": {
+        "n": 0,
+        "pct": 0.0
+      }
+    },
+    "turns": 126,
+    "illegal_labels": 0
+  },
+  "by_file": {
+    "teacher-train/craft-1202/demo.npz": {
+      "rows": 45,
+      "groups": {
+        "1202": 45
+      },
+      "tasks": {
+        "craft": 45
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 18,
+          "pct": 40.0
+        },
+        "forward_jump": {
+          "n": 2,
+          "pct": 4.444
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 4,
+          "pct": 8.889
+        },
+        "turn_right": {
+          "n": 3,
+          "pct": 6.667
+        },
+        "turn_left_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_right_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_up": {
+          "n": 4,
+          "pct": 8.889
+        },
+        "look_down": {
+          "n": 2,
+          "pct": 4.444
+        },
+        "look_level": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "attack": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "chop": {
+          "n": 6,
+          "pct": 13.333
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_planks": {
+          "n": 3,
+          "pct": 6.667
+        },
+        "craft_stick": {
+          "n": 1,
+          "pct": 2.222
+        },
+        "craft_table": {
+          "n": 1,
+          "pct": 2.222
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 1,
+          "pct": 2.222
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 7,
+      "illegal_labels": 0
+    },
+    "teacher-train/hunt-1203/demo.npz": {
+      "rows": 123,
+      "groups": {
+        "1203": 123
+      },
+      "tasks": {
+        "hunt": 123
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 70,
+          "pct": 56.911
+        },
+        "forward_jump": {
+          "n": 6,
+          "pct": 4.878
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 5,
+          "pct": 4.065
+        },
+        "turn_right": {
+          "n": 4,
+          "pct": 3.252
+        },
+        "turn_left_big": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "turn_right_big": {
+          "n": 3,
+          "pct": 2.439
+        },
+        "look_up": {
+          "n": 9,
+          "pct": 7.317
+        },
+        "look_down": {
+          "n": 3,
+          "pct": 2.439
+        },
+        "look_level": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "attack": {
+          "n": 2,
+          "pct": 1.626
+        },
+        "chop": {
+          "n": 8,
+          "pct": 6.504
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_planks": {
+          "n": 4,
+          "pct": 3.252
+        },
+        "craft_stick": {
+          "n": 2,
+          "pct": 1.626
+        },
+        "craft_table": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "craft_pickaxe": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "craft_sword": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "equip_sword": {
+          "n": 1,
+          "pct": 0.813
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 13,
+      "illegal_labels": 0
+    },
+    "teacher-train/nightfall-1204/demo.npz": {
+      "rows": 221,
+      "groups": {
+        "1204": 221
+      },
+      "tasks": {
+        "nightfall": 221
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 82,
+          "pct": 37.104
+        },
+        "forward_jump": {
+          "n": 14,
+          "pct": 6.335
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 12,
+          "pct": 5.43
+        },
+        "turn_right": {
+          "n": 11,
+          "pct": 4.977
+        },
+        "turn_left_big": {
+          "n": 14,
+          "pct": 6.335
+        },
+        "turn_right_big": {
+          "n": 4,
+          "pct": 1.81
+        },
+        "look_up": {
+          "n": 10,
+          "pct": 4.525
+        },
+        "look_down": {
+          "n": 4,
+          "pct": 1.81
+        },
+        "look_level": {
+          "n": 6,
+          "pct": 2.715
+        },
+        "attack": {
+          "n": 3,
+          "pct": 1.357
+        },
+        "chop": {
+          "n": 19,
+          "pct": 8.597
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 29,
+          "pct": 13.122
+        },
+        "craft_planks": {
+          "n": 3,
+          "pct": 1.357
+        },
+        "craft_stick": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "craft_table": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "craft_pickaxe": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "craft_sword": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "equip_sword": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "equip_pickaxe": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 2,
+          "pct": 0.905
+        },
+        "seal_above": {
+          "n": 1,
+          "pct": 0.452
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 41,
+      "illegal_labels": 0
+    },
+    "teacher-train/shelter-1204/demo.npz": {
+      "rows": 50,
+      "groups": {
+        "1204": 50
+      },
+      "tasks": {
+        "shelter": 50
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward_jump": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_right": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_right_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_up": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_level": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "attack": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "chop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 46,
+          "pct": 92.0
+        },
+        "craft_planks": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_stick": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_table": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 2,
+          "pct": 4.0
+        },
+        "seal_above": {
+          "n": 2,
+          "pct": 4.0
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 0,
+      "illegal_labels": 0
+    },
+    "teacher-train/survive_day-1204/demo.npz": {
+      "rows": 236,
+      "groups": {
+        "1204": 236
+      },
+      "tasks": {
+        "survive_day": 236
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 114,
+          "pct": 48.305
+        },
+        "forward_jump": {
+          "n": 25,
+          "pct": 10.593
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 8,
+          "pct": 3.39
+        },
+        "turn_right": {
+          "n": 19,
+          "pct": 8.051
+        },
+        "turn_left_big": {
+          "n": 5,
+          "pct": 2.119
+        },
+        "turn_right_big": {
+          "n": 9,
+          "pct": 3.814
+        },
+        "look_up": {
+          "n": 7,
+          "pct": 2.966
+        },
+        "look_down": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "look_level": {
+          "n": 4,
+          "pct": 1.695
+        },
+        "attack": {
+          "n": 5,
+          "pct": 2.119
+        },
+        "chop": {
+          "n": 14,
+          "pct": 5.932
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 9,
+          "pct": 3.814
+        },
+        "craft_planks": {
+          "n": 5,
+          "pct": 2.119
+        },
+        "craft_stick": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "craft_table": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "craft_pickaxe": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "craft_sword": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "equip_sword": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "equip_pickaxe": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 3,
+          "pct": 1.271
+        },
+        "seal_above": {
+          "n": 1,
+          "pct": 0.424
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 41,
+      "illegal_labels": 0
+    },
+    "teacher-train/tools-1202/demo.npz": {
+      "rows": 47,
+      "groups": {
+        "1202": 47
+      },
+      "tasks": {
+        "tools": 47
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 17,
+          "pct": 36.17
+        },
+        "forward_jump": {
+          "n": 2,
+          "pct": 4.255
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 4,
+          "pct": 8.511
+        },
+        "turn_right": {
+          "n": 3,
+          "pct": 6.383
+        },
+        "turn_left_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_right_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_up": {
+          "n": 4,
+          "pct": 8.511
+        },
+        "look_down": {
+          "n": 2,
+          "pct": 4.255
+        },
+        "look_level": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "attack": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "chop": {
+          "n": 6,
+          "pct": 12.766
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_planks": {
+          "n": 3,
+          "pct": 6.383
+        },
+        "craft_stick": {
+          "n": 1,
+          "pct": 2.128
+        },
+        "craft_table": {
+          "n": 1,
+          "pct": 2.128
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 1,
+          "pct": 2.128
+        },
+        "craft_pickaxe": {
+          "n": 1,
+          "pct": 2.128
+        },
+        "craft_sword": {
+          "n": 1,
+          "pct": 2.128
+        },
+        "equip_sword": {
+          "n": 1,
+          "pct": 2.128
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 7,
+      "illegal_labels": 0
+    },
+    "teacher-train/wood-1202/demo.npz": {
+      "rows": 41,
+      "groups": {
+        "1202": 41
+      },
+      "tasks": {
+        "wood": 41
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 16,
+          "pct": 39.024
+        },
+        "forward_jump": {
+          "n": 2,
+          "pct": 4.878
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 4,
+          "pct": 9.756
+        },
+        "turn_right": {
+          "n": 3,
+          "pct": 7.317
+        },
+        "turn_left_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_right_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_up": {
+          "n": 6,
+          "pct": 14.634
+        },
+        "look_down": {
+          "n": 2,
+          "pct": 4.878
+        },
+        "look_level": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "attack": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "chop": {
+          "n": 8,
+          "pct": 19.512
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_planks": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_stick": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_table": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 7,
+      "illegal_labels": 0
+    },
+    "teacher-val/wood-1221/demo.npz": {
+      "rows": 20,
+      "groups": {
+        "1221": 20
+      },
+      "tasks": {
+        "wood": 20
+      },
+      "classes": {
+        "noop": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "forward": {
+          "n": 7,
+          "pct": 35.0
+        },
+        "forward_jump": {
+          "n": 1,
+          "pct": 5.0
+        },
+        "back": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_left": {
+          "n": 6,
+          "pct": 30.0
+        },
+        "turn_right": {
+          "n": 2,
+          "pct": 10.0
+        },
+        "turn_left_big": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "turn_right_big": {
+          "n": 2,
+          "pct": 10.0
+        },
+        "look_up": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "look_level": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "attack": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "chop": {
+          "n": 2,
+          "pct": 10.0
+        },
+        "use": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_planks": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_stick": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_table": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_table": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "pct": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "pct": 0.0
+        }
+      },
+      "turns": 10,
+      "illegal_labels": 0
+    }
+  }
+}

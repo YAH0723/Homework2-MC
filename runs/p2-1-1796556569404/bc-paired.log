@@ -1,0 +1,12 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT v1-wood-1502 {"task": "wood", "seed": 1502, "goal_met": false, "decisions": 82, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 58.19, "decisions_per_s": 1.409, "peak_tree_rss_mib": 2787.5, "observed_cpu_core_seconds": 61.66, "longest_turn_streak": 0}
+ATTEMPT candidate-wood-1502 {"task": "wood", "seed": 1502, "goal_met": false, "decisions": 50, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 74.29, "decisions_per_s": 0.673, "peak_tree_rss_mib": 2850.0, "observed_cpu_core_seconds": 133.95, "longest_turn_streak": 0}
+ATTEMPT candidate-craft-1502 {"task": "craft", "seed": 1502, "goal_met": false, "decisions": 75, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 100.64, "decisions_per_s": 0.745, "peak_tree_rss_mib": 2866.5, "observed_cpu_core_seconds": 193.17, "longest_turn_streak": 0}
+ATTEMPT v1-craft-1502 {"task": "craft", "seed": 1502, "goal_met": false, "decisions": 92, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 35.82, "decisions_per_s": 2.568, "peak_tree_rss_mib": 2884.0, "observed_cpu_core_seconds": 39.23, "longest_turn_streak": 0}
+ATTEMPT v1-shelter-1503 {"task": "shelter", "seed": 1503, "goal_met": false, "decisions": 75, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 29.85, "decisions_per_s": 2.513, "peak_tree_rss_mib": 2907.5, "observed_cpu_core_seconds": 25.79, "longest_turn_streak": 0}
+ATTEMPT candidate-shelter-1503 {"task": "shelter", "seed": 1503, "goal_met": false, "decisions": 75, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 48.59, "decisions_per_s": 1.544, "peak_tree_rss_mib": 2934.8, "observed_cpu_core_seconds": 68.07, "longest_turn_streak": 3}

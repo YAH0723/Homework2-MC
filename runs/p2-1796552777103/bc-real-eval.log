@@ -1,0 +1,12 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT v0-wood-1303 {"task": "wood", "seed": 1303, "goal_met": false, "decisions": 79, "score": 0, "milestones": {}, "died": true, "death_cause": "drown", "wall_s": 55.47, "decisions_per_s": 1.424, "peak_tree_rss_mib": 2815.9, "observed_cpu_core_seconds": 66.58, "longest_turn_streak": 1}
+ATTEMPT v1-wood-1303 {"task": "wood", "seed": 1303, "goal_met": false, "decisions": 81, "score": 0, "milestones": {}, "died": true, "death_cause": "drown", "wall_s": 49.12, "decisions_per_s": 1.649, "peak_tree_rss_mib": 2856.3, "observed_cpu_core_seconds": 70.44, "longest_turn_streak": 0}
+ATTEMPT v1-craft-1304 {"task": "craft", "seed": 1304, "goal_met": false, "decisions": 90, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 31.33, "decisions_per_s": 2.873, "peak_tree_rss_mib": 2874.1, "observed_cpu_core_seconds": 31.0, "longest_turn_streak": 0}
+ATTEMPT v0-craft-1304 {"task": "craft", "seed": 1304, "goal_met": false, "decisions": 90, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 27.44, "decisions_per_s": 3.28, "peak_tree_rss_mib": 2880.4, "observed_cpu_core_seconds": 25.45, "longest_turn_streak": 0}
+ATTEMPT v0-shelter-1303 {"task": "shelter", "seed": 1303, "goal_met": false, "decisions": 76, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 41.92, "decisions_per_s": 1.813, "peak_tree_rss_mib": 2909.9, "observed_cpu_core_seconds": 51.1, "longest_turn_streak": 1}
+ATTEMPT v1-shelter-1303 {"task": "shelter", "seed": 1303, "goal_met": false, "decisions": 76, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 52.08, "decisions_per_s": 1.459, "peak_tree_rss_mib": 2906.9, "observed_cpu_core_seconds": 70.47, "longest_turn_streak": 0}

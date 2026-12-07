@@ -1,0 +1,832 @@
+{
+  "seconds": 1.779,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 2.8165087898572287,
+      "split": "world_seed",
+      "train_samples": 763,
+      "val_samples": 20,
+      "val_acc": 0.35,
+      "val_rare_acc": 1.0,
+      "per_class": {
+        "forward": 1.0,
+        "forward_jump": 0.0,
+        "turn_left": 0.0,
+        "turn_right": 0.0,
+        "turn_right_big": 0.0,
+        "chop": 0.0
+      },
+      "best": true
+    },
+    {
+      "epoch": 2,
+      "loss": 2.563621977965037,
+      "split": "world_seed",
+      "train_samples": 763,
+      "val_samples": 20,
+      "val_acc": 0.35,
+      "val_rare_acc": 1.0,
+      "per_class": {
+        "forward": 1.0,
+        "forward_jump": 0.0,
+        "turn_left": 0.0,
+        "turn_right": 0.0,
+        "turn_right_big": 0.0,
+        "chop": 0.0
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 2.373548666636149,
+      "split": "world_seed",
+      "train_samples": 763,
+      "val_samples": 20,
+      "val_acc": 0.0,
+      "val_rare_acc": 1.0,
+      "per_class": {
+        "forward": 0.0,
+        "forward_jump": 0.0,
+        "turn_left": 0.0,
+        "turn_right": 0.0,
+        "turn_right_big": 0.0,
+        "chop": 0.0
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 2.209604114294052,
+      "split": "world_seed",
+      "train_samples": 763,
+      "val_samples": 20,
+      "val_acc": 0.0,
+      "val_rare_acc": 1.0,
+      "per_class": {
+        "forward": 0.0,
+        "forward_jump": 0.0,
+        "turn_left": 0.0,
+        "turn_right": 0.0,
+        "turn_right_big": 0.0,
+        "chop": 0.0
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 2.0209431250890098,
+      "split": "world_seed",
+      "train_samples": 763,
+      "val_samples": 20,
+      "val_acc": 0.0,
+      "val_rare_acc": 1.0,
+      "per_class": {
+        "forward": 0.0,
+        "forward_jump": 0.0,
+        "turn_left": 0.0,
+        "turn_right": 0.0,
+        "turn_right_big": 0.0,
+        "chop": 0.0
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 1.8784518837928772,
+      "split": "world_seed",
+      "train_samples": 763,
+      "val_samples": 20,
+      "val_acc": 0.0,
+      "val_rare_acc": 1.0,
+      "per_class": {
+        "forward": 0.0,
+        "forward_jump": 0.0,
+        "turn_left": 0.0,
+        "turn_right": 0.0,
+        "turn_right_big": 0.0,
+        "chop": 0.0
+      }
+    }
+  ],
+  "best_epoch": 1,
+  "v0_on_p2_validation": {
+    "val_n": 20,
+    "val_correct": 6,
+    "val_acc": 0.3,
+    "rare_n": 0,
+    "rare_correct": 0,
+    "rare_acc": null,
+    "classes": {
+      "noop": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "forward": {
+        "train_n": 317,
+        "val_n": 7,
+        "correct": 5,
+        "acc": 0.7142857142857143,
+        "rare": false
+      },
+      "forward_jump": {
+        "train_n": 51,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "back": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "turn_left": {
+        "train_n": 37,
+        "val_n": 6,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_right": {
+        "train_n": 43,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_left_big": {
+        "train_n": 20,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "turn_right_big": {
+        "train_n": 16,
+        "val_n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "rare": false
+      },
+      "look_up": {
+        "train_n": 40,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "look_down": {
+        "train_n": 14,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "look_level": {
+        "train_n": 11,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "attack": {
+        "train_n": 10,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "chop": {
+        "train_n": 61,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "use": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "sneak": {
+        "train_n": 84,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_planks": {
+        "train_n": 18,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_stick": {
+        "train_n": 6,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_table": {
+        "train_n": 5,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_torch": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_table": {
+        "train_n": 5,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_pickaxe": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_sword": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "equip_sword": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "equip_pickaxe": {
+        "train_n": 2,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "equip_meat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "eat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "dig_down": {
+        "train_n": 7,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "seal_above": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "place_torch": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_furnace": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_furnace": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "smelt_meat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "sprint_jump": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      }
+    }
+  },
+  "v1_on_p2_validation": {
+    "val_n": 20,
+    "val_correct": 7,
+    "val_acc": 0.35,
+    "rare_n": 0,
+    "rare_correct": 0,
+    "rare_acc": null,
+    "classes": {
+      "noop": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "forward": {
+        "train_n": 317,
+        "val_n": 7,
+        "correct": 7,
+        "acc": 1.0,
+        "rare": false
+      },
+      "forward_jump": {
+        "train_n": 51,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "back": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "turn_left": {
+        "train_n": 37,
+        "val_n": 6,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_right": {
+        "train_n": 43,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_left_big": {
+        "train_n": 20,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "turn_right_big": {
+        "train_n": 16,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "look_up": {
+        "train_n": 40,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "look_down": {
+        "train_n": 14,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "look_level": {
+        "train_n": 11,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "attack": {
+        "train_n": 10,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "chop": {
+        "train_n": 61,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "use": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "sneak": {
+        "train_n": 84,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_planks": {
+        "train_n": 18,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_stick": {
+        "train_n": 6,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_table": {
+        "train_n": 5,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_torch": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_table": {
+        "train_n": 5,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_pickaxe": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "craft_sword": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "equip_sword": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "equip_pickaxe": {
+        "train_n": 2,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "equip_meat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "eat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "dig_down": {
+        "train_n": 7,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "seal_above": {
+        "train_n": 4,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": true
+      },
+      "place_torch": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_furnace": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_furnace": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "smelt_meat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "sprint_jump": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      }
+    }
+  },
+  "v1_on_v0_validation_diagnostic": {
+    "val_n": 128,
+    "val_correct": 31,
+    "val_acc": 0.2421875,
+    "rare_n": 7,
+    "rare_correct": 0,
+    "rare_acc": 0.0,
+    "classes": {
+      "noop": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "forward": {
+        "train_n": 38,
+        "val_n": 31,
+        "correct": 31,
+        "acc": 1.0,
+        "rare": false
+      },
+      "forward_jump": {
+        "train_n": 13,
+        "val_n": 11,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "back": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "turn_left": {
+        "train_n": 3,
+        "val_n": 3,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_right": {
+        "train_n": 6,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_left_big": {
+        "train_n": 4,
+        "val_n": 31,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "turn_right_big": {
+        "train_n": 14,
+        "val_n": 27,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "look_up": {
+        "train_n": 8,
+        "val_n": 4,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "look_down": {
+        "train_n": 10,
+        "val_n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "look_level": {
+        "train_n": 4,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "attack": {
+        "train_n": 7,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "chop": {
+        "train_n": 12,
+        "val_n": 7,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "use": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "sneak": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_planks": {
+        "train_n": 4,
+        "val_n": 3,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": false
+      },
+      "craft_stick": {
+        "train_n": 1,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "craft_table": {
+        "train_n": 1,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "craft_torch": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_table": {
+        "train_n": 1,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "craft_pickaxe": {
+        "train_n": 1,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "craft_sword": {
+        "train_n": 1,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "equip_sword": {
+        "train_n": 0,
+        "val_n": 1,
+        "correct": 0,
+        "acc": 0.0,
+        "rare": true
+      },
+      "equip_pickaxe": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "equip_meat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "eat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "dig_down": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "seal_above": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_torch": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "craft_furnace": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "place_furnace": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "smelt_meat": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      },
+      "sprint_jump": {
+        "train_n": 0,
+        "val_n": 0,
+        "correct": 0,
+        "acc": null,
+        "rare": false
+      }
+    }
+  }
+}

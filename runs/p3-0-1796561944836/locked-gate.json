@@ -1,0 +1,339 @@
+{
+  "open_mixed": false,
+  "repeated_skills": [],
+  "qualifying_worlds": [
+    1824
+  ],
+  "rules": "At least two held-out worlds with actual milestones preceded by different actions and real motion/orientation, including repeatability on at least one skill.",
+  "attempts": {
+    "selected-wood-1821": {
+      "task": "wood",
+      "seed": 1821,
+      "score": 0,
+      "success": false,
+      "decisions": 75,
+      "milestones": {},
+      "action_histogram": {
+        "turn_right": 4,
+        "forward": 6,
+        "forward_jump": 1,
+        "turn_right_big": 3,
+        "attack": 11,
+        "look_level": 50
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "turn_right": 4,
+        "forward": 6,
+        "forward_jump": 1,
+        "turn_right_big": 3,
+        "attack": 11,
+        "look_level": 50
+      },
+      "qualifies": false,
+      "longest_identical_action": 50,
+      "executed_disagreements": 0
+    },
+    "comparison-wood-1821": {
+      "task": "wood",
+      "seed": 1821,
+      "score": 0,
+      "success": false,
+      "decisions": 75,
+      "milestones": {},
+      "action_histogram": {
+        "forward": 75
+      },
+      "first_progress": null,
+      "movement_before_progress": false,
+      "orientation_before_progress": false,
+      "action_histogram_through_progress": {
+        "forward": 75
+      },
+      "qualifies": false,
+      "longest_identical_action": 75,
+      "executed_disagreements": 0
+    },
+    "comparison-craft-1822": {
+      "task": "craft",
+      "seed": 1822,
+      "score": 0,
+      "success": false,
+      "decisions": 95,
+      "milestones": {},
+      "action_histogram": {
+        "forward": 92,
+        "turn_right": 3
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "forward": 92,
+        "turn_right": 3
+      },
+      "qualifies": false,
+      "longest_identical_action": 65,
+      "executed_disagreements": 0
+    },
+    "selected-craft-1822": {
+      "task": "craft",
+      "seed": 1822,
+      "score": 0,
+      "success": false,
+      "decisions": 95,
+      "milestones": {},
+      "action_histogram": {
+        "attack": 32,
+        "look_level": 63
+      },
+      "first_progress": null,
+      "movement_before_progress": false,
+      "orientation_before_progress": false,
+      "action_histogram_through_progress": {
+        "attack": 32,
+        "look_level": 63
+      },
+      "qualifies": false,
+      "longest_identical_action": 63,
+      "executed_disagreements": 0
+    },
+    "selected-shelter-1823": {
+      "task": "shelter",
+      "seed": 1823,
+      "score": 0,
+      "success": false,
+      "decisions": 70,
+      "milestones": {},
+      "action_histogram": {
+        "turn_right": 2,
+        "look_level": 68
+      },
+      "first_progress": null,
+      "movement_before_progress": false,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "turn_right": 2,
+        "look_level": 68
+      },
+      "qualifies": false,
+      "longest_identical_action": 68,
+      "executed_disagreements": 0
+    },
+    "comparison-shelter-1823": {
+      "task": "shelter",
+      "seed": 1823,
+      "score": 0,
+      "success": false,
+      "decisions": 70,
+      "milestones": {},
+      "action_histogram": {
+        "forward": 51,
+        "turn_right_big": 9,
+        "look_down": 1,
+        "turn_left_big": 9
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "forward": 51,
+        "turn_right_big": 9,
+        "look_down": 1,
+        "turn_left_big": 9
+      },
+      "qualifies": false,
+      "longest_identical_action": 39,
+      "executed_disagreements": 0
+    },
+    "comparison-wood-1824": {
+      "task": "wood",
+      "seed": 1824,
+      "score": 0,
+      "success": false,
+      "decisions": 75,
+      "milestones": {},
+      "action_histogram": {
+        "turn_left": 31,
+        "forward": 27,
+        "turn_right": 1,
+        "turn_right_big": 3,
+        "look_up": 5,
+        "chop": 1,
+        "seal_above": 1,
+        "sneak": 6
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "turn_left": 31,
+        "forward": 27,
+        "turn_right": 1,
+        "turn_right_big": 3,
+        "look_up": 5,
+        "chop": 1,
+        "seal_above": 1,
+        "sneak": 6
+      },
+      "qualifies": false,
+      "longest_identical_action": 19,
+      "executed_disagreements": 0
+    },
+    "selected-wood-1824": {
+      "task": "wood",
+      "seed": 1824,
+      "score": 40.0,
+      "success": false,
+      "decisions": 75,
+      "milestones": {
+        "log1": 344
+      },
+      "action_histogram": {
+        "turn_right": 7,
+        "forward_jump": 4,
+        "forward": 5,
+        "attack": 1,
+        "turn_left": 8,
+        "look_down": 4,
+        "look_up": 4,
+        "chop": 10,
+        "craft_planks": 2,
+        "craft_stick": 4,
+        "sneak": 26
+      },
+      "first_progress": 32,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "turn_right": 7,
+        "forward_jump": 4,
+        "forward": 5,
+        "attack": 1,
+        "turn_left": 8,
+        "look_down": 4,
+        "look_up": 1,
+        "chop": 2
+      },
+      "qualifies": true,
+      "longest_identical_action": 24,
+      "executed_disagreements": 0
+    },
+    "selected-shelter-1825": {
+      "task": "shelter",
+      "seed": 1825,
+      "score": 0,
+      "success": false,
+      "decisions": 70,
+      "milestones": {},
+      "action_histogram": {
+        "turn_right": 20,
+        "forward_jump": 14,
+        "look_up": 3,
+        "turn_left": 1,
+        "chop": 2,
+        "look_down": 1,
+        "forward": 4,
+        "look_level": 8,
+        "turn_left_big": 1,
+        "turn_right_big": 1,
+        "attack": 15
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "turn_right": 20,
+        "forward_jump": 14,
+        "look_up": 3,
+        "turn_left": 1,
+        "chop": 2,
+        "look_down": 1,
+        "forward": 4,
+        "look_level": 8,
+        "turn_left_big": 1,
+        "turn_right_big": 1,
+        "attack": 15
+      },
+      "qualifies": false,
+      "longest_identical_action": 15,
+      "executed_disagreements": 0
+    },
+    "comparison-shelter-1825": {
+      "task": "shelter",
+      "seed": 1825,
+      "score": 0,
+      "success": false,
+      "decisions": 70,
+      "milestones": {},
+      "action_histogram": {
+        "forward": 10,
+        "turn_right": 3,
+        "look_level": 57
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "forward": 10,
+        "turn_right": 3,
+        "look_level": 57
+      },
+      "qualifies": false,
+      "longest_identical_action": 57,
+      "executed_disagreements": 0
+    },
+    "comparison-hunt-1826": {
+      "task": "hunt",
+      "seed": 1826,
+      "score": 0,
+      "success": false,
+      "decisions": 110,
+      "milestones": {},
+      "action_histogram": {
+        "forward": 99,
+        "turn_left": 11
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": true,
+      "action_histogram_through_progress": {
+        "forward": 99,
+        "turn_left": 11
+      },
+      "qualifies": false,
+      "longest_identical_action": 95,
+      "executed_disagreements": 0
+    },
+    "selected-hunt-1826": {
+      "task": "hunt",
+      "seed": 1826,
+      "score": 0,
+      "success": false,
+      "decisions": 93,
+      "milestones": {},
+      "action_histogram": {
+        "forward": 5,
+        "forward_jump": 4,
+        "look_level": 18,
+        "sneak": 66
+      },
+      "first_progress": null,
+      "movement_before_progress": true,
+      "orientation_before_progress": false,
+      "action_histogram_through_progress": {
+        "forward": 5,
+        "forward_jump": 4,
+        "look_level": 18,
+        "sneak": 66
+      },
+      "qualifies": false,
+      "longest_identical_action": 66,
+      "executed_disagreements": 0
+    }
+  },
+  "selected_positive": 1,
+  "selected_complete": 0
+}

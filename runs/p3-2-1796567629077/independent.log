@@ -1,0 +1,9 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT dagger-wood-1941 {"task": "wood", "seed": 1941, "goal_met": false, "decisions": 85, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 41.92, "decisions_per_s": 2.028, "peak_tree_rss_mib": 2827.3, "observed_cpu_core_seconds": 42.74, "longest_turn_streak": 0}
+ATTEMPT dagger-craft-1942 {"task": "craft", "seed": 1942, "goal_met": false, "decisions": 85, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 58.57, "decisions_per_s": 1.451, "peak_tree_rss_mib": 2869.3, "observed_cpu_core_seconds": 91.21, "longest_turn_streak": 3}
+ATTEMPT dagger-shelter-1943 {"task": "shelter", "seed": 1943, "goal_met": true, "decisions": 49, "score": 100.0, "milestones": {"dig1": 48, "dig2": 96, "dig3": 96, "sealed": 128, "stay": 496}, "died": false, "death_cause": null, "wall_s": 26.83, "decisions_per_s": 1.826, "peak_tree_rss_mib": 2896.0, "observed_cpu_core_seconds": 21.37, "longest_turn_streak": 0}

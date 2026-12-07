@@ -1,0 +1,165 @@
+{
+  "p2_workbench": {
+    "placed_and_confirmed_milestones": [
+      [
+        31,
+        1.0,
+        0.0
+      ]
+    ],
+    "successfully_crafted_pickaxe_at": [
+      32
+    ],
+    "reacquired_table_by_chopping_at": [
+      37
+    ],
+    "failed_wooden_sword_attempts": 142,
+    "resources_after_final_attempt": {
+      "log": 0.0,
+      "stick": 6.0,
+      "planks": 5.0,
+      "crafting_table": 1.0,
+      "table_near": 1.0,
+      "wooden_pickaxe": 1.0,
+      "wooden_sword": 0.0
+    }
+  },
+  "p2_eating": {
+    "sprint_macros": 102,
+    "sprint_with_under_0_05_blocks": 76,
+    "horizontal_blocks_during_sprint": 76.573,
+    "final_stuck": 75.0,
+    "sword_made_at": [
+      88
+    ],
+    "sword_equipped_at": [
+      89
+    ],
+    "attacks": [
+      [
+        95,
+        {
+          "hit": "entity",
+          "type": "Sheep",
+          "distance": 1.2366505861282349
+        }
+      ],
+      [
+        96,
+        {
+          "hit": "entity",
+          "type": "Sheep",
+          "distance": 1.5738880634307861
+        }
+      ],
+      [
+        98,
+        {
+          "hit": "entity",
+          "type": "Cow",
+          "distance": 1.2571626901626587
+        }
+      ],
+      [
+        106,
+        {
+          "hit": "entity",
+          "type": "Cow",
+          "distance": 2.8025245666503906
+        }
+      ],
+      [
+        108,
+        {
+          "hit": "entity",
+          "type": "Cow",
+          "distance": 1.0332555770874023
+        }
+      ]
+    ],
+    "meat_drops_first_pickup": [
+      [
+        113,
+        1456
+      ]
+    ],
+    "hunger_and_saturation": [
+      [
+        20.0,
+        5.0
+      ]
+    ]
+  },
+  "p2_1_sprint_first_fix": {
+    "saturation_transitions": [
+      [
+        149,
+        1824,
+        5.0,
+        20.0
+      ],
+      [
+        150,
+        1840,
+        20.0,
+        18.0
+      ],
+      [
+        164,
+        2104,
+        18.0,
+        16.0
+      ],
+      [
+        165,
+        2120,
+        16.0,
+        15.0
+      ]
+    ],
+    "opposite_turns_and_position": [
+      [
+        227,
+        120.0,
+        60.0,
+        -177.7,
+        370.3
+      ],
+      [
+        229,
+        60.0,
+        120.0,
+        -177.7,
+        371.023
+      ],
+      [
+        235,
+        120.0,
+        60.0,
+        -177.7,
+        370.3
+      ],
+      [
+        237,
+        60.0,
+        120.0,
+        -177.7,
+        371.023
+      ],
+      [
+        243,
+        120.0,
+        60.0,
+        -177.7,
+        370.3
+      ],
+      [
+        245,
+        60.0,
+        120.0,
+        -177.7,
+        371.023
+      ]
+    ]
+  }
+}

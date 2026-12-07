@@ -1,0 +1,7 @@
+{
+  "selected_variant": "targeted-full",
+  "locked_weights": {
+    "selected": "/home/lenovo/projects/Homework2-MC/runs/p3-0-1796561944836/bc-targeted-full.pt",
+    "comparison": "/home/lenovo/projects/Homework2-MC/runs/p3-0-1796561944836/bc-whole.pt"
+  }
+}

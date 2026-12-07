@@ -1,0 +1,1547 @@
+{
+  "raw": {
+    "n": 2643,
+    "tasks": {
+      "eat": 595,
+      "craft": 230,
+      "hunt": 275,
+      "nightfall": 460,
+      "shelter": 145,
+      "survive_day": 480,
+      "tools": 262,
+      "wood": 196
+    },
+    "seeds": {
+      "1203": 530,
+      "1202": 133,
+      "1204": 520,
+      "1221": 280,
+      "1241": 340,
+      "1261": 565,
+      "1281": 275
+    },
+    "actions": {
+      "noop": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "forward": {
+        "n": 836,
+        "percent": 31.6307
+      },
+      "forward_jump": {
+        "n": 541,
+        "percent": 20.4692
+      },
+      "back": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_left": {
+        "n": 84,
+        "percent": 3.1782
+      },
+      "turn_right": {
+        "n": 79,
+        "percent": 2.989
+      },
+      "turn_left_big": {
+        "n": 190,
+        "percent": 7.1888
+      },
+      "turn_right_big": {
+        "n": 101,
+        "percent": 3.8214
+      },
+      "look_up": {
+        "n": 89,
+        "percent": 3.3674
+      },
+      "look_down": {
+        "n": 41,
+        "percent": 1.5513
+      },
+      "look_level": {
+        "n": 27,
+        "percent": 1.0216
+      },
+      "attack": {
+        "n": 68,
+        "percent": 2.5728
+      },
+      "chop": {
+        "n": 158,
+        "percent": 5.9781
+      },
+      "use": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sneak": {
+        "n": 84,
+        "percent": 3.1782
+      },
+      "craft_planks": {
+        "n": 34,
+        "percent": 1.2864
+      },
+      "craft_stick": {
+        "n": 14,
+        "percent": 0.5297
+      },
+      "craft_table": {
+        "n": 9,
+        "percent": 0.3405
+      },
+      "craft_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_table": {
+        "n": 9,
+        "percent": 0.3405
+      },
+      "craft_pickaxe": {
+        "n": 8,
+        "percent": 0.3027
+      },
+      "craft_sword": {
+        "n": 149,
+        "percent": 5.6375
+      },
+      "equip_sword": {
+        "n": 7,
+        "percent": 0.2649
+      },
+      "equip_pickaxe": {
+        "n": 2,
+        "percent": 0.0757
+      },
+      "equip_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "dig_down": {
+        "n": 7,
+        "percent": 0.2649
+      },
+      "seal_above": {
+        "n": 4,
+        "percent": 0.1513
+      },
+      "place_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sprint_jump": {
+        "n": 102,
+        "percent": 3.8593
+      }
+    }
+  },
+  "used": {
+    "n": 783,
+    "tasks": {
+      "craft": 45,
+      "hunt": 123,
+      "nightfall": 221,
+      "shelter": 50,
+      "survive_day": 236,
+      "tools": 47,
+      "wood": 61
+    },
+    "seeds": {
+      "1202": 133,
+      "1203": 123,
+      "1204": 507,
+      "1221": 20
+    },
+    "actions": {
+      "noop": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "forward": {
+        "n": 324,
+        "percent": 41.3793
+      },
+      "forward_jump": {
+        "n": 52,
+        "percent": 6.6411
+      },
+      "back": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_left": {
+        "n": 43,
+        "percent": 5.4917
+      },
+      "turn_right": {
+        "n": 45,
+        "percent": 5.7471
+      },
+      "turn_left_big": {
+        "n": 20,
+        "percent": 2.5543
+      },
+      "turn_right_big": {
+        "n": 18,
+        "percent": 2.2989
+      },
+      "look_up": {
+        "n": 40,
+        "percent": 5.1086
+      },
+      "look_down": {
+        "n": 14,
+        "percent": 1.788
+      },
+      "look_level": {
+        "n": 11,
+        "percent": 1.4049
+      },
+      "attack": {
+        "n": 10,
+        "percent": 1.2771
+      },
+      "chop": {
+        "n": 63,
+        "percent": 8.046
+      },
+      "use": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sneak": {
+        "n": 84,
+        "percent": 10.728
+      },
+      "craft_planks": {
+        "n": 18,
+        "percent": 2.2989
+      },
+      "craft_stick": {
+        "n": 6,
+        "percent": 0.7663
+      },
+      "craft_table": {
+        "n": 5,
+        "percent": 0.6386
+      },
+      "craft_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_table": {
+        "n": 5,
+        "percent": 0.6386
+      },
+      "craft_pickaxe": {
+        "n": 4,
+        "percent": 0.5109
+      },
+      "craft_sword": {
+        "n": 4,
+        "percent": 0.5109
+      },
+      "equip_sword": {
+        "n": 4,
+        "percent": 0.5109
+      },
+      "equip_pickaxe": {
+        "n": 2,
+        "percent": 0.2554
+      },
+      "equip_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "dig_down": {
+        "n": 7,
+        "percent": 0.894
+      },
+      "seal_above": {
+        "n": 4,
+        "percent": 0.5109
+      },
+      "place_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sprint_jump": {
+        "n": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "train": {
+    "n": 763,
+    "tasks": {
+      "craft": 45,
+      "hunt": 123,
+      "nightfall": 221,
+      "shelter": 50,
+      "survive_day": 236,
+      "tools": 47,
+      "wood": 41
+    },
+    "seeds": {
+      "1202": 133,
+      "1203": 123,
+      "1204": 507
+    },
+    "actions": {
+      "noop": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "forward": {
+        "n": 317,
+        "percent": 41.5465
+      },
+      "forward_jump": {
+        "n": 51,
+        "percent": 6.6841
+      },
+      "back": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_left": {
+        "n": 37,
+        "percent": 4.8493
+      },
+      "turn_right": {
+        "n": 43,
+        "percent": 5.6356
+      },
+      "turn_left_big": {
+        "n": 20,
+        "percent": 2.6212
+      },
+      "turn_right_big": {
+        "n": 16,
+        "percent": 2.097
+      },
+      "look_up": {
+        "n": 40,
+        "percent": 5.2425
+      },
+      "look_down": {
+        "n": 14,
+        "percent": 1.8349
+      },
+      "look_level": {
+        "n": 11,
+        "percent": 1.4417
+      },
+      "attack": {
+        "n": 10,
+        "percent": 1.3106
+      },
+      "chop": {
+        "n": 61,
+        "percent": 7.9948
+      },
+      "use": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sneak": {
+        "n": 84,
+        "percent": 11.0092
+      },
+      "craft_planks": {
+        "n": 18,
+        "percent": 2.3591
+      },
+      "craft_stick": {
+        "n": 6,
+        "percent": 0.7864
+      },
+      "craft_table": {
+        "n": 5,
+        "percent": 0.6553
+      },
+      "craft_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_table": {
+        "n": 5,
+        "percent": 0.6553
+      },
+      "craft_pickaxe": {
+        "n": 4,
+        "percent": 0.5242
+      },
+      "craft_sword": {
+        "n": 4,
+        "percent": 0.5242
+      },
+      "equip_sword": {
+        "n": 4,
+        "percent": 0.5242
+      },
+      "equip_pickaxe": {
+        "n": 2,
+        "percent": 0.2621
+      },
+      "equip_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "dig_down": {
+        "n": 7,
+        "percent": 0.9174
+      },
+      "seal_above": {
+        "n": 4,
+        "percent": 0.5242
+      },
+      "place_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sprint_jump": {
+        "n": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "val": {
+    "n": 20,
+    "tasks": {
+      "wood": 20
+    },
+    "seeds": {
+      "1221": 20
+    },
+    "actions": {
+      "noop": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "forward": {
+        "n": 7,
+        "percent": 35.0
+      },
+      "forward_jump": {
+        "n": 1,
+        "percent": 5.0
+      },
+      "back": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_left": {
+        "n": 6,
+        "percent": 30.0
+      },
+      "turn_right": {
+        "n": 2,
+        "percent": 10.0
+      },
+      "turn_left_big": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_right_big": {
+        "n": 2,
+        "percent": 10.0
+      },
+      "look_up": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "look_down": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "look_level": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "attack": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "chop": {
+        "n": 2,
+        "percent": 10.0
+      },
+      "use": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sneak": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_planks": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_stick": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_table": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_table": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_pickaxe": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_sword": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "equip_sword": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "equip_pickaxe": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "equip_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "dig_down": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "seal_above": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sprint_jump": {
+        "n": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "raw_train_role": {
+    "n": 1183,
+    "tasks": {
+      "eat": 405,
+      "craft": 45,
+      "hunt": 125,
+      "nightfall": 230,
+      "shelter": 50,
+      "survive_day": 240,
+      "tools": 47,
+      "wood": 41
+    },
+    "seeds": {
+      "1203": 530,
+      "1202": 133,
+      "1204": 520
+    },
+    "actions": {
+      "noop": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "forward": {
+        "n": 434,
+        "percent": 36.6864
+      },
+      "forward_jump": {
+        "n": 68,
+        "percent": 5.7481
+      },
+      "back": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_left": {
+        "n": 56,
+        "percent": 4.7337
+      },
+      "turn_right": {
+        "n": 56,
+        "percent": 4.7337
+      },
+      "turn_left_big": {
+        "n": 29,
+        "percent": 2.4514
+      },
+      "turn_right_big": {
+        "n": 32,
+        "percent": 2.705
+      },
+      "look_up": {
+        "n": 54,
+        "percent": 4.5647
+      },
+      "look_down": {
+        "n": 19,
+        "percent": 1.6061
+      },
+      "look_level": {
+        "n": 16,
+        "percent": 1.3525
+      },
+      "attack": {
+        "n": 67,
+        "percent": 5.6636
+      },
+      "chop": {
+        "n": 85,
+        "percent": 7.1851
+      },
+      "use": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sneak": {
+        "n": 84,
+        "percent": 7.1006
+      },
+      "craft_planks": {
+        "n": 26,
+        "percent": 2.1978
+      },
+      "craft_stick": {
+        "n": 10,
+        "percent": 0.8453
+      },
+      "craft_table": {
+        "n": 7,
+        "percent": 0.5917
+      },
+      "craft_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_table": {
+        "n": 7,
+        "percent": 0.5917
+      },
+      "craft_pickaxe": {
+        "n": 6,
+        "percent": 0.5072
+      },
+      "craft_sword": {
+        "n": 6,
+        "percent": 0.5072
+      },
+      "equip_sword": {
+        "n": 6,
+        "percent": 0.5072
+      },
+      "equip_pickaxe": {
+        "n": 2,
+        "percent": 0.1691
+      },
+      "equip_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "dig_down": {
+        "n": 7,
+        "percent": 0.5917
+      },
+      "seal_above": {
+        "n": 4,
+        "percent": 0.3381
+      },
+      "place_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sprint_jump": {
+        "n": 102,
+        "percent": 8.6221
+      }
+    }
+  },
+  "raw_val_role": {
+    "n": 1460,
+    "tasks": {
+      "craft": 185,
+      "eat": 190,
+      "hunt": 150,
+      "nightfall": 230,
+      "shelter": 95,
+      "survive_day": 240,
+      "tools": 215,
+      "wood": 155
+    },
+    "seeds": {
+      "1221": 280,
+      "1241": 340,
+      "1261": 565,
+      "1281": 275
+    },
+    "actions": {
+      "noop": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "forward": {
+        "n": 402,
+        "percent": 27.5342
+      },
+      "forward_jump": {
+        "n": 473,
+        "percent": 32.3973
+      },
+      "back": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "turn_left": {
+        "n": 28,
+        "percent": 1.9178
+      },
+      "turn_right": {
+        "n": 23,
+        "percent": 1.5753
+      },
+      "turn_left_big": {
+        "n": 161,
+        "percent": 11.0274
+      },
+      "turn_right_big": {
+        "n": 69,
+        "percent": 4.726
+      },
+      "look_up": {
+        "n": 35,
+        "percent": 2.3973
+      },
+      "look_down": {
+        "n": 22,
+        "percent": 1.5068
+      },
+      "look_level": {
+        "n": 11,
+        "percent": 0.7534
+      },
+      "attack": {
+        "n": 1,
+        "percent": 0.0685
+      },
+      "chop": {
+        "n": 73,
+        "percent": 5.0
+      },
+      "use": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sneak": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_planks": {
+        "n": 8,
+        "percent": 0.5479
+      },
+      "craft_stick": {
+        "n": 4,
+        "percent": 0.274
+      },
+      "craft_table": {
+        "n": 2,
+        "percent": 0.137
+      },
+      "craft_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_table": {
+        "n": 2,
+        "percent": 0.137
+      },
+      "craft_pickaxe": {
+        "n": 2,
+        "percent": 0.137
+      },
+      "craft_sword": {
+        "n": 143,
+        "percent": 9.7945
+      },
+      "equip_sword": {
+        "n": 1,
+        "percent": 0.0685
+      },
+      "equip_pickaxe": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "equip_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "eat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "dig_down": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "seal_above": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_torch": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "craft_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "place_furnace": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "smelt_meat": {
+        "n": 0,
+        "percent": 0.0
+      },
+      "sprint_jump": {
+        "n": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "removed": {
+    "removed_opposite_turn_decisions": {
+      "n": 14,
+      "tasks": {
+        "hunt": 2,
+        "nightfall": 8,
+        "survive_day": 4
+      },
+      "seeds": {
+        "1203": 2,
+        "1204": 12
+      },
+      "actions": {
+        "noop": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "forward": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "forward_jump": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "back": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_left": {
+          "n": 1,
+          "percent": 7.1429
+        },
+        "turn_right": {
+          "n": 1,
+          "percent": 7.1429
+        },
+        "turn_left_big": {
+          "n": 6,
+          "percent": 42.8571
+        },
+        "turn_right_big": {
+          "n": 6,
+          "percent": 42.8571
+        },
+        "look_up": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "look_down": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "look_level": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "attack": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "chop": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "use": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_planks": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_stick": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_table": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_table": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "removed_blocked_attack_decisions": {
+      "n": 1,
+      "tasks": {
+        "nightfall": 1
+      },
+      "seeds": {
+        "1204": 1
+      },
+      "actions": {
+        "noop": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "forward": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "forward_jump": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "back": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_left": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_right": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_left_big": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_right_big": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "look_up": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "look_down": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "look_level": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "attack": {
+          "n": 1,
+          "percent": 100.0
+        },
+        "chop": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "use": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_planks": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_stick": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_table": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_table": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "outside_verified_window": {
+      "n": 60,
+      "tasks": {
+        "wood": 60
+      },
+      "seeds": {
+        "1221": 60
+      },
+      "actions": {
+        "noop": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "forward": {
+          "n": 36,
+          "percent": 60.0
+        },
+        "forward_jump": {
+          "n": 7,
+          "percent": 11.6667
+        },
+        "back": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_left": {
+          "n": 1,
+          "percent": 1.6667
+        },
+        "turn_right": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_left_big": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_right_big": {
+          "n": 5,
+          "percent": 8.3333
+        },
+        "look_up": {
+          "n": 2,
+          "percent": 3.3333
+        },
+        "look_down": {
+          "n": 1,
+          "percent": 1.6667
+        },
+        "look_level": {
+          "n": 2,
+          "percent": 3.3333
+        },
+        "attack": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "chop": {
+          "n": 6,
+          "percent": 10.0
+        },
+        "use": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_planks": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_stick": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_table": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_table": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_sword": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_sword": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sprint_jump": {
+          "n": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    "whole_trajectory_unreached_goal": {
+      "n": 1785,
+      "tasks": {
+        "eat": 595,
+        "craft": 185,
+        "tools": 215,
+        "wood": 75,
+        "hunt": 150,
+        "nightfall": 230,
+        "shelter": 95,
+        "survive_day": 240
+      },
+      "seeds": {
+        "1203": 405,
+        "1281": 275,
+        "1221": 200,
+        "1241": 340,
+        "1261": 565
+      },
+      "actions": {
+        "noop": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "forward": {
+          "n": 476,
+          "percent": 26.6667
+        },
+        "forward_jump": {
+          "n": 482,
+          "percent": 27.0028
+        },
+        "back": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "turn_left": {
+          "n": 39,
+          "percent": 2.1849
+        },
+        "turn_right": {
+          "n": 33,
+          "percent": 1.8487
+        },
+        "turn_left_big": {
+          "n": 164,
+          "percent": 9.1877
+        },
+        "turn_right_big": {
+          "n": 72,
+          "percent": 4.0336
+        },
+        "look_up": {
+          "n": 47,
+          "percent": 2.6331
+        },
+        "look_down": {
+          "n": 26,
+          "percent": 1.4566
+        },
+        "look_level": {
+          "n": 14,
+          "percent": 0.7843
+        },
+        "attack": {
+          "n": 57,
+          "percent": 3.1933
+        },
+        "chop": {
+          "n": 89,
+          "percent": 4.986
+        },
+        "use": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sneak": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_planks": {
+          "n": 16,
+          "percent": 0.8964
+        },
+        "craft_stick": {
+          "n": 8,
+          "percent": 0.4482
+        },
+        "craft_table": {
+          "n": 4,
+          "percent": 0.2241
+        },
+        "craft_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_table": {
+          "n": 4,
+          "percent": 0.2241
+        },
+        "craft_pickaxe": {
+          "n": 4,
+          "percent": 0.2241
+        },
+        "craft_sword": {
+          "n": 145,
+          "percent": 8.1232
+        },
+        "equip_sword": {
+          "n": 3,
+          "percent": 0.1681
+        },
+        "equip_pickaxe": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "equip_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "eat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "dig_down": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "seal_above": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_torch": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "craft_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "place_furnace": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "smelt_meat": {
+          "n": 0,
+          "percent": 0.0
+        },
+        "sprint_jump": {
+          "n": 102,
+          "percent": 5.7143
+        }
+      }
+    }
+  },
+  "not_selected": [
+    "teacher-eat-recheck/eat-1203/demo.npz",
+    "teacher-train/eat-1203/demo.npz",
+    "teacher-val-extra/craft-1281/demo.npz",
+    "teacher-val-extra/tools-1281/demo.npz",
+    "teacher-val-extra/wood-1281/demo.npz",
+    "teacher-val/craft-1221/demo.npz",
+    "teacher-val/eat-1241/demo.npz",
+    "teacher-val/hunt-1241/demo.npz",
+    "teacher-val/nightfall-1261/demo.npz",
+    "teacher-val/shelter-1261/demo.npz",
+    "teacher-val/survive_day-1261/demo.npz",
+    "teacher-val/tools-1221/demo.npz"
+  ],
+  "train_weight": {
+    "noop": 0.0,
+    "forward": 0.4168589115142822,
+    "forward_jump": 1.0392825603485107,
+    "back": 0.0,
+    "turn_left": 1.2201629877090454,
+    "turn_right": 1.1318385601043701,
+    "turn_left_big": 1.659601092338562,
+    "turn_right_big": 1.8554904460906982,
+    "look_up": 1.1735152006149292,
+    "look_down": 1.98360276222229,
+    "look_level": 2.2378056049346924,
+    "attack": 2.3470304012298584,
+    "chop": 0.9502848386764526,
+    "use": 0.0,
+    "sneak": 0.8098024129867554,
+    "craft_planks": 1.749373197555542,
+    "craft_stick": 3.030003309249878,
+    "craft_table": 3.319202184677124,
+    "craft_torch": 0.0,
+    "place_table": 3.319202184677124,
+    "craft_pickaxe": 3.7109808921813965,
+    "craft_sword": 3.7109808921813965,
+    "equip_sword": 3.7109808921813965,
+    "equip_pickaxe": 5.248119831085205,
+    "equip_meat": 0.0,
+    "eat": 0.0,
+    "dig_down": 2.8052380084991455,
+    "seal_above": 3.7109808921813965,
+    "place_torch": 0.0,
+    "craft_furnace": 0.0,
+    "place_furnace": 0.0,
+    "smelt_meat": 0.0,
+    "sprint_jump": 0.0
+  },
+  "illegal_raw_labels": 0
+}

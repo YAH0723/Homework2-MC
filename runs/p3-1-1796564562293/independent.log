@@ -1,0 +1,10 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT dagger-wood-1881 {"task": "wood", "seed": 1881, "goal_met": false, "decisions": 75, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 48.69, "decisions_per_s": 1.54, "peak_tree_rss_mib": 2833.9, "observed_cpu_core_seconds": 52.54, "longest_turn_streak": 1}
+ATTEMPT dagger-craft-1882 {"task": "craft", "seed": 1882, "goal_met": false, "decisions": 90, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 32.46, "decisions_per_s": 2.773, "peak_tree_rss_mib": 2883.8, "observed_cpu_core_seconds": 40.5, "longest_turn_streak": 69}
+ATTEMPT dagger-shelter-1883 {"task": "shelter", "seed": 1883, "goal_met": false, "decisions": 70, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 34.48, "decisions_per_s": 2.03, "peak_tree_rss_mib": 2899.8, "observed_cpu_core_seconds": 36.2, "longest_turn_streak": 3}
+ATTEMPT dagger-wood-1884 {"task": "wood", "seed": 1884, "goal_met": false, "decisions": 75, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 26.4, "decisions_per_s": 2.84, "peak_tree_rss_mib": 2916.1, "observed_cpu_core_seconds": 20.1, "longest_turn_streak": 0}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "runs/p2-1-1796556569404/offline_bc.py", line 309, in <module>
+    audited=audit_models(dataset)
+  File "runs/p2-1-1796556569404/offline_bc.py", line 213, in audit_models
+    assert np.array_equal(reference["vec"], vectorize(snap,a.task_index,len(TASKS)))
+AssertionError

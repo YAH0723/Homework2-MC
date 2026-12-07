@@ -1,0 +1,4693 @@
+{
+  "round_seconds": {
+    "tools-replay": 93.6,
+    "tools-live": 266.9,
+    "bc-paired": 350.89,
+    "eat-followup": 228.7,
+    "table-live-retest": 68.1,
+    "teacher-eat": 313.7,
+    "teacher-base": 182.2
+  },
+  "round_seconds_total": 1504.09,
+  "verified_attempts": 18,
+  "real_decisions": 1879,
+  "new_raw_demonstration_count": 234,
+  "demonstration_count_for_goal_reached": 49,
+  "peak_process_tree_rss_mib": 2934.8,
+  "attempts": {
+    "bc-paired/candidate-craft-1502": {
+      "result": {
+        "task": "craft",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 0.0,
+        "achievements": {},
+        "seed": 1502,
+        "survival_steps": 3600,
+        "decisions": 75,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.0,
+        "role": "bc",
+        "cap": 92,
+        "goal_met": false,
+        "ended": true,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 0,
+        "actions": {
+          "chop": 75
+        },
+        "wall_s": 100.64,
+        "decisions_per_s": 0.745,
+        "peak_tree_rss_mib": 2866.5,
+        "observed_cpu_core_seconds": 193.17,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 75,
+        "actions": {
+          "chop": 75
+        },
+        "primitive": {
+          "attack": 450
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 450
+          }
+        ],
+        "start": [
+          10.5,
+          75.0,
+          245.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": null,
+            "air": 300.0,
+            "xz": [
+              10.5,
+              245.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "bc-paired/candidate-shelter-1503": {
+      "result": {
+        "task": "shelter",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {},
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": -1.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 19.149561824540204,
+        "achievements": {},
+        "seed": 1503,
+        "survival_steps": 712,
+        "decisions": 75,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": -1.0,
+        "role": "bc",
+        "cap": 75,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 3,
+        "actions": {
+          "forward": 12,
+          "turn_right": 3,
+          "turn_left_big": 1,
+          "attack": 14,
+          "look_level": 45
+        },
+        "wall_s": 48.59,
+        "decisions_per_s": 1.544,
+        "peak_tree_rss_mib": 2934.8,
+        "observed_cpu_core_seconds": 68.07,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 75,
+        "actions": {
+          "forward": 12,
+          "turn_right": 3,
+          "turn_left_big": 1,
+          "attack": 14,
+          "look_level": 45
+        },
+        "primitive": {
+          "forward": 12,
+          "attack": 14
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 8
+          },
+          {
+            "food": 20,
+            "saturation": 20.0,
+            "instances": 81
+          }
+        ],
+        "start": [
+          155.5,
+          71.0,
+          222.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": null,
+            "air": 300.0,
+            "xz": [
+              155.5,
+              222.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 20.0
+        }
+      }
+    },
+    "bc-paired/candidate-wood-1502": {
+      "result": {
+        "task": "wood",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 2.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 0.0,
+        "achievements": {
+          "unhurt": 2400
+        },
+        "seed": 1502,
+        "survival_steps": 2400,
+        "decisions": 50,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 2.0,
+        "role": "bc",
+        "cap": 82,
+        "goal_met": false,
+        "ended": true,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 0,
+        "actions": {
+          "chop": 50
+        },
+        "wall_s": 74.29,
+        "decisions_per_s": 0.673,
+        "peak_tree_rss_mib": 2850.0,
+        "observed_cpu_core_seconds": 133.95,
+        "event_steps": [
+          [
+            50,
+            2400,
+            "chop",
+            "chop",
+            [
+              "★unhurt"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 50,
+        "actions": {
+          "chop": 50
+        },
+        "primitive": {
+          "attack": 300
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 300
+          }
+        ],
+        "start": [
+          11.5,
+          77.0,
+          244.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": null,
+            "air": 300.0,
+            "xz": [
+              11.5,
+              244.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            50,
+            2400,
+            "chop",
+            [
+              "★unhurt"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "bc-paired/v1-craft-1502": {
+      "result": {
+        "task": "craft",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": -2.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 9.199999988079071,
+        "achievements": {},
+        "seed": 1502,
+        "survival_steps": 736,
+        "decisions": 92,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": -2.0,
+        "role": "bc",
+        "cap": 92,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 0,
+        "actions": {
+          "forward": 92
+        },
+        "wall_s": 35.82,
+        "decisions_per_s": 2.568,
+        "peak_tree_rss_mib": 2884.0,
+        "observed_cpu_core_seconds": 39.23,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 92,
+        "actions": {
+          "forward": 92
+        },
+        "primitive": {
+          "forward": 92
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 4
+          },
+          {
+            "food": 20,
+            "saturation": 20.0,
+            "instances": 3
+          },
+          {
+            "food": 20,
+            "saturation": 19.0,
+            "instances": 1
+          },
+          {
+            "food": 20,
+            "saturation": 18.0,
+            "instances": 1
+          },
+          {
+            "food": 20,
+            "saturation": 16.0,
+            "instances": 83
+          }
+        ],
+        "start": [
+          11.5,
+          77.0,
+          242.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": null,
+            "air": 300.0,
+            "xz": [
+              11.5,
+              242.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 16.0
+        }
+      }
+    },
+    "bc-paired/v1-shelter-1503": {
+      "result": {
+        "task": "shelter",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {},
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 21.19999998807907,
+        "achievements": {},
+        "seed": 1503,
+        "survival_steps": 600,
+        "decisions": 75,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.0,
+        "role": "bc",
+        "cap": 75,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 0,
+        "actions": {
+          "forward": 75
+        },
+        "wall_s": 29.85,
+        "decisions_per_s": 2.513,
+        "peak_tree_rss_mib": 2907.5,
+        "observed_cpu_core_seconds": 25.79,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 75,
+        "actions": {
+          "forward": 75
+        },
+        "primitive": {
+          "forward": 75
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 75
+          }
+        ],
+        "start": [
+          154.5,
+          71.0,
+          221.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": null,
+            "air": 300.0,
+            "xz": [
+              154.5,
+              221.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "bc-paired/v1-wood-1502": {
+      "result": {
+        "task": "wood",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 0.19999998807907104,
+        "achievements": {},
+        "seed": 1502,
+        "survival_steps": 656,
+        "decisions": 82,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.0,
+        "role": "bc",
+        "cap": 82,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 0,
+        "actions": {
+          "forward": 82
+        },
+        "wall_s": 58.19,
+        "decisions_per_s": 1.409,
+        "peak_tree_rss_mib": 2787.5,
+        "observed_cpu_core_seconds": 61.66,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 82,
+        "actions": {
+          "forward": 82
+        },
+        "primitive": {
+          "forward": 82
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 82
+          }
+        ],
+        "start": [
+          14.5,
+          80.0,
+          242.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": null,
+            "air": 300.0,
+            "xz": [
+              14.5,
+              242.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "eat-followup/eat-1203": {
+      "result": {
+        "task": "eat",
+        "score": 100.0,
+        "success": true,
+        "milestones": {
+          "meat1": 1216,
+          "hold": 4056,
+          "ate": 4096,
+          "fed": 4096
+        },
+        "collected": {
+          "log": 4.0,
+          "meat": 2.0,
+          "planks": 16.0,
+          "stick": 8.0,
+          "crafting_table": 1.0,
+          "wooden_pickaxe": 1.0,
+          "wooden_sword": 1.0,
+          "raw_meat": 2.0,
+          "dirt": 2.0
+        },
+        "events": {
+          "table_placed": 1,
+          "hold_sword": 220,
+          "hold_meat": 3,
+          "ate": 1
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": -3.5,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.9,
+          "milestone": 32.0,
+          "achievement": 2.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 118.86075886379744,
+        "achievements": {
+          "full": 4096
+        },
+        "seed": 1203,
+        "survival_steps": 4096,
+        "decisions": 282,
+        "full_chain": true,
+        "died": false,
+        "death_cause": null,
+        "life": 19.699999,
+        "food": 20.0,
+        "return_": 31.4,
+        "role": "teacher",
+        "cap": 480,
+        "goal_met": true,
+        "ended": true,
+        "scripted_prefix_steps": 0,
+        "intentional_table_chops": 0,
+        "intentional_table_moves": 0,
+        "repicked_table": false,
+        "invalid": 0,
+        "longest_turn_streak": 6,
+        "actions": {
+          "forward": 21,
+          "forward_jump": 42,
+          "turn_left_big": 10,
+          "turn_right": 17,
+          "turn_left": 11,
+          "chop": 22,
+          "look_down": 3,
+          "look_up": 13,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "look_level": 3,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "turn_right_big": 16,
+          "attack": 5,
+          "sprint_jump": 106,
+          "equip_meat": 1,
+          "eat": 1
+        },
+        "wall_s": 225.4,
+        "decisions_per_s": 1.251,
+        "peak_tree_rss_mib": 2645.5,
+        "observed_cpu_core_seconds": 486.35,
+        "event_steps": [
+          [
+            88,
+            1216,
+            "forward",
+            "forward",
+            [
+              "meat1"
+            ]
+          ],
+          [
+            281,
+            4056,
+            "equip_meat",
+            "equip_meat",
+            [
+              "hold"
+            ]
+          ],
+          [
+            282,
+            4096,
+            "eat",
+            "eat",
+            [
+              "ate",
+              "fed",
+              "★full"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 282,
+        "actions": {
+          "forward": 21,
+          "forward_jump": 42,
+          "turn_left_big": 10,
+          "turn_right": 17,
+          "turn_left": 11,
+          "chop": 22,
+          "look_down": 3,
+          "look_up": 13,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "look_level": 3,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "turn_right_big": 16,
+          "attack": 5,
+          "sprint_jump": 106,
+          "equip_meat": 1,
+          "eat": 1
+        },
+        "primitive": {
+          "forward": 275,
+          "jump": 254,
+          "attack": 137,
+          "craft": 7,
+          "place": 1,
+          "nearbyCraft": 2,
+          "equip": 2,
+          "sprint": 212,
+          "sneak": 5,
+          "use": 5
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 229
+          },
+          {
+            "food": 20,
+            "saturation": 19.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 18.0,
+            "instances": 215
+          },
+          {
+            "food": 20,
+            "saturation": 11.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 10.0,
+            "instances": 35
+          },
+          {
+            "food": 20,
+            "saturation": 7.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 6.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 4.0,
+            "instances": 1
+          },
+          {
+            "food": 20,
+            "saturation": 3.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 2.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 1.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 0.0,
+            "instances": 10
+          },
+          {
+            "food": 19,
+            "saturation": 0.0,
+            "instances": 7
+          },
+          {
+            "food": 20,
+            "saturation": 1.2,
+            "instances": 1
+          }
+        ],
+        "start": [
+          -61.5,
+          69.0,
+          246.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -61.5,
+              246.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 96,
+            "escaping": true,
+            "column": [
+              5,
+              7,
+              7
+            ],
+            "air": 300.0,
+            "xz": [
+              -30.30000001192093,
+              297.69999998807907
+            ],
+            "yaw": -29.291138
+          },
+          {
+            "decision": 109,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -28.768111104344527,
+              296.30000001192093
+            ],
+            "yaw": -209.29114
+          },
+          {
+            "decision": 111,
+            "escaping": true,
+            "column": [
+              5,
+              7,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -32.69931778275457,
+              295.30000001192093
+            ],
+            "yaw": -209.29114
+          },
+          {
+            "decision": 123,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -28.964581821603552,
+              296.58986062740337
+            ],
+            "yaw": -134.29114
+          },
+          {
+            "decision": 150,
+            "escaping": true,
+            "column": [
+              7,
+              7,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              12.906971420584133,
+              310.7846329739653
+            ],
+            "yaw": -74.29114
+          },
+          {
+            "decision": 163,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              10.410106361596265,
+              312.7885679664287
+            ],
+            "yaw": 45.708862
+          },
+          {
+            "decision": 243,
+            "escaping": true,
+            "column": [
+              7,
+              7,
+              7
+            ],
+            "air": 294.0,
+            "xz": [
+              17.349298108595885,
+              269.99377594024463
+            ],
+            "yaw": 285.70886
+          },
+          {
+            "decision": 263,
+            "escaping": false,
+            "column": [
+              1,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              11.954065072448813,
+              272.5627334761072
+            ],
+            "yaw": 105.70886
+          }
+        ],
+        "sprint_macro_steps": 106,
+        "sprint_move_distance_blocks": 349.131,
+        "hunger_labels": [
+          [
+            281,
+            19.0,
+            "equip_meat",
+            2.0
+          ],
+          [
+            282,
+            19.0,
+            "eat",
+            1.0
+          ]
+        ],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            40,
+            680,
+            "craft_planks",
+            []
+          ],
+          [
+            41,
+            688,
+            "craft_planks",
+            []
+          ],
+          [
+            42,
+            696,
+            "craft_planks",
+            []
+          ],
+          [
+            43,
+            704,
+            "craft_stick",
+            []
+          ],
+          [
+            44,
+            712,
+            "craft_table",
+            []
+          ],
+          [
+            46,
+            744,
+            "craft_pickaxe",
+            []
+          ],
+          [
+            47,
+            752,
+            "craft_stick",
+            []
+          ],
+          [
+            59,
+            928,
+            "craft_planks",
+            []
+          ],
+          [
+            60,
+            944,
+            "craft_sword",
+            []
+          ],
+          [
+            61,
+            960,
+            "equip_sword",
+            []
+          ],
+          [
+            88,
+            1216,
+            "forward",
+            [
+              "meat1"
+            ]
+          ],
+          [
+            281,
+            4056,
+            "equip_meat",
+            [
+              "hold"
+            ]
+          ],
+          [
+            282,
+            4096,
+            "eat",
+            [
+              "ate",
+              "fed",
+              "★full"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [
+          60
+        ],
+        "meat_first_decision": 88,
+        "meat_after_ticks": 2880,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 3.0,
+          "stick": 5.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 1.0,
+          "food": 20.0,
+          "saturation": 1.2
+        }
+      }
+    },
+    "table-live-retest/tools-1202": {
+      "result": {
+        "task": "tools",
+        "score": 100.0,
+        "success": true,
+        "milestones": {
+          "log3": 640,
+          "table": 680,
+          "placed": 712,
+          "sword": 848,
+          "wield": 864,
+          "pickaxe": 880
+        },
+        "collected": {
+          "log": 3.0,
+          "crafting_table": 2.0,
+          "planks": 12.0,
+          "stick": 4.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0
+        },
+        "events": {
+          "table_placed": 2,
+          "hold_sword": 3
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.263,
+          "milestone": 34.0,
+          "achievement": 2.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 19.17986726878045,
+        "achievements": {
+          "speed": 880
+        },
+        "seed": 1202,
+        "survival_steps": 880,
+        "decisions": 54,
+        "full_chain": true,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 36.263,
+        "role": "teacher",
+        "cap": 95,
+        "goal_met": true,
+        "ended": true,
+        "scripted_prefix_steps": 0,
+        "intentional_table_chops": 2,
+        "intentional_table_moves": 0,
+        "repicked_table": true,
+        "invalid": 0,
+        "longest_turn_streak": 3,
+        "actions": {
+          "forward": 16,
+          "forward_jump": 2,
+          "turn_right": 3,
+          "turn_left": 3,
+          "chop": 10,
+          "look_down": 2,
+          "look_up": 6,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 3,
+          "back": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "craft_pickaxe": 1
+        },
+        "wall_s": 64.9,
+        "decisions_per_s": 0.832,
+        "peak_tree_rss_mib": 2601.6,
+        "observed_cpu_core_seconds": 82.36,
+        "event_steps": [
+          [
+            40,
+            640,
+            "chop",
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            45,
+            680,
+            "craft_table",
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            47,
+            712,
+            "place_table",
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            52,
+            848,
+            "craft_sword",
+            "craft_sword",
+            [
+              "sword"
+            ]
+          ],
+          [
+            53,
+            864,
+            "equip_sword",
+            "equip_sword",
+            [
+              "wield"
+            ]
+          ],
+          [
+            54,
+            880,
+            "craft_pickaxe",
+            "craft_pickaxe",
+            [
+              "pickaxe",
+              "★speed"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 54,
+        "actions": {
+          "forward": 16,
+          "forward_jump": 2,
+          "turn_right": 3,
+          "turn_left": 3,
+          "chop": 10,
+          "look_down": 2,
+          "look_up": 6,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 3,
+          "back": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "craft_pickaxe": 1
+        },
+        "primitive": {
+          "forward": 18,
+          "jump": 2,
+          "attack": 60,
+          "craft": 5,
+          "place": 3,
+          "back": 1,
+          "nearbyCraft": 2,
+          "equip": 1
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 110
+          }
+        ],
+        "start": [
+          215.5,
+          68.0,
+          198.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              215.5,
+              198.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 48,
+            "escaping": null,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              212.37240785956757,
+              217.4231465631681
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 50,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              212.37240785956757,
+              217.4231465631681
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            40,
+            640,
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            41,
+            648,
+            "craft_planks",
+            []
+          ],
+          [
+            42,
+            656,
+            "craft_planks",
+            []
+          ],
+          [
+            43,
+            664,
+            "craft_planks",
+            []
+          ],
+          [
+            44,
+            672,
+            "craft_stick",
+            []
+          ],
+          [
+            45,
+            680,
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            47,
+            712,
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            52,
+            848,
+            "craft_sword",
+            [
+              "sword"
+            ]
+          ],
+          [
+            53,
+            864,
+            "equip_sword",
+            [
+              "wield"
+            ]
+          ],
+          [
+            54,
+            880,
+            "craft_pickaxe",
+            [
+              "pickaxe",
+              "★speed"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [
+          52
+        ],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "teacher-base/craft-1404": {
+      "result": {
+        "task": "craft",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 22.691114939137144,
+        "achievements": {},
+        "seed": 1404,
+        "survival_steps": 760,
+        "decisions": 95,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.0,
+        "role": "teacher",
+        "cap": 95,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 3,
+        "actions": {
+          "forward": 72,
+          "turn_right_big": 7,
+          "forward_jump": 11,
+          "turn_left_big": 2,
+          "turn_right": 2,
+          "turn_left": 1
+        },
+        "wall_s": 45.49,
+        "decisions_per_s": 2.088,
+        "peak_tree_rss_mib": 2699.6,
+        "observed_cpu_core_seconds": 61.57,
+        "event_steps": [],
+        "raw_demo_rows": 95
+      },
+      "trace": {
+        "decisions": 95,
+        "actions": {
+          "forward": 72,
+          "turn_right_big": 7,
+          "forward_jump": 11,
+          "turn_left_big": 2,
+          "turn_right": 2,
+          "turn_left": 1
+        },
+        "primitive": {
+          "forward": 83,
+          "jump": 11
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 95
+          }
+        ],
+        "start": [
+          2.5,
+          65.0,
+          69.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              2.5,
+              69.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 14,
+            "escaping": true,
+            "column": [
+              7,
+              7,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              2.5,
+              91.04525030555756
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 30,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              1.3892058451237228,
+              89.95896276801909
+            ],
+            "yaw": 135.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "teacher-base/shelter-1261": {
+      "result": {
+        "task": "shelter",
+        "score": 100.0,
+        "success": true,
+        "milestones": {
+          "dig1": 576,
+          "dig2": 624,
+          "dig3": 624,
+          "sealed": 656,
+          "stay": 1024
+        },
+        "collected": {
+          "dirt": 3.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 29.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 3.0,
+        "max_dist": 19.12860599043491,
+        "achievements": {},
+        "seed": 1261,
+        "survival_steps": 1024,
+        "decisions": 113,
+        "full_chain": true,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 29.0,
+        "role": "teacher",
+        "cap": 120,
+        "goal_met": true,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 4,
+        "actions": {
+          "forward_jump": 30,
+          "turn_right_big": 7,
+          "turn_left_big": 3,
+          "forward": 23,
+          "turn_right": 1,
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 46
+        },
+        "wall_s": 38.85,
+        "decisions_per_s": 2.909,
+        "peak_tree_rss_mib": 2738.1,
+        "observed_cpu_core_seconds": 53.54,
+        "event_steps": [
+          [
+            65,
+            576,
+            "dig_down",
+            "dig_down",
+            [
+              "dig1"
+            ]
+          ],
+          [
+            66,
+            624,
+            "dig_down",
+            "dig_down",
+            [
+              "dig2",
+              "dig3"
+            ]
+          ],
+          [
+            67,
+            656,
+            "seal_above",
+            "seal_above",
+            [
+              "sealed"
+            ]
+          ],
+          [
+            113,
+            1024,
+            "sneak",
+            "sneak",
+            [
+              "stay"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 113,
+        "actions": {
+          "forward_jump": 30,
+          "turn_right_big": 7,
+          "turn_left_big": 3,
+          "forward": 23,
+          "turn_right": 1,
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 46
+        },
+        "primitive": {
+          "forward": 54,
+          "jump": 30,
+          "sneak": 52,
+          "attack": 12,
+          "place": 1
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 128
+          }
+        ],
+        "start": [
+          46.5,
+          44.0,
+          175.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": true,
+            "column": [
+              9,
+              7,
+              7
+            ],
+            "air": 265.0,
+            "xz": [
+              46.5,
+              175.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 28,
+            "escaping": false,
+            "column": [
+              9,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              45.24738204685798,
+              183.69999998807907
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 38,
+            "escaping": true,
+            "column": [
+              9,
+              7,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              45.23731181826954,
+              194.5210020599368
+            ],
+            "yaw": 60.0
+          },
+          {
+            "decision": 49,
+            "escaping": false,
+            "column": [
+              9,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              44.23091839920739,
+              193.77760852282313
+            ],
+            "yaw": 255.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            65,
+            576,
+            "dig_down",
+            [
+              "dig1"
+            ]
+          ],
+          [
+            66,
+            624,
+            "dig_down",
+            [
+              "dig2",
+              "dig3"
+            ]
+          ],
+          [
+            67,
+            656,
+            "seal_above",
+            [
+              "sealed"
+            ]
+          ],
+          [
+            113,
+            1024,
+            "sneak",
+            [
+              "stay"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "teacher-base/shelter-1403": {
+      "result": {
+        "task": "shelter",
+        "score": 100.0,
+        "success": true,
+        "milestones": {
+          "dig1": 48,
+          "dig2": 96,
+          "dig3": 96,
+          "sealed": 128,
+          "stay": 496
+        },
+        "collected": {
+          "dirt": 3.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 29.0,
+          "achievement": 2.0
+        },
+        "shaft_depth": 4.0,
+        "max_dist": 0.0,
+        "achievements": {
+          "quick": 128
+        },
+        "seed": 1403,
+        "survival_steps": 496,
+        "decisions": 49,
+        "full_chain": true,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 31.0,
+        "role": "teacher",
+        "cap": 85,
+        "goal_met": true,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 0,
+        "actions": {
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 46
+        },
+        "wall_s": 33.74,
+        "decisions_per_s": 1.452,
+        "peak_tree_rss_mib": 2716.5,
+        "observed_cpu_core_seconds": 35.63,
+        "event_steps": [
+          [
+            1,
+            48,
+            "dig_down",
+            "dig_down",
+            [
+              "dig1"
+            ]
+          ],
+          [
+            2,
+            96,
+            "dig_down",
+            "dig_down",
+            [
+              "dig2",
+              "dig3"
+            ]
+          ],
+          [
+            3,
+            128,
+            "seal_above",
+            "seal_above",
+            [
+              "sealed",
+              "★quick"
+            ]
+          ],
+          [
+            49,
+            496,
+            "sneak",
+            "sneak",
+            [
+              "stay"
+            ]
+          ]
+        ],
+        "raw_demo_rows": 49
+      },
+      "trace": {
+        "decisions": 49,
+        "actions": {
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 46
+        },
+        "primitive": {
+          "attack": 12,
+          "sneak": 50,
+          "place": 1
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 62
+          }
+        ],
+        "start": [
+          -176.5,
+          65.0,
+          210.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -176.5,
+              210.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            1,
+            48,
+            "dig_down",
+            [
+              "dig1"
+            ]
+          ],
+          [
+            2,
+            96,
+            "dig_down",
+            [
+              "dig2",
+              "dig3"
+            ]
+          ],
+          [
+            3,
+            128,
+            "seal_above",
+            [
+              "sealed",
+              "★quick"
+            ]
+          ],
+          [
+            49,
+            496,
+            "sneak",
+            [
+              "stay"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "teacher-base/wood-1402": {
+      "result": {
+        "task": "wood",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 0.0,
+          "dirt": 3.0
+        },
+        "events": {},
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 24.896439769445916,
+        "achievements": {},
+        "seed": 1402,
+        "survival_steps": 880,
+        "decisions": 90,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.0,
+        "role": "teacher",
+        "cap": 90,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 3,
+        "actions": {
+          "forward": 27,
+          "forward_jump": 13,
+          "turn_right_big": 25,
+          "turn_left_big": 10,
+          "turn_left": 2,
+          "chop": 4,
+          "look_up": 5,
+          "look_level": 4
+        },
+        "wall_s": 60.67,
+        "decisions_per_s": 1.483,
+        "peak_tree_rss_mib": 2682.1,
+        "observed_cpu_core_seconds": 81.69,
+        "event_steps": [],
+        "raw_demo_rows": 90
+      },
+      "trace": {
+        "decisions": 90,
+        "actions": {
+          "forward": 27,
+          "forward_jump": 13,
+          "turn_right_big": 25,
+          "turn_left_big": 10,
+          "turn_left": 2,
+          "chop": 4,
+          "look_up": 5,
+          "look_level": 4
+        },
+        "primitive": {
+          "forward": 40,
+          "jump": 13,
+          "attack": 24
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 110
+          }
+        ],
+        "start": [
+          95.5,
+          66.0,
+          528.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              95.5,
+              528.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 25,
+            "escaping": true,
+            "column": [
+              4,
+              7,
+              7
+            ],
+            "air": 295.0,
+            "xz": [
+              95.41141973050458,
+              550.0934855925806
+            ],
+            "yaw": 60.0
+          },
+          {
+            "decision": 31,
+            "escaping": false,
+            "column": [
+              1,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              94.67907863652279,
+              552.4444305447113
+            ],
+            "yaw": 60.0
+          },
+          {
+            "decision": 33,
+            "escaping": true,
+            "column": [
+              4,
+              7,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              94.30000001192093,
+              553.3600215315737
+            ],
+            "yaw": 120.0
+          },
+          {
+            "decision": 41,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              94.88210198670004,
+              551.9055009880731
+            ],
+            "yaw": 165.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "teacher-eat/eat-1203": {
+      "result": {
+        "task": "eat",
+        "score": 30.0,
+        "success": false,
+        "milestones": {
+          "meat1": 1784
+        },
+        "collected": {
+          "log": 4.0,
+          "meat": 1.0,
+          "dirt": 12.0,
+          "planks": 16.0,
+          "stick": 8.0,
+          "crafting_table": 1.0,
+          "wooden_pickaxe": 1.0,
+          "wooden_sword": 1.0,
+          "raw_meat": 1.0
+        },
+        "events": {
+          "table_placed": 1,
+          "hold_sword": 135,
+          "hold_meat": 0
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": -1.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.938,
+          "milestone": 10.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 167.61531481598132,
+        "achievements": {},
+        "seed": 1203,
+        "survival_steps": 3096,
+        "decisions": 245,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 9.938,
+        "role": "teacher",
+        "cap": 245,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 9,
+        "actions": {
+          "forward": 58,
+          "turn_left": 11,
+          "look_up": 14,
+          "turn_right_big": 25,
+          "forward_jump": 25,
+          "chop": 16,
+          "turn_right": 7,
+          "look_level": 7,
+          "turn_left_big": 10,
+          "look_down": 3,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "attack": 3,
+          "sprint_jump": 55
+        },
+        "wall_s": 183.75,
+        "decisions_per_s": 1.333,
+        "peak_tree_rss_mib": 2665.0,
+        "observed_cpu_core_seconds": 387.77,
+        "event_steps": [
+          [
+            146,
+            1784,
+            "forward",
+            "forward",
+            [
+              "meat1"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 245,
+        "actions": {
+          "forward": 58,
+          "turn_left": 11,
+          "look_up": 14,
+          "turn_right_big": 25,
+          "forward_jump": 25,
+          "chop": 16,
+          "turn_right": 7,
+          "look_level": 7,
+          "turn_left_big": 10,
+          "look_down": 3,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "attack": 3,
+          "sprint_jump": 55
+        },
+        "primitive": {
+          "forward": 193,
+          "jump": 135,
+          "attack": 99,
+          "craft": 7,
+          "place": 1,
+          "nearbyCraft": 2,
+          "equip": 1,
+          "sprint": 110
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 226
+          },
+          {
+            "food": 20,
+            "saturation": 20.0,
+            "instances": 3
+          },
+          {
+            "food": 20,
+            "saturation": 18.0,
+            "instances": 32
+          },
+          {
+            "food": 20,
+            "saturation": 16.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 15.0,
+            "instances": 124
+          }
+        ],
+        "start": [
+          -65.5,
+          70.0,
+          246.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -65.5,
+              246.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 55,
+        "sprint_move_distance_blocks": 142.834,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            101,
+            1368,
+            "craft_planks",
+            []
+          ],
+          [
+            102,
+            1376,
+            "craft_planks",
+            []
+          ],
+          [
+            103,
+            1384,
+            "craft_planks",
+            []
+          ],
+          [
+            104,
+            1392,
+            "craft_stick",
+            []
+          ],
+          [
+            105,
+            1400,
+            "craft_table",
+            []
+          ],
+          [
+            106,
+            1408,
+            "craft_planks",
+            []
+          ],
+          [
+            108,
+            1440,
+            "craft_pickaxe",
+            []
+          ],
+          [
+            109,
+            1448,
+            "craft_stick",
+            []
+          ],
+          [
+            110,
+            1464,
+            "craft_sword",
+            []
+          ],
+          [
+            111,
+            1480,
+            "equip_sword",
+            []
+          ],
+          [
+            146,
+            1784,
+            "forward",
+            [
+              "meat1"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [
+          110
+        ],
+        "meat_first_decision": 146,
+        "meat_after_ticks": 1312,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 3.0,
+          "stick": 5.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 1.0,
+          "food": 20.0,
+          "saturation": 15.0
+        }
+      }
+    },
+    "teacher-eat/hunt-1405": {
+      "result": {
+        "task": "hunt",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 4.0,
+          "meat": 0.0,
+          "dirt": 9.0,
+          "planks": 16.0,
+          "stick": 8.0,
+          "crafting_table": 2.0,
+          "wooden_pickaxe": 1.0
+        },
+        "events": {
+          "table_placed": 1
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.0,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 7.879086225701853,
+        "achievements": {},
+        "seed": 1405,
+        "survival_steps": 2184,
+        "decisions": 130,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.0,
+        "role": "teacher",
+        "cap": 130,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "invalid": 0,
+        "longest_turn_streak": 4,
+        "actions": {
+          "forward": 7,
+          "chop": 17,
+          "forward_jump": 16,
+          "look_up": 5,
+          "turn_right_big": 4,
+          "turn_left": 2,
+          "look_level": 1,
+          "turn_left_big": 1,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "craft_sword": 56,
+          "back": 12
+        },
+        "wall_s": 126.61,
+        "decisions_per_s": 1.027,
+        "peak_tree_rss_mib": 2708.8,
+        "observed_cpu_core_seconds": 254.69,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 130,
+        "actions": {
+          "forward": 7,
+          "chop": 17,
+          "forward_jump": 16,
+          "look_up": 5,
+          "turn_right_big": 4,
+          "turn_left": 2,
+          "look_level": 1,
+          "turn_left_big": 1,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "craft_sword": 56,
+          "back": 12
+        },
+        "primitive": {
+          "forward": 23,
+          "attack": 102,
+          "jump": 16,
+          "craft": 7,
+          "place": 1,
+          "nearbyCraft": 57,
+          "back": 12
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 273
+          }
+        ],
+        "start": [
+          77.5,
+          65.0,
+          -99.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              77.5,
+              -99.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            34,
+            672,
+            "craft_planks",
+            []
+          ],
+          [
+            35,
+            680,
+            "craft_planks",
+            []
+          ],
+          [
+            36,
+            688,
+            "craft_planks",
+            []
+          ],
+          [
+            37,
+            696,
+            "craft_stick",
+            []
+          ],
+          [
+            38,
+            704,
+            "craft_table",
+            []
+          ],
+          [
+            40,
+            736,
+            "craft_pickaxe",
+            []
+          ],
+          [
+            41,
+            744,
+            "craft_stick",
+            []
+          ],
+          [
+            46,
+            944,
+            "craft_planks",
+            []
+          ],
+          [
+            47,
+            960,
+            "craft_sword",
+            []
+          ],
+          [
+            48,
+            976,
+            "craft_sword",
+            []
+          ],
+          [
+            50,
+            1040,
+            "craft_sword",
+            []
+          ],
+          [
+            51,
+            1056,
+            "craft_sword",
+            []
+          ],
+          [
+            53,
+            1080,
+            "craft_sword",
+            []
+          ],
+          [
+            54,
+            1096,
+            "craft_sword",
+            []
+          ],
+          [
+            56,
+            1160,
+            "craft_sword",
+            []
+          ],
+          [
+            57,
+            1176,
+            "craft_sword",
+            []
+          ],
+          [
+            59,
+            1240,
+            "craft_sword",
+            []
+          ],
+          [
+            60,
+            1256,
+            "craft_sword",
+            []
+          ],
+          [
+            62,
+            1280,
+            "craft_sword",
+            []
+          ],
+          [
+            63,
+            1296,
+            "craft_sword",
+            []
+          ],
+          [
+            65,
+            1320,
+            "craft_sword",
+            []
+          ],
+          [
+            66,
+            1336,
+            "craft_sword",
+            []
+          ],
+          [
+            68,
+            1360,
+            "craft_sword",
+            []
+          ],
+          [
+            69,
+            1376,
+            "craft_sword",
+            []
+          ],
+          [
+            71,
+            1400,
+            "craft_sword",
+            []
+          ],
+          [
+            72,
+            1416,
+            "craft_sword",
+            []
+          ],
+          [
+            74,
+            1440,
+            "craft_sword",
+            []
+          ],
+          [
+            75,
+            1456,
+            "craft_sword",
+            []
+          ],
+          [
+            77,
+            1480,
+            "craft_sword",
+            []
+          ],
+          [
+            78,
+            1496,
+            "craft_sword",
+            []
+          ],
+          [
+            80,
+            1520,
+            "craft_sword",
+            []
+          ],
+          [
+            81,
+            1536,
+            "craft_sword",
+            []
+          ],
+          [
+            83,
+            1560,
+            "craft_sword",
+            []
+          ],
+          [
+            84,
+            1576,
+            "craft_sword",
+            []
+          ],
+          [
+            86,
+            1600,
+            "craft_sword",
+            []
+          ],
+          [
+            87,
+            1616,
+            "craft_sword",
+            []
+          ],
+          [
+            89,
+            1640,
+            "craft_sword",
+            []
+          ],
+          [
+            90,
+            1656,
+            "craft_sword",
+            []
+          ],
+          [
+            92,
+            1680,
+            "craft_sword",
+            []
+          ],
+          [
+            93,
+            1696,
+            "craft_sword",
+            []
+          ],
+          [
+            95,
+            1720,
+            "craft_sword",
+            []
+          ],
+          [
+            96,
+            1736,
+            "craft_sword",
+            []
+          ],
+          [
+            98,
+            1760,
+            "craft_sword",
+            []
+          ],
+          [
+            99,
+            1776,
+            "craft_sword",
+            []
+          ],
+          [
+            101,
+            1800,
+            "craft_sword",
+            []
+          ],
+          [
+            102,
+            1816,
+            "craft_sword",
+            []
+          ],
+          [
+            104,
+            1840,
+            "craft_sword",
+            []
+          ],
+          [
+            105,
+            1856,
+            "craft_sword",
+            []
+          ],
+          [
+            107,
+            1880,
+            "craft_sword",
+            []
+          ],
+          [
+            108,
+            1896,
+            "craft_sword",
+            []
+          ],
+          [
+            110,
+            1920,
+            "craft_sword",
+            []
+          ],
+          [
+            111,
+            1936,
+            "craft_sword",
+            []
+          ],
+          [
+            113,
+            1960,
+            "craft_sword",
+            []
+          ],
+          [
+            114,
+            1976,
+            "craft_sword",
+            []
+          ],
+          [
+            116,
+            2000,
+            "craft_sword",
+            []
+          ],
+          [
+            117,
+            2016,
+            "craft_sword",
+            []
+          ],
+          [
+            119,
+            2040,
+            "craft_sword",
+            []
+          ],
+          [
+            120,
+            2056,
+            "craft_sword",
+            []
+          ],
+          [
+            122,
+            2080,
+            "craft_sword",
+            []
+          ],
+          [
+            123,
+            2096,
+            "craft_sword",
+            []
+          ],
+          [
+            125,
+            2120,
+            "craft_sword",
+            []
+          ],
+          [
+            126,
+            2136,
+            "craft_sword",
+            []
+          ],
+          [
+            128,
+            2160,
+            "craft_sword",
+            []
+          ],
+          [
+            129,
+            2176,
+            "craft_sword",
+            []
+          ]
+        ],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 5.0,
+          "stick": 6.0,
+          "crafting_table": 1.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "tools-live/eat-1241": {
+      "result": {
+        "task": "eat",
+        "score": 0,
+        "success": false,
+        "milestones": {},
+        "collected": {
+          "log": 5.0,
+          "meat": 0.0,
+          "planks": 16.0,
+          "stick": 8.0,
+          "crafting_table": 1.0,
+          "wooden_pickaxe": 1.0,
+          "wooden_sword": 1.0
+        },
+        "events": {
+          "table_placed": 1,
+          "hold_sword": 60
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.492,
+          "milestone": 0.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 15.821397432341039,
+        "achievements": {},
+        "seed": 1241,
+        "survival_steps": 1920,
+        "decisions": 115,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 0.492,
+        "role": "teacher",
+        "cap": 115,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "intentional_table_chops": 0,
+        "repicked_table": false,
+        "invalid": 0,
+        "longest_turn_streak": 2,
+        "actions": {
+          "turn_left_big": 5,
+          "chop": 21,
+          "turn_left": 2,
+          "forward_jump": 7,
+          "look_down": 10,
+          "look_up": 14,
+          "turn_right_big": 3,
+          "look_level": 2,
+          "forward": 20,
+          "turn_right": 4,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "attack": 16
+        },
+        "wall_s": 126.74,
+        "decisions_per_s": 0.907,
+        "peak_tree_rss_mib": 2677.3,
+        "observed_cpu_core_seconds": 243.71,
+        "event_steps": []
+      },
+      "trace": {
+        "decisions": 115,
+        "actions": {
+          "turn_left_big": 5,
+          "chop": 21,
+          "turn_left": 2,
+          "forward_jump": 7,
+          "look_down": 10,
+          "look_up": 14,
+          "turn_right_big": 3,
+          "look_level": 2,
+          "forward": 20,
+          "turn_right": 4,
+          "craft_planks": 4,
+          "craft_stick": 2,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_pickaxe": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "attack": 16
+        },
+        "primitive": {
+          "attack": 142,
+          "forward": 27,
+          "jump": 7,
+          "craft": 7,
+          "place": 1,
+          "nearbyCraft": 2,
+          "equip": 1
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 240
+          }
+        ],
+        "start": [
+          132.5,
+          64.0,
+          263.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              132.5,
+              263.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            38,
+            944,
+            "craft_planks",
+            []
+          ],
+          [
+            39,
+            952,
+            "craft_planks",
+            []
+          ],
+          [
+            40,
+            960,
+            "craft_planks",
+            []
+          ],
+          [
+            41,
+            968,
+            "craft_stick",
+            []
+          ],
+          [
+            42,
+            976,
+            "craft_table",
+            []
+          ],
+          [
+            44,
+            1008,
+            "craft_pickaxe",
+            []
+          ],
+          [
+            45,
+            1016,
+            "craft_stick",
+            []
+          ],
+          [
+            54,
+            1168,
+            "craft_planks",
+            []
+          ],
+          [
+            55,
+            1184,
+            "craft_sword",
+            []
+          ],
+          [
+            56,
+            1200,
+            "equip_sword",
+            []
+          ]
+        ],
+        "sword_inventory_change": [
+          55
+        ],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 1.0,
+          "planks": 3.0,
+          "stick": 5.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "tools-live/tools-1202": {
+      "result": {
+        "task": "tools",
+        "score": 30.0,
+        "success": false,
+        "milestones": {
+          "log3": 536,
+          "table": 576,
+          "placed": 592
+        },
+        "collected": {
+          "log": 3.0,
+          "crafting_table": 1.0,
+          "planks": 12.0,
+          "stick": 4.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0
+        },
+        "events": {
+          "table_placed": 1
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.289,
+          "milestone": 10.0,
+          "achievement": 0.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 17.011701166927928,
+        "achievements": {},
+        "seed": 1202,
+        "survival_steps": 1792,
+        "decisions": 110,
+        "full_chain": false,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 10.289,
+        "role": "teacher",
+        "cap": 110,
+        "goal_met": false,
+        "ended": false,
+        "scripted_prefix_steps": 0,
+        "intentional_table_chops": 4,
+        "repicked_table": false,
+        "invalid": 0,
+        "longest_turn_streak": 2,
+        "actions": {
+          "forward": 16,
+          "forward_jump": 2,
+          "turn_right": 3,
+          "turn_left": 4,
+          "chop": 10,
+          "look_down": 2,
+          "look_up": 4,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 63
+        },
+        "wall_s": 91.02,
+        "decisions_per_s": 1.209,
+        "peak_tree_rss_mib": 2594.0,
+        "observed_cpu_core_seconds": 158.63,
+        "event_steps": [
+          [
+            37,
+            536,
+            "chop",
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            42,
+            576,
+            "craft_table",
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            43,
+            592,
+            "place_table",
+            "place_table",
+            [
+              "placed"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 110,
+        "actions": {
+          "forward": 16,
+          "forward_jump": 2,
+          "turn_right": 3,
+          "turn_left": 4,
+          "chop": 10,
+          "look_down": 2,
+          "look_up": 4,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 63
+        },
+        "primitive": {
+          "forward": 18,
+          "jump": 2,
+          "attack": 60,
+          "craft": 5,
+          "place": 1,
+          "nearbyCraft": 63
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 224
+          }
+        ],
+        "start": [
+          217.5,
+          68.0,
+          201.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              217.5,
+              201.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 44,
+            "escaping": null,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              212.30789281899004,
+              217.69999998807907
+            ],
+            "yaw": -15.0
+          },
+          {
+            "decision": 48,
+            "escaping": false,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              212.30789281899004,
+              217.69999998807907
+            ],
+            "yaw": -15.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            37,
+            536,
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            38,
+            544,
+            "craft_planks",
+            []
+          ],
+          [
+            39,
+            552,
+            "craft_planks",
+            []
+          ],
+          [
+            40,
+            560,
+            "craft_planks",
+            []
+          ],
+          [
+            41,
+            568,
+            "craft_stick",
+            []
+          ],
+          [
+            42,
+            576,
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            43,
+            592,
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            48,
+            800,
+            "craft_sword",
+            []
+          ],
+          [
+            49,
+            816,
+            "craft_sword",
+            []
+          ],
+          [
+            50,
+            832,
+            "craft_sword",
+            []
+          ],
+          [
+            51,
+            848,
+            "craft_sword",
+            []
+          ],
+          [
+            52,
+            864,
+            "craft_sword",
+            []
+          ],
+          [
+            53,
+            880,
+            "craft_sword",
+            []
+          ],
+          [
+            54,
+            896,
+            "craft_sword",
+            []
+          ],
+          [
+            55,
+            912,
+            "craft_sword",
+            []
+          ],
+          [
+            56,
+            928,
+            "craft_sword",
+            []
+          ],
+          [
+            57,
+            944,
+            "craft_sword",
+            []
+          ],
+          [
+            58,
+            960,
+            "craft_sword",
+            []
+          ],
+          [
+            59,
+            976,
+            "craft_sword",
+            []
+          ],
+          [
+            60,
+            992,
+            "craft_sword",
+            []
+          ],
+          [
+            61,
+            1008,
+            "craft_sword",
+            []
+          ],
+          [
+            62,
+            1024,
+            "craft_sword",
+            []
+          ],
+          [
+            63,
+            1040,
+            "craft_sword",
+            []
+          ],
+          [
+            64,
+            1056,
+            "craft_sword",
+            []
+          ],
+          [
+            65,
+            1072,
+            "craft_sword",
+            []
+          ],
+          [
+            66,
+            1088,
+            "craft_sword",
+            []
+          ],
+          [
+            67,
+            1104,
+            "craft_sword",
+            []
+          ],
+          [
+            68,
+            1120,
+            "craft_sword",
+            []
+          ],
+          [
+            69,
+            1136,
+            "craft_sword",
+            []
+          ],
+          [
+            70,
+            1152,
+            "craft_sword",
+            []
+          ],
+          [
+            71,
+            1168,
+            "craft_sword",
+            []
+          ],
+          [
+            72,
+            1184,
+            "craft_sword",
+            []
+          ],
+          [
+            73,
+            1200,
+            "craft_sword",
+            []
+          ],
+          [
+            74,
+            1216,
+            "craft_sword",
+            []
+          ],
+          [
+            75,
+            1232,
+            "craft_sword",
+            []
+          ],
+          [
+            76,
+            1248,
+            "craft_sword",
+            []
+          ],
+          [
+            77,
+            1264,
+            "craft_sword",
+            []
+          ],
+          [
+            78,
+            1280,
+            "craft_sword",
+            []
+          ],
+          [
+            79,
+            1296,
+            "craft_sword",
+            []
+          ],
+          [
+            80,
+            1312,
+            "craft_sword",
+            []
+          ],
+          [
+            81,
+            1328,
+            "craft_sword",
+            []
+          ],
+          [
+            82,
+            1344,
+            "craft_sword",
+            []
+          ],
+          [
+            83,
+            1360,
+            "craft_sword",
+            []
+          ],
+          [
+            84,
+            1376,
+            "craft_sword",
+            []
+          ],
+          [
+            85,
+            1392,
+            "craft_sword",
+            []
+          ],
+          [
+            86,
+            1408,
+            "craft_sword",
+            []
+          ],
+          [
+            87,
+            1424,
+            "craft_sword",
+            []
+          ],
+          [
+            88,
+            1440,
+            "craft_sword",
+            []
+          ],
+          [
+            89,
+            1456,
+            "craft_sword",
+            []
+          ],
+          [
+            90,
+            1472,
+            "craft_sword",
+            []
+          ],
+          [
+            91,
+            1488,
+            "craft_sword",
+            []
+          ],
+          [
+            92,
+            1504,
+            "craft_sword",
+            []
+          ],
+          [
+            93,
+            1520,
+            "craft_sword",
+            []
+          ],
+          [
+            94,
+            1536,
+            "craft_sword",
+            []
+          ],
+          [
+            95,
+            1552,
+            "craft_sword",
+            []
+          ],
+          [
+            96,
+            1568,
+            "craft_sword",
+            []
+          ],
+          [
+            97,
+            1584,
+            "craft_sword",
+            []
+          ],
+          [
+            98,
+            1600,
+            "craft_sword",
+            []
+          ],
+          [
+            99,
+            1616,
+            "craft_sword",
+            []
+          ],
+          [
+            100,
+            1632,
+            "craft_sword",
+            []
+          ],
+          [
+            101,
+            1648,
+            "craft_sword",
+            []
+          ],
+          [
+            102,
+            1664,
+            "craft_sword",
+            []
+          ],
+          [
+            103,
+            1680,
+            "craft_sword",
+            []
+          ],
+          [
+            104,
+            1696,
+            "craft_sword",
+            []
+          ],
+          [
+            105,
+            1712,
+            "craft_sword",
+            []
+          ],
+          [
+            106,
+            1728,
+            "craft_sword",
+            []
+          ],
+          [
+            107,
+            1744,
+            "craft_sword",
+            []
+          ],
+          [
+            108,
+            1760,
+            "craft_sword",
+            []
+          ],
+          [
+            109,
+            1776,
+            "craft_sword",
+            []
+          ],
+          [
+            110,
+            1792,
+            "craft_sword",
+            []
+          ]
+        ],
+        "sword_inventory_change": [],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 6.0,
+          "stick": 4.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 5.0
+        }
+      }
+    },
+    "tools-live/tools-1411": {
+      "result": {
+        "task": "tools",
+        "score": 100.0,
+        "success": true,
+        "milestones": {
+          "log3": 1040,
+          "table": 1080,
+          "placed": 1096,
+          "sword": 1112,
+          "wield": 1128,
+          "pickaxe": 1144
+        },
+        "collected": {
+          "log": 3.0,
+          "crafting_table": 1.0,
+          "planks": 12.0,
+          "stick": 4.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0
+        },
+        "events": {
+          "table_placed": 1,
+          "hold_sword": 3
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": -1.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.191,
+          "milestone": 34.0,
+          "achievement": 2.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 11.03086577094823,
+        "achievements": {
+          "speed": 1144
+        },
+        "seed": 1411,
+        "survival_steps": 1144,
+        "decisions": 64,
+        "full_chain": true,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 35.191,
+        "role": "teacher",
+        "cap": 110,
+        "goal_met": true,
+        "ended": true,
+        "scripted_prefix_steps": 0,
+        "intentional_table_chops": 0,
+        "repicked_table": false,
+        "invalid": 0,
+        "longest_turn_streak": 5,
+        "actions": {
+          "forward": 6,
+          "turn_left": 4,
+          "turn_right_big": 5,
+          "forward_jump": 5,
+          "turn_left_big": 6,
+          "chop": 15,
+          "turn_right": 4,
+          "look_down": 4,
+          "look_up": 6,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "craft_pickaxe": 1
+        },
+        "wall_s": 45.81,
+        "decisions_per_s": 1.397,
+        "peak_tree_rss_mib": 2694.9,
+        "observed_cpu_core_seconds": 67.93,
+        "event_steps": [
+          [
+            55,
+            1040,
+            "chop",
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            60,
+            1080,
+            "craft_table",
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            61,
+            1096,
+            "place_table",
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            62,
+            1112,
+            "craft_sword",
+            "craft_sword",
+            [
+              "sword"
+            ]
+          ],
+          [
+            63,
+            1128,
+            "equip_sword",
+            "equip_sword",
+            [
+              "wield"
+            ]
+          ],
+          [
+            64,
+            1144,
+            "craft_pickaxe",
+            "craft_pickaxe",
+            [
+              "pickaxe",
+              "★speed"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 64,
+        "actions": {
+          "forward": 6,
+          "turn_left": 4,
+          "turn_right_big": 5,
+          "forward_jump": 5,
+          "turn_left_big": 6,
+          "chop": 15,
+          "turn_right": 4,
+          "look_down": 4,
+          "look_up": 6,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "craft_pickaxe": 1
+        },
+        "primitive": {
+          "forward": 11,
+          "jump": 5,
+          "attack": 90,
+          "craft": 5,
+          "place": 1,
+          "nearbyCraft": 2,
+          "equip": 1
+        },
+        "substitutions": 0,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 19
+          },
+          {
+            "food": 20,
+            "saturation": 20.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 19.0,
+            "instances": 122
+          }
+        ],
+        "start": [
+          -18.5,
+          70.0,
+          461.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": false,
+            "column": [
+              9,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              -18.5,
+              461.5
+            ],
+            "yaw": 0.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            55,
+            1040,
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            56,
+            1048,
+            "craft_planks",
+            []
+          ],
+          [
+            57,
+            1056,
+            "craft_planks",
+            []
+          ],
+          [
+            58,
+            1064,
+            "craft_planks",
+            []
+          ],
+          [
+            59,
+            1072,
+            "craft_stick",
+            []
+          ],
+          [
+            60,
+            1080,
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            61,
+            1096,
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            62,
+            1112,
+            "craft_sword",
+            [
+              "sword"
+            ]
+          ],
+          [
+            63,
+            1128,
+            "equip_sword",
+            [
+              "wield"
+            ]
+          ],
+          [
+            64,
+            1144,
+            "craft_pickaxe",
+            [
+              "pickaxe",
+              "★speed"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [
+          62
+        ],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 19.0
+        }
+      }
+    },
+    "tools-replay/tools-1241": {
+      "result": {
+        "task": "tools",
+        "score": 100.0,
+        "success": true,
+        "milestones": {
+          "log3": 1592,
+          "table": 1632,
+          "placed": 1648,
+          "sword": 1664,
+          "wield": 1680,
+          "pickaxe": 1696
+        },
+        "collected": {
+          "log": 3.0,
+          "dirt": 12.0,
+          "crafting_table": 1.0,
+          "planks": 12.0,
+          "stick": 4.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0
+        },
+        "events": {
+          "table_placed": 1,
+          "hold_sword": 3
+        },
+        "reward_parts": {
+          "alive": 0.0,
+          "damage": 0.0,
+          "death": 0.0,
+          "hunger": 0.0,
+          "night_exposed": 0.0,
+          "night_sheltered": 0.0,
+          "approach": 0.02,
+          "milestone": 34.0,
+          "achievement": 2.0
+        },
+        "shaft_depth": 0.0,
+        "max_dist": 8.653323057807304,
+        "achievements": {
+          "speed": 1696
+        },
+        "seed": 1241,
+        "survival_steps": 1696,
+        "decisions": 83,
+        "full_chain": true,
+        "died": false,
+        "death_cause": null,
+        "life": 20.0,
+        "food": 20.0,
+        "return_": 36.02,
+        "role": "teacher",
+        "cap": 95,
+        "goal_met": true,
+        "ended": true,
+        "scripted_prefix_steps": 48,
+        "invalid": 9,
+        "longest_turn_streak": 3,
+        "actions": {
+          "turn_left": 8,
+          "forward_jump": 5,
+          "forward": 4,
+          "turn_right": 7,
+          "chop": 25,
+          "turn_right_big": 2,
+          "look_down": 5,
+          "noop": 9,
+          "turn_left_big": 1,
+          "look_up": 6,
+          "look_level": 2,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "craft_pickaxe": 1
+        },
+        "wall_s": 90.13,
+        "decisions_per_s": 0.921,
+        "peak_tree_rss_mib": 2683.6,
+        "observed_cpu_core_seconds": 145.05,
+        "event_steps": [
+          [
+            26,
+            448,
+            "craft_planks",
+            "noop",
+            []
+          ],
+          [
+            27,
+            456,
+            "craft_planks",
+            "noop",
+            []
+          ],
+          [
+            28,
+            464,
+            "craft_planks",
+            "noop",
+            []
+          ],
+          [
+            29,
+            472,
+            "craft_stick",
+            "noop",
+            []
+          ],
+          [
+            30,
+            480,
+            "craft_table",
+            "noop",
+            []
+          ],
+          [
+            31,
+            488,
+            "place_table",
+            "noop",
+            []
+          ],
+          [
+            32,
+            496,
+            "craft_pickaxe",
+            "noop",
+            []
+          ],
+          [
+            33,
+            504,
+            "craft_stick",
+            "noop",
+            []
+          ],
+          [
+            48,
+            984,
+            "craft_planks",
+            "noop",
+            []
+          ],
+          [
+            74,
+            1592,
+            "chop",
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            79,
+            1632,
+            "craft_table",
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            80,
+            1648,
+            "place_table",
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            81,
+            1664,
+            "craft_sword",
+            "craft_sword",
+            [
+              "sword"
+            ]
+          ],
+          [
+            82,
+            1680,
+            "equip_sword",
+            "equip_sword",
+            [
+              "wield"
+            ]
+          ],
+          [
+            83,
+            1696,
+            "craft_pickaxe",
+            "craft_pickaxe",
+            [
+              "pickaxe",
+              "★speed"
+            ]
+          ]
+        ]
+      },
+      "trace": {
+        "decisions": 83,
+        "actions": {
+          "turn_left": 8,
+          "forward_jump": 5,
+          "forward": 4,
+          "turn_right": 7,
+          "chop": 25,
+          "turn_right_big": 2,
+          "look_down": 5,
+          "craft_planks": 7,
+          "craft_stick": 3,
+          "craft_table": 2,
+          "place_table": 2,
+          "craft_pickaxe": 2,
+          "turn_left_big": 1,
+          "look_up": 6,
+          "look_level": 2,
+          "craft_sword": 1,
+          "equip_sword": 1
+        },
+        "primitive": {
+          "forward": 9,
+          "jump": 5,
+          "attack": 150,
+          "craft": 5,
+          "place": 1,
+          "nearbyCraft": 2,
+          "equip": 1
+        },
+        "substitutions": 9,
+        "native_food_saturation_counts": [
+          {
+            "food": 20,
+            "saturation": 5.0,
+            "instances": 140
+          },
+          {
+            "food": 20,
+            "saturation": 20.0,
+            "instances": 2
+          },
+          {
+            "food": 20,
+            "saturation": 19.0,
+            "instances": 70
+          }
+        ],
+        "start": [
+          131.5,
+          64.0,
+          264.5,
+          0.0
+        ],
+        "water_escape_transitions": [
+          {
+            "decision": 1,
+            "escaping": null,
+            "column": [
+              4,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              131.5,
+              264.5
+            ],
+            "yaw": 0.0
+          },
+          {
+            "decision": 49,
+            "escaping": false,
+            "column": [
+              1,
+              1,
+              1
+            ],
+            "air": 300.0,
+            "xz": [
+              136.39635199161293,
+              268.2864151222226
+            ],
+            "yaw": -30.0
+          }
+        ],
+        "sprint_macro_steps": 0,
+        "sprint_move_distance_blocks": 0,
+        "hunger_labels": [],
+        "decisions_with_craft_or_hunt_evidence": [
+          [
+            26,
+            448,
+            "craft_planks",
+            []
+          ],
+          [
+            27,
+            456,
+            "craft_planks",
+            []
+          ],
+          [
+            28,
+            464,
+            "craft_planks",
+            []
+          ],
+          [
+            29,
+            472,
+            "craft_stick",
+            []
+          ],
+          [
+            30,
+            480,
+            "craft_table",
+            []
+          ],
+          [
+            32,
+            496,
+            "craft_pickaxe",
+            []
+          ],
+          [
+            33,
+            504,
+            "craft_stick",
+            []
+          ],
+          [
+            48,
+            984,
+            "craft_planks",
+            []
+          ],
+          [
+            74,
+            1592,
+            "chop",
+            [
+              "log3"
+            ]
+          ],
+          [
+            75,
+            1600,
+            "craft_planks",
+            []
+          ],
+          [
+            76,
+            1608,
+            "craft_planks",
+            []
+          ],
+          [
+            77,
+            1616,
+            "craft_planks",
+            []
+          ],
+          [
+            78,
+            1624,
+            "craft_stick",
+            []
+          ],
+          [
+            79,
+            1632,
+            "craft_table",
+            [
+              "table"
+            ]
+          ],
+          [
+            80,
+            1648,
+            "place_table",
+            [
+              "placed"
+            ]
+          ],
+          [
+            81,
+            1664,
+            "craft_sword",
+            [
+              "sword"
+            ]
+          ],
+          [
+            82,
+            1680,
+            "equip_sword",
+            [
+              "wield"
+            ]
+          ],
+          [
+            83,
+            1696,
+            "craft_pickaxe",
+            [
+              "pickaxe",
+              "★speed"
+            ]
+          ]
+        ],
+        "sword_inventory_change": [
+          81
+        ],
+        "meat_first_decision": null,
+        "meat_after_ticks": null,
+        "final_inventory": {
+          "log": 0.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 1.0,
+          "wooden_pickaxe": 1.0,
+          "meat": 0.0,
+          "food": 20.0,
+          "saturation": 19.0
+        }
+      }
+    }
+  },
+  "candidate_sha256": "5f53ec6b1f314039929890b9879de5d24a7e0e58853e018547d2a3c618bed4b1"
+}

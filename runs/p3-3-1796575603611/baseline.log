@@ -1,0 +1,14 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT start-2031 {"task": "survive_day", "seed": 2031, "goal_met": false, "decisions": 898, "score": 10.0, "milestones": {"t6000": 6000}, "died": false, "death_cause": null, "wall_s": 835.52, "decisions_per_s": 1.075, "peak_tree_rss_mib": 2856.4, "observed_cpu_core_seconds": 1837.99, "longest_turn_streak": 882}
+SURVIVE {"seed": 2031, "survival_steps": 7240, "life": 20.0, "food": 20.0, "death_cause": null, "decisions": 898, "ended": false, "completed_day": false, "milestones": {"t6000": 6000}, "max_inventory": {"log": 0.0, "planks": 0.0, "stick": 0.0, "crafting_table": 0.0, "wooden_pickaxe": 0.0, "wooden_sword": 0.0, "meat": 0.0, "sealed": 0.0}, "early_wall_stop": true}
+Traceback (most recent call last):
+  File "runs/p3-3-1796575603611/survival.py", line 101, in <module>
+    main()
+  File "runs/p3-3-1796575603611/survival.py", line 94, in main
+    cases.append(dict(role=role,checkpoint=str(weight),**result))
+TypeError: type object got multiple values for keyword argument 'role'

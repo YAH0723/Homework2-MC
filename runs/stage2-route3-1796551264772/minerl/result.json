@@ -1,0 +1,60 @@
+{
+  "kind": "minerl",
+  "task": "survive_day",
+  "seeds": [
+    1002,
+    1001
+  ],
+  "num_envs": 1,
+  "pov_size": 64,
+  "device": "cpu",
+  "state": "running",
+  "demo": {
+    "1002": {
+      "samples": 128,
+      "split": {
+        "train": 128,
+        "held_out": 0
+      },
+      "seconds": 113.15,
+      "decisions_per_s": 1.131,
+      "milestones": [
+        "log1",
+        "table"
+      ],
+      "last_ticks": 1784,
+      "min_life": 20.0,
+      "last_food": 20.0,
+      "crashes": 0,
+      "actions": {
+        "turn_right_big": 7,
+        "chop": 17,
+        "turn_left": 16,
+        "look_down": 5,
+        "look_up": 6,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "craft_pickaxe": 1,
+        "turn_left_big": 5,
+        "look_level": 3,
+        "forward_jump": 10,
+        "forward": 37,
+        "turn_right": 7,
+        "attack": 6
+      },
+      "episodes": {},
+      "death_causes": []
+    }
+  },
+  "rss_peak_mib_by_stage": {
+    "startup": 594.52,
+    "demo_1002": 3426.42,
+    "demo_1001": 3488.05,
+    "shutdown": 3479.23
+  },
+  "elapsed_s": 191.8
+}

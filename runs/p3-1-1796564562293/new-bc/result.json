@@ -1,0 +1,57 @@
+{
+  "retained_base_rows": 469,
+  "real_rule_teacher": {
+    "craft-1868": {
+      "raw": 32,
+      "kept": 11
+    },
+    "eat-1869": {
+      "raw": 200,
+      "kept": 35
+    },
+    "wood-1801": {
+      "raw": 22,
+      "kept": 13
+    },
+    "wood-1867": {
+      "raw": 80,
+      "kept": 0
+    }
+  },
+  "postlocked_p3_food_rows": 42,
+  "new_rows": 101,
+  "combined_rows": 570,
+  "new_action_support": {
+    "turn_right": 9,
+    "forward_jump": 7,
+    "turn_left": 8,
+    "craft_planks": 12,
+    "craft_stick": 5,
+    "craft_table": 3,
+    "back": 2,
+    "place_table": 3,
+    "chop": 19,
+    "look_up": 11,
+    "craft_pickaxe": 2,
+    "craft_sword": 2,
+    "equip_sword": 2,
+    "turn_right_big": 2,
+    "turn_left_big": 2,
+    "look_down": 4,
+    "forward": 5,
+    "attack": 1,
+    "equip_meat": 1,
+    "eat": 1
+  },
+  "new_world_support": {
+    "1868": 11,
+    "1869": 35,
+    "1801": 13,
+    "1203": 42
+  },
+  "loss_first": 1.821545124053955,
+  "loss_last": 1.6979962587356567,
+  "actor_delta": 0.33359452070321943,
+  "updates": 80,
+  "runtime_s": 2.0520559830000593
+}

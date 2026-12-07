@@ -1,0 +1,65 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+[   1] ticks      1040 eps     0 score   0.0 ent 0.00 kl 0.000 bc nan fps 43 | 
+[   2] ticks      2104 eps     0 score   0.0 ent 1.30 kl 0.001 bc 0.03 fps 42 | 
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0002_wood_0.npz
+BLOCK 192 wood 1911 ticks 2912
+[   3] ticks      2912 eps     1 score   0.0 ent 1.10 kl 0.001 bc 0.25 fps 28 | wood:0/0.00
+[   4] ticks      3888 eps     1 score   0.0 ent 1.79 kl 0.001 bc 0.05 fps 30 | wood:0/0.00
+[   5] ticks      4552 eps     1 score   0.0 ent 0.96 kl 0.000 bc 0.00 fps 32 | wood:0/0.00
+BLOCK 384 craft 1912 ticks 5088
+[   6] ticks      5088 eps     1 score   0.0 ent 0.71 kl 0.001 bc 0.00 fps 30 | wood:0/0.00
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0006_shelter_0.npz
+[   7] ticks      5908 eps     2 score   0.0 ent 2.12 kl 0.000 bc 0.25 fps 28 | wood:0/0.00 shelter:0/0.00
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0007_shelter_0.npz
+[   8] ticks      6928 eps     3 score   0.0 ent 2.42 kl 0.000 bc 0.11 fps 28 | wood:0/0.00 shelter:0/0.00
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0008_shelter_15.npz
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0008_shelter_30.npz
+BLOCK 576 shelter 1913 ticks 8306
+[   9] ticks      8306 eps     5 score   5.6 ent 2.18 kl 0.001 bc 0.15 fps 26 | wood:0/0.00 shelter:11/0.00
+[  10] ticks      9002 eps     5 score   5.6 ent 1.10 kl 0.000 bc 0.00 fps 27 | wood:0/0.00 shelter:11/0.00
+[  11] ticks      9930 eps     5 score   5.6 ent 1.24 kl 0.000 bc 0.00 fps 28 | wood:0/0.00 shelter:11/0.00
+BLOCK 768 wood 1914 ticks 10546
+[  12] ticks     10546 eps     5 score   5.6 ent 0.88 kl 0.000 bc 0.00 fps 28 | wood:0/0.00 shelter:11/0.00
+[  13] ticks     11610 eps     5 score   5.6 ent 2.13 kl 0.000 bc 0.21 fps 29 | wood:0/0.00 shelter:11/0.00
+[  14] ticks     12818 eps     5 score   5.6 ent 2.30 kl 0.000 bc 0.12 fps 30 | wood:0/0.00 shelter:11/0.00
+BLOCK 960 craft 1915 ticks 13906
+[  15] ticks     13906 eps     5 score   5.6 ent 2.30 kl 0.001 bc 0.14 fps 30 | wood:0/0.00 shelter:11/0.00
+[  16] ticks     15154 eps     5 score   5.6 ent 2.31 kl 0.000 bc 0.07 fps 32 | wood:0/0.00 shelter:11/0.00
+[  17] ticks     16266 eps     5 score   5.6 ent 2.31 kl 0.001 bc 0.05 fps 33 | wood:0/0.00 shelter:11/0.00
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0017_shelter_100.npz
+BLOCK 1152 shelter 1916 ticks 17506
+[  18] ticks     17506 eps     6 score  14.5 ent 2.09 kl 0.002 bc 0.16 fps 31 | wood:0/0.00 shelter:29/0.20
+[  19] ticks     18650 eps     6 score  14.5 ent 2.31 kl 0.001 bc 0.04 fps 31 | wood:0/0.00 shelter:29/0.20
+[  20] ticks     19810 eps     6 score  14.5 ent 2.32 kl 0.001 bc 0.05 fps 31 | wood:0/0.00 shelter:29/0.20
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0020_wood_0.npz
+BLOCK 1344 wood 1917 ticks 20802
+[  21] ticks     20802 eps     7 score  14.5 ent 2.23 kl 0.001 bc 0.34 fps 29 | wood:0/0.00 shelter:29/0.20
+[  22] ticks     22202 eps     7 score  14.5 ent 2.26 kl 0.000 bc 0.24 fps 30 | wood:0/0.00 shelter:29/0.20
+[  23] ticks     23122 eps     7 score  14.5 ent 2.36 kl 0.000 bc 0.11 fps 30 | wood:0/0.00 shelter:29/0.20
+BLOCK 1536 craft 1918 ticks 24170
+[  24] ticks     24170 eps     7 score  14.5 ent 2.09 kl 0.000 bc 0.09 fps 30 | wood:0/0.00 shelter:29/0.20
+[  25] ticks     24970 eps     7 score  14.5 ent 1.17 kl 0.000 bc 0.23 fps 31 | wood:0/0.00 shelter:29/0.20
+[  26] ticks     25506 eps     7 score  14.5 ent 0.65 kl 0.000 bc 1.00 fps 31 | wood:0/0.00 shelter:29/0.20
+BLOCK 1728 shelter 1919 ticks 26138
+[  27] ticks     26138 eps     7 score  14.5 ent 0.82 kl 0.000 bc 1.00 fps 30 | wood:0/0.00 shelter:29/0.20
+[  28] ticks     27154 eps     7 score  14.5 ent 2.23 kl 0.000 bc 0.25 fps 31 | wood:0/0.00 shelter:29/0.20
+[  29] ticks     27922 eps     7 score  14.5 ent 1.05 kl 0.000 bc 0.02 fps 31 | wood:0/0.00 shelter:29/0.20
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0029_wood_0.npz
+BLOCK 1920 wood 1920 ticks 28842
+[  30] ticks     28842 eps     8 score  14.5 ent 1.39 kl 0.001 bc 0.09 fps 30 | wood:0/0.00 shelter:29/0.20
+[  31] ticks     30202 eps     8 score  14.5 ent 2.14 kl 0.000 bc 0.03 fps 30 | wood:0/0.00 shelter:29/0.20
+[  32] ticks     31714 eps     8 score  14.5 ent 2.16 kl 0.000 bc 0.05 fps 30 | wood:0/0.00 shelter:29/0.20
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0032_craft_0.npz
+BLOCK 2112 craft 1921 ticks 32786
+[  33] ticks     32786 eps     9 score   9.7 ent 2.26 kl 0.001 bc 0.05 fps 29 | wood:0/0.00 craft:0/0.00 shelter:29/0.20
+[  34] ticks     33770 eps     9 score   9.7 ent 1.72 kl 0.001 bc 0.53 fps 30 | wood:0/0.00 craft:0/0.00 shelter:29/0.20
+[  35] ticks     34826 eps     9 score   9.7 ent 1.76 kl 0.000 bc 0.47 fps 30 | wood:0/0.00 craft:0/0.00 shelter:29/0.20
+  回放已保存 /home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/ppo/replays/u0035_shelter_100.npz
+BLOCK 2304 shelter 1922 ticks 35826
+[  36] ticks     35826 eps    10 score  13.6 ent 1.98 kl 0.001 bc 0.14 fps 29 | wood:0/0.00 craft:0/0.00 shelter:41/0.33
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+RESULT {"decisions": 2304, "ticks": 35826, "seconds": 1296.44, "natural_episodes": 10, "planned_truncations": 11, "crashes": 0, "decision_tasks": {"wood": 768, "craft": 768, "shelter": 768}, "episodes_tasks": {"wood": 3, "shelter": 6, "craft": 1}, "valid": 2304, "teacher_hist": {"forward": 33, "look_level": 715, "chop": 106, "forward_jump": 48, "look_up": 9, "turn_left_big": 317, "turn_right_big": 356, "turn_right": 62, "turn_left": 82, "dig_down": 229, "seal_above": 66, "sneak": 281}, "reward_totals": {"wood": 6.123741011370188, "craft": 0.18225611714139306, "shelter": -53.83333600000003}, "peak_tree_rss_mib": 3356.55, "mean_host_cpu_pct": 12.07}

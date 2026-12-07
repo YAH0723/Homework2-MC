@@ -1,0 +1,26 @@
+{
+  "first_update": 1,
+  "last_update": 12,
+  "head_delta": 0.07905288843803829,
+  "decisions": 768,
+  "ticks": 10304,
+  "episodes": 8,
+  "by_task": {
+    "shelter": 5,
+    "craft": 3
+  },
+  "milestones": {
+    "dig1": 3,
+    "dig2": 1
+  },
+  "bc_valid": [
+    1.0
+  ],
+  "bc_loss_range": [
+    2.3134630918502808,
+    13.766470670700073
+  ],
+  "policy_updates": 11,
+  "finite": true,
+  "last_coef": 0.44040224291238766
+}

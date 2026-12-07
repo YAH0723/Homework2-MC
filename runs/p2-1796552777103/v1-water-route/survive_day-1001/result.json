@@ -1,0 +1,159 @@
+{
+  "task": "survive_day",
+  "score": 10.0,
+  "success": false,
+  "milestones": {
+    "log1": 1240,
+    "table": 1504
+  },
+  "collected": {
+    "log": 3.0,
+    "crafting_table": 1.0,
+    "planks": 12.0,
+    "stick": 4.0,
+    "wooden_sword": 1.0,
+    "wooden_pickaxe": 1.0
+  },
+  "events": {
+    "torch_sealed": 0,
+    "table_placed": 1,
+    "hold_sword": 3
+  },
+  "reward_parts": {
+    "alive": 1.97,
+    "damage": 0.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0,
+    "approach": 0.0,
+    "milestone": 5.0,
+    "achievement": 0.0
+  },
+  "shaft_depth": 0.0,
+  "max_dist": 27.532991880374297,
+  "achievements": {},
+  "seed": 1001,
+  "survival_steps": 1576,
+  "decisions": 128,
+  "full_chain": false,
+  "died": false,
+  "death_cause": null,
+  "life": 20.0,
+  "food": 20.0,
+  "return_": 6.97,
+  "role": "teacher",
+  "cap": 128,
+  "goal_met": false,
+  "ended": false,
+  "scripted_prefix_steps": 80,
+  "invalid": 9,
+  "longest_turn_streak": 15,
+  "actions": {
+    "forward": 38,
+    "forward_jump": 14,
+    "turn_right_big": 12,
+    "turn_left": 6,
+    "turn_right": 4,
+    "chop": 13,
+    "look_down": 4,
+    "look_up": 7,
+    "noop": 9,
+    "look_level": 2,
+    "turn_left_big": 10,
+    "craft_planks": 3,
+    "craft_stick": 1,
+    "craft_table": 1,
+    "place_table": 1,
+    "craft_sword": 1,
+    "equip_sword": 1,
+    "craft_pickaxe": 1
+  },
+  "wall_s": 78.63,
+  "decisions_per_s": 1.628,
+  "peak_tree_rss_mib": 2640.2,
+  "observed_cpu_core_seconds": 141.31,
+  "event_steps": [
+    [
+      47,
+      616,
+      "craft_planks",
+      "noop",
+      []
+    ],
+    [
+      48,
+      624,
+      "craft_planks",
+      "noop",
+      []
+    ],
+    [
+      49,
+      632,
+      "craft_planks",
+      "noop",
+      []
+    ],
+    [
+      50,
+      640,
+      "craft_stick",
+      "noop",
+      []
+    ],
+    [
+      51,
+      648,
+      "craft_table",
+      "noop",
+      []
+    ],
+    [
+      52,
+      656,
+      "place_table",
+      "noop",
+      []
+    ],
+    [
+      53,
+      664,
+      "craft_sword",
+      "noop",
+      []
+    ],
+    [
+      54,
+      672,
+      "equip_sword",
+      "noop",
+      []
+    ],
+    [
+      55,
+      680,
+      "craft_pickaxe",
+      "noop",
+      []
+    ],
+    [
+      110,
+      1240,
+      "look_down",
+      "look_down",
+      [
+        "log1"
+      ]
+    ],
+    [
+      123,
+      1504,
+      "craft_table",
+      "craft_table",
+      [
+        "table"
+      ]
+    ]
+  ]
+}

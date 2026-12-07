@@ -1,0 +1,32 @@
+{
+  "selected": "dagger",
+  "weights": "runs/p3-2-1796567629077/dagger/bc.pt",
+  "matched": true,
+  "dev": {
+    "initial": {
+      "success": 0,
+      "progress": 0,
+      "milestones": 0,
+      "logs": 1.0,
+      "ineffective": 106,
+      "steps": 221
+    },
+    "dagger": {
+      "success": 1,
+      "progress": 1,
+      "milestones": 5,
+      "logs": 0.0,
+      "ineffective": 0,
+      "steps": 222
+    },
+    "ppo": {
+      "success": 0,
+      "progress": 0,
+      "milestones": 0,
+      "logs": 0.0,
+      "ineffective": 87,
+      "steps": 225
+    }
+  },
+  "rule": "Rank real successes, cases with a milestone, total milestones, logs, then no-effect repetition; default to initial if no milestone or comparison incomplete."
+}

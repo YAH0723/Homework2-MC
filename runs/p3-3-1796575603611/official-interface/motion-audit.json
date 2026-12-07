@@ -1,0 +1,41 @@
+{
+  "macros": 1421,
+  "complete_turn_groups": 0,
+  "yaw_error_median": null,
+  "yaw_error_max": null,
+  "turn_examples": [],
+  "startup_turn": {
+    "observed_slots": 7,
+    "expected_yaw": -13.125,
+    "observed_yaw": -13.125,
+    "error": 0.0
+  },
+  "pitch_groups": [
+    {
+      "macro": "look_up",
+      "expected_pitch": -15.0,
+      "observed_pitch": -15.0,
+      "error": 0.0
+    }
+  ],
+  "complete_chop_groups": 282,
+  "chop_attack_pulse_counts": {
+    "48": 282
+  },
+  "actual_high_level_pulses": {
+    "craft": 0,
+    "equip": 0,
+    "place": 0,
+    "nearbyCraft": 0,
+    "nearbySmelt": 0
+  },
+  "night_macro_counts": {
+    "chop": 32,
+    "sneak": 1133,
+    "look_up": 1
+  },
+  "night_covered_ticks": 10644,
+  "night_ticks": 10644,
+  "net_displacement_xz": 2.505992801054641,
+  "final_sealed": 0.0
+}

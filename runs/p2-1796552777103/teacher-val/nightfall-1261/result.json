@@ -1,0 +1,51 @@
+{
+  "task": "nightfall",
+  "score": 0,
+  "success": false,
+  "milestones": {},
+  "collected": {
+    "log": 0.0
+  },
+  "events": {
+    "torch_sealed": 0
+  },
+  "reward_parts": {
+    "alive": 0.0,
+    "damage": -2.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0,
+    "approach": 0.0,
+    "milestone": 0.0,
+    "achievement": 0.0
+  },
+  "shaft_depth": 0.0,
+  "max_dist": 3.165397253697762,
+  "achievements": {},
+  "seed": 1261,
+  "survival_steps": 1840,
+  "decisions": 230,
+  "full_chain": false,
+  "died": false,
+  "death_cause": null,
+  "life": 20.0,
+  "food": 20.0,
+  "return_": -2.0,
+  "role": "teacher",
+  "cap": 230,
+  "goal_met": false,
+  "ended": false,
+  "scripted_prefix_steps": 0,
+  "invalid": 0,
+  "longest_turn_streak": 3,
+  "actions": {
+    "forward_jump": 164,
+    "turn_left_big": 66
+  },
+  "wall_s": 93.63,
+  "decisions_per_s": 2.457,
+  "peak_tree_rss_mib": 2771.9,
+  "observed_cpu_core_seconds": 166.49,
+  "event_steps": []
+}

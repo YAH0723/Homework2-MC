@@ -1,0 +1,45 @@
+{
+  "seed": 2041,
+  "role": "dagger",
+  "checkpoint": "runs/p3-3-1796575603611/dagger/bc.pt",
+  "env_view": "AgentEnvView",
+  "repeat": 1,
+  "decisions": 1421,
+  "survival_steps": 22643,
+  "env_end": false,
+  "alive": true,
+  "completed_day": false,
+  "life": 20.0,
+  "food": 20,
+  "death_cause": null,
+  "raw_rewards_zero": true,
+  "illegal_actions": 0,
+  "camera_errors": 0,
+  "repeat_errors": 0,
+  "teacher_steps": 0,
+  "official_seeds_used": false,
+  "macro_hist": {
+    "turn_left": 1,
+    "forward": 4,
+    "chop": 282,
+    "sneak": 1133,
+    "look_up": 1
+  },
+  "emitted_keys": {
+    "forward": 32,
+    "attack": 13536,
+    "sneak": 9059
+  },
+  "max_inventory": {
+    "log": 0,
+    "planks": 0,
+    "stick": 0,
+    "crafting_table": 0,
+    "wooden_pickaxe": 0,
+    "wooden_sword": 0,
+    "meat": 0,
+    "sealed": 0
+  },
+  "milestones": {},
+  "wall_s": 1143.6
+}

@@ -1,0 +1,5 @@
+{"row": 0, "action": 1, "macro": "forward", "ticks_before": 0, "ticks_after": 8, "milestones": [], "done": false, "truncated": false}
+{"row": 1, "action": 5, "macro": "turn_right", "ticks_before": 8, "ticks_after": 16, "milestones": [], "done": false, "truncated": false}
+{"row": 2, "action": 2, "macro": "forward_jump", "ticks_before": 16, "ticks_after": 24, "milestones": [], "done": false, "truncated": false}
+{"row": 3, "action": 4, "macro": "turn_left", "ticks_before": 24, "ticks_after": 32, "milestones": [], "done": false, "truncated": false}
+{"row": 4, "action": 1, "macro": "forward", "ticks_before": 32, "ticks_after": 40, "milestones": [], "done": false, "truncated": false}

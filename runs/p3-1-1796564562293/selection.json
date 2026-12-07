@@ -1,0 +1,74 @@
+{
+  "winner": "dagger",
+  "rule": "task completions, tasks with milestone progress, total official short-task score, logs, fewer deaths, lower no-effect repetition",
+  "matched_cases": [
+    [
+      "wood",
+      1824
+    ],
+    [
+      "craft",
+      1872
+    ],
+    [
+      "shelter",
+      1873
+    ],
+    [
+      "wood",
+      1871
+    ]
+  ],
+  "completed_by_model": {
+    "old-bc": 4,
+    "new-bc": 4,
+    "dagger": 4,
+    "ppo": 4
+  },
+  "statistics": {
+    "old-bc": {
+      "tasks": 4,
+      "reached": 0,
+      "progressed": 0,
+      "score": 0,
+      "log": 0.0,
+      "repeated_no_effect": 0.6,
+      "zero_level": 0,
+      "decisions": 310,
+      "deaths": 0
+    },
+    "new-bc": {
+      "tasks": 4,
+      "reached": 0,
+      "progressed": 1,
+      "score": 40.0,
+      "log": 1.0,
+      "repeated_no_effect": 0.6193548387096774,
+      "zero_level": 0,
+      "decisions": 310,
+      "deaths": 0
+    },
+    "dagger": {
+      "tasks": 4,
+      "reached": 1,
+      "progressed": 1,
+      "score": 100.0,
+      "log": 0.0,
+      "repeated_no_effect": 0.6678832116788321,
+      "zero_level": 65,
+      "decisions": 274,
+      "deaths": 0
+    },
+    "ppo": {
+      "tasks": 4,
+      "reached": 0,
+      "progressed": 0,
+      "score": 0,
+      "log": 0.0,
+      "repeated_no_effect": 0.7516129032258064,
+      "zero_level": 234,
+      "decisions": 310,
+      "deaths": 0
+    }
+  }
+}

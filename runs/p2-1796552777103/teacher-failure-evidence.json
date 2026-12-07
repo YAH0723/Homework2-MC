@@ -1,0 +1,795 @@
+{
+  "teacher-train/eat-1203": {
+    "decisions": 190,
+    "actions": {
+      "forward": 71,
+      "forward_jump": 9,
+      "turn_right": 5,
+      "chop": 12,
+      "look_up": 8,
+      "turn_right_big": 6,
+      "turn_left": 10,
+      "look_down": 2,
+      "look_level": 3,
+      "craft_planks": 4,
+      "craft_stick": 2,
+      "craft_table": 1,
+      "place_table": 1,
+      "craft_pickaxe": 1,
+      "craft_sword": 1,
+      "equip_sword": 1,
+      "turn_left_big": 2,
+      "attack": 51
+    },
+    "feet_water": 0,
+    "nearby_sword_craft_no_inventory_progress": 0,
+    "attack_ray_hits": {
+      "block:dirt": 49,
+      "entity:Cow": 2
+    },
+    "first_block_attack": {
+      "decision": 129,
+      "tick": 1552,
+      "before": {
+        "x": -88.69999998807907,
+        "y": 71.0,
+        "z": 297.2538928498379,
+        "yaw": 90.0,
+        "pitch": -45.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": 2.0,
+        "dist": 56.23068426658609,
+        "stuck": 2.0,
+        "sky": 1.0,
+        "sealed": 0.0,
+        "hand": "wooden_sword",
+        "log": 0.0,
+        "planks": 3.0,
+        "stick": 5.0,
+        "crafting_table": 0.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 6.0,
+        "cobblestone": 0.0,
+        "table_near": 0.0
+      },
+      "ray": {
+        "hit": "block",
+        "type": "dirt",
+        "distance": 1.838477611541748
+      },
+      "internals": {
+        "turn_dir": 1,
+        "wander_steps": 61,
+        "committed": false,
+        "target": [
+          -82,
+          74,
+          296
+        ],
+        "shaft_anchor": null,
+        "water_escape": false,
+        "dry_steps": 0,
+        "hunt_detour_steps": 0
+      },
+      "water_column": [
+        4,
+        1,
+        1
+      ],
+      "events": [
+        [
+          "hunt",
+          [
+            {
+              "name": "Cow",
+              "dx": -1.8207519054412842,
+              "dy": 3.0,
+              "dz": -0.05418581888079643
+            },
+            {
+              "name": "Cow",
+              "dx": -1.7653319835662842,
+              "dy": 2.0,
+              "dz": 8.91212272644043
+            },
+            {
+              "name": "Sheep",
+              "dx": -9.365999221801758,
+              "dy": 7.0,
+              "dz": 0.25001341104507446
+            }
+          ]
+        ],
+        [
+          "align",
+          91.7,
+          1.7,
+          null
+        ]
+      ],
+      "selected": "attack",
+      "executed": "attack",
+      "emitted": [
+        {
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "keys": {
+            "attack": 1
+          },
+          "position": [
+            -88.69999998807907,
+            71.0,
+            297.2538928498379
+          ],
+          "yaw": 90.0,
+          "pitch": -45.0,
+          "ticks": 1544
+        },
+        {
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "keys": {},
+          "position": [
+            -88.69999998807907,
+            71.0,
+            297.2538928498379
+          ],
+          "yaw": 90.0,
+          "pitch": -45.0,
+          "ticks": 1552
+        }
+      ],
+      "after": {
+        "x": -88.69999998807907,
+        "y": 71.0,
+        "z": 297.2538928498379,
+        "yaw": 90.0,
+        "pitch": -45.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": 2.0,
+        "dist": 56.23068426658609,
+        "stuck": 3.0,
+        "sky": 1.0,
+        "sealed": 0.0,
+        "hand": "wooden_sword",
+        "log": 0.0,
+        "planks": 3.0,
+        "stick": 5.0,
+        "crafting_table": 0.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 6.0,
+        "cobblestone": 0.0,
+        "table_near": 0.0
+      },
+      "newly": []
+    },
+    "first_attempted_sword": {
+      "decision": 108,
+      "tick": 1328,
+      "before": {
+        "x": -82.57674686280113,
+        "y": 70.0,
+        "z": 295.97631470185996,
+        "yaw": 105.0,
+        "pitch": 38.65982,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": 1.0,
+        "dist": 52.46931342858185,
+        "stuck": 8.0,
+        "sky": 0.0,
+        "sealed": 0.0,
+        "hand": "other",
+        "log": 0.0,
+        "planks": 5.0,
+        "stick": 6.0,
+        "crafting_table": 0.0,
+        "wooden_sword": 0.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 4.0,
+        "cobblestone": 0.0,
+        "table_near": 1.0
+      },
+      "ray": {
+        "hit": "block",
+        "type": "other",
+        "distance": 0.9925333857536316
+      },
+      "internals": {
+        "turn_dir": 1,
+        "wander_steps": 61,
+        "committed": false,
+        "target": [
+          -82,
+          74,
+          296
+        ],
+        "shaft_anchor": null,
+        "water_escape": false,
+        "dry_steps": 0,
+        "hunt_detour_steps": 0
+      },
+      "water_column": [
+        4,
+        1,
+        1
+      ],
+      "events": [],
+      "selected": "craft_sword",
+      "executed": "craft_sword",
+      "emitted": [
+        {
+          "camera": [
+            -1.4682386790809687e-06,
+            -8.526512829121202e-14
+          ],
+          "keys": {},
+          "position": [
+            -82.57674686280113,
+            70.0,
+            295.97631470185996
+          ],
+          "yaw": 105.0,
+          "pitch": 38.65982,
+          "ticks": 1320
+        },
+        {
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "keys": {
+            "nearbyCraft": "wooden_sword"
+          },
+          "position": [
+            -82.57674686280113,
+            70.0,
+            295.97631470185996
+          ],
+          "yaw": 105.0,
+          "pitch": 38.65982,
+          "ticks": 1328
+        }
+      ],
+      "after": {
+        "x": -82.57674686280113,
+        "y": 70.0,
+        "z": 295.97631470185996,
+        "yaw": 105.0,
+        "pitch": 38.65982,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": 1.0,
+        "dist": 52.46931342858185,
+        "stuck": 9.0,
+        "sky": 0.0,
+        "sealed": 0.0,
+        "hand": "other",
+        "log": 0.0,
+        "planks": 3.0,
+        "stick": 5.0,
+        "crafting_table": 0.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 4.0,
+        "cobblestone": 0.0,
+        "table_near": 1.0
+      },
+      "newly": []
+    },
+    "last_state": {
+      "x": -88.60972774122354,
+      "y": 71.0,
+      "z": 297.2105589424072,
+      "yaw": 165.0,
+      "pitch": -15.0,
+      "life": 20.0,
+      "food": 20.0,
+      "saturation": 5.0,
+      "air": 300.0,
+      "dy": 2.0,
+      "dist": 56.150312137042995,
+      "stuck": 64.0,
+      "sky": 1.0,
+      "sealed": 0.0,
+      "hand": "wooden_sword",
+      "log": 0.0,
+      "planks": 3.0,
+      "stick": 5.0,
+      "crafting_table": 0.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0,
+      "meat": 0.0,
+      "dirt": 6.0,
+      "cobblestone": 0.0,
+      "table_near": 0.0
+    }
+  },
+  "teacher-val/eat-1241": {
+    "decisions": 190,
+    "actions": {
+      "turn_left": 8,
+      "forward_jump": 3,
+      "forward": 2,
+      "turn_right": 2,
+      "chop": 15,
+      "turn_right_big": 2,
+      "look_down": 5,
+      "craft_planks": 4,
+      "craft_stick": 2,
+      "craft_table": 1,
+      "place_table": 1,
+      "craft_pickaxe": 1,
+      "turn_left_big": 1,
+      "look_up": 1,
+      "craft_sword": 142
+    },
+    "feet_water": 0,
+    "nearby_sword_craft_no_inventory_progress": 142,
+    "attack_ray_hits": {},
+    "first_block_attack": null,
+    "first_attempted_sword": {
+      "decision": 49,
+      "tick": 1016,
+      "before": {
+        "x": 135.17795661953645,
+        "y": 76.0,
+        "z": 270.69999998807907,
+        "yaw": -30.0,
+        "pitch": 53.65982,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": 0.0,
+        "dist": 5.582773933722926,
+        "stuck": 32.0,
+        "sky": 0.0,
+        "sealed": 0.0,
+        "hand": "other",
+        "log": 0.0,
+        "planks": 5.0,
+        "stick": 6.0,
+        "crafting_table": 1.0,
+        "wooden_sword": 0.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "table_near": 1.0
+      },
+      "ray": {
+        "hit": "block",
+        "type": "log",
+        "distance": 2.7742204666137695
+      },
+      "internals": {
+        "turn_dir": 1,
+        "wander_steps": 0,
+        "committed": false,
+        "target": [
+          136,
+          78,
+          272
+        ],
+        "shaft_anchor": null,
+        "water_escape": false,
+        "dry_steps": 0,
+        "hunt_detour_steps": 0
+      },
+      "water_column": [
+        3,
+        1,
+        1
+      ],
+      "events": [],
+      "selected": "craft_sword",
+      "executed": "craft_sword",
+      "emitted": [
+        {
+          "camera": [
+            -1.8750014305114746,
+            7.105427357601002e-14
+          ],
+          "keys": {},
+          "position": [
+            135.17795661953645,
+            76.0,
+            270.69999998807907
+          ],
+          "yaw": -30.0,
+          "pitch": 38.65982,
+          "ticks": 1008
+        },
+        {
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "keys": {
+            "nearbyCraft": "wooden_sword"
+          },
+          "position": [
+            135.17795661953645,
+            76.0,
+            270.69999998807907
+          ],
+          "yaw": -30.0,
+          "pitch": 38.65982,
+          "ticks": 1016
+        }
+      ],
+      "after": {
+        "x": 135.17795661953645,
+        "y": 76.0,
+        "z": 270.69999998807907,
+        "yaw": -30.0,
+        "pitch": 38.65982,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": 0.0,
+        "dist": 5.582773933722926,
+        "stuck": 33.0,
+        "sky": 0.0,
+        "sealed": 0.0,
+        "hand": "other",
+        "log": 0.0,
+        "planks": 5.0,
+        "stick": 6.0,
+        "crafting_table": 1.0,
+        "wooden_sword": 0.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "table_near": 1.0
+      },
+      "newly": []
+    },
+    "last_state": {
+      "x": 135.17795661953645,
+      "y": 76.0,
+      "z": 270.69999998807907,
+      "yaw": -30.0,
+      "pitch": 38.65982,
+      "life": 20.0,
+      "food": 20.0,
+      "saturation": 5.0,
+      "air": 300.0,
+      "dy": 0.0,
+      "dist": 5.582773933722926,
+      "stuck": 174.0,
+      "sky": 0.0,
+      "sealed": 0.0,
+      "hand": "other",
+      "log": 0.0,
+      "planks": 5.0,
+      "stick": 6.0,
+      "crafting_table": 1.0,
+      "wooden_sword": 0.0,
+      "wooden_pickaxe": 1.0,
+      "meat": 0.0,
+      "dirt": 0.0,
+      "cobblestone": 0.0,
+      "table_near": 1.0
+    }
+  },
+  "teacher-val/shelter-1261": {
+    "decisions": 95,
+    "actions": {
+      "forward_jump": 51,
+      "turn_left_big": 9,
+      "turn_right_big": 19,
+      "forward": 14,
+      "turn_right": 2
+    },
+    "feet_water": 95,
+    "nearby_sword_craft_no_inventory_progress": 0,
+    "attack_ray_hits": {},
+    "first_block_attack": null,
+    "first_attempted_sword": null,
+    "last_state": {
+      "x": 43.94196991204303,
+      "y": 58.70718524124113,
+      "z": 176.26549093070815,
+      "yaw": 270.0,
+      "pitch": 0.0,
+      "life": 20.0,
+      "food": 20.0,
+      "saturation": 5.0,
+      "air": 273.0,
+      "dy": 7.7071852412411275,
+      "dist": 3.766110825370241,
+      "stuck": 1.0,
+      "sky": 0.0,
+      "sealed": 0.0,
+      "hand": "air",
+      "log": 0.0,
+      "planks": 0.0,
+      "stick": 0.0,
+      "crafting_table": 0.0,
+      "wooden_sword": 0.0,
+      "wooden_pickaxe": 0.0,
+      "meat": 0.0,
+      "dirt": 0.0,
+      "cobblestone": 0.0,
+      "table_near": 0.0
+    }
+  },
+  "teacher-val/nightfall-1261": {
+    "decisions": 230,
+    "actions": {
+      "forward_jump": 164,
+      "turn_left_big": 66
+    },
+    "feet_water": 230,
+    "nearby_sword_craft_no_inventory_progress": 0,
+    "attack_ray_hits": {},
+    "first_block_attack": null,
+    "first_attempted_sword": null,
+    "last_state": {
+      "x": 47.5,
+      "y": 62.150628749716816,
+      "z": 179.15317868551222,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "life": 20.0,
+      "food": 20.0,
+      "saturation": 19.0,
+      "air": 300.0,
+      "dy": 16.150628749716816,
+      "dist": 2.6531786855122164,
+      "stuck": 0.0,
+      "sky": 0.0,
+      "sealed": 0.0,
+      "hand": "air",
+      "log": 0.0,
+      "planks": 0.0,
+      "stick": 0.0,
+      "crafting_table": 0.0,
+      "wooden_sword": 0.0,
+      "wooden_pickaxe": 0.0,
+      "meat": 0.0,
+      "dirt": 0.0,
+      "cobblestone": 0.0,
+      "table_near": 0.0
+    }
+  },
+  "teacher-val/survive_day-1261": {
+    "decisions": 240,
+    "actions": {
+      "forward_jump": 168,
+      "turn_left_big": 72
+    },
+    "feet_water": 240,
+    "nearby_sword_craft_no_inventory_progress": 0,
+    "attack_ray_hits": {},
+    "first_block_attack": null,
+    "first_attempted_sword": null,
+    "last_state": {
+      "x": 47.5,
+      "y": 61.34939863664499,
+      "z": 175.41785578382934,
+      "yaw": 0.0,
+      "pitch": 0.0,
+      "life": 20.0,
+      "food": 20.0,
+      "saturation": 5.0,
+      "air": 276.0,
+      "dy": 10.349398636644992,
+      "dist": 2.0821442161706614,
+      "stuck": 0.0,
+      "sky": 0.0,
+      "sealed": 0.0,
+      "hand": "air",
+      "log": 0.0,
+      "planks": 0.0,
+      "stick": 0.0,
+      "crafting_table": 0.0,
+      "wooden_sword": 0.0,
+      "wooden_pickaxe": 0.0,
+      "meat": 0.0,
+      "dirt": 0.0,
+      "cobblestone": 0.0,
+      "table_near": 0.0
+    }
+  },
+  "teacher-val/hunt-1241": {
+    "decisions": 150,
+    "actions": {
+      "turn_left_big": 10,
+      "chop": 27,
+      "forward_jump": 10,
+      "look_down": 12,
+      "look_up": 19,
+      "turn_right_big": 18,
+      "turn_right": 8,
+      "look_level": 4,
+      "forward": 24,
+      "turn_left": 6,
+      "craft_planks": 4,
+      "craft_stick": 2,
+      "craft_table": 1,
+      "place_table": 1,
+      "craft_pickaxe": 1,
+      "craft_sword": 1,
+      "equip_sword": 1,
+      "attack": 1
+    },
+    "feet_water": 0,
+    "nearby_sword_craft_no_inventory_progress": 0,
+    "attack_ray_hits": {
+      "entity:Pig": 1
+    },
+    "first_block_attack": null,
+    "first_attempted_sword": {
+      "decision": 95,
+      "tick": 1784,
+      "before": {
+        "x": 125.63279967401576,
+        "y": 65.0,
+        "z": 266.3138514608834,
+        "yaw": 60.0,
+        "pitch": -45.0,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": -1.0,
+        "dist": 3.3927709665512484,
+        "stuck": 9.0,
+        "sky": 0.0,
+        "sealed": 0.0,
+        "hand": "wooden_pickaxe",
+        "log": 0.0,
+        "planks": 5.0,
+        "stick": 6.0,
+        "crafting_table": 0.0,
+        "wooden_sword": 0.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "table_near": 1.0
+      },
+      "ray": {
+        "hit": "block",
+        "type": "leaves",
+        "distance": 1.0333956480026245
+      },
+      "internals": {
+        "turn_dir": 1,
+        "wander_steps": 0,
+        "committed": false,
+        "target": [
+          126,
+          64,
+          268
+        ],
+        "shaft_anchor": null,
+        "water_escape": false,
+        "dry_steps": 0,
+        "hunt_detour_steps": 0
+      },
+      "water_column": [
+        3,
+        1,
+        1
+      ],
+      "events": [],
+      "selected": "craft_sword",
+      "executed": "craft_sword",
+      "emitted": [
+        {
+          "camera": [
+            13.558310508728027,
+            6.878063678741455
+          ],
+          "keys": {},
+          "position": [
+            125.63279967401576,
+            65.0,
+            266.3138514608834
+          ],
+          "yaw": 115.024536,
+          "pitch": 63.466488,
+          "ticks": 1776
+        },
+        {
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "keys": {
+            "nearbyCraft": "wooden_sword"
+          },
+          "position": [
+            125.63279967401576,
+            65.0,
+            266.3138514608834
+          ],
+          "yaw": 115.024536,
+          "pitch": 63.466488,
+          "ticks": 1784
+        }
+      ],
+      "after": {
+        "x": 125.63279967401576,
+        "y": 65.0,
+        "z": 266.3138514608834,
+        "yaw": 115.024536,
+        "pitch": 63.466488,
+        "life": 20.0,
+        "food": 20.0,
+        "saturation": 5.0,
+        "air": 300.0,
+        "dy": -1.0,
+        "dist": 3.3927709665512484,
+        "stuck": 10.0,
+        "sky": 0.0,
+        "sealed": 0.0,
+        "hand": "wooden_pickaxe",
+        "log": 0.0,
+        "planks": 3.0,
+        "stick": 5.0,
+        "crafting_table": 0.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0,
+        "meat": 0.0,
+        "dirt": 0.0,
+        "cobblestone": 0.0,
+        "table_near": 1.0
+      },
+      "newly": []
+    },
+    "last_state": {
+      "x": 142.66976111133553,
+      "y": 65.0,
+      "z": 257.47082602178233,
+      "yaw": 205.02454,
+      "pitch": 30.0,
+      "life": 20.0,
+      "food": 20.0,
+      "saturation": 5.0,
+      "air": 300.0,
+      "dy": -1.0,
+      "dist": 15.817440272318692,
+      "stuck": 6.0,
+      "sky": 0.0,
+      "sealed": 0.0,
+      "hand": "wooden_sword",
+      "log": 0.0,
+      "planks": 3.0,
+      "stick": 5.0,
+      "crafting_table": 0.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0,
+      "meat": 0.0,
+      "dirt": 0.0,
+      "cobblestone": 0.0,
+      "table_near": 0.0
+    }
+  }
+}

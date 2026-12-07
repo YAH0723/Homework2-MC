@@ -1,0 +1,64 @@
+{
+  "selected": "dagger",
+  "selected_checkpoint": "runs/p3-3-1796575603611/dagger/bc.pt",
+  "ranked_seeds": [
+    2031,
+    2032
+  ],
+  "rule": "Rank complete days, median observed ticks, skill milestones, life and food on shared development maps. Run 2032 for both new candidates when the 2031 pairs have neither a complete day nor shelter and budget remains.",
+  "ranking": [
+    {
+      "role": "dagger",
+      "completed_day": 0,
+      "ticks": 12736.0,
+      "actual": 0,
+      "life": 10.0,
+      "food": 18.0,
+      "milestones": {
+        "t6000": 2,
+        "t12000": 1
+      },
+      "early_wall_stop": true,
+      "seeds": [
+        2031,
+        2032
+      ],
+      "checkpoint": "runs/p3-3-1796575603611/dagger/bc.pt"
+    },
+    {
+      "role": "start",
+      "completed_day": 0,
+      "ticks": 9802.0,
+      "actual": 0,
+      "life": 10.0,
+      "food": 20.0,
+      "milestones": {
+        "t6000": 2,
+        "t12000": 1
+      },
+      "early_wall_stop": true,
+      "seeds": [
+        2031,
+        2032
+      ],
+      "checkpoint": "runs/p3-2-1796567629077/dagger/bc.pt"
+    },
+    {
+      "role": "ppo",
+      "completed_day": 0,
+      "ticks": 5739.0,
+      "actual": 0,
+      "life": 0.0,
+      "food": 18.0,
+      "milestones": {
+        "t6000": 1
+      },
+      "early_wall_stop": false,
+      "seeds": [
+        2031,
+        2032
+      ],
+      "checkpoint": "runs/p3-3-1796575603611/ppo/checkpoints/step-0512.pt"
+    }
+  ]
+}

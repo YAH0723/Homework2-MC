@@ -1,0 +1,9 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT tools-1202 {"task": "tools", "seed": 1202, "goal_met": false, "decisions": 110, "score": 30.0, "milestones": {"log3": 536, "table": 576, "placed": 592}, "died": false, "death_cause": null, "wall_s": 91.02, "decisions_per_s": 1.209, "peak_tree_rss_mib": 2594.0, "observed_cpu_core_seconds": 158.63, "longest_turn_streak": 2}
+ATTEMPT eat-1241 {"task": "eat", "seed": 1241, "goal_met": false, "decisions": 115, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 126.74, "decisions_per_s": 0.907, "peak_tree_rss_mib": 2677.3, "observed_cpu_core_seconds": 243.71, "longest_turn_streak": 2}
+ATTEMPT tools-1411 {"task": "tools", "seed": 1411, "goal_met": true, "decisions": 64, "score": 100.0, "milestones": {"log3": 1040, "table": 1080, "placed": 1096, "sword": 1112, "wield": 1128, "pickaxe": 1144}, "died": false, "death_cause": null, "wall_s": 45.81, "decisions_per_s": 1.397, "peak_tree_rss_mib": 2694.9, "observed_cpu_core_seconds": 67.93, "longest_turn_streak": 5}

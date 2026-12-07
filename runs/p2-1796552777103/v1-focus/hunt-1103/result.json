@@ -1,0 +1,87 @@
+{
+  "task": "hunt",
+  "score": 50.0,
+  "success": true,
+  "milestones": {
+    "meat1": 1848
+  },
+  "collected": {
+    "log": 7.0,
+    "meat": 1.0,
+    "planks": 16.0,
+    "stick": 8.0,
+    "crafting_table": 1.0,
+    "wooden_pickaxe": 1.0,
+    "wooden_sword": 1.0,
+    "raw_meat": 1.0
+  },
+  "events": {
+    "table_placed": 1,
+    "hold_sword": 44
+  },
+  "reward_parts": {
+    "alive": 0.0,
+    "damage": 0.0,
+    "death": 0.0,
+    "hunger": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0,
+    "approach": 1.218,
+    "milestone": 20.0,
+    "achievement": 0.0
+  },
+  "shaft_depth": 0.0,
+  "max_dist": 24.396164939648813,
+  "achievements": {},
+  "seed": 1103,
+  "survival_steps": 1848,
+  "decisions": 106,
+  "full_chain": false,
+  "died": false,
+  "death_cause": null,
+  "life": 20.0,
+  "food": 20.0,
+  "return_": 21.218,
+  "role": "teacher",
+  "cap": 135,
+  "goal_met": true,
+  "ended": false,
+  "scripted_prefix_steps": 0,
+  "invalid": 0,
+  "longest_turn_streak": 3,
+  "actions": {
+    "turn_left_big": 5,
+    "chop": 24,
+    "look_down": 3,
+    "look_up": 11,
+    "turn_left": 5,
+    "look_level": 3,
+    "forward_jump": 7,
+    "forward": 26,
+    "turn_right_big": 5,
+    "craft_planks": 4,
+    "craft_stick": 2,
+    "craft_table": 1,
+    "place_table": 1,
+    "craft_pickaxe": 1,
+    "craft_sword": 1,
+    "equip_sword": 1,
+    "turn_right": 5,
+    "attack": 1
+  },
+  "wall_s": 68.8,
+  "decisions_per_s": 1.541,
+  "peak_tree_rss_mib": 2729.2,
+  "observed_cpu_core_seconds": 120.41,
+  "event_steps": [
+    [
+      106,
+      1848,
+      "forward",
+      "forward",
+      [
+        "meat1"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+test_action_repeat_one_matches_eight (tests.test_mc_rl.AgentInterfaceTest) ... ok
+test_new_env_resets_memory (tests.test_mc_rl.AgentInterfaceTest) ... ok
+test_best_checkpoint_selection_tracks_survive_day (tests.test_mc_rl.PPOMathTest) ... ok
+test_gae_matches_hand_computation (tests.test_mc_rl.PPOMathTest) ... ok
+test_ppo_loss_is_finite_with_single_sample (tests.test_mc_rl.PPOMathTest) ... ok
+test_expert_survives_mock_day (tests.test_mc_rl.TaskEnvTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.311s
+
+OK

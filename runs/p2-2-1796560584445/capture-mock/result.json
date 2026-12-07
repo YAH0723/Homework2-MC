@@ -1,0 +1,37 @@
+{
+  "kind": "mock",
+  "runtime_s": 0.19,
+  "game_ticks": 40,
+  "rows": 5,
+  "actions": [
+    "forward",
+    "turn_right",
+    "forward_jump",
+    "turn_left",
+    "forward"
+  ],
+  "loaded_shapes": {
+    "vec": [
+      5,
+      67
+    ],
+    "pov": [
+      5,
+      64,
+      64,
+      3
+    ],
+    "mask": [
+      5,
+      33
+    ],
+    "labels": [
+      5
+    ],
+    "groups": [
+      5
+    ]
+  },
+  "actual_human_input": false,
+  "seed": 1741
+}

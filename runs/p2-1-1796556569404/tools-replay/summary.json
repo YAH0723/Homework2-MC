@@ -1,0 +1,207 @@
+{
+  "runtime_s": 93.6,
+  "attempts": [
+    {
+      "task": "tools",
+      "score": 100.0,
+      "success": true,
+      "milestones": {
+        "log3": 1592,
+        "table": 1632,
+        "placed": 1648,
+        "sword": 1664,
+        "wield": 1680,
+        "pickaxe": 1696
+      },
+      "collected": {
+        "log": 3.0,
+        "dirt": 12.0,
+        "crafting_table": 1.0,
+        "planks": 12.0,
+        "stick": 4.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 1.0
+      },
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 3
+      },
+      "reward_parts": {
+        "alive": 0.0,
+        "damage": 0.0,
+        "death": 0.0,
+        "hunger": 0.0,
+        "night_exposed": 0.0,
+        "night_sheltered": 0.0,
+        "approach": 0.02,
+        "milestone": 34.0,
+        "achievement": 2.0
+      },
+      "shaft_depth": 0.0,
+      "max_dist": 8.653323057807304,
+      "achievements": {
+        "speed": 1696
+      },
+      "seed": 1241,
+      "survival_steps": 1696,
+      "decisions": 83,
+      "full_chain": true,
+      "died": false,
+      "death_cause": null,
+      "life": 20.0,
+      "food": 20.0,
+      "return_": 36.02,
+      "role": "teacher",
+      "cap": 95,
+      "goal_met": true,
+      "ended": true,
+      "scripted_prefix_steps": 48,
+      "invalid": 9,
+      "longest_turn_streak": 3,
+      "actions": {
+        "turn_left": 8,
+        "forward_jump": 5,
+        "forward": 4,
+        "turn_right": 7,
+        "chop": 25,
+        "turn_right_big": 2,
+        "look_down": 5,
+        "noop": 9,
+        "turn_left_big": 1,
+        "look_up": 6,
+        "look_level": 2,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "craft_pickaxe": 1
+      },
+      "wall_s": 90.13,
+      "decisions_per_s": 0.921,
+      "peak_tree_rss_mib": 2683.6,
+      "observed_cpu_core_seconds": 145.05,
+      "event_steps": [
+        [
+          26,
+          448,
+          "craft_planks",
+          "noop",
+          []
+        ],
+        [
+          27,
+          456,
+          "craft_planks",
+          "noop",
+          []
+        ],
+        [
+          28,
+          464,
+          "craft_planks",
+          "noop",
+          []
+        ],
+        [
+          29,
+          472,
+          "craft_stick",
+          "noop",
+          []
+        ],
+        [
+          30,
+          480,
+          "craft_table",
+          "noop",
+          []
+        ],
+        [
+          31,
+          488,
+          "place_table",
+          "noop",
+          []
+        ],
+        [
+          32,
+          496,
+          "craft_pickaxe",
+          "noop",
+          []
+        ],
+        [
+          33,
+          504,
+          "craft_stick",
+          "noop",
+          []
+        ],
+        [
+          48,
+          984,
+          "craft_planks",
+          "noop",
+          []
+        ],
+        [
+          74,
+          1592,
+          "chop",
+          "chop",
+          [
+            "log3"
+          ]
+        ],
+        [
+          79,
+          1632,
+          "craft_table",
+          "craft_table",
+          [
+            "table"
+          ]
+        ],
+        [
+          80,
+          1648,
+          "place_table",
+          "place_table",
+          [
+            "placed"
+          ]
+        ],
+        [
+          81,
+          1664,
+          "craft_sword",
+          "craft_sword",
+          [
+            "sword"
+          ]
+        ],
+        [
+          82,
+          1680,
+          "equip_sword",
+          "equip_sword",
+          [
+            "wield"
+          ]
+        ],
+        [
+          83,
+          1696,
+          "craft_pickaxe",
+          "craft_pickaxe",
+          [
+            "pickaxe",
+            "★speed"
+          ]
+        ]
+      ]
+    }
+  ]
+}

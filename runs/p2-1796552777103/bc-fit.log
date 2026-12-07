@@ -1,0 +1,13 @@
+REAL_STAGE teacher-val-extra 310
+teacher-val-extra EXIT 0
+REAL_STAGE teacher-eat-recheck 260
+teacher-eat-recheck EXIT 0
+  BC epoch   1 loss 2.817 val_acc 0.350 rare_acc 1.000
+  BC epoch   2 loss 2.564 val_acc 0.350 rare_acc 1.000
+  BC epoch   3 loss 2.374 val_acc 0.000 rare_acc 1.000
+  BC epoch   4 loss 2.210 val_acc 0.000 rare_acc 1.000
+  BC epoch   5 loss 2.021 val_acc 0.000 rare_acc 1.000
+  BC epoch   6 loss 1.878 val_acc 0.000 rare_acc 1.000
+  BC 选用第 1 轮（val_acc 0.350 rare_acc 1.000）
+v0_on_p2_validation {'val_n': 20, 'val_correct': 6, 'val_acc': 0.3, 'rare_n': 0, 'rare_correct': 0, 'rare_acc': None}
+v1_on_p2_validation {'val_n': 20, 'val_correct': 7, 'val_acc': 0.35, 'rare_n': 0, 'rare_correct': 0, 'rare_acc': None}

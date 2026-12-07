@@ -1,0 +1,157 @@
+{
+  "p3-0-1796561944836/train-a/eat-1203": {
+    "start": [
+      -64.5,
+      69.0,
+      248.5
+    ],
+    "post_pickup_rows": 278,
+    "actions": {
+      "sprint_jump": 7,
+      "turn_left_big": 85,
+      "forward_jump": 57,
+      "turn_right_big": 77,
+      "turn_right": 25,
+      "turn_left": 27
+    },
+    "sprint_distance": 20.7,
+    "turn_rows": 214,
+    "saturation_native": [
+      [
+        20,
+        5.0,
+        12
+      ],
+      [
+        20,
+        20.0,
+        3
+      ],
+      [
+        20,
+        18.0,
+        270
+      ]
+    ]
+  },
+  "p3-0-1796561944836/train-extra/eat-1203": {
+    "start": [
+      -63.5,
+      69.0,
+      249.5
+    ],
+    "post_pickup_rows": 274,
+    "actions": {
+      "sprint_jump": 26,
+      "chop": 1,
+      "turn_left_big": 4,
+      "turn_right_big": 6,
+      "turn_left": 118,
+      "turn_right": 119
+    },
+    "sprint_distance": 100.7,
+    "turn_rows": 247,
+    "saturation_native": [
+      [
+        20,
+        5.0,
+        305
+      ]
+    ]
+  },
+  "p2-1-1796556569404/eat-followup/eat-1203": {
+    "start": [
+      -61.5,
+      69.0,
+      246.5
+    ],
+    "post_pickup_rows": 194,
+    "actions": {
+      "sprint_jump": 106,
+      "turn_left_big": 6,
+      "forward_jump": 36,
+      "turn_right_big": 14,
+      "turn_left": 5,
+      "turn_right": 10,
+      "chop": 11,
+      "look_up": 3,
+      "look_level": 1,
+      "equip_meat": 1,
+      "eat": 1
+    },
+    "sprint_distance": 349.1,
+    "turn_rows": 35,
+    "saturation_native": [
+      [
+        20,
+        5.0,
+        77
+      ],
+      [
+        20,
+        19.0,
+        2
+      ],
+      [
+        20,
+        18.0,
+        215
+      ],
+      [
+        20,
+        11.0,
+        2
+      ],
+      [
+        20,
+        10.0,
+        35
+      ],
+      [
+        20,
+        7.0,
+        2
+      ],
+      [
+        20,
+        6.0,
+        2
+      ],
+      [
+        20,
+        4.0,
+        1
+      ],
+      [
+        20,
+        3.0,
+        2
+      ],
+      [
+        20,
+        2.0,
+        2
+      ],
+      [
+        20,
+        1.0,
+        2
+      ],
+      [
+        20,
+        0.0,
+        10
+      ],
+      [
+        19,
+        0.0,
+        7
+      ],
+      [
+        20,
+        1.2,
+        1
+      ]
+    ]
+  }
+}

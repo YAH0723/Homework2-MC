@@ -1,0 +1,133 @@
+{
+  "runtime_s": 145.38,
+  "attempts": {
+    "dagger-wood-1881": {
+      "task": "wood",
+      "seed": 1881,
+      "cap": 75,
+      "decisions": 75,
+      "reached": false,
+      "progress": false,
+      "milestones": {},
+      "collected": {
+        "log": 0.0
+      },
+      "score": 0,
+      "died": false,
+      "death_cause": null,
+      "actions": {
+        "turn_right": 1,
+        "look_level": 74
+      },
+      "zero_level": 74,
+      "repeated_no_effect": 73,
+      "longest_same_action": 74,
+      "wall_s": 48.69,
+      "peak_rss_mib": 2833.9,
+      "birth": [
+        -149.5,
+        74.0,
+        246.5
+      ],
+      "input_substitutions": 0
+    },
+    "dagger-craft-1882": {
+      "task": "craft",
+      "seed": 1882,
+      "cap": 90,
+      "decisions": 90,
+      "reached": false,
+      "progress": false,
+      "milestones": {},
+      "collected": {
+        "log": 0.0,
+        "dirt": 1.0
+      },
+      "score": 0,
+      "died": false,
+      "death_cause": null,
+      "actions": {
+        "turn_left": 4,
+        "forward": 11,
+        "turn_right": 1,
+        "forward_jump": 1,
+        "dig_down": 1,
+        "seal_above": 3,
+        "turn_right_big": 35,
+        "turn_left_big": 34
+      },
+      "zero_level": 0,
+      "repeated_no_effect": 7,
+      "longest_same_action": 9,
+      "wall_s": 32.46,
+      "peak_rss_mib": 2883.8,
+      "birth": [
+        -41.5,
+        82.0,
+        246.5
+      ],
+      "input_substitutions": 0
+    },
+    "dagger-shelter-1883": {
+      "task": "shelter",
+      "seed": 1883,
+      "cap": 70,
+      "decisions": 70,
+      "reached": false,
+      "progress": false,
+      "milestones": {},
+      "collected": {},
+      "score": 0,
+      "died": false,
+      "death_cause": null,
+      "actions": {
+        "forward": 12,
+        "turn_right": 6,
+        "attack": 10,
+        "look_level": 42
+      },
+      "zero_level": 42,
+      "repeated_no_effect": 49,
+      "longest_same_action": 42,
+      "wall_s": 34.48,
+      "peak_rss_mib": 2899.8,
+      "birth": [
+        203.5,
+        65.0,
+        211.5
+      ],
+      "input_substitutions": 0
+    },
+    "dagger-wood-1884": {
+      "task": "wood",
+      "seed": 1884,
+      "cap": 75,
+      "decisions": 75,
+      "reached": false,
+      "progress": false,
+      "milestones": {},
+      "collected": {
+        "log": 0.0
+      },
+      "score": 0,
+      "died": false,
+      "death_cause": null,
+      "actions": {
+        "forward": 4,
+        "forward_jump": 69,
+        "look_up": 2
+      },
+      "zero_level": 0,
+      "repeated_no_effect": 26,
+      "longest_same_action": 54,
+      "wall_s": 26.4,
+      "peak_rss_mib": 2916.1,
+      "birth": [
+        -196.5,
+        93.0,
+        -4.5
+      ],
+      "input_substitutions": 0
+    }
+  }
+}

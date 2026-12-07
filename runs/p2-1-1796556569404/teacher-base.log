@@ -1,0 +1,10 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT wood-1402 {"task": "wood", "seed": 1402, "goal_met": false, "decisions": 90, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 60.67, "decisions_per_s": 1.483, "peak_tree_rss_mib": 2682.1, "observed_cpu_core_seconds": 81.69, "longest_turn_streak": 3}
+ATTEMPT craft-1404 {"task": "craft", "seed": 1404, "goal_met": false, "decisions": 95, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 45.49, "decisions_per_s": 2.088, "peak_tree_rss_mib": 2699.6, "observed_cpu_core_seconds": 61.57, "longest_turn_streak": 3}
+ATTEMPT shelter-1403 {"task": "shelter", "seed": 1403, "goal_met": true, "decisions": 49, "score": 100.0, "milestones": {"dig1": 48, "dig2": 96, "dig3": 96, "sealed": 128, "stay": 496}, "died": false, "death_cause": null, "wall_s": 33.74, "decisions_per_s": 1.452, "peak_tree_rss_mib": 2716.5, "observed_cpu_core_seconds": 35.63, "longest_turn_streak": 0}
+ATTEMPT shelter-1261 {"task": "shelter", "seed": 1261, "goal_met": true, "decisions": 113, "score": 100.0, "milestones": {"dig1": 576, "dig2": 624, "dig3": 624, "sealed": 656, "stay": 1024}, "died": false, "death_cause": null, "wall_s": 38.85, "decisions_per_s": 2.909, "peak_tree_rss_mib": 2738.1, "observed_cpu_core_seconds": 53.54, "longest_turn_streak": 4}

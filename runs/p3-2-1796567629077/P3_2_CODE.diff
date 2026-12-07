@@ -1,0 +1,135 @@
+diff --git a/runs/p3-2-1796567629077/pre-p32/mc_rl/models.py b/mc_rl/models.py
+index 90b627b..8eae289 100644
+--- a/runs/p3-2-1796567629077/pre-p32/mc_rl/models.py
++++ b/mc_rl/models.py
+@@ -9,11 +9,16 @@ import torch
+ from torch import nn
+ from torch.distributions import Categorical
+ 
++from mc_rl.features import VECTOR_NAMES
++from mc_rl.macros import MACRO_INDEX
++
+ # PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
+ # 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
+ POV_POOL = (4, 4)
+ 
+ NEG_INF = -1e8
++PITCH_INDEX = next(i for i, (name, _) in enumerate(VECTOR_NAMES) if name == "pitch")
++LOOK_LEVEL_INDEX = MACRO_INDEX["look_level"]
+ 
+ 
+ def _init(layer, gain=1.0):
+@@ -41,9 +46,13 @@ class PovEncoder(nn.Module):
+ 
+ 
+ class ActorCritic(nn.Module):
+-    def __init__(self, vec_dim, num_actions, arch="cnn", hidden=256, vec_hidden=128, pov_size=64):
++    def __init__(self, vec_dim, num_actions, arch="cnn", hidden=256, vec_hidden=128, pov_size=64,
++                 zero_level_mask=False):
+         super().__init__()
+         self.arch = arch
++        self.zero_level_mask = zero_level_mask
++        if zero_level_mask and vec_dim <= PITCH_INDEX:
++            raise ValueError("The zero-level mask requires the standard pitch feature")
+         self.vec_dim = vec_dim
+         self.num_actions = num_actions
+         self.hidden, self.vec_hidden, self.pov_size = hidden, vec_hidden, pov_size
+@@ -72,10 +81,24 @@ class ActorCritic(nn.Module):
+             h = self.trunk(torch.cat([self.pov(obs["pov"]), h], dim=-1))
+         return h
+ 
++    def policy_mask(self, obs):
++        """Restrict the student only when the standard pitch is exactly level."""
++        mask = obs.get("mask")
++        if not self.zero_level_mask:
++            return mask
++        if mask is None:
++            mask = torch.ones((*obs["vec"].shape[:-1], self.num_actions),
++                              dtype=torch.bool, device=obs["vec"].device)
++        if mask.shape[-1] <= LOOK_LEVEL_INDEX:
++            return mask
++        mask = mask.clone()
++        mask[..., LOOK_LEVEL_INDEX] &= obs["vec"][..., PITCH_INDEX] != 0
++        return mask
++
+     def forward(self, obs):
+         h = self.features(obs)
+         logits = self.pi(h)
+-        mask = obs.get("mask")
++        mask = self.policy_mask(obs)
+         if mask is not None and mask.shape[-1] > logits.shape[-1]:
+             # 旧模型没有后来追加的宏动作：这些动作的 logit 视为负无穷
+             pad = torch.full(logits.shape[:-1] + (mask.shape[-1] - logits.shape[-1],), NEG_INF,
+@@ -92,8 +115,11 @@ class ActorCritic(nn.Module):
+         return action, dist.log_prob(action), value
+ 
+     def config(self):
+-        return {"vec_dim": self.vec_dim, "num_actions": self.num_actions, "arch": self.arch,
+-                "hidden": self.hidden, "vec_hidden": self.vec_hidden, "pov_size": self.pov_size}
++        config = {"vec_dim": self.vec_dim, "num_actions": self.num_actions, "arch": self.arch,
++                  "hidden": self.hidden, "vec_hidden": self.vec_hidden, "pov_size": self.pov_size}
++        if self.zero_level_mask:
++            config["zero_level_mask"] = True
++        return config
+ 
+ 
+ def to_tensors(batch, device):
+diff --git a/runs/p3-2-1796567629077/pre-p32/mc_rl/imitation.py b/mc_rl/imitation.py
+index df5b9c9..7c0e50d 100644
+--- a/runs/p3-2-1796567629077/pre-p32/mc_rl/imitation.py
++++ b/mc_rl/imitation.py
+@@ -14,7 +14,7 @@ import torch
+ import torch.nn.functional as F
+ 
+ from mc_rl.macros import MACROS, NUM_MACROS
+-from mc_rl.models import ActorCritic, to_tensors
++from mc_rl.models import ActorCritic, LOOK_LEVEL_INDEX, PITCH_INDEX, to_tensors
+ from mc_rl.ppo import Curriculum, parse_seeds
+ from mc_rl.render import save_replay
+ from mc_rl.task_env import as_batch
+@@ -59,6 +59,10 @@ def collect(vec, policy, steps, tasks, seeds, beta=1.0, device="cpu", seed=0, ou
+         batch = as_batch([obs_list[i] for i in indices])
+         lab = np.array([labels[i] for i in indices])
+         use_expert = rng.random(len(indices)) < beta
++        if getattr(policy, "zero_level_mask", False):
++            blocked = (lab == LOOK_LEVEL_INDEX) & (batch["vec"][:, PITCH_INDEX] == 0)
++            lab[blocked] = -1
++            use_expert &= ~blocked
+         if policy is not None and not use_expert.all():
+             with torch.no_grad():
+                 student, _, _ = policy.act(to_tensors(batch, device))
+@@ -169,6 +173,8 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
+     keep = data["labels"] >= 0
+     keep &= data["labels"] < NUM_MACROS
+     keep &= data["mask"][np.arange(len(keep)), data["labels"].clip(0, NUM_MACROS - 1)]
++    if getattr(model, "zero_level_mask", False):
++        keep &= ~((data["labels"] == LOOK_LEVEL_INDEX) & (data["vec"][:, PITCH_INDEX] == 0))
+     data = {key: value[keep] for key, value in data.items()}
+     n = len(data["labels"])
+     if n < 2 or epochs < 1 or not 0 < val_frac < 1:
+@@ -243,6 +249,12 @@ def bc_step(model, optimizer, obs, labels, class_w, max_grad_norm=1.0):
+     # TODO(学生)：类别权重在训练集上计算，由调用方传入。
+     optimizer.zero_grad()
+     logits, _ = model(obs)
++    if getattr(model, "zero_level_mask", False):
++        mask = model.policy_mask(obs)
++        valid = mask.gather(-1, labels.unsqueeze(-1)).squeeze(-1)
++        if not valid.any():
++            return 0.0
++        logits, labels = logits[valid], labels[valid]
+     loss = F.cross_entropy(logits, labels, weight=class_w)
+     loss.backward()
+     torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm, error_if_nonfinite=True)
+diff --git a/runs/p3-2-1796567629077/pre-p32/mc_rl/ppo.py b/mc_rl/ppo.py
+index 371abe8..ef379d6 100644
+--- a/runs/p3-2-1796567629077/pre-p32/mc_rl/ppo.py
++++ b/mc_rl/ppo.py
+@@ -275,7 +275,7 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
+                 stats["vf_loss"].append(float(vf.detach()))
+             else:
+                 logits, value = model(obs)
+-                loss, part = ppo_loss(logits, value, obs["mask"], actions, old_logp, adv, ret, labels,
++                loss, part = ppo_loss(logits, value, model.policy_mask(obs), actions, old_logp, adv, ret, labels,
+                                       cfg["clip"], cfg["vf_coef"], cfg["ent_coef"], bc_coef)
+                 for key, val in part.items():
+                     stats[key].append(val)

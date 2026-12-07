@@ -1,0 +1,151 @@
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -54,6 +54,8 @@
+         self.hazard_cooldown = 0
+         self.water_escape = False
+         self.dry_steps = 0
++        self.spawn_in_water = None
++        self.escape_heading = None
+         self.hunt_detour_steps = 0
+         self.place_tries = 0
+         self.mem = None
+@@ -133,8 +135,12 @@
+         return "forward_jump"
+ 
+     def sprint_jump(self, state, priv):
+-        if self.in_danger(state) or self._hazard_ahead(state, priv):
+-            return self.go_home(state, self.mem) if self.in_danger(state) else "turn_right_big"
++        if self.in_danger(state):
++            return self.go_home(state, self.mem)
++        if self._hazard_ahead(state, priv):
++            return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
++        if state["stuck"] >= 2:
++            return self._go(state, priv)
+         if abs(state["pitch"]) > 20:
+             return "look_level"
+         return "sprint_jump"
+@@ -145,22 +151,53 @@
+     def _escaping_water(self, state, priv):
+         from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, grid_index
+ 
+-        if state["air"] < 290:
++        grid = (priv or {}).get("grid")
++        has_grid = grid is not None and len(grid) == GRID_CELLS
++        in_water = has_grid and any(
++            grid[grid_index(0, y, 0)] == BLOCK_CODES["water"] for y in (0, 1)
++        )
++        if self.spawn_in_water is None:
++            self.spawn_in_water = in_water
++        if state["air"] < 290 or in_water:
+             self.water_escape = True
+             self.dry_steps = 0
+         if self.water_escape:
+-            grid = (priv or {}).get("grid")
+-            has_grid = grid is not None and len(grid) == GRID_CELLS
+-            wet = has_grid and any(
+-                grid[grid_index(0, y, 0)] == BLOCK_CODES["water"] for y in (-1, 0, 1)
+-            )
++            wet = in_water or (has_grid and grid[grid_index(0, -1, 0)] == BLOCK_CODES["water"])
+             # 游泳跳出水面时空气会立刻回满，脚下仍有水时继续脱险。
+             self.dry_steps = self.dry_steps + 1 if state["air"] >= 299 and not wet else 0
+             if self.dry_steps >= (2 if has_grid else 3):
+                 self.water_escape = False
+                 self.dry_steps = 0
++                self.escape_heading = None
+         return self.water_escape
+ 
++    def swim_to_land(self, state, priv, mem):
++        """有可站立岸块时朝岸上游；水域出生且看不见岸时沿同一方向探索。"""
++        from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_SHAPE
++
++        grid = (priv or {}).get("grid")
++        if grid is not None and len(grid) == GRID_CELLS:
++            sx, sy, sz = GRID_SHAPE
++            cells = np.asarray(grid).reshape(sy, sz, sx)
++            ground = np.isin(cells[:-2], [BLOCK_CODES[name] for name in ("dirt", "stone", "sand", "log")])
++            clear = (cells[1:-1] == BLOCK_CODES["air"]) & (cells[2:] == BLOCK_CODES["air"])
++            banks = np.argwhere(ground & clear).astype(np.float64)
++            if banks.size:
++                offsets = (priv or {}).get("grid_offset", (0., 0., 0.))
++                dy = banks[:, 0] + GRID_MIN[1] + 1 + offsets[1]
++                dz = banks[:, 1] + GRID_MIN[2] + 0.5 + offsets[2]
++                dx = banks[:, 2] + GRID_MIN[0] + 0.5 + offsets[0]
++                distance = np.hypot(dx, dz)
++                usable = (distance >= 1.0) & (dy >= -1.0) & (dy <= 3.0)
++                if usable.any():
++                    best = np.argmin(np.where(usable, distance + np.abs(dy), np.inf))
++                    self.escape_heading, _, _ = target_angles(dx[best], dy[best], dz[best])
++        if self.escape_heading is None:
++            if not self.spawn_in_water:
++                return self.go_home(state, mem)
++            self.escape_heading = state["yaw"]
++        return self._turn_towards(state, self.escape_heading) or "forward_jump"
++
+     def wander(self, state, priv=None):
+         """没有目标时的探索：沿一个方向走，躲开水和悬崖，偶尔换方向，撞墙就跳或绕开。"""
+         if self.in_danger(state):
+@@ -323,7 +360,12 @@
+             return "craft_table"
+         if state["stick"] < (3 if want_tools else 1) and state["planks"] >= 2:
+             return "craft_stick"
+-        if want_table_placed and state["crafting_table"] >= 1 and not placed:
++        # 历史放置里程碑不会撤销，工具还缺时手里重新出现工作台要先放回。
++        can_craft_tool = want_tools and (
++            (state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1)
++            or (state["wooden_pickaxe"] < 1 and state["planks"] >= 3 and state["stick"] >= 2)
++        )
++        if want_table_placed and state["crafting_table"] >= 1 and (not placed or can_craft_tool):
+             self.place_tries += 1
+             if self.place_tries % 3 == 0:
+                 return "turn_right_big" if self.place_tries % 6 == 0 else "back"
+@@ -494,9 +536,9 @@
+     def act(self, state, priv, mem, tracker):
+         name = self.task.name
+         self.mem = mem
+-        if name != "shelter" and self._escaping_water(state, priv):
++        if (name != "shelter" or not self.committed) and self._escaping_water(state, priv):
+             self.hunt_detour_steps = 0
+-            return self.go_home(state, mem)
++            return self.swim_to_land(state, priv, mem)
+         hungry = state["food"] < self.eat_below and state["meat"] >= 1
+         if name == "explore":
+             return self.wander(state, priv)
+--- a/mc_rl/imitation.py
++++ b/mc_rl/imitation.py
+@@ -219,10 +219,12 @@
+         acc = evaluate_bc(model, data, val_idx, device)
+         history.append({"epoch": epoch + 1, "loss": float(np.mean(losses)), "split": split,
+                         "train_samples": len(train_idx), "val_samples": len(val_idx), **acc})
++        rare_acc = acc["val_rare_acc"]
++        rare_display = "n/a" if rare_acc is None else f"{rare_acc:.3f}"
+         log_fn(f"  BC epoch {epoch + 1:3d} loss {np.mean(losses):.3f} val_acc {acc['val_acc']:.3f} "
+-               f"rare_acc {acc['val_rare_acc']:.3f}")
+-        # 稀有动作（合成、放置、进食……）才是技能的关键，和总体准确率一起作为选模型的依据
+-        score = acc["val_acc"] + acc["val_rare_acc"]
++               f"rare_acc {rare_display} (n={acc['val_rare_samples']})")
++        # 只有验证集实际包含稀有标签时，稀有动作准确率才参与选轮。
++        score = acc["val_acc"] + (rare_acc or 0.0)
+         if score > best_score:
+             best_score = score
+             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+@@ -230,7 +232,9 @@
+     if best_state is not None:
+         model.load_state_dict(best_state)
+         best = max((h for h in history if h.get("best")), key=lambda h: h["epoch"])
+-        log_fn(f"  BC 选用第 {best['epoch']} 轮（val_acc {best['val_acc']:.3f} rare_acc {best['val_rare_acc']:.3f}）")
++        best_rare = best["val_rare_acc"]
++        rare_display = "n/a" if best_rare is None else f"{best_rare:.3f}"
++        log_fn(f"  BC 选用第 {best['epoch']} 轮（val_acc {best['val_acc']:.3f} rare_acc {rare_display}）")
+     return model, history
+ 
+ 
+@@ -265,7 +269,8 @@
+         per_class[MACROS[cls]] = float((pred[sel] == cls).mean())
+     return {
+         "val_acc": float((pred == labels).mean()) if len(labels) else 0.0,
+-        "val_rare_acc": float((pred[rare] == labels[rare]).mean()) if rare.any() else 1.0,
++        "val_rare_acc": float((pred[rare] == labels[rare]).mean()) if rare.any() else None,
++        "val_rare_samples": int(rare.sum()),
+         "per_class": per_class,
+     }
+ 

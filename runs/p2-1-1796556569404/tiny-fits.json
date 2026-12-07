@@ -1,0 +1,324 @@
+{
+  "selection": {
+    "forward": {
+      "available_unique": 317,
+      "used": 20
+    },
+    "chop": {
+      "available_unique": 61,
+      "used": 3
+    },
+    "craft_planks": {
+      "available_unique": 18,
+      "used": 3
+    },
+    "craft_stick": {
+      "available_unique": 6,
+      "used": 3
+    },
+    "craft_table": {
+      "available_unique": 5,
+      "used": 3
+    },
+    "place_table": {
+      "available_unique": 5,
+      "used": 3
+    },
+    "craft_sword": {
+      "available_unique": 4,
+      "used": 3
+    },
+    "equip_sword": {
+      "available_unique": 4,
+      "used": 3
+    },
+    "dig_down": {
+      "available_unique": 7,
+      "used": 3
+    },
+    "seal_above": {
+      "available_unique": 4,
+      "used": 3
+    }
+  },
+  "n": 47,
+  "purpose": "same-sample fit only",
+  "runs": {
+    "uniform": {
+      "seconds": 1.781,
+      "steps": [
+        {
+          "steps": 1,
+          "loss": 2.9589145183563232,
+          "acc": 0.46808510638297873,
+          "class_mean_recall": 0.16666666666666666,
+          "predicted": {
+            "forward": 45,
+            "craft_table": 1,
+            "equip_sword": 1
+          }
+        },
+        {
+          "steps": 5,
+          "loss": 1.3127045631408691,
+          "acc": 0.6382978723404256,
+          "class_mean_recall": 0.4333333333333333,
+          "predicted": {
+            "forward": 27,
+            "craft_planks": 8,
+            "place_table": 4,
+            "craft_sword": 2,
+            "seal_above": 6
+          }
+        },
+        {
+          "steps": 15,
+          "loss": 1.0350403785705566,
+          "acc": 0.5957446808510638,
+          "class_mean_recall": 0.36666666666666664,
+          "predicted": {
+            "forward": 34,
+            "place_table": 4,
+            "craft_sword": 7,
+            "seal_above": 2
+          }
+        },
+        {
+          "steps": 30,
+          "loss": 0.4102367162704468,
+          "acc": 0.8297872340425532,
+          "class_mean_recall": 0.7333333333333333,
+          "predicted": {
+            "forward": 24,
+            "chop": 2,
+            "craft_planks": 4,
+            "place_table": 4,
+            "craft_sword": 4,
+            "craft_stick": 1,
+            "craft_table": 1,
+            "equip_sword": 3,
+            "dig_down": 1,
+            "seal_above": 3
+          }
+        },
+        {
+          "steps": 60,
+          "loss": 0.1156638115644455,
+          "acc": 0.9574468085106383,
+          "class_mean_recall": 0.9333333333333332,
+          "predicted": {
+            "forward": 20,
+            "chop": 3,
+            "craft_planks": 2,
+            "place_table": 4,
+            "craft_stick": 4,
+            "craft_table": 2,
+            "craft_sword": 3,
+            "equip_sword": 3,
+            "dig_down": 3,
+            "seal_above": 3
+          }
+        },
+        {
+          "steps": 120,
+          "loss": 0.0528801791369915,
+          "acc": 0.9787234042553191,
+          "class_mean_recall": 0.9666666666666666,
+          "predicted": {
+            "forward": 20,
+            "chop": 3,
+            "craft_planks": 2,
+            "place_table": 4,
+            "craft_stick": 3,
+            "craft_table": 3,
+            "craft_sword": 3,
+            "equip_sword": 3,
+            "dig_down": 3,
+            "seal_above": 3
+          }
+        }
+      ],
+      "class_weights": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actor_delta": 1.2158069610595703,
+      "actor_grad_norm": 0.4138427972793579,
+      "sampled_acc": 0.9654255319148937,
+      "sampled_diff_from_argmax": 0.030252659574468085,
+      "argmax_acc": 0.9787234042553191
+    },
+    "inverse_sqrt": {
+      "seconds": 1.766,
+      "steps": [
+        {
+          "steps": 1,
+          "loss": 2.975407600402832,
+          "acc": 0.6595744680851063,
+          "class_mean_recall": 0.4666666666666666,
+          "predicted": {
+            "forward": 25,
+            "craft_planks": 2,
+            "craft_stick": 9,
+            "craft_table": 5,
+            "equip_sword": 3,
+            "seal_above": 3
+          }
+        },
+        {
+          "steps": 5,
+          "loss": 1.532699465751648,
+          "acc": 0.6382978723404256,
+          "class_mean_recall": 0.4333333333333333,
+          "predicted": {
+            "forward": 23,
+            "craft_planks": 8,
+            "place_table": 4,
+            "craft_sword": 6,
+            "seal_above": 6
+          }
+        },
+        {
+          "steps": 15,
+          "loss": 1.2978886365890503,
+          "acc": 0.5957446808510638,
+          "class_mean_recall": 0.5366666666666666,
+          "predicted": {
+            "craft_stick": 4,
+            "forward": 15,
+            "craft_table": 5,
+            "craft_planks": 6,
+            "place_table": 4,
+            "craft_sword": 7,
+            "seal_above": 6
+          }
+        },
+        {
+          "steps": 30,
+          "loss": 0.5384629368782043,
+          "acc": 0.8297872340425532,
+          "class_mean_recall": 0.7616666666666666,
+          "predicted": {
+            "forward": 20,
+            "dig_down": 5,
+            "chop": 2,
+            "craft_planks": 4,
+            "place_table": 4,
+            "craft_sword": 4,
+            "craft_stick": 1,
+            "craft_table": 1,
+            "equip_sword": 4,
+            "seal_above": 2
+          }
+        },
+        {
+          "steps": 60,
+          "loss": 0.27654802799224854,
+          "acc": 0.9574468085106383,
+          "class_mean_recall": 0.9333333333333332,
+          "predicted": {
+            "forward": 20,
+            "chop": 3,
+            "craft_planks": 2,
+            "place_table": 4,
+            "craft_stick": 4,
+            "craft_table": 2,
+            "craft_sword": 3,
+            "equip_sword": 3,
+            "dig_down": 3,
+            "seal_above": 3
+          }
+        },
+        {
+          "steps": 120,
+          "loss": 0.0692555382847786,
+          "acc": 0.9787234042553191,
+          "class_mean_recall": 0.9666666666666666,
+          "predicted": {
+            "forward": 20,
+            "chop": 3,
+            "craft_planks": 2,
+            "place_table": 4,
+            "craft_stick": 3,
+            "craft_table": 3,
+            "craft_sword": 3,
+            "equip_sword": 3,
+            "dig_down": 3,
+            "seal_above": 3
+          }
+        }
+      ],
+      "class_weights": [
+        0.0,
+        0.5238887667655945,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.352674961090088,
+        0.0,
+        0.0,
+        1.352674961090088,
+        1.352674961090088,
+        1.352674961090088,
+        0.0,
+        1.352674961090088,
+        0.0,
+        1.352674961090088,
+        1.352674961090088,
+        0.0,
+        0.0,
+        0.0,
+        1.352674961090088,
+        1.352674961090088,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actor_delta": 1.2906080484390259,
+      "actor_grad_norm": 0.3478941023349762,
+      "sampled_acc": 0.96875,
+      "sampled_diff_from_argmax": 0.023769946808510637,
+      "argmax_acc": 0.9787234042553191
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "adopt": true,
+  "rule": "no progress/completion regression, and more progress or at least 10 points less no-effect repetition",
+  "metrics": {
+    "original": {
+      "n": 2,
+      "steps": 137,
+      "progress": 0,
+      "complete": 0,
+      "zero": 112,
+      "repeated": 0.8613138686131386
+    },
+    "zero": {
+      "n": 2,
+      "steps": 137,
+      "progress": 0,
+      "complete": 0,
+      "zero": 0,
+      "repeated": 0.5474452554744526
+    }
+  }
+}

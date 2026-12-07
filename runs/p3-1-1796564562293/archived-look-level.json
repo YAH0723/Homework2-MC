@@ -1,0 +1,66 @@
+{
+  "seed": 1821,
+  "steps": [
+    26,
+    75
+  ],
+  "pitch_range": [
+    0.0,
+    0.0
+  ],
+  "historical_standard_fields_distinct": {
+    "x": 1,
+    "y": 1,
+    "z": 1,
+    "yaw": 1,
+    "pitch": 1,
+    "life": 1,
+    "food": 1,
+    "saturation": 1,
+    "air": 1,
+    "dy": 1,
+    "dist": 1,
+    "stuck": 50,
+    "sky": 1,
+    "sealed": 1,
+    "hand": 1,
+    "log": 1,
+    "planks": 1,
+    "stick": 1,
+    "crafting_table": 1,
+    "wooden_sword": 1,
+    "wooden_pickaxe": 1,
+    "meat": 1,
+    "dirt": 1,
+    "cobblestone": 1,
+    "table_near": 1,
+    "table_offset": 1
+  },
+  "saved_frames": 17,
+  "unique_frame_hashes": 17,
+  "mean_pixel_delta_range": [
+    0.07454427083333333,
+    0.28857421875
+  ],
+  "legal_count_hist": {
+    "17": 50
+  },
+  "top1_prob_range": [
+    0.2882893979549408,
+    0.3780110776424408
+  ],
+  "top1_logit_range": [
+    1.9643256664276123,
+    2.115450620651245
+  ],
+  "sum_no_effect": 50,
+  "alignment": "Archived replay is downsampled; only top-3 logits, legal mask count and selected state fields were saved. Exact historical vector, mask bits and teacher labels were not recorded.",
+  "known_vector_changes": {
+    "ticks": 400,
+    "stuck": [
+      16.0,
+      65.0
+    ]
+  },
+  "source": "runs/p3-0-1796561944836/student-locked/selected-wood-1821"
+}

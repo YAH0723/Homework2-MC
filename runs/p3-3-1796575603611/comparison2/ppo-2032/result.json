@@ -1,0 +1,58 @@
+{
+  "task": "survive_day",
+  "score": 0,
+  "success": false,
+  "milestones": {},
+  "collected": {
+    "log": 0.0
+  },
+  "events": {
+    "torch_sealed": 0
+  },
+  "reward_parts": {
+    "alive": 1.31,
+    "damage": -28.0,
+    "death": -40.0,
+    "hunger": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0,
+    "approach": 0.0,
+    "milestone": 0.0,
+    "achievement": 0.0
+  },
+  "shaft_depth": 0.0,
+  "max_dist": 77.20025905497106,
+  "achievements": {},
+  "seed": 2032,
+  "survival_steps": 1055,
+  "decisions": 132,
+  "full_chain": false,
+  "died": true,
+  "death_cause": "drown",
+  "life": 0.0,
+  "food": 19.0,
+  "return_": -66.69,
+  "role": "bc",
+  "cap": 3000,
+  "goal_met": false,
+  "ended": true,
+  "scripted_prefix_steps": 0,
+  "intentional_table_chops": 0,
+  "intentional_table_moves": 0,
+  "repicked_table": false,
+  "invalid": 0,
+  "longest_turn_streak": 17,
+  "actions": {
+    "forward": 66,
+    "turn_left": 1,
+    "turn_left_big": 54,
+    "look_up": 1,
+    "sneak": 10
+  },
+  "wall_s": 39.7,
+  "decisions_per_s": 3.325,
+  "peak_tree_rss_mib": 2874.7,
+  "observed_cpu_core_seconds": 50.65,
+  "event_steps": [],
+  "saved_teacher_labels": 0
+}

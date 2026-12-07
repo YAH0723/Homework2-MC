@@ -1,0 +1,29 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+从 runs/p3-1-1796564562293/dagger/bc.pt 初始化
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0000_shelter_30.npz
+[   1] ticks       799 eps     1 score  30.0 ent 0.00 kl 0.000 bc nan fps 10 | shelter:30/0.00
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0001_shelter_0.npz
+[   2] ticks      1819 eps     2 score  15.0 ent 2.51 kl 0.001 bc 0.21 fps 13 | shelter:15/0.00
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0002_shelter_15.npz
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0002_craft_0.npz
+[   3] ticks      2711 eps     4 score   7.5 ent 2.25 kl 0.003 bc 0.18 fps 13 | craft:0/0.00 shelter:15/0.00
+[   4] ticks      3711 eps     4 score   7.5 ent 1.38 kl 0.008 bc 0.43 fps 16 | craft:0/0.00 shelter:15/0.00
+[   5] ticks      4703 eps     4 score   7.5 ent 1.42 kl 0.008 bc 0.00 fps 19 | craft:0/0.00 shelter:15/0.00
+[   6] ticks      5551 eps     4 score   7.5 ent 1.62 kl 0.012 bc 0.00 fps 22 | craft:0/0.00 shelter:15/0.00
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0006_craft_0.npz
+[   7] ticks      6407 eps     5 score   7.5 ent 1.89 kl 0.009 bc 0.02 fps 22 | craft:0/0.00 shelter:15/0.00
+[   8] ticks      7103 eps     5 score   7.5 ent 2.02 kl 0.011 bc 0.02 fps 22 | craft:0/0.00 shelter:15/0.00
+[   9] ticks      8191 eps     5 score   7.5 ent 2.08 kl 0.011 bc 0.42 fps 24 | craft:0/0.00 shelter:15/0.00
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0009_shelter_15.npz
+[  10] ticks      8919 eps     6 score   7.5 ent 2.46 kl 0.001 bc 0.04 fps 23 | craft:0/0.00 shelter:15/0.00
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0010_shelter_0.npz
+[  11] ticks      9723 eps     7 score   6.0 ent 2.42 kl 0.002 bc 0.11 fps 22 | craft:0/0.00 shelter:12/0.00
+  回放已保存 runs/p3-1-1796564562293/ppo/replays/u0011_craft_0.npz
+[  12] ticks     10304 eps     8 score   6.0 ent 1.29 kl 0.001 bc 0.00 fps 21 | craft:0/0.00 shelter:12/0.00
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))

@@ -1,0 +1,14 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Traceback (most recent call last):
+  File "runs/p2-1796552777103/p2_trials.py", line 193, in <module>
+    execute_round(mode, [("survive_day", 1001, 144, False)])
+  File "runs/p2-1796552777103/p2_trials.py", line 179, in execute_round
+    results.append(trace_attempt(env, folder / f"{task}-{seed}", task, seed, limit, save_data=save_data))
+  File "runs/p2-1796552777103/p2_trials.py", line 141, in trace_attempt
+    goal_met = GOALS[task] <= set(env.tracker.milestones)
+AttributeError: 'TaskTracker' object has no attribute 'milestones'

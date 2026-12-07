@@ -1,0 +1,82 @@
+{
+  "task": "survive_day",
+  "score": 25.0,
+  "success": false,
+  "milestones": {
+    "t6000": 6000,
+    "t12000": 12000
+  },
+  "collected": {
+    "log": 0.0
+  },
+  "events": {
+    "torch_sealed": 0
+  },
+  "reward_parts": {
+    "alive": 15.42,
+    "damage": -20.0,
+    "death": -40.0,
+    "hunger": 0.0,
+    "night_exposed": 0.0,
+    "night_sheltered": 0.0,
+    "approach": 0.0,
+    "milestone": 15.0,
+    "achievement": 0.0
+  },
+  "shaft_depth": 0.0,
+  "max_dist": 88.56706876560666,
+  "achievements": {},
+  "seed": 2032,
+  "survival_steps": 12364,
+  "decisions": 1543,
+  "full_chain": false,
+  "died": true,
+  "death_cause": "other",
+  "life": 0.0,
+  "food": 20.0,
+  "return_": -29.58,
+  "role": "bc",
+  "cap": 3000,
+  "goal_met": false,
+  "ended": true,
+  "scripted_prefix_steps": 0,
+  "intentional_table_chops": 0,
+  "intentional_table_moves": 0,
+  "repicked_table": false,
+  "invalid": 0,
+  "longest_turn_streak": 1421,
+  "actions": {
+    "turn_right": 2,
+    "forward": 86,
+    "turn_left_big": 1421,
+    "forward_jump": 30,
+    "turn_right_big": 2,
+    "turn_left": 1,
+    "chop": 1
+  },
+  "wall_s": 271.14,
+  "decisions_per_s": 5.691,
+  "peak_tree_rss_mib": 2866.5,
+  "observed_cpu_core_seconds": 622.05,
+  "event_steps": [
+    [
+      750,
+      6000,
+      "turn_left_big",
+      "turn_left_big",
+      [
+        "t6000"
+      ]
+    ],
+    [
+      1500,
+      12000,
+      "forward",
+      "forward",
+      [
+        "t12000"
+      ]
+    ]
+  ],
+  "saved_teacher_labels": 0
+}

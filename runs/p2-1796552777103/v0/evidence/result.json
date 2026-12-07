@@ -1,0 +1,259 @@
+{
+  "kind": "minerl",
+  "task": "survive_day",
+  "seeds": [
+    1002,
+    1001
+  ],
+  "num_envs": 1,
+  "pov_size": 64,
+  "device": "cpu",
+  "state": "passed",
+  "demo": {
+    "1002": {
+      "samples": 128,
+      "split": {
+        "train": 128,
+        "held_out": 0
+      },
+      "seconds": 99.84,
+      "decisions_per_s": 1.282,
+      "milestones": [
+        "log1",
+        "table"
+      ],
+      "last_ticks": 1584,
+      "min_life": 20.0,
+      "last_food": 20.0,
+      "crashes": 0,
+      "actions": {
+        "chop": 12,
+        "look_down": 10,
+        "look_up": 8,
+        "turn_left_big": 4,
+        "turn_right": 6,
+        "look_level": 4,
+        "forward_jump": 13,
+        "craft_planks": 4,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_sword": 1,
+        "craft_pickaxe": 1,
+        "turn_right_big": 14,
+        "forward": 38,
+        "attack": 7,
+        "turn_left": 3
+      },
+      "episodes": {},
+      "death_causes": []
+    },
+    "1001": {
+      "samples": 128,
+      "split": {
+        "train": 0,
+        "held_out": 128
+      },
+      "seconds": 63.62,
+      "decisions_per_s": 2.012,
+      "milestones": [
+        "log1",
+        "table"
+      ],
+      "last_ticks": 1336,
+      "min_life": 20.0,
+      "last_food": 20.0,
+      "crashes": 0,
+      "actions": {
+        "forward": 31,
+        "forward_jump": 11,
+        "turn_right_big": 27,
+        "turn_left": 3,
+        "turn_right": 2,
+        "chop": 7,
+        "look_down": 2,
+        "look_up": 4,
+        "craft_planks": 3,
+        "craft_stick": 1,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "craft_pickaxe": 1,
+        "look_level": 1,
+        "turn_left_big": 31
+      },
+      "episodes": {},
+      "death_causes": []
+    }
+  },
+  "rss_peak_mib_by_stage": {
+    "demo_1002": 3405.54,
+    "demo_1001": 3489.39,
+    "bc": 3573.73,
+    "dagger": 3610.23,
+    "ppo": 3630.03,
+    "shutdown": 3628.55
+  },
+  "elapsed_s": 298.02,
+  "bc": {
+    "seconds": 0.581,
+    "actor_delta_l2": 0.02270723693072796,
+    "actor_gradient_checks": 3,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 3.021571636199951,
+        "split": "world_seed",
+        "train_samples": 128,
+        "val_samples": 128,
+        "val_acc": 0.2890625,
+        "val_rare_acc": 0.0,
+        "per_class": {
+          "forward": 0.9354838709677419,
+          "forward_jump": 0.0,
+          "turn_left": 0.0,
+          "turn_right": 0.0,
+          "turn_left_big": 0.0,
+          "turn_right_big": 0.2962962962962963,
+          "look_up": 0.0,
+          "look_down": 0.0,
+          "look_level": 0.0,
+          "chop": 0.0,
+          "craft_planks": 0.0,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "place_table": 0.0,
+          "craft_pickaxe": 0.0,
+          "craft_sword": 0.0,
+          "equip_sword": 0.0
+        },
+        "best": true
+      },
+      {
+        "epoch": 2,
+        "loss": 3.0069193840026855,
+        "split": "world_seed",
+        "train_samples": 128,
+        "val_samples": 128,
+        "val_acc": 0.28125,
+        "val_rare_acc": 0.0,
+        "per_class": {
+          "forward": 1.0,
+          "forward_jump": 0.0,
+          "turn_left": 0.0,
+          "turn_right": 0.0,
+          "turn_left_big": 0.0,
+          "turn_right_big": 0.18518518518518517,
+          "look_up": 0.0,
+          "look_down": 0.0,
+          "look_level": 0.0,
+          "chop": 0.0,
+          "craft_planks": 0.0,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "place_table": 0.0,
+          "craft_pickaxe": 0.0,
+          "craft_sword": 0.0,
+          "equip_sword": 0.0
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 2.9890854358673096,
+        "split": "world_seed",
+        "train_samples": 128,
+        "val_samples": 128,
+        "val_acc": 0.25,
+        "val_rare_acc": 0.0,
+        "per_class": {
+          "forward": 1.0,
+          "forward_jump": 0.0,
+          "turn_left": 0.0,
+          "turn_right": 0.0,
+          "turn_left_big": 0.0,
+          "turn_right_big": 0.037037037037037035,
+          "look_up": 0.0,
+          "look_down": 0.0,
+          "look_level": 0.0,
+          "chop": 0.0,
+          "craft_planks": 0.0,
+          "craft_stick": 0.0,
+          "craft_table": 0.0,
+          "place_table": 0.0,
+          "craft_pickaxe": 0.0,
+          "craft_sword": 0.0,
+          "equip_sword": 0.0
+        }
+      }
+    ]
+  },
+  "dagger": {
+    "seconds": 59.878,
+    "decisions": 64,
+    "actor_delta_l2": 0.022953471168875694,
+    "actor_gradient_checks": 3,
+    "teacher_diff_from_action": 35,
+    "history": [
+      {
+        "round": 0,
+        "beta": 0.5,
+        "samples": 320,
+        "episodes": {},
+        "bc": {
+          "epoch": 1,
+          "loss": 2.9792916774749756,
+          "split": "world_seed",
+          "train_samples": 192,
+          "val_samples": 128,
+          "val_acc": 0.2890625,
+          "val_rare_acc": 0.0,
+          "per_class": {
+            "forward": 1.0,
+            "forward_jump": 0.0,
+            "turn_left": 0.0,
+            "turn_right": 0.0,
+            "turn_left_big": 0.0,
+            "turn_right_big": 0.2222222222222222,
+            "look_up": 0.0,
+            "look_down": 0.0,
+            "look_level": 0.0,
+            "chop": 0.0,
+            "craft_planks": 0.0,
+            "craft_stick": 0.0,
+            "craft_table": 0.0,
+            "place_table": 0.0,
+            "craft_pickaxe": 0.0,
+            "craft_sword": 0.0,
+            "equip_sword": 0.0
+          },
+          "best": true
+        }
+      }
+    ]
+  },
+  "ppo": {
+    "seconds": 70.44,
+    "decision_steps": 128,
+    "episodes": 0,
+    "ticks": 2048,
+    "warmup_updates": 1,
+    "updates_with_policy_and_bc": 3,
+    "actor_delta_l2": 0.03541743382811546,
+    "actor_gradient_checks": 3,
+    "teacher_valid_min_frac": 1.0,
+    "bc_loss_range": [
+      2.854947328567505,
+      2.872911214828491
+    ]
+  },
+  "submission": {
+    "checkpoint": "minerl/ppo/last.pt",
+    "valid_actions": 32,
+    "repeat": [
+      1,
+      8
+    ],
+    "world_kind_for_action_test": "mock"
+  }
+}

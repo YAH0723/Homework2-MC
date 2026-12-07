@@ -1,0 +1,9 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+ATTEMPT hunt-1001 {"task": "hunt", "seed": 1001, "goal_met": false, "decisions": 165, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 97.64, "decisions_per_s": 1.69, "peak_tree_rss_mib": 2663.8, "observed_cpu_core_seconds": 185.66, "longest_turn_streak": 4}
+ATTEMPT hunt-1002 {"task": "hunt", "seed": 1002, "goal_met": false, "decisions": 120, "score": 0, "milestones": {}, "died": false, "death_cause": null, "wall_s": 117.05, "decisions_per_s": 1.025, "peak_tree_rss_mib": 2697.1, "observed_cpu_core_seconds": 227.44, "longest_turn_streak": 3}
+ATTEMPT hunt-1103 {"task": "hunt", "seed": 1103, "goal_met": true, "decisions": 106, "score": 50.0, "milestones": {"meat1": 1848}, "died": false, "death_cause": null, "wall_s": 68.8, "decisions_per_s": 1.541, "peak_tree_rss_mib": 2729.2, "observed_cpu_core_seconds": 120.41, "longest_turn_streak": 3}

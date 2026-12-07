@@ -1,0 +1,12 @@
+{
+  "weights": "weights/policy.pt",
+  "source": "runs/stage2-route3-reviewed-1796551697216/minerl/ppo/last.pt",
+  "sha256": "168ba8dfe7f6f7c3fb632683ca3faa0a7ff36163450b4056ea636abc38b3fac6",
+  "valid_actions": 16,
+  "pov_size": 64,
+  "repeat": [
+    1,
+    8
+  ],
+  "imported_from_working_directory": "runs/stage2-route3-reviewed-1796551697216/minerl"
+}

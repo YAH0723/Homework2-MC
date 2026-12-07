@@ -1,0 +1,40 @@
+{
+  "decisions": 2304,
+  "ticks": 35826,
+  "seconds": 1296.44,
+  "natural_episodes": 10,
+  "planned_truncations": 11,
+  "crashes": 0,
+  "decision_tasks": {
+    "wood": 768,
+    "craft": 768,
+    "shelter": 768
+  },
+  "episodes_tasks": {
+    "wood": 3,
+    "shelter": 6,
+    "craft": 1
+  },
+  "valid": 2304,
+  "teacher_hist": {
+    "forward": 33,
+    "look_level": 715,
+    "chop": 106,
+    "forward_jump": 48,
+    "look_up": 9,
+    "turn_left_big": 317,
+    "turn_right_big": 356,
+    "turn_right": 62,
+    "turn_left": 82,
+    "dig_down": 229,
+    "seal_above": 66,
+    "sneak": 281
+  },
+  "reward_totals": {
+    "wood": 6.123741011370188,
+    "craft": 0.18225611714139306,
+    "shelter": -53.83333600000003
+  },
+  "peak_tree_rss_mib": 3356.55,
+  "mean_host_cpu_pct": 12.07
+}

@@ -1,0 +1,89 @@
+{
+  "width": 1,
+  "kind": "minerl",
+  "wall_s": 72.994,
+  "resets": [
+    {
+      "kind": "cold",
+      "seeds": [
+        1701
+      ],
+      "seconds": 35.08,
+      "workers_s": {
+        "0": 35.08
+      }
+    },
+    {
+      "kind": "warm",
+      "seeds": [
+        1711
+      ],
+      "seconds": 19.261,
+      "workers_s": {
+        "0": 19.261
+      }
+    }
+  ],
+  "windows": [
+    {
+      "seeds": [
+        1701
+      ],
+      "steps": 32,
+      "worker_steps": [
+        32
+      ],
+      "seconds": 10.077,
+      "decisions_s": 3.176,
+      "cpu_mean_pct": 19.06,
+      "unexpected_episode_ends": 0,
+      "started_s": 35.087821891999994,
+      "ended_s": 45.164379795
+    },
+    {
+      "seeds": [
+        1711
+      ],
+      "steps": 32,
+      "worker_steps": [
+        32
+      ],
+      "seconds": 5.253,
+      "decisions_s": 6.091,
+      "cpu_mean_pct": 16.73,
+      "unexpected_episode_ends": 0,
+      "started_s": 64.425270412,
+      "ended_s": 69.67861381099999
+    }
+  ],
+  "spec": {
+    "kind": "minerl",
+    "privileged": true,
+    "expert": true,
+    "action_repeat": 8,
+    "pov_size": 64,
+    "launch_stagger": 4.0,
+    "env_vars": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "LP_NUM_THREADS": "2"
+    }
+  },
+  "initial": {
+    "seconds": 0.001,
+    "wsl_used_mib": 642.4,
+    "available_mib": 11179.4,
+    "swap_mib": 0.0,
+    "cpu_pct": 0.0,
+    "rss_mib": 67.4,
+    "java": 0
+  },
+  "crashes": 0,
+  "error": null,
+  "peak_wsl_mib": 3729.7,
+  "peak_rss_mib": 2763.4,
+  "min_available_mib": 8092.2,
+  "swap_peak_mib": 0.0,
+  "max_java": 1,
+  "total_decision_s": 4.175
+}

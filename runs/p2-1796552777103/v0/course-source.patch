@@ -1,0 +1,200 @@
+diff --git a/mc_rl/agents.py b/mc_rl/agents.py
+index e76c731..46927a1 100644
+--- a/mc_rl/agents.py
++++ b/mc_rl/agents.py
+@@ -160,7 +160,16 @@ class DaytimeScript(MacroAgent):
+         self.turns = 0
+ 
+     def choose(self, observation, state):
+-        raise NotImplementedError(
+-            "TODO(学生)：白天脚本：sun>0.5 时转向+挥击直到有原木；合成木板、木棍、工作台；"
+-            "然后蹲下（不进食、不打怪、不挖洞）"
+-        )
++        # TODO(学生)：公共白天基线，仅做基础合成。
++        if state["stick"] >= 1 and state["crafting_table"] >= 1:
++            return "sneak"
++        if state["stick"] < 1 and state["planks"] >= 2:
++            return "craft_stick"
++        if state["crafting_table"] < 1 and state["planks"] >= 4:
++            return "craft_table"
++        if state["log"] >= 1:
++            return "craft_planks"
++        if state["sun"] <= 0.5:
++            return "sneak"
++        self.turns += 1
++        return "turn_right" if self.turns % 2 else "chop"
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+index 0cf3267..1f8de92 100644
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -325,6 +325,12 @@ class Expert:
+         """原地挖 3 格竖井并封顶。脚下是沙子、石头、水时先走到泥土地上（徒手挖不出能封顶的方块）。"""
+         depth = self.shaft_depth(state)
+         seal_blocks = state["dirt"] + state["cobblestone"]
++        if depth is not None and depth >= 2:
++            self.committed = True
++            if state["sky"] < 0.5 and state["sealed"] >= 1:
++                if state["food"] < self.eat_below and state["meat"] >= 1:
++                    return self.eat(state)
++                return "sneak"
+         if state["wooden_pickaxe"] >= 1 and state["hand"] != "wooden_pickaxe":
+             return "equip_pickaxe"
+         if depth is None:
+@@ -336,12 +342,6 @@ class Expert:
+             self.shaft_anchor = (state["x"], state["y"], state["z"])
+             self.seal_tries = 0
+             return "dig_down"
+-        if depth >= 2:
+-            self.committed = True
+-        if state["sky"] < 0.5 and depth >= 2 and state["sealed"] >= 1:
+-            if state["food"] < self.eat_below and state["meat"] >= 1:
+-                return self.eat(state)
+-            return "sneak"
+         stone_blocked = self._ground(priv) == 5 and state["wooden_pickaxe"] < 1
+         if (depth < 3 and not (depth >= 2 and stone_blocked)) or seal_blocks < 1:
+             return "dig_down"
+@@ -521,6 +521,36 @@ class Expert:
+         有用的量：mem.ticks（当前刻）、state["dist"]（离出生点）、priv["nearest_log"/"nearest_animal"]、
+         tracker.collected / tracker.events、self.committed（已经挖下去了）。
+         """
+-        raise NotImplementedError(
+-            "TODO(学生)：设计老师的生存策略：白天在哪里做什么、什么时候躲、躲在哪里、饿了怎么办"
++        # TODO(学生)：调度已有的采集、工具、狩猎和庇护技能。
++        if self.shaft_anchor is not None or self.committed:
++            return self.shelter(state, tracker, priv)
++        if self.in_danger(state):
++            return self.go_home(state, mem)
++        if hungry:
++            return self.eat(state)
++
++        ready_for_night = (
++            self.task.name == "nightfall"
++            and tracker.collected["log"] >= 3
++            and (state["crafting_table"] >= 1 or tracker.events.get("table_placed"))
+         )
++        if (mem.ticks >= self.shelter_tick or state["life"] <= 8
++                or (mem.ticks >= self.safe_shelter_tick and ready_for_night)):
++            return self.shelter(state, tracker, priv)
++
++        if state["wooden_sword"] < 1 or state["wooden_pickaxe"] < 1:
++            if tracker.collected["log"] >= 3 or state["planks"] >= 6:
++                step = self.craft_chain(state, want_tools=True, tracker=tracker, sword_first=True)
++                if step:
++                    return step
++                offset = state.get("table_offset")
++                if offset and state["table_near"] < 0.5 and state["planks"] >= 3:
++                    yaw, _, _ = target_angles(*offset)
++                    return self._turn_towards(state, yaw) or self._go(state, priv)
++            return self.chop_toward(state, priv)
++
++        if mem.ticks < self.hunt_until and state["meat"] < 2:
++            return self.hunt(state, priv)
++        if mem.ticks >= self.safe_shelter_tick:
++            return self.shelter(state, tracker, priv)
++        return self.wander(state, priv)
+diff --git a/mc_rl/imitation.py b/mc_rl/imitation.py
+index a3202e4..987bd6f 100644
+--- a/mc_rl/imitation.py
++++ b/mc_rl/imitation.py
+@@ -236,10 +236,14 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
+ 
+ def bc_step(model, optimizer, obs, labels, class_w, max_grad_norm=1.0):
+     """行为克隆的一步：带类别权重的交叉熵（logits 已按动作掩码处理），梯度裁剪，返回损失值。"""
+-    raise NotImplementedError(
+-        "TODO(学生)：logits = model(obs)[0]；带 class_w 的交叉熵；反传、裁剪梯度、更新；"
+-        "返回 float 损失"
+-    )
++    # TODO(学生)：类别权重在训练集上计算，由调用方传入。
++    optimizer.zero_grad()
++    logits, _ = model(obs)
++    loss = F.cross_entropy(logits, labels, weight=class_w)
++    loss.backward()
++    torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm, error_if_nonfinite=True)
++    optimizer.step()
++    return float(loss.detach())
+ 
+ 
+ @torch.no_grad()
+diff --git a/mc_rl/ppo.py b/mc_rl/ppo.py
+index 9296de0..371abe8 100644
+--- a/mc_rl/ppo.py
++++ b/mc_rl/ppo.py
+@@ -192,10 +192,19 @@ def compute_gae(rewards, values, dones, last_value, gamma, lam):
+     rewards = np.asarray(rewards, dtype=np.float32)
+     values = np.asarray(values, dtype=np.float32)
+     dones = np.asarray(dones, dtype=np.float32)
+-    raise NotImplementedError(
+-        "TODO(学生)：按时间倒序计算 delta_t = r_t + gamma V(s_{t+1})(1-done_t) - V(s_t)，"
+-        "A_t = delta_t + gamma*lambda*(1-done_t)A_{t+1}；returns = A + V"
+-    )
++    # TODO(学生)：采样器已将截断观测的自举值加进该步奖励。
++    advantages = np.empty_like(rewards)
++    next_advantage = 0.0
++    next_value = last_value
++    for t in range(len(rewards) - 1, -1, -1):
++        if dones[t]:
++            next_value = 0.0
++            next_advantage = 0.0
++        delta = rewards[t] + gamma * next_value - values[t]
++        next_advantage = delta + gamma * lam * next_advantage
++        advantages[t] = next_advantage
++        next_value = values[t]
++    return advantages, advantages + values
+ 
+ 
+ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_coef, ent_coef, bc_coef):
+@@ -205,10 +214,38 @@ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_
+     labels 是专家动作，-1 表示没有标签；bc_coef > 0 时加模仿交叉熵。
+     统计字典至少要有 pg_loss / vf_loss / entropy / approx_kl / clip_frac，有模仿项时加 bc_loss / bc_acc。
+     """
+-    raise NotImplementedError(
+-        "TODO(学生)：裁剪策略目标 + 价值 MSE - 熵（只对合法动作）+ 可选 BC 交叉熵；"
+-        "小批量只有 1 个样本时不要除以 std"
+-    )
++    # TODO(学生)：策略、价值与持续模仿共享同一批 rollout 数据。
++    if adv.numel() > 1:
++        adv = (adv - adv.mean()) / adv.std(unbiased=False).clamp_min(1e-8)
++    masked_logits = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
++    distribution = torch.distributions.Categorical(logits=masked_logits)
++    log_ratio = distribution.log_prob(actions) - old_logp
++    ratio = log_ratio.exp()
++    clipped_ratio = ratio.clamp(1.0 - clip, 1.0 + clip)
++    pg_loss = -torch.minimum(ratio * adv, clipped_ratio * adv).mean()
++    vf_loss = F.mse_loss(value, ret)
++    entropy = distribution.entropy().mean()
++    loss = pg_loss + vf_coef * vf_loss - ent_coef * entropy
++    stats = {
++        "pg_loss": pg_loss.detach().item(),
++        "vf_loss": vf_loss.detach().item(),
++        "entropy": entropy.detach().item(),
++        "approx_kl": (torch.expm1(log_ratio.detach()) - log_ratio.detach()).mean().item(),
++        "clip_frac": ((ratio.detach() - 1.0).abs() > clip).float().mean().item(),
++    }
++    if bc_coef > 0:
++        in_range = (labels >= 0) & (labels < logits.shape[-1])
++        safe_labels = labels.clamp(0, logits.shape[-1] - 1)
++        valid = in_range & mask.gather(-1, safe_labels.unsqueeze(-1)).squeeze(-1)
++        stats["bc_valid_frac"] = valid.float().mean().item()
++        if valid.any():
++            teacher_logits = masked_logits[valid]
++            teacher_labels = labels[valid]
++            bc_loss = F.cross_entropy(teacher_logits, teacher_labels)
++            loss = loss + bc_coef * bc_loss
++            stats["bc_loss"] = bc_loss.detach().item()
++            stats["bc_acc"] = (teacher_logits.argmax(dim=-1) == teacher_labels).float().mean().item()
++    return loss, stats
+ 
+ 
+ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
+@@ -247,7 +284,10 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
+                     stop = True
+                     break
+                 loss.backward()
+-            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"])
++            grad_norm = torch.nn.utils.clip_grad_norm_(
++                model.parameters(), cfg["max_grad_norm"], error_if_nonfinite=True
++            )
++            stats["grad_norm"].append(grad_norm.item())
+             optimizer.step()
+         if stop:
+             break

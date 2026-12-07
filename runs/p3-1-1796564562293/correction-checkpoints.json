@@ -1,0 +1,107 @@
+{
+  "old-bc": {
+    "craft-1862": {
+      "n": 8,
+      "correct": 0,
+      "teacher_prob": 0.04915361851453781,
+      "look_level": 8,
+      "teacher_hist": {
+        "turn_left_big": 8
+      },
+      "predicted": {
+        "look_level": 8
+      }
+    },
+    "shelter-1823": {
+      "n": 55,
+      "correct": 0,
+      "teacher_prob": 0.02742370218038559,
+      "look_level": 55,
+      "teacher_hist": {
+        "dig_down": 55
+      },
+      "predicted": {
+        "look_level": 55
+      }
+    }
+  },
+  "new-bc": {
+    "craft-1862": {
+      "n": 8,
+      "correct": 0,
+      "teacher_prob": 0.06166498363018036,
+      "look_level": 0,
+      "teacher_hist": {
+        "turn_left_big": 8
+      },
+      "predicted": {
+        "turn_right": 8
+      }
+    },
+    "shelter-1823": {
+      "n": 55,
+      "correct": 0,
+      "teacher_prob": 0.027828950434923172,
+      "look_level": 41,
+      "teacher_hist": {
+        "dig_down": 55
+      },
+      "predicted": {
+        "turn_right": 14,
+        "look_level": 41
+      }
+    }
+  },
+  "dagger": {
+    "craft-1862": {
+      "n": 8,
+      "correct": 8,
+      "teacher_prob": 0.31161558628082275,
+      "look_level": 0,
+      "teacher_hist": {
+        "turn_left_big": 8
+      },
+      "predicted": {
+        "turn_left_big": 8
+      }
+    },
+    "shelter-1823": {
+      "n": 55,
+      "correct": 55,
+      "teacher_prob": 0.9722199440002441,
+      "look_level": 0,
+      "teacher_hist": {
+        "dig_down": 55
+      },
+      "predicted": {
+        "dig_down": 55
+      }
+    }
+  },
+  "ppo": {
+    "craft-1862": {
+      "n": 8,
+      "correct": 0,
+      "teacher_prob": 0.15299031138420105,
+      "look_level": 8,
+      "teacher_hist": {
+        "turn_left_big": 8
+      },
+      "predicted": {
+        "look_level": 8
+      }
+    },
+    "shelter-1823": {
+      "n": 55,
+      "correct": 55,
+      "teacher_prob": 0.5322883129119873,
+      "look_level": 0,
+      "teacher_hist": {
+        "dig_down": 55
+      },
+      "predicted": {
+        "dig_down": 55
+      }
+    }
+  }
+}

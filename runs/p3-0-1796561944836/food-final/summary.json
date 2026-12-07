@@ -1,0 +1,127 @@
+{
+  "runtime_s": 196.0,
+  "attempts": [
+    {
+      "task": "eat",
+      "score": 100.0,
+      "success": true,
+      "milestones": {
+        "meat1": 1488,
+        "hold": 3720,
+        "ate": 3760,
+        "fed": 3760
+      },
+      "collected": {
+        "log": 4.0,
+        "meat": 2.0,
+        "planks": 16.0,
+        "stick": 8.0,
+        "crafting_table": 1.0,
+        "wooden_pickaxe": 1.0,
+        "wooden_sword": 1.0,
+        "dirt": 1.0,
+        "raw_meat": 2.0
+      },
+      "events": {
+        "table_placed": 1,
+        "hold_sword": 174,
+        "hold_meat": 3,
+        "ate": 1
+      },
+      "reward_parts": {
+        "alive": 0.0,
+        "damage": -3.5,
+        "death": 0.0,
+        "hunger": 0.0,
+        "night_exposed": 0.0,
+        "night_sheltered": 0.0,
+        "approach": 0.862,
+        "milestone": 32.0,
+        "achievement": 2.0
+      },
+      "shaft_depth": 0.0,
+      "max_dist": 117.22545107996085,
+      "achievements": {
+        "full": 3760
+      },
+      "seed": 1203,
+      "survival_steps": 3760,
+      "decisions": 288,
+      "full_chain": true,
+      "died": false,
+      "death_cause": null,
+      "life": 20.0,
+      "food": 20.0,
+      "return_": 31.362,
+      "role": "teacher",
+      "cap": 430,
+      "goal_met": true,
+      "ended": true,
+      "scripted_prefix_steps": 0,
+      "intentional_table_chops": 0,
+      "intentional_table_moves": 0,
+      "repicked_table": false,
+      "invalid": 0,
+      "longest_turn_streak": 4,
+      "actions": {
+        "forward": 83,
+        "forward_jump": 10,
+        "turn_left": 12,
+        "turn_right_big": 10,
+        "turn_right": 8,
+        "chop": 11,
+        "look_down": 2,
+        "look_up": 12,
+        "craft_planks": 4,
+        "craft_stick": 2,
+        "craft_table": 1,
+        "place_table": 1,
+        "craft_pickaxe": 1,
+        "look_level": 2,
+        "craft_sword": 1,
+        "equip_sword": 1,
+        "turn_left_big": 7,
+        "attack": 2,
+        "sprint_jump": 116,
+        "equip_meat": 1,
+        "eat": 1
+      },
+      "wall_s": 192.41,
+      "decisions_per_s": 1.497,
+      "peak_tree_rss_mib": 2787.4,
+      "observed_cpu_core_seconds": 401.9,
+      "event_steps": [
+        [
+          130,
+          1488,
+          "forward",
+          "forward",
+          [
+            "meat1"
+          ]
+        ],
+        [
+          287,
+          3720,
+          "equip_meat",
+          "equip_meat",
+          [
+            "hold"
+          ]
+        ],
+        [
+          288,
+          3760,
+          "eat",
+          "eat",
+          [
+            "ate",
+            "fed",
+            "★full"
+          ]
+        ]
+      ],
+      "saved_teacher_labels": 151
+    }
+  ]
+}

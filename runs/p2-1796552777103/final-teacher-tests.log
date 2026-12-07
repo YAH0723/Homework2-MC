@@ -1,0 +1,70 @@
+{"historical_air_window_retained_escape": ["forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump", "forward_jump"], "actions_on_dry_ground": ["forward_jump", "attack"]}
+{"hazard_retarget_regression": ["turn_right_big", "turn_right_big", "forward", "forward", "forward", "turn_left_big"]}
+test_cli_and_official_scoring_share_completion_rule (test_infrastructure.InfrastructureTest) ... ok
+test_dashboard_disambiguates_same_named_run_directories (test_infrastructure.InfrastructureTest) ... ok
+test_gpu_scheduler_resolves_slots_without_cuda (test_infrastructure.InfrastructureTest) ... ok
+test_repository_contains_exactly_five_assignment_todos (test_infrastructure.InfrastructureTest) ... ok
+test_action_repeat_one_matches_eight (test_mc_rl.AgentInterfaceTest) ... ok
+test_new_env_resets_memory (test_mc_rl.AgentInterfaceTest) ... ok
+test_episode_cap_prevents_deadlock (test_mc_rl.CurriculumTest) ... ok
+test_partial_mastery_by_score_unlocks (test_mc_rl.CurriculumTest) ... ok
+test_sealed_only_inside_own_shaft (test_mc_rl.CurriculumTest) ... ok
+test_stages_unlock_in_order (test_mc_rl.CurriculumTest) ... ok
+test_bc_then_ppo_smoke (test_mc_rl.LearningTest) ... ok
+test_policy_agent_matches_eval_interface (test_mc_rl.LearningTest) ... ok
+test_angles (test_mc_rl.MacroTest) ... ok
+test_camera_split_over_repeat (test_mc_rl.MacroTest) ... ok
+test_mask_blocks_impossible_crafts (test_mc_rl.MacroTest) ... ok
+test_my_task_is_a_valid_score_table (test_mc_rl.MyTaskTest) ... skipped '自创任务为可选扩展接口，不要求实现，不计入评分'
+test_best_checkpoint_selection_tracks_survive_day (test_mc_rl.PPOMathTest) ... ok
+test_gae_matches_hand_computation (test_mc_rl.PPOMathTest) ... ok
+test_ppo_loss_is_finite_with_single_sample (test_mc_rl.PPOMathTest) ... ok
+test_death_cause (test_mc_rl.ScoreTableTest) ... ok
+test_every_table_sums_to_100 (test_mc_rl.ScoreTableTest) ... ok
+test_extension_tasks_keep_core_layout (test_mc_rl.ScoreTableTest) ... ok
+test_load_demos_drops_tasks_in_full_layout (test_mc_rl.ScoreTableTest) ... ok
+test_markdown_lists_all_tasks (test_mc_rl.ScoreTableTest) ... ok
+test_milestones_paid_once (test_mc_rl.ScoreTableTest) ... ok
+test_old_checkpoint_upgrade_keeps_policy (test_mc_rl.ScoreTableTest) ... ok
+test_prerequisites_block_out_of_order_milestones (test_mc_rl.ScoreTableTest) ... ok
+test_task_constructor_rejects_duplicate_or_forward_dependencies (test_mc_rl.ScoreTableTest) ... ok
+test_task_of_vectors_old_and_new_layout (test_mc_rl.ScoreTableTest) ... ok
+test_dropped_meat_uses_malmo_item_type_instead_of_generic_name (test_mc_rl.TaskEnvTest) ... /home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/herobraine/hero/mc.py:521: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/herobraine/hero/mc_constants.json' mode='r' encoding='UTF-8'>
+  all_data = json.load(open(mc_constants_file))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+ok
+test_every_supported_meat_triggers_hunt_milestone (test_mc_rl.TaskEnvTest) ... ok
+test_expert_solves_easy_tasks_in_mock (test_mc_rl.TaskEnvTest) ... ok
+test_expert_solves_extension_tasks_in_mock (test_mc_rl.TaskEnvTest) ... ok
+test_expert_survives_mock_day (test_mc_rl.TaskEnvTest) ... ok
+test_hunt_teacher_targets_every_supported_animal (test_mc_rl.TaskEnvTest) ... ok
+test_invalid_action_becomes_noop (test_mc_rl.TaskEnvTest) ... ok
+test_observation_shapes (test_mc_rl.TaskEnvTest) ... ok
+test_median_of_ten_sorted_survival_times (test_survival.ScoringTests) ... ok
+test_odd_count_median_picks_the_middle (test_survival.ScoringTests) ... ok
+test_published_completion_threshold_repairs_historical_false_flag (test_survival.ScoringTests) ... ok
+test_craft_lists_do_not_overlap (test_survival.SpecificationTests) ... ok
+test_day_length_matches_minecraft_ticks (test_survival.SpecificationTests) ... ok
+test_eval_agent_gets_action_surface_but_not_raw_environment (test_survival.SpecificationTests) ... ok
+test_eval_resolution_prefers_explicit_then_model_metadata (test_survival.SpecificationTests) ... ok
+test_eval_seeds_are_the_ten_fixed_worlds (test_survival.SpecificationTests) ... ok
+test_evaluate_reports_the_resolution_and_completion_rule (test_survival.SpecificationTests) ... ok
+test_item_rewards_are_once_each_and_match_the_assignment (test_survival.SpecificationTests) ... ok
+test_minerl_handlers_accept_every_documented_resolution (test_survival.SpecificationTests) ... ok
+test_resolution_declaration_is_normalized (test_survival.SpecificationTests) ... ok
+test_unknown_seed_is_rejected_for_grading (test_survival.SpecificationTests) ... ok
+test_vector_features_leave_out_the_image (test_survival.SpecificationTests) ... ok
+test_alive_malmo_timeup_near_day_end_counts_as_survived (test_survival.WrapperTests) ... ok
+test_death_ends_the_episode_without_the_survival_bonus (test_survival.WrapperTests) ... ok
+test_death_inside_a_repeat_window_does_not_send_more_actions (test_survival.WrapperTests) ... ok
+test_eval_mode_drops_reward_but_keeps_the_step_count (test_survival.WrapperTests) ... ok
+test_living_until_the_time_limit_adds_the_bonus_once (test_survival.WrapperTests) ... ok
+test_repeat_helper_does_not_mutate_the_original_action (test_survival.WrapperTests) ... ok
+test_wrapper_closes_the_inner_env (test_survival.WrapperTests) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 6.263s
+
+OK (skipped=1)

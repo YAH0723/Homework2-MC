@@ -1,0 +1,49 @@
+{
+  "decisions": 2560,
+  "ticks": 29825,
+  "episodes": 3,
+  "complete_days": 0,
+  "longest_episode_observed": 14320,
+  "objective_updates": 39,
+  "surviving_checkpoints": [
+    "step-0512.pt",
+    "step-1024.pt",
+    "step-1536.pt",
+    "step-2048.pt",
+    "step-2560.pt"
+  ],
+  "stop_reason": "repeated_large_anchor_drop_without_shelter_or_day",
+  "error": null,
+  "seconds": 962.03,
+  "crashes": 0,
+  "peak_tree_rss_mib": 3362.4,
+  "seeds": {
+    "2011": 39,
+    "2012": 1416,
+    "2013": 938,
+    "2014": 167
+  },
+  "teacher": {
+    "forward_jump": 172,
+    "turn_left": 104,
+    "turn_right_big": 356,
+    "turn_left_big": 329,
+    "turn_right": 107,
+    "forward": 608,
+    "look_up": 66,
+    "chop": 157,
+    "look_level": 296,
+    "dig_down": 355,
+    "look_down": 2,
+    "sneak": 8
+  },
+  "valid": 2560,
+  "milestones": {
+    "t6000": 2,
+    "t12000": 2
+  },
+  "actor_l2": 0.06648062373691861,
+  "replay_coef": 0.15,
+  "stable_budget": 4096,
+  "total_raw_reward": -121.7700009999985
+}

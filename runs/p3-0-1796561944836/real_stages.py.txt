@@ -1,0 +1,61 @@
+
+def run_student(mode, weights, manifest):
+    import torch
+    from mc_rl.models import load_checkpoint, to_tensors
+    torch.set_num_threads(1)
+    models = {role:load_checkpoint(path)[0].eval() for role,path in weights.items()}
+    started = monotonic()
+    dst=ROOT/mode
+    dst.mkdir()
+    env=TaskEnv(make_base_factory("minerl",privileged=False), action_repeat=8, record=True, record_every=3)
+    results={}
+    def policy(model):
+        @torch.no_grad()
+        def choose(obs):
+            inp=to_tensors({k:obs[k][None] for k in ("vec","pov","mask")},"cpu")
+            logits,_=model(inp)
+            probs=logits[0].softmax(0)
+            indices=probs.topk(3).indices.tolist()
+            choose.last=[["network",[[MACROS[j],float(probs[j]),float(logits[0,j])] for j in indices],
+                         int(inp["mask"].sum())]]
+            return MACROS[int(logits[0].argmax())]
+        return choose
+    try:
+        for job_i,(task,seed,cap) in enumerate(manifest):
+            order=list(models) if job_i%2==0 else list(reversed(models))
+            for role in order:
+                if monotonic()-started>950:
+                    return
+                tag=f"{role}-{task}-{seed}"
+                results[tag]=trace_attempt(env,dst/tag,task,seed,cap,policy=policy(models[role]), deadline=started+1010)
+    finally:
+        env.close()
+        (dst/"summary.json").write_text(json.dumps(dict(runtime_s=round(monotonic()-started,1), attempts=results),indent=2)+"\n")
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("phase", choices=("train-a","train-extra","dev-a","dev-extra","student-locked","mixed-compare"))
+    cli.add_argument("--weights",type=Path)
+    args=cli.parse_args()
+    if args.phase=="train-a":
+        execute_round(args.phase,[("eat",1203,410,True),("wood",1801,95,True),("craft",1802,105,True),
+                                  ("shelter",1261,145,True),("tools",1411,105,True),("tools",1202,110,True)],
+                      table_drill_seed=1202)
+    if args.phase=="train-extra":
+        execute_round(args.phase,[("eat",1805,370,True),("wood",1804,95,True),("hunt",1806,125,True),
+                                  ("shelter",1803,92,True)])
+    if args.phase=="dev-a":
+        execute_round(args.phase,[("wood",1811,95,True),("craft",1812,108,True),
+                                  ("tools",1813,108,True),("shelter",1814,85,True),
+                                  ("hunt",1815,145,True),("eat",1816,320,True)])
+    if args.phase=="dev-extra":
+        execute_round(args.phase,[("wood",1817,100,True),("tools",1818,110,True),("shelter",1819,100,True)])
+    if args.phase=="student-locked":
+        weights=json.loads(args.weights.read_text())["locked_weights"]
+        run_student(args.phase,weights,[("wood",1821,75),("craft",1822,95),("shelter",1823,70),
+                                       ("wood",1824,75),("shelter",1825,70),("hunt",1826,110)])
+    if args.phase=="mixed-compare":
+        weights=json.loads(args.weights.read_text())["mixed_weights"]
+        run_student(args.phase,weights,[("wood",1831,75),("craft",1832,95),("shelter",1833,70)])
+
