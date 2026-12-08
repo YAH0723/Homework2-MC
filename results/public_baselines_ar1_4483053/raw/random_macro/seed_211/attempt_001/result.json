@@ -1,0 +1,58 @@
+{
+  "episodes": [
+    {
+      "seed": 211,
+      "survival_steps": 20238,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "cave",
+      "macro_hist": {
+        "forward_jump": 89,
+        "turn_right_big": 74,
+        "forward": 70,
+        "turn_left_big": 72,
+        "chop": 78,
+        "back": 84,
+        "attack": 81,
+        "look_level": 70,
+        "look_down": 99,
+        "turn_right": 89,
+        "sprint_jump": 79,
+        "use": 84,
+        "dig_down": 68,
+        "sneak": 70,
+        "seal_above": 70,
+        "look_up": 71,
+        "turn_left": 73,
+        "noop": 85
+      },
+      "wall_seconds": 262.5,
+      "safety_actions": 0,
+      "start_position": [
+        -98.5,
+        81.0,
+        250.5
+      ]
+    }
+  ],
+  "median_survival_steps": 20238.0,
+  "survived_day_count": 0,
+  "completed_day_count": 0,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    211
+  ],
+  "death_causes": {
+    "cave": 1
+  },
+  "agent": "random_macro",
+  "checkpoint": null,
+  "action_repeat": 1,
+  "env_kind": "minerl",
+  "pov_size": 64,
+  "evaluation_protocol": "official_seeds",
+  "water_guard": false
+}

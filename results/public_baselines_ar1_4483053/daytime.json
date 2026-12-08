@@ -1,0 +1,244 @@
+{
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 14846,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 228,
+        "chop": 228,
+        "sneak": 260
+      },
+      "wall_seconds": 243.1,
+      "safety_actions": 0,
+      "start_position": [
+        -120.5,
+        65.0,
+        234.5
+      ]
+    },
+    {
+      "seed": 23,
+      "survival_steps": 16883,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "drown",
+      "macro_hist": {
+        "turn_right": 229,
+        "chop": 229,
+        "sneak": 508
+      },
+      "wall_seconds": 209.6,
+      "safety_actions": 0,
+      "start_position": [
+        174.5,
+        71.0,
+        250.5
+      ]
+    },
+    {
+      "seed": 47,
+      "survival_steps": 20551,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 229,
+        "chop": 229,
+        "sneak": 966
+      },
+      "wall_seconds": 261.6,
+      "safety_actions": 0,
+      "start_position": [
+        -145.5,
+        71.0,
+        249.5
+      ]
+    },
+    {
+      "seed": 83,
+      "survival_steps": 15170,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 229,
+        "chop": 228,
+        "sneak": 300
+      },
+      "wall_seconds": 196.3,
+      "safety_actions": 0,
+      "start_position": [
+        -248.5,
+        69.0,
+        177.5
+      ]
+    },
+    {
+      "seed": 149,
+      "survival_steps": 4070,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "other",
+      "macro_hist": {
+        "turn_right": 73,
+        "chop": 73
+      },
+      "wall_seconds": 104.2,
+      "safety_actions": 0,
+      "start_position": [
+        49.5,
+        72.0,
+        195.5
+      ]
+    },
+    {
+      "seed": 211,
+      "survival_steps": 17155,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 228,
+        "chop": 228,
+        "sneak": 549
+      },
+      "wall_seconds": 249.4,
+      "safety_actions": 0,
+      "start_position": [
+        -101.5,
+        83.0,
+        246.5
+      ]
+    },
+    {
+      "seed": 307,
+      "survival_steps": 15935,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 229,
+        "chop": 229,
+        "sneak": 389
+      },
+      "wall_seconds": 186.5,
+      "safety_actions": 0,
+      "start_position": [
+        -237.5,
+        69.0,
+        250.5
+      ]
+    },
+    {
+      "seed": 401,
+      "survival_steps": 16177,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 229,
+        "chop": 229,
+        "sneak": 420
+      },
+      "wall_seconds": 206.8,
+      "safety_actions": 0,
+      "start_position": [
+        230.5,
+        69.0,
+        246.5
+      ]
+    },
+    {
+      "seed": 503,
+      "survival_steps": 23993,
+      "survived_day": true,
+      "completed_day": true,
+      "life": 16.333334,
+      "food": 17.0,
+      "death_cause": null,
+      "macro_hist": {
+        "turn_right": 244,
+        "chop": 243,
+        "sneak": 1298
+      },
+      "wall_seconds": 300.5,
+      "safety_actions": 0,
+      "start_position": [
+        -3.5,
+        68.0,
+        203.5
+      ]
+    },
+    {
+      "seed": 607,
+      "survival_steps": 22117,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {
+        "turn_right": 228,
+        "chop": 228,
+        "sneak": 1169
+      },
+      "wall_seconds": 308.4,
+      "safety_actions": 0,
+      "start_position": [
+        -202.5,
+        71.0,
+        190.5
+      ]
+    }
+  ],
+  "median_survival_steps": 16530.0,
+  "survived_day_count": 1,
+  "completed_day_count": 1,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "agent": "daytime",
+  "checkpoint": null,
+  "action_repeat": 1,
+  "pov_size": 64,
+  "env_kind": "minerl",
+  "evaluation_protocol": "official_seeds",
+  "water_guard": false,
+  "death_causes": {
+    "night_monster": 7,
+    "drown": 1,
+    "other": 1
+  },
+  "provenance_signature": "a0bbc0c9fbdd66ee630d0bead96e16825a95b1cc496caadae3a4747cf01e2bbe",
+  "aggregation": "Original course eval per fixed seed; original course scoring.summarize"
+}

@@ -1,0 +1,102 @@
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+{
+  "python": "3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:52:49) \n[GCC 13.3.0]",
+  "executable": "/root/miniconda3_baselines/envs/mc_baselines/bin/python",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu_count": 32,
+  "checks": [
+    {
+      "name": "Linux x86_64",
+      "ok": true,
+      "detail": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.17"
+    },
+    {
+      "name": "Python 3.8",
+      "ok": true,
+      "detail": "3.8.20"
+    },
+    {
+      "name": "minerl",
+      "ok": true,
+      "detail": "0.4.4"
+    },
+    {
+      "name": "gym",
+      "ok": true,
+      "detail": "0.17.3"
+    },
+    {
+      "name": "numpy",
+      "ok": true,
+      "detail": "1.24.4"
+    },
+    {
+      "name": "torch",
+      "ok": true,
+      "detail": "2.4.1+cpu"
+    },
+    {
+      "name": "matplotlib",
+      "ok": true,
+      "detail": "3.7.5"
+    },
+    {
+      "name": "MineRL NumPy compatibility",
+      "ok": true,
+      "detail": "np.bool/int/float aliases; run scripts/install_compat.py in the selected environment if missing"
+    },
+    {
+      "name": "Java 8",
+      "ok": true,
+      "detail": "openjdk version \"1.8.0_514\"\nOpenJDK Runtime Environment (Zulu 8.98.0.201-CA-linux64) (build 1.8.0_514-b01)\nOpenJDK 64-Bit Server VM (Zulu 8.98.0.201-CA-linux64) (build 25.514-b01, mixed mode)"
+    },
+    {
+      "name": "Xvfb",
+      "ok": true,
+      "detail": "/usr/bin/Xvfb"
+    },
+    {
+      "name": "xvfb-run",
+      "ok": true,
+      "detail": "/usr/bin/xvfb-run"
+    },
+    {
+      "name": "xauth",
+      "ok": true,
+      "detail": "/usr/bin/xauth"
+    },
+    {
+      "name": "xrandr",
+      "ok": true,
+      "detail": "/usr/bin/xrandr"
+    },
+    {
+      "name": "Xvfb display modes",
+      "ok": true,
+      "detail": "Screen 0: minimum 1 x 1, current 1280 x 1024, maximum 1280 x 1024\nscreen connected 1280x1024+0+0 0mm x 0mm\n   1280x1024      0.00*"
+    },
+    {
+      "name": "Repository revision",
+      "ok": true,
+      "detail": "4483053e289172e24d44cd0b036e087dd7582ebb"
+    },
+    {
+      "name": "Course entry point",
+      "ok": true,
+      "detail": "/root/projects/Homework2-MC-baselines/scripts/mcrl.py"
+    }
+  ],
+  "packages": {
+    "minerl": "0.4.4",
+    "gym": "0.17.3",
+    "numpy": "1.24.4",
+    "torch": "2.4.1+cpu",
+    "matplotlib": "3.7.5"
+  },
+  "repo": "/root/projects/Homework2-MC-baselines",
+  "memory_gib": 15.48,
+  "free_memory_gib": 14.16,
+  "ready": true
+}

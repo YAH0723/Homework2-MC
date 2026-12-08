@@ -1,0 +1,204 @@
+{
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 16817,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 237.4,
+      "safety_actions": 0,
+      "start_position": [
+        -119.5,
+        65.0,
+        238.5
+      ]
+    },
+    {
+      "seed": 23,
+      "survival_steps": 23994,
+      "survived_day": true,
+      "completed_day": true,
+      "life": 18.333332,
+      "food": 19.0,
+      "death_cause": null,
+      "macro_hist": {},
+      "wall_seconds": 272.1,
+      "safety_actions": 0,
+      "start_position": [
+        174.5,
+        72.0,
+        247.5
+      ]
+    },
+    {
+      "seed": 47,
+      "survival_steps": 14596,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 200.6,
+      "safety_actions": 0,
+      "start_position": [
+        -146.5,
+        72.0,
+        247.5
+      ]
+    },
+    {
+      "seed": 83,
+      "survival_steps": 20930,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 17.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 231.7,
+      "safety_actions": 0,
+      "start_position": [
+        -248.5,
+        69.0,
+        177.5
+      ]
+    },
+    {
+      "seed": 149,
+      "survival_steps": 23999,
+      "survived_day": true,
+      "completed_day": true,
+      "life": 20.0,
+      "food": 20.0,
+      "death_cause": null,
+      "macro_hist": {},
+      "wall_seconds": 420.9,
+      "safety_actions": 0,
+      "start_position": [
+        47.5,
+        72.0,
+        198.5
+      ]
+    },
+    {
+      "seed": 211,
+      "survival_steps": 23975,
+      "survived_day": true,
+      "completed_day": true,
+      "life": 20.0,
+      "food": 20.0,
+      "death_cause": null,
+      "macro_hist": {},
+      "wall_seconds": 359.2,
+      "safety_actions": 0,
+      "start_position": [
+        -101.5,
+        89.0,
+        248.5
+      ]
+    },
+    {
+      "seed": 307,
+      "survival_steps": 14697,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 177.1,
+      "safety_actions": 0,
+      "start_position": [
+        -239.5,
+        69.0,
+        249.5
+      ]
+    },
+    {
+      "seed": 401,
+      "survival_steps": 15180,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 19.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 179.4,
+      "safety_actions": 0,
+      "start_position": [
+        234.5,
+        69.0,
+        249.5
+      ]
+    },
+    {
+      "seed": 503,
+      "survival_steps": 22595,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 20.0,
+      "death_cause": "cave",
+      "macro_hist": {},
+      "wall_seconds": 291.9,
+      "safety_actions": 0,
+      "start_position": [
+        -1.5,
+        74.0,
+        205.5
+      ]
+    },
+    {
+      "seed": 607,
+      "survival_steps": 20660,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 19.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 280.9,
+      "safety_actions": 0,
+      "start_position": [
+        -203.5,
+        71.0,
+        189.5
+      ]
+    }
+  ],
+  "median_survival_steps": 20795.0,
+  "survived_day_count": 3,
+  "completed_day_count": 3,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "agent": "noop",
+  "checkpoint": null,
+  "action_repeat": 1,
+  "pov_size": 64,
+  "env_kind": "minerl",
+  "evaluation_protocol": "official_seeds",
+  "water_guard": false,
+  "death_causes": {
+    "night_monster": 6,
+    "cave": 1
+  },
+  "provenance_signature": "a0bbc0c9fbdd66ee630d0bead96e16825a95b1cc496caadae3a4747cf01e2bbe",
+  "aggregation": "Original course eval per fixed seed; original course scoring.summarize"
+}

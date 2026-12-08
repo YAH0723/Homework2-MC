@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-12-08T04:23:06+00:00",
+  "signature": "a0bbc0c9fbdd66ee630d0bead96e16825a95b1cc496caadae3a4747cf01e2bbe",
+  "protocol": {
+    "schema_version": 1,
+    "environment": "minerl",
+    "task": "survive_day",
+    "action_repeat": 1,
+    "pov_size": 64,
+    "agents": [
+      "noop",
+      "daytime",
+      "random_macro"
+    ],
+    "seeds": [
+      11,
+      23,
+      47,
+      83,
+      149,
+      211,
+      307,
+      401,
+      503,
+      607
+    ],
+    "source": {
+      "repository": "https://github.com/YAH0723/Homework2-MC",
+      "commit": "4483053e289172e24d44cd0b036e087dd7582ebb",
+      "files": {
+        "mc_rl/__init__.py": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824",
+        "mc_rl/agents.py": "5e85c8830777dbbec0e2fe2347c155435776b697a107ce9e2a0a3ea4f309da09",
+        "mc_rl/display.py": "ceb05f8d4c4ede2364b6b5c6b4ac486d6de708eb75ec98606439693e792ea601",
+        "mc_rl/evaluate.py": "bbb7efe0462a556d1e45bf60abdefba57d0c74dd6eb9521ba6b1f3e49fbe4903",
+        "mc_rl/expert.py": "7039cd1745cca79a2e2010d1348050671880464d044d1f6a0035e0cb25cd0634",
+        "mc_rl/features.py": "95aff7a927aa4fd9b540a463d4d5422676595f579627e4bb6de5be6cd0952de3",
+        "mc_rl/imitation.py": "5f744724b31076d9f98294bf49016cde9e5adff94b5e4d3dfe0a2f8aadc13557",
+        "mc_rl/macros.py": "4c9e6125fb665353b80bb58da59ebd983d2efbf93e7ffcf51e094b19712d7902",
+        "mc_rl/mock_env.py": "686ad56788909916cfd2435f5f9eb934a61fc888e4b75c9c3f8943f33ba83775",
+        "mc_rl/models.py": "b52b9f14dda9e542df322cee1c272d0cba92f61e0b06e90d697071f8f2285176",
+        "mc_rl/ppo.py": "6110b90c07758a38bcea187d058136491104858cccb58de53693a125af98c6d4",
+        "mc_rl/privileged.py": "b035d01c7ce53b5f9df1113e053e6f9418c9ed1c00f0017c2d9dad933c4e1006",
+        "mc_rl/render.py": "e40440891abb82c0cb770d50276a354e404108040e53673b57388ff1dac74e00",
+        "mc_rl/task_env.py": "de2026bdfcc06dce48af012b6f1f996ba6fdad04eba92473394254fdf918aa8f",
+        "mc_rl/tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+        "mc_rl/vec_env.py": "9e8a1e29e79e729e3ba53437c6022e3bc1f01d09859fc279a3c8dafcf726a6b2",
+        "requirements.txt": "19bbb997d75370d0b099bf44fc16046b95571140de02dd7b9d41c79d69385f17",
+        "scripts/mcrl.py": "5bb8aa9823eb3ebcb6634f97bc0c05de9606aabda2ad72598e0a24460a7db6c4",
+        "survive_day/__init__.py": "895df17af05aa372b7d350122a3a3f0636502933a1f02484d75bf2739824f885",
+        "survive_day/constants.py": "5709f9cd0906f3d07d917d26a9d8a81683e44fd71c457b218e71f87e2ba7dcfb",
+        "survive_day/eval.py": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+        "survive_day/scoring.py": "e18a9ab1eac6068bd665aa32499ecaa3f02f3ddd52e714c07488e61ed501ae37",
+        "survive_day/survive_specs.py": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+        "survive_day/wrappers.py": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3"
+      }
+    },
+    "runtime": {
+      "python": "3.8.20",
+      "packages": {
+        "numpy": "1.24.4",
+        "torch": "2.4.1+cpu",
+        "gym": "0.17.3",
+        "minerl": "0.4.4"
+      }
+    },
+    "safety_overlay": false,
+    "wall_clock_cutoff": null,
+    "runner_protocol_version": 1
+  },
+  "execution_tool_sha256": "8ba820052676fbd7bcb1544541e2ccbfca7d10e3e6bca7596e62254b3c090666"
+}

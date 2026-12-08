@@ -1,0 +1,33 @@
+{
+  "not_official_results": true,
+  "checks": [
+    {
+      "agent": "noop",
+      "short_diagnostic_only": true,
+      "environment": "minerl",
+      "seed": 1002,
+      "observed_steps": 24,
+      "life": 20.0,
+      "status": "passed"
+    },
+    {
+      "agent": "daytime",
+      "short_diagnostic_only": true,
+      "environment": "minerl",
+      "seed": 1002,
+      "observed_steps": 24,
+      "life": 20.0,
+      "status": "passed"
+    },
+    {
+      "agent": "random_macro",
+      "short_diagnostic_only": true,
+      "environment": "minerl",
+      "seed": 1002,
+      "observed_steps": 24,
+      "life": 20.0,
+      "status": "passed"
+    }
+  ],
+  "at": "2026-12-08T04:20:28+00:00"
+}
