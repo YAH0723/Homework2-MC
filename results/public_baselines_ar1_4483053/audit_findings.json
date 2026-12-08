@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "raw_episodes": 30,
+  "attempts": 30,
+  "failed_or_interrupted_attempts": 0,
+  "result_hashes_verified": 163,
+  "summary": [
+    {
+      "agent": "noop",
+      "median_survival_steps": 20795.0,
+      "completed_day_count": 3,
+      "episodes": 10,
+      "success_rate": 0.3,
+      "episode_wall_seconds": 2651.2
+    },
+    {
+      "agent": "daytime",
+      "median_survival_steps": 16530.0,
+      "completed_day_count": 1,
+      "episodes": 10,
+      "success_rate": 0.1,
+      "episode_wall_seconds": 2266.4
+    },
+    {
+      "agent": "random_macro",
+      "median_survival_steps": 19438.0,
+      "completed_day_count": 3,
+      "episodes": 10,
+      "success_rate": 0.3,
+      "episode_wall_seconds": 1914.1
+    }
+  ],
+  "execution_tool_matches_reviewed_copy": true,
+  "recorded_source_matches_reviewed_reference": true,
+  "total_attempt_seconds": 6913.67,
+  "total_eval_seconds": 6831.7,
+  "first_started_utc": "2026-12-08T04:23:07+00:00",
+  "last_ended_utc": "2026-12-08T06:18:21+00:00",
+  "seeds_with_different_start_positions_across_agents": [
+    11,
+    23,
+    47,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "daytime_crafting_macro_decisions": 0,
+  "note": "Audit checks consistency of submitted records and reviewed code; no independent live replay was run."
+}

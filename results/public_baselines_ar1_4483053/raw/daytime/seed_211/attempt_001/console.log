@@ -1,0 +1,9 @@
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+daytime (minerl): 中位存活 17155.0，活过一天 0/1，死因 {'night_monster': 1} -> /root/projects/Homework2-MC-baselines/results/public_baselines_ar1_4483053/raw/daytime/seed_211/attempt_001/result.json

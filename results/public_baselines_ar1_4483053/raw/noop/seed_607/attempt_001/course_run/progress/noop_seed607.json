@@ -1,0 +1,1 @@
+{"env_kind": "minerl", "checkpoint": "None", "cache_signature": null, "seed": 607, "done": true, "complete_result": {"seed": 607, "survival_steps": 20660, "survived_day": false, "completed_day": false, "life": 0.0, "food": 19.0, "death_cause": "night_monster", "macro_hist": {}, "wall_seconds": 280.9, "safety_actions": 0, "start_position": [-203.5, 71.0, 189.5]}}

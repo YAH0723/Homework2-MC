@@ -1,0 +1,37 @@
+{
+  "episodes": [
+    {
+      "seed": 211,
+      "survival_steps": 23975,
+      "survived_day": true,
+      "completed_day": true,
+      "life": 20.0,
+      "food": 20.0,
+      "death_cause": null,
+      "macro_hist": {},
+      "wall_seconds": 359.2,
+      "safety_actions": 0,
+      "start_position": [
+        -101.5,
+        89.0,
+        248.5
+      ]
+    }
+  ],
+  "median_survival_steps": 23975.0,
+  "survived_day_count": 1,
+  "completed_day_count": 1,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    211
+  ],
+  "death_causes": {},
+  "agent": "noop",
+  "checkpoint": null,
+  "action_repeat": 1,
+  "env_kind": "minerl",
+  "pov_size": 64,
+  "evaluation_protocol": "official_seeds",
+  "water_guard": false
+}

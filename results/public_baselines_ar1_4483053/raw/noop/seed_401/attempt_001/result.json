@@ -1,0 +1,39 @@
+{
+  "episodes": [
+    {
+      "seed": 401,
+      "survival_steps": 15180,
+      "survived_day": false,
+      "completed_day": false,
+      "life": 0.0,
+      "food": 19.0,
+      "death_cause": "night_monster",
+      "macro_hist": {},
+      "wall_seconds": 179.4,
+      "safety_actions": 0,
+      "start_position": [
+        234.5,
+        69.0,
+        249.5
+      ]
+    }
+  ],
+  "median_survival_steps": 15180.0,
+  "survived_day_count": 0,
+  "completed_day_count": 0,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    401
+  ],
+  "death_causes": {
+    "night_monster": 1
+  },
+  "agent": "noop",
+  "checkpoint": null,
+  "action_repeat": 1,
+  "env_kind": "minerl",
+  "pov_size": 64,
+  "evaluation_protocol": "official_seeds",
+  "water_guard": false
+}

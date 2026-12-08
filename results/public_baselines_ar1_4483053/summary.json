@@ -1,0 +1,26 @@
+[
+  {
+    "agent": "noop",
+    "median_survival_steps": 20795.0,
+    "completed_day_count": 3,
+    "episodes": 10,
+    "success_rate": 0.3,
+    "episode_wall_seconds": 2651.2
+  },
+  {
+    "agent": "daytime",
+    "median_survival_steps": 16530.0,
+    "completed_day_count": 1,
+    "episodes": 10,
+    "success_rate": 0.1,
+    "episode_wall_seconds": 2266.4
+  },
+  {
+    "agent": "random_macro",
+    "median_survival_steps": 19438.0,
+    "completed_day_count": 3,
+    "episodes": 10,
+    "success_rate": 0.3,
+    "episode_wall_seconds": 1914.1
+  }
+]
