@@ -45,13 +45,13 @@ class Capture:
             return False
         if not 0 <= index < len(MACROS) or not self.observation["mask"][index]:
             return False
-        before = self.observation
+        before = {key: self.observation[key].copy() for key in OBS_KEYS}
         previous_tick = self.env.mem.ticks
         obs, _, done, info = self.env.step(index)
         if info["macro"] != MACROS[index]:
             raise RuntimeError("The executed macro did not match the selected legal action")
         for key in OBS_KEYS:
-            self.rows[key].append(before[key].copy())
+            self.rows[key].append(before[key])
         self.rows["labels"].append(index)
         self.rows["groups"].append(self.seed)
         self.observation, self.done, self.last_info = obs, done, info
@@ -79,7 +79,8 @@ class Capture:
         if self.observation is not None:
             episode = self.env.episode_summary(self.env.state["alive"] < .5)
         metadata = dict(task=self.task, seed=self.seed, environment=self.kind, source=self.source,
-                        training_approval="pending_ta" if self.source=="human_pending_ta" else "engineering_only",
+                        training_approval=("pending_ta" if self.source == "human_pending_ta" and self.kind == "minerl"
+                                           else "engineering_only"),
                         started_utc=self.started, row_start=0, row_stop_exclusive=count,
                         status=self.end_reason or "in_progress", environment_done=self.done,
                         environment_truncated=bool(self.last_info and self.last_info.get("truncated")),
