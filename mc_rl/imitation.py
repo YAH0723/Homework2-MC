@@ -181,6 +181,8 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
         raise ValueError("BC needs at least two valid samples, positive epochs and 0 < val_frac < 1")
     if model is None:
         model = ActorCritic(vector_size(len(TASKS)), NUM_MACROS, arch=arch)
+    if model.num_actions != data["mask"].shape[1]:
+        raise ValueError("BC action head and masks differ. Load old checkpoints with upgrade=True.")
     model = model.to(device)
     if data["pov"].shape[1] != data["pov"].shape[2]:
         raise ValueError("Expected square POV images")

@@ -1,39 +1,66 @@
-# Minecraft 人工示范采集
+# 用键鼠采集 Minecraft 示范
 
-## 组员启动
+## 第一次启动
 
-在 WSL2 或 Linux 桌面进入本仓库，激活自己用于课程的 Python 3.8 环境。真实采集需要课程渠道提供的 MineRL 0.4.4 wheel、Java 8 和图形显示。Windows 使用 WSLg。若用 Ubuntu 自带 Python 且缺 Tk，安装相应的 Tk 包。若用 Conda，装在同一环境中。用 `python -m tkinter` 检查窗口能否打开。[课程安装说明](Homework2-Minecraft.md)
-
-```bash
-conda activate mc  # 若环境名不同，使用自己的名字
-bash scripts/start_human_capture.sh --task wood --seed 1841 --out runs/human-pending/wood-1841-01
-```
-
-显式设置了 `JAVA_HOME` 时，启动器优先用其中的 Java。否则会尝试已激活 Conda 环境自带的 Java，再使用 PATH 中的 Java。可先用以下命令练习界面。Mock 不需要真实游戏，产物仅用于工程检查。
+Windows 打开 PowerShell，输入 `wsl -d Ubuntu-22.04`。进入自己克隆的小组仓库根目录，使用已有课程环境。下面以环境名 mc 为例。先提交或备份自己的本地修改，再更新 main。
 
 ```bash
-bash scripts/start_human_capture.sh --env mock --task wood --seed 1841 --out runs/human-mock/wood-1841-01
+git switch main
+git pull --ff-only
+conda activate mc
+python -c "import tkinter; from PIL import ImageTk"
+bash scripts/start_human_capture.sh --task survive_day --seed 7422 --resolution 512 --checkpoint weights/policy.pt
 ```
 
-每次启动填写新的 `--out`。1841–1846 可作为待审核人工数据的候选地图，先在组内协调训练图和留出图。采集器会拒绝正式十个评测种子。P3.0 用过的 181x、182x 保留作历史验证。
+需要 WSLg 或 Linux 桌面、Tk、Pillow、PyTorch 和[课程 MineRL 环境](Homework2-Minecraft.md)。缺 Tk 时在对应 Conda 环境安装 tk，缺 Pillow 时安装兼容 Python 3.8 的 Pillow。不要用 xvfb-run 启动人工窗口。只练键位可追加 `--env mock`，模拟画面只有 64。纯手动可去掉 checkpoint。仓库自带权重只用于演示接管，需要指定其他学生时传入对应的可信 pt 文件。
 
-| 任务 | 观察到的目标 | `episode.json` 中的里程碑 |
-|---|---|---|
-| `wood` | 接近、对准树干并实际拾木 | `log1`、`log3` |
-| `craft` | 产出木板、木棍、工作台并放下 | `table`、`placed` |
-| `tools` | 实际产出或装备工具 | `sword`、`wield`、`pickaxe` |
-| `hunt` | 击中猎物并拾取肉 | `meat1` |
-| `eat` | 在未满腹时装备并吃下拾到的肉 | `hold`、`ate`，另核对肉减少 |
-| `shelter` | 实际下降、消耗材料封顶，再安全停留 | `dig3`、`sealed`、`stay` |
+每次启动自动新建 runs/human/任务-种子-时间。也可用 `--out runs/human/my-first` 指定空目录。任务可选 wood、craft、tools、hunt、eat、shelter、survive_day。希望连续采木再合成就选 survive_day，短任务达到目标可能直接结束。正式十种子已禁用。
 
-## 操作和交接
+## 操作
 
-- 点击合法动作，或输入界面中对应的编号后按 Enter。方向键控制移动和小幅转向，空格前跳。合成、放置和装备可点对应按钮。
-- 每步之后观察实际位置、背包和任务反馈。优先记录目标可见、执行结果清楚的片段。正确恢复后的动作和失败前缀都可保留。点击 **保存并结束** 写出轨迹。
-- 用命令验收保存目录。输出会核对文件格式、动作标签、合法掩码、日志和种子，并列出实际里程碑。
+等画面出现后点一下画面进入鼠标视角。第一次点击只获取控制。默认手动，没人操作时不自动前进。
+
+|操作|效果|
+|---|---|
+|鼠标移动|水平或垂直调整，最小 5°，较快移动按 15° 分步。太灵敏可加 `--sensitivity 0.10`，默认 0.18 度/像素|
+|W A S D|前、左移、后、右移，长按持续，可斜走|
+|空格、W 加空格、Shift|跳、向前跳、原地蹲伏|
+|按住左键 / 右键|持续挖掘 / 使用手持物。长按挖树时尽量保持对准|
+|方向键、C、F、X|微调、回正、长砍、一次攻击|
+|Esc|释放鼠标、停止自动控制并清除待执行输入。可点右侧按钮合成、装备、放置和封顶，灰色表示当前不可用|
+|Tab 或右侧切换按钮|加载权重后在学生自动运行与人工接管之间切换。学生运行中直接按移动键或点击动作也能接管|
+|F11 / F10|切换全屏 / 保存并退出，也可直接点关闭|
+
+**推荐采法**。让学生先跑，看到卡树、转过头或合成停滞，按 Tab，等当前动作结束并看清画面，亲自完成纠正及后续几步。确认库存、位置或里程碑变化，再交回学生。记录失败原因，保留原始目录。不要把整局成功归给某一方。
+
+**手感限制**。窗口在动作中逐游戏刻刷新。模型每次仍选一个离散动作，一拍通常 8 刻。移动与转向同时输入时交替执行，组合键只支持表中组合。长宏可能跨多拍，松键、接管、退出都要等当前宏结束。需要频繁调整时用左键短挖，少用 F。卡顿时先降到 256，再试 128。窗口放大不增加源细节。课程环境最高 512×512。
+
+## 保存、验收和交给组长
+
+等终端打印 Saved。把下面路径换成终端显示的本局目录。
 
 ```bash
-python -m scripts.check_human_demo runs/human-pending/wood-1841-01
+D=runs/human/my-first
+python -m scripts.check_human_demo "$D"
+python -m scripts.export_human_demo "$D" --size 128
 ```
 
-将同一目录的 `demo.npz`、`steps.jsonl` 和 `episode.json` 一起交接。`demo.npz` 包含执行前的 `pov`、`vec`、`mask`、实际动作 `labels` 与种子 `groups`，与 BC 加载入口兼容。真实人工数据放在独立目录，标记为 `human_pending_ta`，助教明确许可后再纳入正式训练。
+检查 samples、actions、success、milestones、来源和结束方式。格式通过只代表数据对齐。检查回放时依次查看 frames 中的 pov 与 steps.jsonl，最后一帧见 final.png。每个目录整体压缩交给组长，避免只交 NPZ 丢掉来源。大文件不要提交到公共 Git。
+
+- frames 每步保存执行前原生 RGB、状态向量、合法掩码、执行者、种子和实际动作。准星和窗口文字不会写入图像。
+- steps.jsonl 保存执行顺序、学生建议 proposal、执行者 actor、前后状态和里程碑。学生步的 bc_row 为空。episode.json 含任务、权重摘要和动作顺序。
+- demo.npz 在正常退出时生成，只含人工执行行，字段为 pov、vec、mask、labels、groups。纯学生局没有示范文件。人工误操作仍需筛选。异常中断可用 export 命令从完整日志行另存，单独标记未完轨迹。
+- 默认训练尺寸 64，兼容旧数据。原生 512 可直接另导出 128、256、512，生成独立 demo-尺寸.npz。也可启动时指定 `--size 128`。同一训练批次必须统一尺寸。同一局不同尺寸不能跨训练和验证。高分辨率占用更多磁盘及导出内存，建议按技能分短局。
+- 原 0–32 编号不变，33–44 依次为左右横移、前左、前右、后左、后右、跳、短挖、左微调、右微调、上微调、下微调。旧模型推理仍只能选择旧动作。随机公共基线沿用原动作集合。新模型推理也要使用更新后的代码。
+
+## 训练交接
+
+人工数据待助教许可。工程测试和 mock 数据不得混入。默认按地图分组，种子除以 20 余 1 的地图进入验证，其他进入训练。组内先分地图，例如 7421 验证、7422 训练，多张地图覆盖相同技能。保留独立测试地图。以下仅在获准并完成质量筛选后使用，替换示例目录为实际路径。
+
+```bash
+python -m scripts.mcrl bc --device cpu --pov-size 64 --init weights/policy.pt \
+  --demos runs/human/train/demo.npz runs/human/val/demo.npz \
+  --epochs 1 --run runs/human-bc-trial-01
+```
+
+BC 命令自动扩展旧动作头，旧示范的新增掩码位补 False。新增动作初始偏置较低，先检查各类召回和独立地图表现。训练 128 时换成对应导出文件、设置 --pov-size 128，去掉 64 权重初始化或改用同尺寸权重。高清缩小后的画面和直接渲染低分辨率可能存在差异，最终必须以目标分辨率闭环复测。

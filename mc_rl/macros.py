@@ -48,6 +48,19 @@ MACRO_TABLE = (
     ("sprint_jump", "疾跑跳跃（快速消耗饥饿值、赶路）"),
 )
 
+# Append only. Published checkpoints and the random baseline use this prefix.
+LEGACY_COUNT = len(MACRO_TABLE)
+MOVES = {
+    "strafe_left": ("left",), "strafe_right": ("right",),
+    "forward_left": ("forward", "left"), "forward_right": ("forward", "right"),
+    "back_left": ("back", "left"), "back_right": ("back", "right"),
+    "jump": ("jump",), "mine_hold": ("attack",),
+}
+FINE = {"fine_left": (0, -5), "fine_right": (0, 5),
+        "fine_up": (-5, 0), "fine_down": (5, 0)}
+MACRO_TABLE += tuple((key, "+".join(keys)) for key, keys in MOVES.items())
+MACRO_TABLE += tuple((key, "5°") for key in FINE)
+
 MACROS = tuple(name for name, _ in MACRO_TABLE)
 MACRO_INDEX = {name: index for index, name in enumerate(MACROS)}
 MACRO_DESCRIPTIONS = dict(MACRO_TABLE)
@@ -100,6 +113,11 @@ def _center_before_dig(state, repeat):
 def expand(name, state, repeat):
     """宏动作 -> 底层动作覆盖列表。每个元素会合进 no_op 再发给环境。"""
     pitch = state["pitch"]
+    if name in MOVES:
+        return [dict.fromkeys(MOVES[name], 1)]
+    if name in FINE:
+        delta, yaw = FINE[name]
+        return [{"camera": _cam(np.clip(pitch + delta, -90, 90) - pitch, yaw, repeat)}]
     if name == "noop":
         return [{}]
     if name == "forward":

@@ -110,6 +110,11 @@ class MockSurviveEnv:
             rad = math.radians(self.yaw)
             self.x += -math.sin(rad) * 0.2 * sign
             self.z += math.cos(rad) * 0.2 * sign
+        if self.depth == 0 and (action.get("left") or action.get("right")):
+            side = int(action.get("left", 0)) - int(action.get("right", 0))
+            rad = math.radians(self.yaw)
+            self.x += math.cos(rad) * 0.2 * side
+            self.z += math.sin(rad) * 0.2 * side
         ray = self._ray()
         if action.get("attack"):
             if ray and ray["hit"] == "block" and ray["type"] == "log":

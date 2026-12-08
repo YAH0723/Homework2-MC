@@ -9,7 +9,7 @@
 import numpy as np
 
 from mc_rl.features import EpisodeMemory, pov_array, snapshot, vectorize
-from mc_rl.macros import MACROS, action_mask, expand
+from mc_rl.macros import LEGACY_COUNT, MACROS, action_mask, expand
 from mc_rl.task_env import merge_action
 from mc_rl.tasks import TASK_INDEX, TASKS
 
@@ -145,7 +145,7 @@ class RandomMacroAgent(MacroAgent):
         if self.water_guard and state["air"] < 280:
             self.safety_actions += 1
             return "forward_jump"
-        valid = np.nonzero(action_mask(state))[0]
+        valid = np.nonzero(action_mask(state)[:LEGACY_COUNT])[0]
         return MACROS[int(self.rng.choice(valid))]
 
 
