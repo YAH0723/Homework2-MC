@@ -182,6 +182,11 @@ class Capture:
             self.env.close()
 
 
+AIM = {"left": "fine_left", "right": "fine_right", "up": "fine_up", "down": "fine_down",
+       "j": "turn_left", "l": "turn_right", "i": "look_up", "k": "look_down"}
+QUICK = {"q": "turn_left_big", "e": "turn_right_big"}
+
+
 class Controls:
     def __init__(self):
         self.clear()
@@ -189,6 +194,7 @@ class Controls:
     def clear(self):
         self.held = set()
         self.tap = None
+        self.aim_key = self.aim_tap = None
         self.angle = [0., 0.]
         self.steered = False
 
@@ -211,6 +217,11 @@ class Controls:
             return "sneak"
 
     def next(self):
+        aim = self.aim_tap or AIM.get(self.aim_key)
+        if aim and not (self.steered and (self.tap or self.move())):
+            self.aim_tap = None
+            self.steered = True
+            return aim
         axis = int(abs(self.angle[1]) > abs(self.angle[0]))
         delta = self.angle[axis]
         # Alternate while steering and moving. Each beat still has one exact label.
@@ -226,7 +237,8 @@ class Controls:
 
 
 class CaptureWindow:
-    def __init__(self, root, capture, worker, sensitivity=.18):
+    def __init__(self, root, capture, worker, sensitivity=.18, mouse_look=False):
+        self.mouse_look = mouse_look
         self.root, self.c, self.worker = root, capture, worker
         self.tab_down = False
         self.last_release = {}
@@ -247,7 +259,10 @@ class CaptureWindow:
                                        state="normal" if capture.model is not None else "disabled")
         self.toggle_button.pack(fill="x")
         tk.Button(panel, text="F10   Save and exit", command=self.finish).pack(fill="x")
-        tk.Label(panel, text="Click view to aim   /   Esc stops   /   F11 full screen\nWASD move   Space jump   Shift sneak\nHold LMB mine   RMB use   Arrows fine aim").pack()
+        aim_help = "Click view for mouse aim" if mouse_look else "Keyboard aim   /   Mouse free"
+        tk.Label(panel, text=aim_help + "   /   Esc stops   /   F11 full screen\n"
+                 "Arrows 5°   I J K L 15°   Q / E 60°   C level\n"
+                 "WASD move   Space jump   Shift sneak\nHold LMB mine   RMB use").pack()
         tk.Label(panel, textvariable=self.status, justify="left", wraplength=330).pack(anchor="w")
         grid = tk.Frame(panel)
         grid.pack()
@@ -288,8 +303,11 @@ class CaptureWindow:
 
     def release(self, event):
         key = event.keysym.lower()
-        self.last_release[key] = event.time
+        active = key in self.keys.held or key == self.keys.aim_key
+        self.last_release[key] = (event.time, active)
         self.keys.held.discard(key)
+        if key == self.keys.aim_key:
+            self.keys.aim_key = None
         if key == "tab":
             self.tab_down = False
 
@@ -332,8 +350,13 @@ class CaptureWindow:
     def press(self, e):
         key = e.keysym.lower()
         # X11 synthesizes release/press pairs with the same timestamp on repeat.
-        if e.time and self.last_release.get(key) == e.time:
-            if key in ("w", "a", "s", "d", "space", "shift_l", "shift_r") and not self.auto:
+        released, active = self.last_release.get(key, (None, False))
+        if e.time and released == e.time:
+            if not active or self.auto:
+                return "break"
+            if key in AIM:
+                self.keys.aim_key = key
+            else:
                 self.keys.held.add(key)
             return "break"
         if key == "escape":
@@ -342,8 +365,18 @@ class CaptureWindow:
             return self.toggle(e)
         elif key in ("w", "a", "s", "d", "space", "shift_l", "shift_r"):
             self.hold(key)
-        elif key in ("up", "down", "left", "right"):
-            self.manual("fine_" + key)
+        elif key in AIM:
+            if self.auto:
+                self.stop()
+            if self.keys.aim_key != key:
+                self.keys.angle = [0., 0.]
+                self.keys.aim_key = key
+                self.keys.aim_tap = AIM[key]
+                self.keys.steered = False
+        elif key in QUICK:
+            if key not in self.keys.held:
+                self.manual(QUICK[key])
+                self.keys.held.add(key)
         elif key in ("f", "c", "x"):
             self.manual(dict(f="chop", c="look_level", x="attack")[key])
         else:
@@ -351,6 +384,10 @@ class CaptureWindow:
         return "break"
 
     def click(self, e, key):
+        if not self.mouse_look:
+            self.view.focus_set()
+            self.hold(key)
+            return
         if not self.locked:
             self.stop()
             self.view.focus_set()
@@ -433,6 +470,7 @@ def main():
     cli.add_argument("--resolution", type=int, choices=SIZES, default=256)
     cli.add_argument("--size", type=int, choices=SIZES, default=64, help="BC export resolution")
     cli.add_argument("--checkpoint", type=Path)
+    cli.add_argument("--mouse-look", action="store_true", help="Opt into mouse steering")
     cli.add_argument("--sensitivity", type=float, default=.18, help="Degrees per mouse pixel")
     args = cli.parse_args()
     if args.sensitivity <= 0 or args.seed in EVAL_SEEDS:
@@ -445,7 +483,7 @@ def main():
         capture = Capture(directory, args.env, args.task, args.seed, resolution=args.resolution,
                           size=args.size, checkpoint=args.checkpoint)
         try:
-            window = CaptureWindow(root, capture, worker, args.sensitivity)
+            window = CaptureWindow(root, capture, worker, args.sensitivity, args.mouse_look)
             root.mainloop()
             if window.error:
                 raise window.error
