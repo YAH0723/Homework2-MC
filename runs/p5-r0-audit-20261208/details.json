@@ -1,0 +1,1400 @@
+{
+  "dagger": {
+    "by_stage": {
+      "1": {
+        "count": {
+          "steps": 384,
+          "student": 321,
+          "teacher": 63,
+          "legal": 384,
+          "student_disagree": 292,
+          "keep": 384,
+          "keep_disagree": 292,
+          "kept_student": 321,
+          "kept_teacher": 63
+        },
+        "selected": {
+          "other": 321,
+          "horizontal_level_correction": 63
+        },
+        "new_observation": {
+          "buckets": 325,
+          "repeated_rows": 76,
+          "max_bucket": 22,
+          "ambiguous": 0,
+          "cross_world_ambiguous": 0,
+          "exact_conflicts": 0
+        },
+        "before": {
+          "n": 384,
+          "valid": 384,
+          "acc": 0.109375,
+          "recall": 0.15061304644595233,
+          "ce": 2.574789524078369,
+          "per_action": {
+            "forward": [
+              9,
+              61
+            ],
+            "forward_jump": [
+              0,
+              32
+            ],
+            "turn_left": [
+              1,
+              47
+            ],
+            "turn_right": [
+              6,
+              11
+            ],
+            "turn_left_big": [
+              0,
+              65
+            ],
+            "turn_right_big": [
+              1,
+              34
+            ],
+            "look_up": [
+              0,
+              9
+            ],
+            "look_down": [
+              0,
+              17
+            ],
+            "look_level": [
+              0,
+              6
+            ],
+            "chop": [
+              3,
+              14
+            ],
+            "sneak": [
+              22,
+              22
+            ],
+            "dig_down": [
+              0,
+              61
+            ],
+            "seal_above": [
+              0,
+              5
+            ]
+          },
+          "by_seed": {
+            "1821": [
+              10,
+              96
+            ],
+            "1823": [
+              22,
+              88
+            ],
+            "1861": [
+              8,
+              100
+            ],
+            "1862": [
+              2,
+              100
+            ]
+          }
+        },
+        "after": {
+          "n": 384,
+          "valid": 384,
+          "acc": 0.5989583134651184,
+          "recall": 0.5500880399551323,
+          "ce": 1.3114728927612305,
+          "per_action": {
+            "forward": [
+              60,
+              61
+            ],
+            "forward_jump": [
+              19,
+              32
+            ],
+            "turn_left": [
+              5,
+              47
+            ],
+            "turn_right": [
+              4,
+              11
+            ],
+            "turn_left_big": [
+              25,
+              65
+            ],
+            "turn_right_big": [
+              24,
+              34
+            ],
+            "look_up": [
+              0,
+              9
+            ],
+            "look_down": [
+              0,
+              17
+            ],
+            "look_level": [
+              4,
+              6
+            ],
+            "chop": [
+              6,
+              14
+            ],
+            "sneak": [
+              22,
+              22
+            ],
+            "dig_down": [
+              56,
+              61
+            ],
+            "seal_above": [
+              5,
+              5
+            ]
+          },
+          "by_seed": {
+            "1821": [
+              67,
+              96
+            ],
+            "1823": [
+              83,
+              88
+            ],
+            "1861": [
+              25,
+              100
+            ],
+            "1862": [
+              55,
+              100
+            ]
+          }
+        }
+      },
+      "2": {
+        "count": {
+          "steps": 672,
+          "student": 494,
+          "teacher": 178,
+          "legal": 672,
+          "student_disagree": 415,
+          "keep": 445,
+          "keep_disagree": 237,
+          "kept_student": 299,
+          "kept_teacher": 146
+        },
+        "selected": {
+          "craft_find_wood": 94,
+          "turn_recovery": 70,
+          "other_stall": 72,
+          "chop_recovery": 40,
+          "wood_to_craft": 14,
+          "shelter_dig_seal": 26,
+          "shelter_sealed": 33,
+          "wood_approach_align": 96
+        },
+        "new_observation": {
+          "buckets": 433,
+          "repeated_rows": 21,
+          "max_bucket": 3,
+          "ambiguous": 2,
+          "cross_world_ambiguous": 0,
+          "exact_conflicts": 0
+        },
+        "before": {
+          "n": 445,
+          "valid": 445,
+          "acc": 0.2224719077348709,
+          "recall": 0.22517235503827202,
+          "ce": 3.9342331886291504,
+          "per_action": {
+            "forward": [
+              58,
+              66
+            ],
+            "forward_jump": [
+              1,
+              32
+            ],
+            "back": [
+              0,
+              1
+            ],
+            "turn_left": [
+              0,
+              19
+            ],
+            "turn_right": [
+              1,
+              18
+            ],
+            "turn_left_big": [
+              0,
+              83
+            ],
+            "turn_right_big": [
+              16,
+              51
+            ],
+            "look_up": [
+              0,
+              4
+            ],
+            "look_down": [
+              0,
+              23
+            ],
+            "look_level": [
+              0,
+              7
+            ],
+            "chop": [
+              14,
+              32
+            ],
+            "sneak": [
+              0,
+              60
+            ],
+            "craft_planks": [
+              0,
+              7
+            ],
+            "craft_stick": [
+              0,
+              1
+            ],
+            "place_table": [
+              3,
+              3
+            ],
+            "dig_down": [
+              4,
+              36
+            ],
+            "seal_above": [
+              2,
+              2
+            ]
+          },
+          "by_seed": {
+            "1901": [
+              7,
+              60
+            ],
+            "1902": [
+              54,
+              87
+            ],
+            "1903": [
+              15,
+              110
+            ],
+            "1904": [
+              17,
+              90
+            ],
+            "1905": [
+              1,
+              63
+            ],
+            "1906": [
+              5,
+              35
+            ]
+          }
+        },
+        "after": {
+          "n": 445,
+          "valid": 445,
+          "acc": 0.47640448808670044,
+          "recall": 0.3801084443630543,
+          "ce": 1.536449670791626,
+          "per_action": {
+            "forward": [
+              65,
+              66
+            ],
+            "forward_jump": [
+              2,
+              32
+            ],
+            "back": [
+              0,
+              1
+            ],
+            "turn_left": [
+              1,
+              19
+            ],
+            "turn_right": [
+              5,
+              18
+            ],
+            "turn_left_big": [
+              31,
+              83
+            ],
+            "turn_right_big": [
+              12,
+              51
+            ],
+            "look_up": [
+              1,
+              4
+            ],
+            "look_down": [
+              0,
+              23
+            ],
+            "look_level": [
+              0,
+              7
+            ],
+            "chop": [
+              21,
+              32
+            ],
+            "sneak": [
+              52,
+              60
+            ],
+            "craft_planks": [
+              2,
+              7
+            ],
+            "craft_stick": [
+              0,
+              1
+            ],
+            "place_table": [
+              3,
+              3
+            ],
+            "dig_down": [
+              15,
+              36
+            ],
+            "seal_above": [
+              2,
+              2
+            ]
+          },
+          "by_seed": {
+            "1901": [
+              16,
+              60
+            ],
+            "1902": [
+              63,
+              87
+            ],
+            "1903": [
+              36,
+              110
+            ],
+            "1904": [
+              28,
+              90
+            ],
+            "1905": [
+              40,
+              63
+            ],
+            "1906": [
+              29,
+              35
+            ]
+          }
+        }
+      },
+      "3": {
+        "count": {
+          "steps": 1024,
+          "student": 600,
+          "teacher": 424,
+          "legal": 1024,
+          "student_disagree": 566,
+          "keep": 783,
+          "keep_disagree": 403,
+          "kept_student": 437,
+          "kept_teacher": 346
+        },
+        "selected": {
+          "explore": 393,
+          "turn_recovery": 59,
+          "attack_recovery": 60,
+          "sealed_wait": 236,
+          "wood_craft": 35
+        },
+        "new_observation": {
+          "buckets": 719,
+          "repeated_rows": 110,
+          "max_bucket": 5,
+          "ambiguous": 22,
+          "cross_world_ambiguous": 0,
+          "exact_conflicts": 0
+        },
+        "before": {
+          "n": 783,
+          "valid": 783,
+          "acc": 0.08301404863595963,
+          "recall": 0.26917317789231526,
+          "ce": 3.2439115047454834,
+          "per_action": {
+            "forward": [
+              6,
+              68
+            ],
+            "forward_jump": [
+              7,
+              152
+            ],
+            "turn_left": [
+              5,
+              58
+            ],
+            "turn_right": [
+              1,
+              39
+            ],
+            "turn_left_big": [
+              2,
+              94
+            ],
+            "turn_right_big": [
+              1,
+              83
+            ],
+            "look_up": [
+              20,
+              44
+            ],
+            "look_down": [
+              0,
+              8
+            ],
+            "look_level": [
+              0,
+              176
+            ],
+            "attack": [
+              0,
+              3
+            ],
+            "chop": [
+              14,
+              45
+            ],
+            "craft_planks": [
+              4,
+              5
+            ],
+            "craft_table": [
+              0,
+              1
+            ],
+            "place_table": [
+              2,
+              2
+            ],
+            "craft_pickaxe": [
+              0,
+              1
+            ],
+            "craft_sword": [
+              1,
+              1
+            ],
+            "equip_sword": [
+              2,
+              2
+            ],
+            "equip_pickaxe": [
+              0,
+              1
+            ]
+          },
+          "by_seed": {
+            "2001": [
+              10,
+              190
+            ],
+            "2002": [
+              9,
+              139
+            ],
+            "2003": [
+              46,
+              454
+            ]
+          }
+        },
+        "after": {
+          "n": 783,
+          "valid": 783,
+          "acc": 0.28991061449050903,
+          "recall": 0.4036653954766475,
+          "ce": 2.097092866897583,
+          "per_action": {
+            "forward": [
+              17,
+              68
+            ],
+            "forward_jump": [
+              39,
+              152
+            ],
+            "turn_left": [
+              22,
+              58
+            ],
+            "turn_right": [
+              1,
+              39
+            ],
+            "turn_left_big": [
+              6,
+              94
+            ],
+            "turn_right_big": [
+              4,
+              83
+            ],
+            "look_up": [
+              16,
+              44
+            ],
+            "look_down": [
+              0,
+              8
+            ],
+            "look_level": [
+              96,
+              176
+            ],
+            "attack": [
+              0,
+              3
+            ],
+            "chop": [
+              15,
+              45
+            ],
+            "craft_planks": [
+              5,
+              5
+            ],
+            "craft_table": [
+              1,
+              1
+            ],
+            "place_table": [
+              2,
+              2
+            ],
+            "craft_pickaxe": [
+              0,
+              1
+            ],
+            "craft_sword": [
+              1,
+              1
+            ],
+            "equip_sword": [
+              2,
+              2
+            ],
+            "equip_pickaxe": [
+              0,
+              1
+            ]
+          },
+          "by_seed": {
+            "2001": [
+              45,
+              190
+            ],
+            "2002": [
+              88,
+              139
+            ],
+            "2003": [
+              94,
+              454
+            ]
+          }
+        }
+      },
+      "4": {
+        "count": {
+          "steps": 1408,
+          "student": 777,
+          "teacher": 631,
+          "legal": 1408,
+          "student_disagree": 599,
+          "keep": 759,
+          "keep_disagree": 331,
+          "kept_student": 392,
+          "kept_teacher": 367
+        },
+        "selected": {
+          "tree_approach": 455,
+          "teacher_skill_transition": 81,
+          "wood_craft": 102,
+          "explore": 59,
+          "shelter_entry": 35,
+          "sealed_wait": 7,
+          "attack_recovery": 1,
+          "turn_recovery": 19
+        },
+        "new_observation": {
+          "buckets": 743,
+          "repeated_rows": 29,
+          "max_bucket": 4,
+          "ambiguous": 4,
+          "cross_world_ambiguous": 0,
+          "exact_conflicts": 0
+        },
+        "before": {
+          "n": 759,
+          "valid": 759,
+          "acc": 0.18445323407649994,
+          "recall": 0.29084893532324546,
+          "ce": 2.5867226123809814,
+          "per_action": {
+            "forward": [
+              65,
+              122
+            ],
+            "forward_jump": [
+              3,
+              99
+            ],
+            "turn_left": [
+              10,
+              75
+            ],
+            "turn_right": [
+              3,
+              82
+            ],
+            "turn_left_big": [
+              8,
+              45
+            ],
+            "turn_right_big": [
+              0,
+              65
+            ],
+            "look_up": [
+              5,
+              47
+            ],
+            "look_down": [
+              0,
+              73
+            ],
+            "look_level": [
+              4,
+              32
+            ],
+            "attack": [
+              0,
+              7
+            ],
+            "chop": [
+              23,
+              79
+            ],
+            "sneak": [
+              4,
+              7
+            ],
+            "craft_planks": [
+              8,
+              11
+            ],
+            "craft_stick": [
+              0,
+              1
+            ],
+            "craft_table": [
+              0,
+              2
+            ],
+            "place_table": [
+              2,
+              2
+            ],
+            "craft_pickaxe": [
+              2,
+              3
+            ],
+            "craft_sword": [
+              1,
+              1
+            ],
+            "equip_sword": [
+              2,
+              2
+            ],
+            "equip_pickaxe": [
+              0,
+              1
+            ],
+            "dig_down": [
+              0,
+              2
+            ],
+            "seal_above": [
+              0,
+              1
+            ]
+          },
+          "by_seed": {
+            "2121": [
+              57,
+              354
+            ],
+            "2122": [
+              27,
+              185
+            ],
+            "2123": [
+              56,
+              220
+            ]
+          }
+        },
+        "after": {
+          "n": 759,
+          "valid": 759,
+          "acc": 0.2661396563053131,
+          "recall": 0.31034435707651586,
+          "ce": 2.2315964698791504,
+          "per_action": {
+            "forward": [
+              89,
+              122
+            ],
+            "forward_jump": [
+              11,
+              99
+            ],
+            "turn_left": [
+              14,
+              75
+            ],
+            "turn_right": [
+              13,
+              82
+            ],
+            "turn_left_big": [
+              2,
+              45
+            ],
+            "turn_right_big": [
+              0,
+              65
+            ],
+            "look_up": [
+              5,
+              47
+            ],
+            "look_down": [
+              0,
+              73
+            ],
+            "look_level": [
+              5,
+              32
+            ],
+            "attack": [
+              0,
+              7
+            ],
+            "chop": [
+              42,
+              79
+            ],
+            "sneak": [
+              7,
+              7
+            ],
+            "craft_planks": [
+              7,
+              11
+            ],
+            "craft_stick": [
+              0,
+              1
+            ],
+            "craft_table": [
+              1,
+              2
+            ],
+            "place_table": [
+              2,
+              2
+            ],
+            "craft_pickaxe": [
+              2,
+              3
+            ],
+            "craft_sword": [
+              0,
+              1
+            ],
+            "equip_sword": [
+              2,
+              2
+            ],
+            "equip_pickaxe": [
+              0,
+              1
+            ],
+            "dig_down": [
+              0,
+              2
+            ],
+            "seal_above": [
+              0,
+              1
+            ]
+          },
+          "by_seed": {
+            "2121": [
+              76,
+              354
+            ],
+            "2122": [
+              40,
+              185
+            ],
+            "2123": [
+              86,
+              220
+            ]
+          }
+        }
+      }
+    },
+    "kept_verified_transition_records": {
+      "探索": 245,
+      "挖掘": 7,
+      "主动封顶": 2,
+      "原木": 18,
+      "planks": 16,
+      "stick": 2,
+      "crafting_table": 3,
+      "工作台放置": 3,
+      "wooden_sword": 2,
+      "wooden_pickaxe": 3,
+      "水域脱困": 2
+    },
+    "kept_verified_prefixes": {
+      "探索": [
+        [
+          "1",
+          1821,
+          0
+        ],
+        [
+          "1",
+          1862,
+          0
+        ],
+        [
+          "2",
+          1901,
+          1
+        ],
+        [
+          "2",
+          1902,
+          0
+        ],
+        [
+          "2",
+          1903,
+          0
+        ],
+        [
+          "2",
+          1904,
+          0
+        ],
+        [
+          "3",
+          2001,
+          0
+        ],
+        [
+          "3",
+          2002,
+          0
+        ],
+        [
+          "3",
+          2003,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ],
+        [
+          "4",
+          2123,
+          0
+        ]
+      ],
+      "挖掘": [
+        [
+          "1",
+          1823,
+          0
+        ],
+        [
+          "2",
+          1905,
+          0
+        ],
+        [
+          "2",
+          1906,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ]
+      ],
+      "主动封顶": [
+        [
+          "1",
+          1823,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ]
+      ],
+      "原木": [
+        [
+          "1",
+          1861,
+          0
+        ],
+        [
+          "2",
+          1901,
+          1
+        ],
+        [
+          "2",
+          1903,
+          1
+        ],
+        [
+          "2",
+          1904,
+          0
+        ],
+        [
+          "3",
+          2003,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ],
+        [
+          "4",
+          2123,
+          0
+        ]
+      ],
+      "planks": [
+        [
+          "2",
+          1904,
+          0
+        ],
+        [
+          "3",
+          2003,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ],
+        [
+          "4",
+          2123,
+          0
+        ]
+      ],
+      "stick": [
+        [
+          "2",
+          1904,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ]
+      ],
+      "crafting_table": [
+        [
+          "3",
+          2003,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ]
+      ],
+      "工作台放置": [
+        [
+          "3",
+          2003,
+          0
+        ],
+        [
+          "4",
+          2121,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ]
+      ],
+      "wooden_sword": [
+        [
+          "3",
+          2003,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ]
+      ],
+      "wooden_pickaxe": [
+        [
+          "4",
+          2121,
+          0
+        ],
+        [
+          "4",
+          2122,
+          0
+        ],
+        [
+          "4",
+          2123,
+          0
+        ]
+      ],
+      "水域脱困": [
+        [
+          "4",
+          2121,
+          0
+        ]
+      ]
+    }
+  },
+  "checkpoint": {
+    "V0": {
+      "path": "stage2-route3-reviewed-1796551697216/minerl/ppo/last.pt",
+      "sha256": "168ba8dfe7f6f7c3fb632683ca3faa0a7ff36163450b4056ea636abc38b3fac6",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "update": 4,
+        "ticks": 2048,
+        "decision_steps": 128,
+        "episodes": 0
+      }
+    },
+    "P30": {
+      "path": "p3-0-1796561944836/bc-targeted-full.pt",
+      "sha256": "a2d34d00fba0175bc4b2e3cba733a74c49871d981da4c07575fe8712b1d34a91",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "stage": "p3_bc",
+        "variant": "targeted-full",
+        "updates": 120,
+        "task_groups": [
+          "wood",
+          "craft",
+          "tools",
+          "hunt",
+          "eat",
+          "shelter",
+          "water_escape",
+          "table_recovery"
+        ]
+      }
+    },
+    "P31_dagger": {
+      "path": "p3-1-1796564562293/dagger/bc.pt",
+      "sha256": "f28da4708f5474222aa72a8376795858172f2804c5033f5fd5b01ee0013ad65c",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "stage": "p31_dagger",
+        "round": 1,
+        "updates": 80
+      }
+    },
+    "P32_dagger": {
+      "path": "p3-2-1796567629077/dagger/bc.pt",
+      "sha256": "50493302a8189b49f32122b111263aacecc7b9c32d588e929013e853ec90b290",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64,
+        "zero_level_mask": true
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "stage": "p32_dagger",
+        "updates": 96,
+        "init": "runs/p3-2-1796567629077/start-zero.pt",
+        "retain": "runs/p3-1-1796564562293/dagger/aggregated.npz"
+      }
+    },
+    "P33_dagger": {
+      "path": "p3-3-1796575603611/dagger/bc.pt",
+      "sha256": "e33c4086a843e89ad3e8b1e750843432e71adf5c5d0c2121a13845b9dda85169",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64,
+        "zero_level_mask": true
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "init": "/home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/dagger/bc.pt",
+        "original": "/home/lenovo/projects/Homework2-MC/runs/p3-2-1796567629077/dagger/aggregated.npz",
+        "stage": "p33_dagger",
+        "updates": 112
+      }
+    },
+    "P34_dagger": {
+      "path": "p3-4-1796629944324/dagger/bc.pt",
+      "sha256": "f8f35b777963f0a2944617a69d3873973375dc5fa2840cff14999e1b1d11c4f8",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64,
+        "zero_level_mask": true
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "init": "/home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/dagger/bc.pt",
+        "original": "/home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/dagger/aggregated.npz",
+        "stage": "p34_dagger",
+        "updates": 96
+      }
+    },
+    "final": {
+      "path": "p3-4-1796629944324/ppo/checkpoints/step-2048.pt",
+      "sha256": "0a50dd42398f7e3c3c42f5e5c878729a6595eb32d9f12cc9a6bf9d12d015fd34",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64,
+        "zero_level_mask": true
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "update": 32,
+        "ticks": 22296,
+        "decision_steps": 2048,
+        "episodes": 0
+      }
+    },
+    "P4 freeze": {
+      "path": "p4-final-1796635720000/frozen/weights/policy.pt",
+      "sha256": "0a50dd42398f7e3c3c42f5e5c878729a6595eb32d9f12cc9a6bf9d12d015fd34",
+      "cfg": {
+        "vec_dim": 67,
+        "num_actions": 33,
+        "arch": "cnn",
+        "hidden": 256,
+        "vec_hidden": 128,
+        "pov_size": 64,
+        "zero_level_mask": true
+      },
+      "parameter_count": 470850,
+      "extra": {
+        "update": 32,
+        "ticks": 22296,
+        "decision_steps": 2048,
+        "episodes": 0
+      }
+    },
+    "source": {
+      "base": "3add573f62ec1aad576012ef38c02cc73bac0edb",
+      "equal_with_frozen": {
+        "submission.py": true,
+        "mc_rl/agents.py": true,
+        "mc_rl/expert.py": true,
+        "mc_rl/features.py": true,
+        "mc_rl/imitation.py": true,
+        "mc_rl/models.py": true,
+        "mc_rl/macros.py": true,
+        "mc_rl/task_env.py": true,
+        "mc_rl/ppo.py": true,
+        "mc_rl/tasks.py": true,
+        "survive_day/eval.py": true
+      },
+      "formal_policy_sha": "4b32d131949bb0ad095c6237ef31846297166105a1e21f941134cfd707376bc5"
+    }
+  },
+  "nonofficial_repetition": {
+    "p3-4-1796629944324/comparison/ppo-2032/trace.jsonl": {
+      "states": 557,
+      "max_run": [
+        254,
+        "chop"
+      ],
+      "stationary": 475,
+      "stuck_clip_count": 372,
+      "clipped_actions": {
+        "chop": 314,
+        "look_up": 3,
+        "sneak": 55
+      },
+      "actual_stuck_max": 404.0
+    },
+    "p3-4-1796629944324/comparison/dagger-2032/trace.jsonl": {
+      "states": 1730,
+      "max_run": [
+        1595,
+        "forward_jump"
+      ],
+      "stationary": 584,
+      "stuck_clip_count": 521,
+      "clipped_actions": {
+        "forward_jump": 521
+      },
+      "actual_stuck_max": 1595.0
+    },
+    "p3-3-1796575603611/comparison2/ppo-2032/trace.jsonl": {
+      "states": 132,
+      "max_run": [
+        47,
+        "forward"
+      ],
+      "stationary": 84,
+      "stuck_clip_count": 43,
+      "clipped_actions": {
+        "turn_left_big": 34,
+        "sneak": 9
+      },
+      "actual_stuck_max": 74.0
+    },
+    "p3-3-1796575603611/comparison2/dagger-2032/trace.jsonl": {
+      "states": 1775,
+      "max_run": [
+        1469,
+        "forward_jump"
+      ],
+      "stationary": 558,
+      "stuck_clip_count": 458,
+      "clipped_actions": {
+        "forward_jump": 458
+      },
+      "actual_stuck_max": 1488.0
+    }
+  }
+}

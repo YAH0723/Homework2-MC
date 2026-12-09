@@ -1,0 +1,37 @@
+{
+  "mode": "single official evaluate call",
+  "seconds": 8827.446,
+  "observed_episode_seconds": 8824.705,
+  "attempts": {
+    "11": [
+      "attempts/seed-11/attempt-01"
+    ],
+    "23": [
+      "attempts/seed-23/attempt-01"
+    ],
+    "47": [
+      "attempts/seed-47/attempt-01"
+    ],
+    "83": [
+      "attempts/seed-83/attempt-01"
+    ],
+    "149": [
+      "attempts/seed-149/attempt-01"
+    ],
+    "211": [
+      "attempts/seed-211/attempt-01"
+    ],
+    "307": [
+      "attempts/seed-307/attempt-01"
+    ],
+    "401": [
+      "attempts/seed-401/attempt-01"
+    ],
+    "503": [
+      "attempts/seed-503/attempt-01"
+    ],
+    "607": [
+      "attempts/seed-607/attempt-01"
+    ]
+  }
+}

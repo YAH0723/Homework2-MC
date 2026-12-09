@@ -1,6 +1,8 @@
 # Minecraft 生存课程小组项目
 
-本项目在课程仓库 v1.2.0 的基础上实现路线 3，包含 BC、DAgger 和带模仿损失的 PPO。首次接手时可从项目状态和 P3.3 结果开始。[项目状态](PROJECT_STATUS.md) · [P3.3 分析](P3_3_ANALYSIS.md) · [课程说明](Homework2-Minecraft.md)
+**2026-12-09 组员请先读 [交接说明](TEAM_HANDOFF.md)。** P4 与三项基线已完成。先做自动示范分段和验收。根目录默认权重仍为旧版，正式候选见交接说明。
+
+[44 局教师回放](TEACHER_EPISODES.md) · [第二代训练计划](V2_TRAINING_PLAN.md) · [正式结果](P4_EVALUATION.md) · [组员基线](results/public_baselines_ar1_4483053/BASELINE_REPORT.md)
 
 ## 本地启动
 
@@ -14,7 +16,7 @@ python -m unittest discover -s tests -v
 python scripts/mcrl.py --help
 ```
 
-可用以下命令加载 P3.3 候选，检查 CPU 推理入口和默认提交入口。
+先运行 `python -m scripts.verify_handoff` 离线核对数据。下面仅演示历史 P3.3 和旧部署入口，正式模型请按交接说明加载。
 
 ```bash
 python - <<'PY'

@@ -1,0 +1,52 @@
+{
+  "seed": 307,
+  "seconds": 380.909,
+  "last_observed_tick": 13938,
+  "official": {
+    "seed": 307,
+    "survival_steps": 13938,
+    "survived_day": false,
+    "life": 0.0,
+    "food": 19,
+    "alive": false
+  },
+  "technical": null,
+  "observer_error": null,
+  "death_cause": "night_monster",
+  "macro_decisions": 333,
+  "macro_counts": {
+    "forward": 19,
+    "turn_left_big": 13,
+    "forward_jump": 2,
+    "turn_left": 6,
+    "chop": 282,
+    "look_up": 1,
+    "turn_right_big": 9,
+    "turn_right": 1
+  },
+  "max_inventory": {
+    "log": 0,
+    "planks": 0,
+    "stick": 0,
+    "crafting_table": 0,
+    "wooden_pickaxe": 0,
+    "wooden_sword": 0,
+    "meat": 0,
+    "dirt": 0,
+    "cobblestone": 0,
+    "sealed": 0
+  },
+  "skill_events": [],
+  "repeated_stationary": {
+    "forward": 9,
+    "chop": 277
+  },
+  "longest_stationary_turn": 3,
+  "night_ticks": 1939,
+  "night_covered_ticks": 1343,
+  "milestones": {
+    "t6000": 6032,
+    "t12000": 12032
+  },
+  "frames": 334
+}

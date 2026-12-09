@@ -1,0 +1,3 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+{"checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-2048.pt", "sha256": "0a50dd42398f7e3c3c42f5e5c878729a6595eb32d9f12cc9a6bf9d12d015fd34", "method": "simulated action parity through submission.py", "evaluated_steps": 192, "macro_decisions": 24, "real_steps": 0}

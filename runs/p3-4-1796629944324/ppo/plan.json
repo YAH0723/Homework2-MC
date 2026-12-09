@@ -1,0 +1,78 @@
+{
+  "init": "/home/lenovo/projects/Homework2-MC/runs/p3-4-1796629944324/dagger/bc.pt",
+  "replay_data": "/home/lenovo/projects/Homework2-MC/runs/p3-3-1796575603611/dagger/aggregated.npz",
+  "seeds": [
+    2131,
+    2132,
+    2133,
+    2134,
+    2135,
+    2136
+  ],
+  "config": {
+    "num_envs": 1,
+    "pov_size": 64,
+    "tasks": "survive_day",
+    "train_seeds": "2131,2132,2133,2134,2135,2136",
+    "seed": 27,
+    "staged": false,
+    "rollout_steps": 64,
+    "epochs": 2,
+    "minibatch": 32,
+    "total_steps": 2304,
+    "max_episodes": 16,
+    "total_ticks": 400000,
+    "save_every": 8,
+    "replay_every": 1,
+    "critic_warmup": 1,
+    "lr": 1.2e-05,
+    "bc_coef": 0.35,
+    "bc_decay": 0.98,
+    "bc_min": 0.25,
+    "replay_bc_coef": 0.35,
+    "replay_batch": 32
+  },
+  "clock_seconds": 1820,
+  "initial_probe": {
+    "history": 0.5515397563576698,
+    "survive_day": 0.18774870038032532,
+    "cases": {
+      "shelter-1823": {
+        "n": 88,
+        "p": 0.8765789270401001,
+        "agreement": 80
+      },
+      "shelter-1905": {
+        "n": 63,
+        "p": 0.5300279855728149,
+        "agreement": 47
+      },
+      "wood-1902": {
+        "n": 87,
+        "p": 0.5285687446594238,
+        "agreement": 62
+      },
+      "craft-1904": {
+        "n": 90,
+        "p": 0.27098336815834045,
+        "agreement": 35
+      },
+      "survive_day-2121": {
+        "n": 160,
+        "p": 0.17214524745941162,
+        "agreement": 37
+      },
+      "survive_day-2122": {
+        "n": 160,
+        "p": 0.1599292904138565,
+        "agreement": 36
+      },
+      "survive_day-2123": {
+        "n": 160,
+        "p": 0.23117156326770782,
+        "agreement": 61
+      }
+    }
+  },
+  "stop_rule": "Two consecutive checkpoint probes lose over 0.06 historical average probability."
+}

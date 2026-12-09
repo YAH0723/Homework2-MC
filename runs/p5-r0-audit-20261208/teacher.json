@@ -1,0 +1,4711 @@
+{
+  "raw_paths": [
+    [
+      "stage2-route3-reviewed-1796551697216/minerl/demo_1001/demo.npz",
+      128,
+      "83d9169912b03e110470cff257d9bff39f6983f590c0ed10c0eaeb3ee6782b88"
+    ],
+    [
+      "stage2-route3-reviewed-1796551697216/minerl/demo_1002/demo.npz",
+      128,
+      "4eed6c710b312e327a7b1af8a63b21f22b4d832853ef9c5ae2f0489143e52c87"
+    ],
+    [
+      "p2-1796552777103/teacher-eat-recheck/eat-1203/demo.npz",
+      215,
+      "7489bd91cb50a3350122f7f85277a315e654342b4b3fb91334b300a49657f875"
+    ],
+    [
+      "p2-1796552777103/teacher-train/craft-1202/demo.npz",
+      45,
+      "e126958c3ecdc453999ed3b3863a9e4a597824fe6811cea5b1484a272c7467ef"
+    ],
+    [
+      "p2-1796552777103/teacher-train/eat-1203/demo.npz",
+      190,
+      "80a706c6e12f5f89b79583ce31ee08301907725f9d1e4bb6bb9855b03cff0a61"
+    ],
+    [
+      "p2-1796552777103/teacher-train/hunt-1203/demo.npz",
+      125,
+      "1d12fd58ba1241923bb53655dc117ef715ed58eb362340b2e3ecded732b9d8f3"
+    ],
+    [
+      "p2-1796552777103/teacher-train/nightfall-1204/demo.npz",
+      230,
+      "9e996cbad3a893e1945243158ee5cf2037d0623c47eb0b36b9e7ddc20220c207"
+    ],
+    [
+      "p2-1796552777103/teacher-train/shelter-1204/demo.npz",
+      50,
+      "a4446f6627e9b10ef3b5f7f23d28a3c938d7af26c549be463def666d8f620852"
+    ],
+    [
+      "p2-1796552777103/teacher-train/survive_day-1204/demo.npz",
+      240,
+      "098c066ef405aab186be0818adcaec86ea20c3648d97c7b22c907c5df0130f34"
+    ],
+    [
+      "p2-1796552777103/teacher-train/tools-1202/demo.npz",
+      47,
+      "ec5e75fc2df3090a4c7559077a5d13e20c0ac21b482a3d4727370260fc4e164c"
+    ],
+    [
+      "p2-1796552777103/teacher-train/wood-1202/demo.npz",
+      41,
+      "cc198ec96c979554a9f3721cfd6aca78f22006004996c66d0eb12d887e3ad5a1"
+    ],
+    [
+      "p2-1796552777103/teacher-val/craft-1221/demo.npz",
+      90,
+      "a9791bf2a3e4dc08931aa2c6ea1fab7ec4afd5fbf7d96bf51ceac8e6e576f08b"
+    ],
+    [
+      "p2-1796552777103/teacher-val/eat-1241/demo.npz",
+      190,
+      "71615cc4a0c8037b41d6d4d1aa1007b1600cd757998649556b2fc45b7029f961"
+    ],
+    [
+      "p2-1796552777103/teacher-val/hunt-1241/demo.npz",
+      150,
+      "d3b86ceb19f0de42d40310a6ac5f297f85ddd8adf528f9e8d532bfa56bd4b021"
+    ],
+    [
+      "p2-1796552777103/teacher-val/nightfall-1261/demo.npz",
+      230,
+      "ed22a9380978219761891b8f880acfe1c596bdde29097190440a2639be80abed"
+    ],
+    [
+      "p2-1796552777103/teacher-val/shelter-1261/demo.npz",
+      95,
+      "67460d1c3d3433d3a5529ea3f643253090d51308ac430c4ce328c6b0e780af64"
+    ],
+    [
+      "p2-1796552777103/teacher-val/survive_day-1261/demo.npz",
+      240,
+      "fbc2dd82fd9b1fa70a9d0372a26406b5d18d64eaa7c3657552acb2e0f4e59fae"
+    ],
+    [
+      "p2-1796552777103/teacher-val/tools-1221/demo.npz",
+      110,
+      "a3727eda344a54ac8fc2933e8802a4b4f4b89a9d8ab4a46bac79db118e905d2b"
+    ],
+    [
+      "p2-1796552777103/teacher-val/wood-1221/demo.npz",
+      80,
+      "f0aba05cb04253df69dca75c0a09cdfb4751d082edef025daf1f9a515db2d591"
+    ],
+    [
+      "p2-1796552777103/teacher-val-extra/craft-1281/demo.npz",
+      95,
+      "ac8bf0068959c0e87f70c1ee29eb49204d26712f87396adc61ae74f477beeeca"
+    ],
+    [
+      "p2-1796552777103/teacher-val-extra/tools-1281/demo.npz",
+      105,
+      "cc47b39127d33193f26d0353a946a260d53f7193d81a5ff1ba6c66f056343b7d"
+    ],
+    [
+      "p2-1796552777103/teacher-val-extra/wood-1281/demo.npz",
+      75,
+      "8f3b2b490dc38ade2853632df7040c5e90da60f3c294d36f8aaa63c97e8345eb"
+    ],
+    [
+      "p2-1-1796556569404/teacher-base/craft-1404/demo.npz",
+      95,
+      "8288780315055dbf3db96f41c0b45bf3050a2a20c5d336b34d2deb64e12cd50a"
+    ],
+    [
+      "p2-1-1796556569404/teacher-base/shelter-1403/demo.npz",
+      49,
+      "36205a817e036d69bd730788c7776d097d5d896a1d956f8a1ab8490b3cc5650c"
+    ],
+    [
+      "p2-1-1796556569404/teacher-base/wood-1402/demo.npz",
+      90,
+      "21288f521985999d48b5595c0880b447eb18aaaed10d5d84aeae0a0a82003123"
+    ],
+    [
+      "p3-0-1796561944836/train-a/craft-1802/demo.npz",
+      31,
+      "9fb17bf48015ca4c95b2826cacc4b51c8bcf838f7f5a0853d6abecb6ae77ff62"
+    ],
+    [
+      "p3-0-1796561944836/train-a/eat-1203/demo.npz",
+      410,
+      "318bbe9f11c39162efdcd8668010b9b7b25a752fbcc72ea8764da93c857e9503"
+    ],
+    [
+      "p3-0-1796561944836/train-a/shelter-1261/demo.npz",
+      145,
+      "73548ce66a49675fb0f71c6dc74e49f718f75c13b5b3bf3cad7bb9a61a25557b"
+    ],
+    [
+      "p3-0-1796561944836/train-a/tools-1202/demo.npz",
+      49,
+      "7fe46b67de2bdb579a69e1b6658c90e5454e20f9cd63bbb0f3f8b77798397388"
+    ],
+    [
+      "p3-0-1796561944836/train-a/tools-1411/demo.npz",
+      46,
+      "ac23ff569f3f7b0f96be09ba0b8ca412418ea925efccf4f7d7b339af255f1b30"
+    ],
+    [
+      "p3-0-1796561944836/train-a/wood-1801/demo.npz",
+      16,
+      "32b5903d791938bd8ff34fbbaf4aa8bafa0c80921d1568b53cf8379b67223c05"
+    ],
+    [
+      "p3-0-1796561944836/train-extra/eat-1203/demo.npz",
+      176,
+      "fdd9a449f7b2bfd3aa98c8b92d2410b9ace07724455b9d71f296f302e839f217"
+    ],
+    [
+      "p3-0-1796561944836/train-extra/eat-1805/demo.npz",
+      310,
+      "6078a71ca7ad914a21b7f3c4a3b8b27eb8f396355e145914ce77ac478becdf8f"
+    ],
+    [
+      "p3-0-1796561944836/train-extra/hunt-1806/demo.npz",
+      115,
+      "04215cebca7e172ab9f76381ce580925317980d38a66d9b9488eac547ab78ee0"
+    ],
+    [
+      "p3-0-1796561944836/train-extra/shelter-1803/demo.npz",
+      54,
+      "ba3f0e2d7737c594bba610148fa9f53431ec90f1d5f7f63fab95b9c99582ba45"
+    ],
+    [
+      "p3-0-1796561944836/dev-a/craft-1812/demo.npz",
+      108,
+      "d33a156cfc2c70f64119742e73e1c5b230e9fd664dac098cf635e068f36821d6"
+    ],
+    [
+      "p3-0-1796561944836/dev-a/eat-1816/demo.npz",
+      320,
+      "1d5f9e25e8e3b7fafa64d78ec64ee78da07181674048b7214eb1e9888bc87e55"
+    ],
+    [
+      "p3-0-1796561944836/dev-a/hunt-1815/demo.npz",
+      145,
+      "eb3e5f0bf250f20504eacc4e36ba08542a0f5cca02b97c6eafaf387b6dd62d89"
+    ],
+    [
+      "p3-0-1796561944836/dev-a/shelter-1814/demo.npz",
+      49,
+      "973df636fcac4a139c465324a0b6e8b1132b5fd2d6aa3c18e6beffc7316ea7a9"
+    ],
+    [
+      "p3-0-1796561944836/dev-a/tools-1813/demo.npz",
+      43,
+      "dd2ffd08312544d9264c5db5832cb59f6fc8289d29f63d3768a7b083a982ddb6"
+    ],
+    [
+      "p3-0-1796561944836/dev-a/wood-1811/demo.npz",
+      79,
+      "1dd4fe9e71e88c980fc02ad3923a933df8294d24c54072d210db728934aba93d"
+    ],
+    [
+      "p3-0-1796561944836/food-final/eat-1203/demo.npz",
+      151,
+      "6b3794bf9fb8a8b4b99580351febdb31d97b02debcfdf47c9a2639b0bf7c2ffe"
+    ],
+    [
+      "p3-1-1796564562293/bc-a-collection/craft-1868/demo.npz",
+      32,
+      "55dfea3c98d7314ff1fbe1382566a9b24293a3c2576eda1e0869ed464cfc20de"
+    ],
+    [
+      "p3-1-1796564562293/bc-a-collection/eat-1869/demo.npz",
+      200,
+      "2c15ef07cc2dff1122b6a6b85e2ce9be2c085c3daf0d042f69d400bdfcaeb110"
+    ],
+    [
+      "p3-1-1796564562293/bc-a-collection/wood-1801/demo.npz",
+      22,
+      "d17fc16430e52ebbfe0f987d2439f0391f03d13a0fc8b955cc184c21c5fec399"
+    ],
+    [
+      "p3-1-1796564562293/bc-a-collection/wood-1867/demo.npz",
+      80,
+      "74499edc6555612044b10b1a6bc4a13c59e14ba5f964ba496bd28d33447df070"
+    ]
+  ],
+  "raw_file_rows": 5714,
+  "unique_files": 46,
+  "unique_file_rows": 5714,
+  "exact_rows": 5714,
+  "audits": [
+    {
+      "phase": "p2",
+      "seed": 1203,
+      "task": "eat",
+      "path": "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+      "sample_rows": 215,
+      "teacher_actions": 215,
+      "excluded": 0,
+      "progress": 168,
+      "skills": {
+        "探索": {
+          "actions": 156,
+          "effective": 69,
+          "success": true,
+          "example": [
+            8,
+            16,
+            48
+          ]
+        },
+        "原木": {
+          "actions": 13,
+          "effective": 3,
+          "success": true,
+          "example": [
+            752,
+            992,
+            1104
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1112,
+            1120,
+            1128
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1136,
+            1192
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1144
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1168
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1184
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1208
+          ]
+        },
+        "狩猎": {
+          "actions": 6,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1456
+          ]
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "sprint_jump",
+          102
+        ],
+        [
+          "forward",
+          46
+        ],
+        [
+          "chop",
+          12
+        ],
+        [
+          "forward_jump",
+          8
+        ],
+        [
+          "turn_left",
+          8
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1202,
+      "task": "craft",
+      "path": "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+      "sample_rows": 45,
+      "teacher_actions": 45,
+      "excluded": 0,
+      "progress": 38,
+      "skills": {
+        "探索": {
+          "actions": 20,
+          "effective": 17,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 7,
+          "effective": 3,
+          "success": true,
+          "example": [
+            304,
+            424,
+            552
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            560,
+            568,
+            592
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            576
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            584
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            608
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          18
+        ],
+        [
+          "chop",
+          6
+        ],
+        [
+          "turn_left",
+          4
+        ],
+        [
+          "look_up",
+          4
+        ],
+        [
+          "turn_right",
+          3
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "p2",
+      "seed": 1203,
+      "task": "eat",
+      "path": "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+      "sample_rows": 190,
+      "teacher_actions": 190,
+      "excluded": 0,
+      "progress": 121,
+      "skills": {
+        "探索": {
+          "actions": 80,
+          "effective": 71,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 14,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1208,
+            1224
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1232,
+            1240,
+            1248
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1256,
+            1312
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1264
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1288
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1304
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1328
+          ]
+        },
+        "狩猎": {
+          "actions": 51,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          71
+        ],
+        [
+          "attack",
+          51
+        ],
+        [
+          "chop",
+          12
+        ],
+        [
+          "turn_left",
+          10
+        ],
+        [
+          "forward_jump",
+          9
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1203,
+      "task": "hunt",
+      "path": "p2-1796552777103/teacher-train/hunt-1203/trace.jsonl",
+      "sample_rows": 125,
+      "teacher_actions": 125,
+      "excluded": 0,
+      "progress": 111,
+      "skills": {
+        "探索": {
+          "actions": 76,
+          "effective": 66,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 9,
+          "effective": 4,
+          "success": true,
+          "example": [
+            712,
+            824,
+            944
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            952,
+            960,
+            968
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            976,
+            1024
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            984
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1000
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1016
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1192
+          ]
+        },
+        "狩猎": {
+          "actions": 3,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1368
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          70
+        ],
+        [
+          "look_up",
+          9
+        ],
+        [
+          "chop",
+          8
+        ],
+        [
+          "forward_jump",
+          6
+        ],
+        [
+          "turn_left",
+          5
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1204,
+      "task": "nightfall",
+      "path": "p2-1796552777103/teacher-train/nightfall-1204/trace.jsonl",
+      "sample_rows": 230,
+      "teacher_actions": 230,
+      "excluded": 0,
+      "progress": 166,
+      "skills": {
+        "原木": {
+          "actions": 21,
+          "effective": 3,
+          "success": true,
+          "example": [
+            168,
+            552,
+            944
+          ]
+        },
+        "探索": {
+          "actions": 96,
+          "effective": 79,
+          "success": true,
+          "example": [
+            120,
+            552,
+            656
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            952,
+            960,
+            968
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            976
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            984
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1000
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1016
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1048
+          ]
+        },
+        "狩猎": {
+          "actions": 5,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1792
+          ]
+        },
+        "挖掘": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            2464,
+            2512
+          ]
+        },
+        "主动封顶": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            2544
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          82
+        ],
+        [
+          "sneak",
+          29
+        ],
+        [
+          "chop",
+          19
+        ],
+        [
+          "turn_left_big",
+          17
+        ],
+        [
+          "forward_jump",
+          14
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1204,
+      "task": "shelter",
+      "path": "p2-1796552777103/teacher-train/shelter-1204/trace.jsonl",
+      "sample_rows": 50,
+      "teacher_actions": 50,
+      "excluded": 0,
+      "progress": 5,
+      "skills": {
+        "挖掘": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            48,
+            96
+          ]
+        },
+        "主动封顶": {
+          "actions": 2,
+          "effective": 1,
+          "success": true,
+          "example": [
+            160
+          ]
+        }
+      },
+      "common": [
+        [
+          "sneak",
+          46
+        ],
+        [
+          "dig_down",
+          2
+        ],
+        [
+          "seal_above",
+          2
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1204,
+      "task": "survive_day",
+      "path": "p2-1796552777103/teacher-train/survive_day-1204/trace.jsonl",
+      "sample_rows": 240,
+      "teacher_actions": 240,
+      "excluded": 0,
+      "progress": 185,
+      "skills": {
+        "综合生存": {
+          "actions": 240,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "探索": {
+          "actions": 139,
+          "effective": 98,
+          "success": true,
+          "example": [
+            24,
+            128,
+            136
+          ]
+        },
+        "原木": {
+          "actions": 15,
+          "effective": 2,
+          "success": true,
+          "example": [
+            568,
+            608
+          ]
+        },
+        "planks": {
+          "actions": 5,
+          "effective": 5,
+          "success": true,
+          "example": [
+            616,
+            624,
+            632
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            640
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            648
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            672
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            688
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            728
+          ]
+        },
+        "狩猎": {
+          "actions": 6,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1480
+          ]
+        },
+        "挖掘": {
+          "actions": 3,
+          "effective": 2,
+          "success": true,
+          "example": [
+            2584,
+            2632
+          ]
+        },
+        "主动封顶": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            2664
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          114
+        ],
+        [
+          "forward_jump",
+          25
+        ],
+        [
+          "turn_right",
+          19
+        ],
+        [
+          "chop",
+          14
+        ],
+        [
+          "turn_right_big",
+          11
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1202,
+      "task": "tools",
+      "path": "p2-1796552777103/teacher-train/tools-1202/trace.jsonl",
+      "sample_rows": 47,
+      "teacher_actions": 47,
+      "excluded": 0,
+      "progress": 40,
+      "skills": {
+        "探索": {
+          "actions": 19,
+          "effective": 16,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 7,
+          "effective": 3,
+          "success": true,
+          "example": [
+            296,
+            416,
+            544
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            552,
+            560,
+            568
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            576
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            584
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            600
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            616
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            648
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          17
+        ],
+        [
+          "chop",
+          6
+        ],
+        [
+          "turn_left",
+          4
+        ],
+        [
+          "look_up",
+          4
+        ],
+        [
+          "turn_right",
+          3
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "p2",
+      "seed": 1202,
+      "task": "wood",
+      "path": "p2-1796552777103/teacher-train/wood-1202/trace.jsonl",
+      "sample_rows": 41,
+      "teacher_actions": 41,
+      "excluded": 0,
+      "progress": 32,
+      "skills": {
+        "探索": {
+          "actions": 18,
+          "effective": 15,
+          "success": true,
+          "example": [
+            8,
+            16,
+            40
+          ]
+        },
+        "原木": {
+          "actions": 9,
+          "effective": 3,
+          "success": true,
+          "example": [
+            288,
+            536,
+            648
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          16
+        ],
+        [
+          "chop",
+          8
+        ],
+        [
+          "look_up",
+          6
+        ],
+        [
+          "turn_left",
+          4
+        ],
+        [
+          "turn_right",
+          3
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1221,
+      "task": "craft",
+      "path": "p2-1796552777103/teacher-val/craft-1221/trace.jsonl",
+      "sample_rows": 90,
+      "teacher_actions": 90,
+      "excluded": 0,
+      "progress": 81,
+      "skills": {
+        "探索": {
+          "actions": 67,
+          "effective": 59,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "水域脱困": {
+          "actions": 12,
+          "effective": 1,
+          "success": true,
+          "example": [
+            192
+          ]
+        },
+        "原木": {
+          "actions": 2,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "工作台放置": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "planks": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "stick": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "crafting_table": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          52
+        ],
+        [
+          "forward_jump",
+          15
+        ],
+        [
+          "turn_right_big",
+          13
+        ],
+        [
+          "turn_left_big",
+          3
+        ],
+        [
+          "chop",
+          2
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1241,
+      "task": "eat",
+      "path": "p2-1796552777103/teacher-val/eat-1241/trace.jsonl",
+      "sample_rows": 190,
+      "teacher_actions": 190,
+      "excluded": 0,
+      "progress": 39,
+      "skills": {
+        "探索": {
+          "actions": 5,
+          "effective": 5,
+          "success": true,
+          "example": [
+            24,
+            32,
+            64
+          ]
+        },
+        "原木": {
+          "actions": 15,
+          "effective": 4,
+          "success": true,
+          "example": [
+            296,
+            392,
+            440
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            448,
+            456,
+            464
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            472,
+            520
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            480
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            496
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            512
+          ]
+        },
+        "wooden_sword": {
+          "actions": 142,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "craft_sword",
+          142
+        ],
+        [
+          "chop",
+          15
+        ],
+        [
+          "turn_left",
+          8
+        ],
+        [
+          "look_down",
+          5
+        ],
+        [
+          "craft_planks",
+          4
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1241,
+      "task": "hunt",
+      "path": "p2-1796552777103/teacher-val/hunt-1241/trace.jsonl",
+      "sample_rows": 150,
+      "teacher_actions": 150,
+      "excluded": 0,
+      "progress": 123,
+      "skills": {
+        "原木": {
+          "actions": 28,
+          "effective": 4,
+          "success": true,
+          "example": [
+            424,
+            856,
+            968
+          ]
+        },
+        "探索": {
+          "actions": 34,
+          "effective": 25,
+          "success": true,
+          "example": [
+            112,
+            608,
+            632
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            976,
+            984,
+            992
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1000,
+            1048
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1008
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1024
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1040
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1784
+          ]
+        },
+        "狩猎": {
+          "actions": 1,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "chop",
+          27
+        ],
+        [
+          "forward",
+          24
+        ],
+        [
+          "look_up",
+          19
+        ],
+        [
+          "turn_right_big",
+          18
+        ],
+        [
+          "look_down",
+          12
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1261,
+      "task": "nightfall",
+      "path": "p2-1796552777103/teacher-val/nightfall-1261/trace.jsonl",
+      "sample_rows": 230,
+      "teacher_actions": 230,
+      "excluded": 0,
+      "progress": 230,
+      "skills": {
+        "探索": {
+          "actions": 164,
+          "effective": 156,
+          "success": true,
+          "example": [
+            64,
+            80,
+            88
+          ]
+        },
+        "水域脱困": {
+          "actions": 230,
+          "effective": 20,
+          "success": false,
+          "example": [
+            304,
+            368,
+            448
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward_jump",
+          164
+        ],
+        [
+          "turn_left_big",
+          66
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1261,
+      "task": "shelter",
+      "path": "p2-1796552777103/teacher-val/shelter-1261/trace.jsonl",
+      "sample_rows": 95,
+      "teacher_actions": 95,
+      "excluded": 0,
+      "progress": 95,
+      "skills": {
+        "探索": {
+          "actions": 65,
+          "effective": 61,
+          "success": true,
+          "example": [
+            32,
+            40,
+            56
+          ]
+        },
+        "水域脱困": {
+          "actions": 81,
+          "effective": 7,
+          "success": false,
+          "example": [
+            192,
+            256,
+            368
+          ]
+        },
+        "主动封顶": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "挖掘": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward_jump",
+          51
+        ],
+        [
+          "turn_right_big",
+          19
+        ],
+        [
+          "forward",
+          14
+        ],
+        [
+          "turn_left_big",
+          9
+        ],
+        [
+          "turn_right",
+          2
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1261,
+      "task": "survive_day",
+      "path": "p2-1796552777103/teacher-val/survive_day-1261/trace.jsonl",
+      "sample_rows": 240,
+      "teacher_actions": 240,
+      "excluded": 0,
+      "progress": 240,
+      "skills": {
+        "探索": {
+          "actions": 168,
+          "effective": 164,
+          "success": true,
+          "example": [
+            32,
+            40,
+            56
+          ]
+        },
+        "水域脱困": {
+          "actions": 240,
+          "effective": 22,
+          "success": false,
+          "example": [
+            192,
+            264,
+            336
+          ]
+        },
+        "综合生存": {
+          "actions": 240,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward_jump",
+          168
+        ],
+        [
+          "turn_left_big",
+          72
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1221,
+      "task": "tools",
+      "path": "p2-1796552777103/teacher-val/tools-1221/trace.jsonl",
+      "sample_rows": 110,
+      "teacher_actions": 110,
+      "excluded": 0,
+      "progress": 81,
+      "skills": {
+        "探索": {
+          "actions": 64,
+          "effective": 44,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "水域脱困": {
+          "actions": 9,
+          "effective": 1,
+          "success": true,
+          "example": [
+            112
+          ]
+        },
+        "原木": {
+          "actions": 20,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1056,
+            1416
+          ]
+        },
+        "wooden_sword": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "wooden_pickaxe": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          50
+        ],
+        [
+          "chop",
+          20
+        ],
+        [
+          "forward_jump",
+          14
+        ],
+        [
+          "look_up",
+          8
+        ],
+        [
+          "turn_right_big",
+          6
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1221,
+      "task": "wood",
+      "path": "p2-1796552777103/teacher-val/wood-1221/trace.jsonl",
+      "sample_rows": 80,
+      "teacher_actions": 80,
+      "excluded": 0,
+      "progress": 65,
+      "skills": {
+        "探索": {
+          "actions": 51,
+          "effective": 38,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 8,
+          "effective": 1,
+          "success": true,
+          "example": [
+            952
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          43
+        ],
+        [
+          "forward_jump",
+          8
+        ],
+        [
+          "chop",
+          8
+        ],
+        [
+          "turn_right_big",
+          7
+        ],
+        [
+          "turn_left",
+          7
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1281,
+      "task": "craft",
+      "path": "p2-1796552777103/teacher-val-extra/craft-1281/trace.jsonl",
+      "sample_rows": 95,
+      "teacher_actions": 95,
+      "excluded": 0,
+      "progress": 66,
+      "skills": {
+        "探索": {
+          "actions": 89,
+          "effective": 56,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "工作台放置": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "planks": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "stick": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "crafting_table": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          75
+        ],
+        [
+          "forward_jump",
+          14
+        ],
+        [
+          "turn_right",
+          2
+        ],
+        [
+          "look_up",
+          1
+        ],
+        [
+          "look_level",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1281,
+      "task": "tools",
+      "path": "p2-1796552777103/teacher-val-extra/tools-1281/trace.jsonl",
+      "sample_rows": 105,
+      "teacher_actions": 105,
+      "excluded": 0,
+      "progress": 81,
+      "skills": {
+        "探索": {
+          "actions": 98,
+          "effective": 70,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "wooden_sword": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "wooden_pickaxe": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          83
+        ],
+        [
+          "forward_jump",
+          15
+        ],
+        [
+          "turn_right",
+          2
+        ],
+        [
+          "turn_right_big",
+          2
+        ],
+        [
+          "look_up",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p2",
+      "seed": 1281,
+      "task": "wood",
+      "path": "p2-1796552777103/teacher-val-extra/wood-1281/trace.jsonl",
+      "sample_rows": 75,
+      "teacher_actions": 75,
+      "excluded": 0,
+      "progress": 53,
+      "skills": {
+        "探索": {
+          "actions": 70,
+          "effective": 45,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 1,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          59
+        ],
+        [
+          "forward_jump",
+          11
+        ],
+        [
+          "turn_left",
+          2
+        ],
+        [
+          "chop",
+          1
+        ],
+        [
+          "look_up",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p21",
+      "seed": 1404,
+      "task": "craft",
+      "path": "p2-1-1796556569404/teacher-base/craft-1404/trace.jsonl",
+      "sample_rows": 95,
+      "teacher_actions": 95,
+      "excluded": 0,
+      "progress": 91,
+      "skills": {
+        "探索": {
+          "actions": 83,
+          "effective": 74,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "水域脱困": {
+          "actions": 16,
+          "effective": 2,
+          "success": true,
+          "example": [
+            160,
+            200
+          ]
+        },
+        "工作台放置": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "planks": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "stick": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "crafting_table": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          72
+        ],
+        [
+          "forward_jump",
+          11
+        ],
+        [
+          "turn_right_big",
+          7
+        ],
+        [
+          "turn_left_big",
+          2
+        ],
+        [
+          "turn_right",
+          2
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p21",
+      "seed": 1403,
+      "task": "shelter",
+      "path": "p2-1-1796556569404/teacher-base/shelter-1403/trace.jsonl",
+      "sample_rows": 49,
+      "teacher_actions": 49,
+      "excluded": 0,
+      "progress": 4,
+      "skills": {
+        "挖掘": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            48,
+            96
+          ]
+        },
+        "主动封顶": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            128
+          ]
+        }
+      },
+      "common": [
+        [
+          "sneak",
+          46
+        ],
+        [
+          "dig_down",
+          2
+        ],
+        [
+          "seal_above",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "p21",
+      "seed": 1402,
+      "task": "wood",
+      "path": "p2-1-1796556569404/teacher-base/wood-1402/trace.jsonl",
+      "sample_rows": 90,
+      "teacher_actions": 90,
+      "excluded": 0,
+      "progress": 76,
+      "skills": {
+        "探索": {
+          "actions": 40,
+          "effective": 27,
+          "success": true,
+          "example": [
+            32,
+            40,
+            48
+          ]
+        },
+        "水域脱困": {
+          "actions": 14,
+          "effective": 1,
+          "success": true,
+          "example": [
+            208
+          ]
+        },
+        "原木": {
+          "actions": 4,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          27
+        ],
+        [
+          "turn_right_big",
+          25
+        ],
+        [
+          "forward_jump",
+          13
+        ],
+        [
+          "turn_left_big",
+          10
+        ],
+        [
+          "look_up",
+          5
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1802,
+      "task": "craft",
+      "path": "p3-0-1796561944836/train-a/craft-1802/trace.jsonl",
+      "sample_rows": 31,
+      "teacher_actions": 31,
+      "excluded": 0,
+      "progress": 21,
+      "skills": {
+        "原木": {
+          "actions": 13,
+          "effective": 3,
+          "success": true,
+          "example": [
+            96,
+            200,
+            720
+          ]
+        },
+        "探索": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            616
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            728,
+            736,
+            760
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            744
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            752
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            776
+          ]
+        }
+      },
+      "common": [
+        [
+          "chop",
+          13
+        ],
+        [
+          "look_down",
+          4
+        ],
+        [
+          "look_up",
+          4
+        ],
+        [
+          "craft_planks",
+          3
+        ],
+        [
+          "turn_left_big",
+          2
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "0",
+      "seed": 1203,
+      "task": "eat",
+      "path": "p3-0-1796561944836/train-a/eat-1203/trace.jsonl",
+      "sample_rows": 410,
+      "teacher_actions": 410,
+      "excluded": 0,
+      "progress": 400,
+      "skills": {
+        "探索": {
+          "actions": 142,
+          "effective": 138,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 9,
+          "effective": 4,
+          "success": true,
+          "example": [
+            808,
+            928,
+            1040
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1048,
+            1056,
+            1064
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1072,
+            1128
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1080
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1096
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1120
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1144
+          ]
+        },
+        "狩猎": {
+          "actions": 3,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1424
+          ]
+        },
+        "水域脱困": {
+          "actions": 264,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "turn_left_big",
+          88
+        ],
+        [
+          "turn_right_big",
+          82
+        ],
+        [
+          "forward",
+          73
+        ],
+        [
+          "forward_jump",
+          62
+        ],
+        [
+          "turn_left",
+          35
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1261,
+      "task": "shelter",
+      "path": "p3-0-1796561944836/train-a/shelter-1261/trace.jsonl",
+      "sample_rows": 145,
+      "teacher_actions": 145,
+      "excluded": 0,
+      "progress": 141,
+      "skills": {
+        "探索": {
+          "actions": 65,
+          "effective": 33,
+          "success": true,
+          "example": [
+            40,
+            72,
+            88
+          ]
+        },
+        "水域脱困": {
+          "actions": 119,
+          "effective": 5,
+          "success": true,
+          "example": [
+            88,
+            120,
+            296
+          ]
+        },
+        "原木": {
+          "actions": 1,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "挖掘": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            672
+          ]
+        },
+        "主动封顶": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward_jump",
+          46
+        ],
+        [
+          "turn_right_big",
+          30
+        ],
+        [
+          "turn_left_big",
+          29
+        ],
+        [
+          "forward",
+          19
+        ],
+        [
+          "turn_left",
+          9
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1202,
+      "task": "tools",
+      "path": "p3-0-1796561944836/train-a/tools-1202/trace.jsonl",
+      "sample_rows": 49,
+      "teacher_actions": 49,
+      "excluded": 2,
+      "progress": 42,
+      "skills": {
+        "探索": {
+          "actions": 20,
+          "effective": 17,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 7,
+          "effective": 3,
+          "success": true,
+          "example": [
+            304,
+            424,
+            552
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            560,
+            568,
+            576
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            584
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            592
+          ]
+        },
+        "工作台放置": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            608,
+            720
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            736
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            768
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          18
+        ],
+        [
+          "chop",
+          6
+        ],
+        [
+          "turn_left",
+          4
+        ],
+        [
+          "look_up",
+          4
+        ],
+        [
+          "turn_right",
+          3
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "0",
+      "seed": 1411,
+      "task": "tools",
+      "path": "p3-0-1796561944836/train-a/tools-1411/trace.jsonl",
+      "sample_rows": 46,
+      "teacher_actions": 46,
+      "excluded": 0,
+      "progress": 34,
+      "skills": {
+        "探索": {
+          "actions": 12,
+          "effective": 11,
+          "success": true,
+          "example": [
+            16,
+            24,
+            40
+          ]
+        },
+        "原木": {
+          "actions": 8,
+          "effective": 1,
+          "success": true,
+          "example": [
+            504
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            512,
+            520,
+            528
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            536
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            544
+          ]
+        },
+        "工作台放置": {
+          "actions": 7,
+          "effective": 1,
+          "success": true,
+          "example": [
+            680
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            696
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            728
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          8
+        ],
+        [
+          "chop",
+          7
+        ],
+        [
+          "place_table",
+          7
+        ],
+        [
+          "turn_right",
+          3
+        ],
+        [
+          "look_down",
+          3
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "0",
+      "seed": 1801,
+      "task": "wood",
+      "path": "p3-0-1796561944836/train-a/wood-1801/trace.jsonl",
+      "sample_rows": 16,
+      "teacher_actions": 16,
+      "excluded": 0,
+      "progress": 13,
+      "skills": {
+        "探索": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            24,
+            160
+          ]
+        },
+        "原木": {
+          "actions": 6,
+          "effective": 3,
+          "success": true,
+          "example": [
+            208,
+            256,
+            368
+          ]
+        }
+      },
+      "common": [
+        [
+          "chop",
+          6
+        ],
+        [
+          "turn_left_big",
+          3
+        ],
+        [
+          "forward_jump",
+          2
+        ],
+        [
+          "turn_right_big",
+          2
+        ],
+        [
+          "look_down",
+          2
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1203,
+      "task": "eat",
+      "path": "p3-0-1796561944836/train-extra/eat-1203/trace.jsonl",
+      "sample_rows": 176,
+      "teacher_actions": 176,
+      "excluded": 259,
+      "progress": 151,
+      "skills": {
+        "探索": {
+          "actions": 83,
+          "effective": 67,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 20,
+          "effective": 5,
+          "success": true,
+          "example": [
+            880,
+            1000,
+            1112
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1120,
+            1128,
+            1136
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1144,
+            1192
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1152
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1168
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1184
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1384
+          ]
+        },
+        "狩猎": {
+          "actions": 4,
+          "effective": 1,
+          "success": true,
+          "example": [
+            2064
+          ]
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          57
+        ],
+        [
+          "chop",
+          19
+        ],
+        [
+          "look_up",
+          16
+        ],
+        [
+          "sprint_jump",
+          14
+        ],
+        [
+          "forward_jump",
+          12
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1805,
+      "task": "eat",
+      "path": "p3-0-1796561944836/train-extra/eat-1805/trace.jsonl",
+      "sample_rows": 310,
+      "teacher_actions": 310,
+      "excluded": 0,
+      "progress": 306,
+      "skills": {
+        "探索": {
+          "actions": 104,
+          "effective": 22,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 9,
+          "effective": 4,
+          "success": true,
+          "example": [
+            136,
+            232,
+            336
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            344,
+            352,
+            360
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            368,
+            416
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            376
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            392
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            408
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            584
+          ]
+        },
+        "水域脱困": {
+          "actions": 252,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "turn_right_big",
+          84
+        ],
+        [
+          "forward_jump",
+          84
+        ],
+        [
+          "turn_left_big",
+          82
+        ],
+        [
+          "forward",
+          20
+        ],
+        [
+          "turn_right",
+          9
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1806,
+      "task": "hunt",
+      "path": "p3-0-1796561944836/train-extra/hunt-1806/trace.jsonl",
+      "sample_rows": 115,
+      "teacher_actions": 115,
+      "excluded": 0,
+      "progress": 82,
+      "skills": {
+        "原木": {
+          "actions": 34,
+          "effective": 5,
+          "success": true,
+          "example": [
+            344,
+            456,
+            1424
+          ]
+        },
+        "探索": {
+          "actions": 29,
+          "effective": 24,
+          "success": true,
+          "example": [
+            648,
+            1288,
+            1312
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1432,
+            1440,
+            1448
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1456,
+            1504
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1464
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1480
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1496
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1752
+          ]
+        },
+        "狩猎": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "chop",
+          33
+        ],
+        [
+          "forward",
+          23
+        ],
+        [
+          "look_up",
+          16
+        ],
+        [
+          "turn_left_big",
+          8
+        ],
+        [
+          "look_down",
+          6
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1803,
+      "task": "shelter",
+      "path": "p3-0-1796561944836/train-extra/shelter-1803/trace.jsonl",
+      "sample_rows": 54,
+      "teacher_actions": 54,
+      "excluded": 0,
+      "progress": 9,
+      "skills": {
+        "探索": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "挖掘": {
+          "actions": 3,
+          "effective": 2,
+          "success": true,
+          "example": [
+            160,
+            208
+          ]
+        },
+        "主动封顶": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            240
+          ]
+        }
+      },
+      "common": [
+        [
+          "sneak",
+          46
+        ],
+        [
+          "forward",
+          4
+        ],
+        [
+          "dig_down",
+          3
+        ],
+        [
+          "seal_above",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1812,
+      "task": "craft",
+      "path": "p3-0-1796561944836/dev-a/craft-1812/trace.jsonl",
+      "sample_rows": 108,
+      "teacher_actions": 108,
+      "excluded": 0,
+      "progress": 90,
+      "skills": {
+        "原木": {
+          "actions": 17,
+          "effective": 2,
+          "success": true,
+          "example": [
+            400,
+            560
+          ]
+        },
+        "探索": {
+          "actions": 55,
+          "effective": 46,
+          "success": true,
+          "example": [
+            72,
+            80,
+            640
+          ]
+        },
+        "水域脱困": {
+          "actions": 16,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1504
+          ]
+        },
+        "工作台放置": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "planks": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "stick": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        },
+        "crafting_table": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          42
+        ],
+        [
+          "turn_left_big",
+          18
+        ],
+        [
+          "chop",
+          17
+        ],
+        [
+          "forward_jump",
+          13
+        ],
+        [
+          "turn_right",
+          6
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1816,
+      "task": "eat",
+      "path": "p3-0-1796561944836/dev-a/eat-1816/trace.jsonl",
+      "sample_rows": 320,
+      "teacher_actions": 320,
+      "excluded": 0,
+      "progress": 288,
+      "skills": {
+        "探索": {
+          "actions": 224,
+          "effective": 157,
+          "success": true,
+          "example": [
+            24,
+            32,
+            48
+          ]
+        },
+        "原木": {
+          "actions": 48,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1920,
+            2040
+          ]
+        },
+        "水域脱困": {
+          "actions": 11,
+          "effective": 0,
+          "success": true,
+          "example": []
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          168
+        ],
+        [
+          "forward_jump",
+          56
+        ],
+        [
+          "chop",
+          47
+        ],
+        [
+          "turn_left_big",
+          18
+        ],
+        [
+          "turn_left",
+          9
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1815,
+      "task": "hunt",
+      "path": "p3-0-1796561944836/dev-a/hunt-1815/trace.jsonl",
+      "sample_rows": 145,
+      "teacher_actions": 145,
+      "excluded": 0,
+      "progress": 115,
+      "skills": {
+        "原木": {
+          "actions": 36,
+          "effective": 3,
+          "success": true,
+          "example": [
+            408,
+            1360,
+            1584
+          ]
+        },
+        "探索": {
+          "actions": 51,
+          "effective": 43,
+          "success": true,
+          "example": [
+            248,
+            272,
+            288
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1368,
+            1376,
+            1384
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            1392,
+            1480
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1400
+          ]
+        },
+        "工作台放置": {
+          "actions": 3,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1456
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1472
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1608
+          ]
+        },
+        "狩猎": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "chop",
+          35
+        ],
+        [
+          "forward",
+          35
+        ],
+        [
+          "forward_jump",
+          15
+        ],
+        [
+          "look_down",
+          9
+        ],
+        [
+          "turn_right_big",
+          8
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1814,
+      "task": "shelter",
+      "path": "p3-0-1796561944836/dev-a/shelter-1814/trace.jsonl",
+      "sample_rows": 49,
+      "teacher_actions": 49,
+      "excluded": 0,
+      "progress": 4,
+      "skills": {
+        "挖掘": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            48,
+            96
+          ]
+        },
+        "主动封顶": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            128
+          ]
+        }
+      },
+      "common": [
+        [
+          "sneak",
+          46
+        ],
+        [
+          "dig_down",
+          2
+        ],
+        [
+          "seal_above",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1813,
+      "task": "tools",
+      "path": "p3-0-1796561944836/dev-a/tools-1813/trace.jsonl",
+      "sample_rows": 43,
+      "teacher_actions": 43,
+      "excluded": 0,
+      "progress": 34,
+      "skills": {
+        "探索": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            16,
+            128,
+            328
+          ]
+        },
+        "原木": {
+          "actions": 13,
+          "effective": 3,
+          "success": true,
+          "example": [
+            176,
+            632,
+            792
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            800,
+            808,
+            816
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            824
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            832
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            848
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            864
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            896
+          ]
+        }
+      },
+      "common": [
+        [
+          "chop",
+          13
+        ],
+        [
+          "look_up",
+          7
+        ],
+        [
+          "turn_right_big",
+          3
+        ],
+        [
+          "forward_jump",
+          3
+        ],
+        [
+          "turn_left_big",
+          3
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "0",
+      "seed": 1811,
+      "task": "wood",
+      "path": "p3-0-1796561944836/dev-a/wood-1811/trace.jsonl",
+      "sample_rows": 79,
+      "teacher_actions": 79,
+      "excluded": 0,
+      "progress": 66,
+      "skills": {
+        "探索": {
+          "actions": 63,
+          "effective": 51,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 6,
+          "effective": 3,
+          "success": true,
+          "example": [
+            696,
+            744,
+            872
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          57
+        ],
+        [
+          "chop",
+          6
+        ],
+        [
+          "forward_jump",
+          6
+        ],
+        [
+          "turn_left",
+          3
+        ],
+        [
+          "look_down",
+          3
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "0",
+      "seed": 1203,
+      "task": "eat",
+      "path": "p3-0-1796561944836/food-final/eat-1203/trace.jsonl",
+      "sample_rows": 151,
+      "teacher_actions": 151,
+      "excluded": 137,
+      "progress": 138,
+      "skills": {
+        "探索": {
+          "actions": 88,
+          "effective": 79,
+          "success": true,
+          "example": [
+            8,
+            16,
+            24
+          ]
+        },
+        "原木": {
+          "actions": 11,
+          "effective": 4,
+          "success": true,
+          "example": [
+            664,
+            768,
+            888
+          ]
+        },
+        "planks": {
+          "actions": 4,
+          "effective": 4,
+          "success": true,
+          "example": [
+            896,
+            904,
+            912
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            920,
+            968
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            928
+          ]
+        },
+        "工作台放置": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            944
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            960
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1320
+          ]
+        },
+        "狩猎": {
+          "actions": 3,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1488
+          ]
+        },
+        "水域脱困": {
+          "actions": 8,
+          "effective": 4,
+          "success": true,
+          "example": [
+            1672,
+            1696,
+            1720
+          ]
+        },
+        "进食": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            3760
+          ]
+        }
+      },
+      "common": [
+        [
+          "forward",
+          68
+        ],
+        [
+          "look_up",
+          12
+        ],
+        [
+          "forward_jump",
+          10
+        ],
+        [
+          "chop",
+          10
+        ],
+        [
+          "sprint_jump",
+          10
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "1",
+      "seed": 1868,
+      "task": "craft",
+      "path": "p3-1-1796564562293/bc-a-collection/craft-1868/trace.jsonl",
+      "sample_rows": 32,
+      "teacher_actions": 32,
+      "excluded": 0,
+      "progress": 23,
+      "skills": {
+        "原木": {
+          "actions": 8,
+          "effective": 2,
+          "success": true,
+          "example": [
+            368,
+            376
+          ]
+        },
+        "探索": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            368,
+            456,
+            536
+          ]
+        },
+        "planks": {
+          "actions": 3,
+          "effective": 3,
+          "success": true,
+          "example": [
+            384,
+            392,
+            416
+          ]
+        },
+        "stick": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            400
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            408
+          ]
+        },
+        "工作台放置": {
+          "actions": 7,
+          "effective": 1,
+          "success": true,
+          "example": [
+            552
+          ]
+        }
+      },
+      "common": [
+        [
+          "place_table",
+          7
+        ],
+        [
+          "chop",
+          6
+        ],
+        [
+          "turn_right",
+          4
+        ],
+        [
+          "turn_right_big",
+          3
+        ],
+        [
+          "craft_planks",
+          3
+        ]
+      ],
+      "ended": true
+    },
+    {
+      "phase": "1",
+      "seed": 1869,
+      "task": "eat",
+      "path": "p3-1-1796564562293/bc-a-collection/eat-1869/trace.jsonl",
+      "sample_rows": 200,
+      "teacher_actions": 200,
+      "excluded": 0,
+      "progress": 188,
+      "skills": {
+        "探索": {
+          "actions": 65,
+          "effective": 32,
+          "success": true,
+          "example": [
+            32,
+            368,
+            456
+          ]
+        },
+        "原木": {
+          "actions": 14,
+          "effective": 5,
+          "success": true,
+          "example": [
+            128,
+            232,
+            376
+          ]
+        },
+        "planks": {
+          "actions": 5,
+          "effective": 5,
+          "success": true,
+          "example": [
+            384,
+            392,
+            400
+          ]
+        },
+        "stick": {
+          "actions": 2,
+          "effective": 2,
+          "success": true,
+          "example": [
+            408,
+            496
+          ]
+        },
+        "crafting_table": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            416
+          ]
+        },
+        "工作台放置": {
+          "actions": 3,
+          "effective": 1,
+          "success": true,
+          "example": [
+            472
+          ]
+        },
+        "wooden_pickaxe": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            488
+          ]
+        },
+        "wooden_sword": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            1456
+          ]
+        },
+        "水域脱困": {
+          "actions": 48,
+          "effective": 0,
+          "success": true,
+          "example": []
+        },
+        "进食": {
+          "actions": 0,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward_jump",
+          34
+        ],
+        [
+          "turn_right_big",
+          32
+        ],
+        [
+          "turn_left_big",
+          30
+        ],
+        [
+          "forward",
+          30
+        ],
+        [
+          "turn_right",
+          20
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "1",
+      "seed": 1801,
+      "task": "wood",
+      "path": "p3-1-1796564562293/bc-a-collection/wood-1801/trace.jsonl",
+      "sample_rows": 22,
+      "teacher_actions": 22,
+      "excluded": 0,
+      "progress": 15,
+      "skills": {
+        "原木": {
+          "actions": 10,
+          "effective": 3,
+          "success": true,
+          "example": [
+            168,
+            328,
+            576
+          ]
+        },
+        "探索": {
+          "actions": 1,
+          "effective": 1,
+          "success": true,
+          "example": [
+            120
+          ]
+        }
+      },
+      "common": [
+        [
+          "chop",
+          10
+        ],
+        [
+          "look_up",
+          6
+        ],
+        [
+          "look_down",
+          3
+        ],
+        [
+          "turn_left_big",
+          1
+        ],
+        [
+          "turn_right",
+          1
+        ]
+      ],
+      "ended": false
+    },
+    {
+      "phase": "1",
+      "seed": 1867,
+      "task": "wood",
+      "path": "p3-1-1796564562293/bc-a-collection/wood-1867/trace.jsonl",
+      "sample_rows": 80,
+      "teacher_actions": 80,
+      "excluded": 0,
+      "progress": 66,
+      "skills": {
+        "探索": {
+          "actions": 66,
+          "effective": 49,
+          "success": true,
+          "example": [
+            32,
+            40,
+            128
+          ]
+        },
+        "原木": {
+          "actions": 7,
+          "effective": 0,
+          "success": false,
+          "example": []
+        }
+      },
+      "common": [
+        [
+          "forward",
+          58
+        ],
+        [
+          "forward_jump",
+          8
+        ],
+        [
+          "chop",
+          7
+        ],
+        [
+          "turn_right_big",
+          4
+        ],
+        [
+          "turn_left",
+          1
+        ]
+      ],
+      "ended": false
+    }
+  ],
+  "summary": {
+    "crafting_table": {
+      "attempts": 25,
+      "successes": 21,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1281,
+        1404,
+        1411,
+        1802,
+        1805,
+        1806,
+        1812,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1241,
+        1411,
+        1802,
+        1805,
+        1806,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "actions": 21,
+      "effective": 21,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1144
+          ]
+        ],
+        [
+          1202,
+          "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+          [
+            584
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1264
+          ]
+        ]
+      ]
+    },
+    "planks": {
+      "attempts": 25,
+      "successes": 21,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1281,
+        1404,
+        1411,
+        1802,
+        1805,
+        1806,
+        1812,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1241,
+        1411,
+        1802,
+        1805,
+        1806,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "actions": 78,
+      "effective": 78,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1112,
+            1120,
+            1128
+          ]
+        ],
+        [
+          1202,
+          "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+          [
+            560,
+            568,
+            592
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1232,
+            1240,
+            1248
+          ]
+        ]
+      ]
+    },
+    "stick": {
+      "attempts": 25,
+      "successes": 21,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1281,
+        1404,
+        1411,
+        1802,
+        1805,
+        1806,
+        1812,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1241,
+        1411,
+        1802,
+        1805,
+        1806,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "actions": 33,
+      "effective": 33,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1136,
+            1192
+          ]
+        ],
+        [
+          1202,
+          "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+          [
+            576
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1256,
+            1312
+          ]
+        ]
+      ]
+    },
+    "wooden_pickaxe": {
+      "attempts": 20,
+      "successes": 18,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1281,
+        1411,
+        1805,
+        1806,
+        1813,
+        1815,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1241,
+        1411,
+        1805,
+        1806,
+        1813,
+        1815,
+        1869
+      ],
+      "actions": 18,
+      "effective": 18,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1184
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1304
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/hunt-1203/trace.jsonl",
+          [
+            1016
+          ]
+        ]
+      ]
+    },
+    "wooden_sword": {
+      "attempts": 20,
+      "successes": 17,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1281,
+        1411,
+        1805,
+        1806,
+        1813,
+        1815,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1241,
+        1411,
+        1805,
+        1806,
+        1813,
+        1815,
+        1869
+      ],
+      "actions": 159,
+      "effective": 17,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1208
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1328
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/hunt-1203/trace.jsonl",
+          [
+            1192
+          ]
+        ]
+      ]
+    },
+    "主动封顶": {
+      "attempts": 8,
+      "successes": 6,
+      "seeds": [
+        1204,
+        1261,
+        1403,
+        1803,
+        1814
+      ],
+      "success_seeds": [
+        1204,
+        1403,
+        1803,
+        1814
+      ],
+      "actions": 7,
+      "effective": 6,
+      "examples": [
+        [
+          1204,
+          "p2-1796552777103/teacher-train/nightfall-1204/trace.jsonl",
+          [
+            2544
+          ]
+        ],
+        [
+          1204,
+          "p2-1796552777103/teacher-train/shelter-1204/trace.jsonl",
+          [
+            160
+          ]
+        ],
+        [
+          1204,
+          "p2-1796552777103/teacher-train/survive_day-1204/trace.jsonl",
+          [
+            2664
+          ]
+        ]
+      ]
+    },
+    "原木": {
+      "attempts": 34,
+      "successes": 29,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1261,
+        1281,
+        1402,
+        1411,
+        1801,
+        1802,
+        1805,
+        1806,
+        1811,
+        1812,
+        1813,
+        1815,
+        1816,
+        1867,
+        1868,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1411,
+        1801,
+        1802,
+        1805,
+        1806,
+        1811,
+        1812,
+        1813,
+        1815,
+        1816,
+        1868,
+        1869
+      ],
+      "actions": 450,
+      "effective": 89,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            752,
+            992,
+            1104
+          ]
+        ],
+        [
+          1202,
+          "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+          [
+            304,
+            424,
+            552
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1208,
+            1224
+          ]
+        ]
+      ]
+    },
+    "工作台放置": {
+      "attempts": 25,
+      "successes": 21,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1281,
+        1404,
+        1411,
+        1802,
+        1805,
+        1806,
+        1812,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1241,
+        1411,
+        1802,
+        1805,
+        1806,
+        1813,
+        1815,
+        1868,
+        1869
+      ],
+      "actions": 38,
+      "effective": 22,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1168
+          ]
+        ],
+        [
+          1202,
+          "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+          [
+            608
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            1288
+          ]
+        ]
+      ]
+    },
+    "挖掘": {
+      "attempts": 8,
+      "successes": 7,
+      "seeds": [
+        1204,
+        1261,
+        1403,
+        1803,
+        1814
+      ],
+      "success_seeds": [
+        1204,
+        1261,
+        1403,
+        1803,
+        1814
+      ],
+      "actions": 15,
+      "effective": 13,
+      "examples": [
+        [
+          1204,
+          "p2-1796552777103/teacher-train/nightfall-1204/trace.jsonl",
+          [
+            2464,
+            2512
+          ]
+        ],
+        [
+          1204,
+          "p2-1796552777103/teacher-train/shelter-1204/trace.jsonl",
+          [
+            48,
+            96
+          ]
+        ],
+        [
+          1204,
+          "p2-1796552777103/teacher-train/survive_day-1204/trace.jsonl",
+          [
+            2584,
+            2632
+          ]
+        ]
+      ]
+    },
+    "探索": {
+      "attempts": 41,
+      "successes": 41,
+      "seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1261,
+        1281,
+        1402,
+        1404,
+        1411,
+        1801,
+        1802,
+        1803,
+        1805,
+        1806,
+        1811,
+        1812,
+        1813,
+        1815,
+        1816,
+        1867,
+        1868,
+        1869
+      ],
+      "success_seeds": [
+        1202,
+        1203,
+        1204,
+        1221,
+        1241,
+        1261,
+        1281,
+        1402,
+        1404,
+        1411,
+        1801,
+        1802,
+        1803,
+        1805,
+        1806,
+        1811,
+        1812,
+        1813,
+        1815,
+        1816,
+        1867,
+        1868,
+        1869
+      ],
+      "actions": 2684,
+      "effective": 2039,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            8,
+            16,
+            48
+          ]
+        ],
+        [
+          1202,
+          "p2-1796552777103/teacher-train/craft-1202/trace.jsonl",
+          [
+            8,
+            16,
+            24
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/eat-1203/trace.jsonl",
+          [
+            8,
+            16,
+            24
+          ]
+        ]
+      ]
+    },
+    "水域脱困": {
+      "attempts": 14,
+      "successes": 9,
+      "seeds": [
+        1203,
+        1221,
+        1261,
+        1402,
+        1404,
+        1805,
+        1812,
+        1816,
+        1869
+      ],
+      "success_seeds": [
+        1203,
+        1221,
+        1261,
+        1402,
+        1404,
+        1812,
+        1816,
+        1869
+      ],
+      "actions": 1320,
+      "effective": 64,
+      "examples": [
+        [
+          1221,
+          "p2-1796552777103/teacher-val/craft-1221/trace.jsonl",
+          [
+            192
+          ]
+        ],
+        [
+          1221,
+          "p2-1796552777103/teacher-val/tools-1221/trace.jsonl",
+          [
+            112
+          ]
+        ],
+        [
+          1404,
+          "p2-1-1796556569404/teacher-base/craft-1404/trace.jsonl",
+          [
+            160,
+            200
+          ]
+        ]
+      ]
+    },
+    "狩猎": {
+      "attempts": 11,
+      "successes": 7,
+      "seeds": [
+        1203,
+        1204,
+        1241,
+        1806,
+        1815
+      ],
+      "success_seeds": [
+        1203,
+        1204
+      ],
+      "actions": 82,
+      "effective": 7,
+      "examples": [
+        [
+          1203,
+          "p2-1796552777103/teacher-eat-recheck/eat-1203/trace.jsonl",
+          [
+            1456
+          ]
+        ],
+        [
+          1203,
+          "p2-1796552777103/teacher-train/hunt-1203/trace.jsonl",
+          [
+            1368
+          ]
+        ],
+        [
+          1204,
+          "p2-1796552777103/teacher-train/nightfall-1204/trace.jsonl",
+          [
+            1792
+          ]
+        ]
+      ]
+    },
+    "综合生存": {
+      "attempts": 2,
+      "successes": 0,
+      "seeds": [
+        1204,
+        1261
+      ],
+      "success_seeds": [],
+      "actions": 480,
+      "effective": 0,
+      "examples": []
+    },
+    "进食": {
+      "attempts": 9,
+      "successes": 1,
+      "seeds": [
+        1203,
+        1241,
+        1805,
+        1816,
+        1869
+      ],
+      "success_seeds": [
+        1203
+      ],
+      "actions": 1,
+      "effective": 1,
+      "examples": [
+        [
+          1203,
+          "p3-0-1796561944836/food-final/eat-1203/trace.jsonl",
+          [
+            3760
+          ]
+        ]
+      ]
+    }
+  },
+  "ambiguous_proxies": {
+    "ray_tree_chop": 277
+  }
+}

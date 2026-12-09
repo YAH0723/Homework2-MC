@@ -1,0 +1,46 @@
+{
+  "checkpoint_sha256": "0a50dd42398f7e3c3c42f5e5c878729a6595eb32d9f12cc9a6bf9d12d015fd34",
+  "model": {
+    "vec_dim": 67,
+    "num_actions": 33,
+    "arch": "cnn",
+    "hidden": 256,
+    "vec_hidden": 128,
+    "pov_size": 64,
+    "zero_level_mask": true
+  },
+  "architecture": "ActorCritic(\n  (vec): Sequential(\n    (0): Linear(in_features=67, out_features=128, bias=True)\n    (1): Tanh()\n    (2): Linear(in_features=128, out_features=128, bias=True)\n    (3): Tanh()\n  )\n  (pov): PovEncoder(\n    (net): Sequential(\n      (0): Conv2d(3, 32, kernel_size=(8, 8), stride=(4, 4))\n      (1): ReLU()\n      (2): Conv2d(32, 64, kernel_size=(4, 4), stride=(2, 2))\n      (3): ReLU()\n      (4): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1))\n      (5): ReLU()\n      (6): AdaptiveAvgPool2d(output_size=(4, 4))\n      (7): Flatten(start_dim=1, end_dim=-1)\n      (8): Linear(in_features=1024, out_features=256, bias=True)\n      (9): ReLU()\n    )\n  )\n  (trunk): Sequential(\n    (0): Linear(in_features=384, out_features=256, bias=True)\n    (1): ReLU()\n  )\n  (pi): Linear(in_features=256, out_features=33, bias=True)\n  (v): Linear(in_features=256, out_features=1, bias=True)\n)",
+  "parameters": 470850,
+  "official_seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "protocol": {
+    "action_repeat": 1,
+    "training_macro_repeat": 8,
+    "resolution": [
+      64,
+      64
+    ],
+    "deterministic": true,
+    "water_guard": false,
+    "strip_reward": true,
+    "wrapper": "AgentEnvView"
+  },
+  "versions": {
+    "torch": "2.4.1+cpu",
+    "minerl": "0.4.4"
+  },
+  "sources": {
+    "submission": "8cb48c89410870d1e10b516eb7c318ba0cab88d98698902b5dc47d8c4d50203f",
+    "official_eval": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3"
+  }
+}

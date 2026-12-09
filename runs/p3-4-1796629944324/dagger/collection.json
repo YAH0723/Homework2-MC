@@ -1,0 +1,131 @@
+[
+  {
+    "seed": 2121,
+    "kept": 354,
+    "labels": {
+      "forward_jump": 62,
+      "turn_right": 159,
+      "turn_left": 64,
+      "turn_right_big": 161,
+      "turn_left_big": 51,
+      "forward": 53,
+      "chop": 24,
+      "look_down": 108,
+      "look_up": 25,
+      "look_level": 6,
+      "craft_planks": 4,
+      "craft_table": 1,
+      "place_table": 1,
+      "equip_sword": 1,
+      "craft_pickaxe": 1,
+      "attack": 7,
+      "equip_pickaxe": 1,
+      "dig_down": 2,
+      "seal_above": 1,
+      "sneak": 164
+    },
+    "tags": {
+      "tree_approach": 258,
+      "teacher_skill_transition": 31,
+      "wood_craft": 18,
+      "explore": 5,
+      "shelter_entry": 35,
+      "sealed_wait": 7
+    },
+    "milestones": {
+      "log1": 1,
+      "table": 1,
+      "t6000": 1,
+      "shelter": 1
+    },
+    "max_episode_ticks": 10488,
+    "seconds": 630.52,
+    "actual_ticks": 10488,
+    "student_executed": 508,
+    "teacher_executed": 388,
+    "student_disagreements": 376,
+    "valid": 896,
+    "ended": 0,
+    "decisions": 896
+  },
+  {
+    "seed": 2122,
+    "kept": 185,
+    "labels": {
+      "turn_left_big": 11,
+      "turn_left": 32,
+      "chop": 21,
+      "turn_right": 49,
+      "turn_right_big": 59,
+      "forward_jump": 17,
+      "forward": 16,
+      "look_down": 11,
+      "look_up": 16,
+      "look_level": 14,
+      "craft_planks": 4,
+      "craft_stick": 1,
+      "craft_table": 1,
+      "place_table": 1,
+      "craft_sword": 1,
+      "equip_sword": 1,
+      "craft_pickaxe": 1
+    },
+    "tags": {
+      "tree_approach": 125,
+      "teacher_skill_transition": 18,
+      "wood_craft": 42
+    },
+    "milestones": {
+      "log1": 1,
+      "table": 1
+    },
+    "max_episode_ticks": 3008,
+    "seconds": 114.47,
+    "actual_ticks": 3008,
+    "student_executed": 145,
+    "teacher_executed": 111,
+    "student_disagreements": 124,
+    "valid": 256,
+    "ended": 0,
+    "decisions": 256
+  },
+  {
+    "seed": 2123,
+    "kept": 220,
+    "labels": {
+      "forward": 54,
+      "look_level": 35,
+      "chop": 41,
+      "forward_jump": 27,
+      "turn_left_big": 18,
+      "look_up": 8,
+      "turn_right": 31,
+      "turn_right_big": 9,
+      "turn_left": 26,
+      "look_down": 3,
+      "craft_planks": 3,
+      "craft_pickaxe": 1
+    },
+    "tags": {
+      "explore": 54,
+      "attack_recovery": 1,
+      "turn_recovery": 19,
+      "tree_approach": 72,
+      "teacher_skill_transition": 32,
+      "wood_craft": 42
+    },
+    "milestones": {
+      "log1": 1,
+      "table": 1
+    },
+    "max_episode_ticks": 4240,
+    "seconds": 348.35,
+    "actual_ticks": 4240,
+    "student_executed": 124,
+    "teacher_executed": 132,
+    "student_disagreements": 99,
+    "valid": 256,
+    "ended": 0,
+    "decisions": 256
+  }
+]

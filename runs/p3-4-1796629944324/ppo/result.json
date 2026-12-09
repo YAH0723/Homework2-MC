@@ -1,0 +1,48 @@
+{
+  "decisions": 2304,
+  "ticks": 24863,
+  "episodes": 1,
+  "complete_days": 0,
+  "longest_episode_observed": 23527,
+  "objective_updates": 35,
+  "surviving_checkpoints": [
+    "step-0512.pt",
+    "step-1024.pt",
+    "step-1536.pt",
+    "step-2048.pt",
+    "step-2304.pt"
+  ],
+  "stop_reason": "decision_or_episode_ceiling",
+  "error": null,
+  "seconds": 776.21,
+  "crashes": 0,
+  "peak_tree_rss_mib": 3314.21,
+  "seeds": {
+    "2131": 2147,
+    "2132": 157
+  },
+  "teacher": {
+    "turn_right_big": 101,
+    "turn_left_big": 55,
+    "forward": 133,
+    "look_level": 373,
+    "forward_jump": 31,
+    "look_up": 8,
+    "chop": 155,
+    "turn_left": 20,
+    "turn_right": 27,
+    "dig_down": 65,
+    "sneak": 1323,
+    "seal_above": 13
+  },
+  "valid": 2304,
+  "milestones": {
+    "t6000": 1,
+    "t12000": 1,
+    "t18000": 1
+  },
+  "actor_l2": 0.03073155926378105,
+  "replay_coef": 0.35,
+  "stable_budget": 2304,
+  "total_raw_reward": 6.0499999999985405
+}

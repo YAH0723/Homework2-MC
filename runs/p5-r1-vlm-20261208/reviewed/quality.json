@@ -1,0 +1,775 @@
+{
+  "source": "codex_vlm",
+  "training_approval": "pending_ta",
+  "n": 57,
+  "macros": {
+    "sprint_jump": 11,
+    "forward_jump": 8,
+    "turn_left": 6,
+    "chop": 6,
+    "look_down": 2,
+    "forward": 3,
+    "look_level": 1,
+    "turn_right": 4,
+    "craft_planks": 3,
+    "craft_table": 1,
+    "craft_stick": 1,
+    "turn_right_big": 1,
+    "place_table": 1,
+    "craft_sword": 1,
+    "craft_pickaxe": 1,
+    "dig_down": 3,
+    "seal_above": 1,
+    "sneak": 2,
+    "turn_left_big": 1
+  },
+  "trials": {
+    "AB": {
+      "trial": "wood-tools-1204-01",
+      "task": "survive_day",
+      "seed": 1204,
+      "record": {
+        "rows": 34,
+        "end_tick": 592,
+        "actions": {
+          "noop": 1,
+          "sprint_jump": 2,
+          "forward_jump": 2,
+          "turn_left": 4,
+          "chop": 7,
+          "look_down": 2,
+          "forward": 2,
+          "look_level": 1,
+          "turn_right": 4,
+          "craft_planks": 3,
+          "craft_table": 1,
+          "craft_stick": 1,
+          "turn_right_big": 1,
+          "place_table": 1,
+          "craft_sword": 1,
+          "craft_pickaxe": 1
+        },
+        "stationary_repeat_proxy": 1,
+        "repeat_candidates": 9,
+        "state_change": 30,
+        "known_safe_waits": 0,
+        "inventory_gains": {
+          "log": 3,
+          "planks": 12,
+          "crafting_table": 1,
+          "stick": 4,
+          "wooden_sword": 1,
+          "wooden_pickaxe": 1
+        },
+        "first_verified": {
+          "log": {
+            "step": 12,
+            "ticks": 232,
+            "macro": "chop"
+          },
+          "log3": {
+            "step": 24,
+            "ticks": 488,
+            "macro": "chop"
+          },
+          "planks": {
+            "step": 25,
+            "ticks": 496,
+            "macro": "craft_planks"
+          },
+          "crafting_table": {
+            "step": 26,
+            "ticks": 504,
+            "macro": "craft_table"
+          },
+          "stick": {
+            "step": 28,
+            "ticks": 520,
+            "macro": "craft_stick"
+          },
+          "placed": {
+            "step": 31,
+            "ticks": 552,
+            "macro": "place_table"
+          },
+          "wooden_sword": {
+            "step": 32,
+            "ticks": 568,
+            "macro": "craft_sword"
+          },
+          "wooden_pickaxe": {
+            "step": 34,
+            "ticks": 592,
+            "macro": "craft_pickaxe"
+          }
+        },
+        "comparable_direct_rows": 11,
+        "endpoints": {
+          "first_log": {
+            "step": 12,
+            "ticks": 232,
+            "macro": "chop"
+          },
+          "three_logs": {
+            "step": 24,
+            "ticks": 488,
+            "macro": "chop"
+          },
+          "table_place": {
+            "step": 31,
+            "ticks": 552,
+            "macro": "place_table"
+          },
+          "sword": {
+            "step": 32,
+            "ticks": 568,
+            "macro": "craft_sword"
+          },
+          "pickaxe": {
+            "step": 34,
+            "ticks": 592,
+            "macro": "craft_pickaxe"
+          }
+        },
+        "wall_seconds": 307.457,
+        "boot_seconds": 39.348,
+        "step_seconds": 19.1,
+        "median_wait": 6.355499999999999,
+        "min_endpoint_air": 300.0,
+        "spawn": {
+          "x": -264.5,
+          "y": 65.0,
+          "z": 206.5,
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "life": 20.0,
+          "food": 20.0,
+          "air": 300.0,
+          "ticks": 0.0,
+          "sun": 0.93127745,
+          "sky": 1.0,
+          "hand": "air",
+          "sealed": 0.0,
+          "table_near": 0.0,
+          "stuck": 0.0,
+          "inventory": {}
+        },
+        "last": {
+          "x": -261.5217573121058,
+          "y": 66.0,
+          "z": 221.58011097057172,
+          "yaw": 60.0,
+          "pitch": 38.65982,
+          "life": 20.0,
+          "food": 20.0,
+          "air": 300.0,
+          "ticks": 592.0,
+          "sun": 1.0,
+          "sky": 0.0,
+          "hand": "other",
+          "sealed": 0.0,
+          "table_near": 1.0,
+          "stuck": 11.0,
+          "inventory": {
+            "planks": 1.0,
+            "stick": 1.0,
+            "wooden_pickaxe": 1.0,
+            "wooden_sword": 1.0,
+            "dirt": 1.0
+          }
+        },
+        "review_rows": 32,
+        "sha256": "3692cee5d55d549064169c844f6f373abbbf1aee4791de762605390e65a2a2db",
+        "episode_state": "success"
+      },
+      "baseline": {
+        "rows": 240,
+        "end_tick": 2736,
+        "actions": {
+          "turn_left_big": 7,
+          "turn_left": 8,
+          "forward_jump": 25,
+          "chop": 14,
+          "forward": 114,
+          "look_up": 7,
+          "turn_right": 19,
+          "look_level": 4,
+          "craft_planks": 5,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 1,
+          "equip_sword": 1,
+          "craft_pickaxe": 1,
+          "look_down": 1,
+          "attack": 5,
+          "turn_right_big": 11,
+          "equip_pickaxe": 1,
+          "dig_down": 3,
+          "seal_above": 1,
+          "sneak": 9
+        },
+        "stationary_repeat_proxy": 36,
+        "repeat_candidates": 110,
+        "state_change": 184,
+        "known_safe_waits": 9,
+        "inventory_gains": {
+          "log": 5,
+          "planks": 20,
+          "stick": 4,
+          "crafting_table": 1,
+          "wooden_sword": 1,
+          "wooden_pickaxe": 1
+        },
+        "first_verified": {
+          "log": {
+            "step": 21,
+            "ticks": 568,
+            "macro": "chop"
+          },
+          "log3": {
+            "step": 26,
+            "ticks": 608,
+            "macro": "forward"
+          },
+          "planks": {
+            "step": 27,
+            "ticks": 616,
+            "macro": "craft_planks"
+          },
+          "stick": {
+            "step": 30,
+            "ticks": 640,
+            "macro": "craft_stick"
+          },
+          "crafting_table": {
+            "step": 31,
+            "ticks": 648,
+            "macro": "craft_table"
+          },
+          "placed": {
+            "step": 33,
+            "ticks": 672,
+            "macro": "place_table"
+          },
+          "wooden_sword": {
+            "step": 34,
+            "ticks": 688,
+            "macro": "craft_sword"
+          },
+          "wooden_pickaxe": {
+            "step": 37,
+            "ticks": 728,
+            "macro": "craft_pickaxe"
+          },
+          "task_sealed": {
+            "step": 231,
+            "ticks": 2664,
+            "macro": "seal_above"
+          },
+          "net_material_seal": {
+            "step": 231,
+            "ticks": 2664,
+            "macro": "seal_above"
+          }
+        },
+        "comparable_direct_rows": 12,
+        "equal_prefix_direct_rows": 10,
+        "prefix": {
+          "rows": 34,
+          "end_tick": 688,
+          "actions": {
+            "turn_left_big": 2,
+            "turn_left": 2,
+            "forward_jump": 3,
+            "chop": 10,
+            "forward": 4,
+            "look_up": 3,
+            "turn_right": 1,
+            "look_level": 1,
+            "craft_planks": 4,
+            "craft_stick": 1,
+            "craft_table": 1,
+            "place_table": 1,
+            "craft_sword": 1
+          },
+          "stationary_repeat_proxy": 5,
+          "repeat_candidates": 10,
+          "state_change": 26,
+          "known_safe_waits": 0,
+          "inventory_gains": {
+            "log": 5,
+            "planks": 16,
+            "stick": 4,
+            "crafting_table": 1,
+            "wooden_sword": 1
+          },
+          "first_verified": {
+            "log": {
+              "step": 21,
+              "ticks": 568,
+              "macro": "chop"
+            },
+            "log3": {
+              "step": 26,
+              "ticks": 608,
+              "macro": "forward"
+            },
+            "planks": {
+              "step": 27,
+              "ticks": 616,
+              "macro": "craft_planks"
+            },
+            "stick": {
+              "step": 30,
+              "ticks": 640,
+              "macro": "craft_stick"
+            },
+            "crafting_table": {
+              "step": 31,
+              "ticks": 648,
+              "macro": "craft_table"
+            },
+            "placed": {
+              "step": 33,
+              "ticks": 672,
+              "macro": "place_table"
+            },
+            "wooden_sword": {
+              "step": 34,
+              "ticks": 688,
+              "macro": "craft_sword"
+            }
+          }
+        },
+        "source": "p2-1796552777103/teacher-train/survive_day-1204",
+        "wall_seconds": 111.05,
+        "spawn": {
+          "x": -263.5,
+          "y": 66.0,
+          "z": 203.5,
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": 0.0,
+          "dist": 0.0,
+          "stuck": 0.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "air",
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "dirt": 0.0,
+          "cobblestone": 0.0,
+          "table_near": 0.0
+        },
+        "env_milestones": {
+          "log1": 568,
+          "table": 648,
+          "shelter": 2664
+        }
+      }
+    },
+    "C": {
+      "trial": "shelter-1814-01",
+      "task": "shelter",
+      "seed": 1814,
+      "record": {
+        "rows": 11,
+        "end_tick": 192,
+        "actions": {
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 8
+        },
+        "stationary_repeat_proxy": 0,
+        "repeat_candidates": 1,
+        "state_change": 3,
+        "known_safe_waits": 8,
+        "inventory_gains": {},
+        "first_verified": {
+          "task_sealed": {
+            "step": 3,
+            "ticks": 128,
+            "macro": "seal_above"
+          },
+          "net_material_seal": {
+            "step": 3,
+            "ticks": 128,
+            "macro": "seal_above"
+          }
+        },
+        "comparable_direct_rows": 3,
+        "endpoints": {
+          "dig3": {
+            "step": 2,
+            "ticks": 96,
+            "macro": "dig_down"
+          },
+          "tight_seal": {
+            "step": 3,
+            "ticks": 128,
+            "macro": "seal_above"
+          },
+          "safe_wait_64": {
+            "step": 11,
+            "ticks": 192,
+            "macro": "sneak"
+          }
+        },
+        "wall_seconds": 136.148,
+        "boot_seconds": 38.229,
+        "step_seconds": 6.787000000000001,
+        "median_wait": 6.05,
+        "min_endpoint_air": 300.0,
+        "spawn": {
+          "x": -31.5,
+          "y": 66.0,
+          "z": 250.5,
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "life": 20.0,
+          "food": 20.0,
+          "air": 300.0,
+          "ticks": 0.0,
+          "sun": 0.9529698,
+          "sky": 1.0,
+          "hand": "air",
+          "sealed": 0.0,
+          "table_near": 0.0,
+          "stuck": 0.0,
+          "inventory": {}
+        },
+        "last": {
+          "x": -31.5,
+          "y": 63.0,
+          "z": 250.5,
+          "yaw": 90.0,
+          "pitch": -70.0,
+          "life": 20.0,
+          "food": 20.0,
+          "air": 300.0,
+          "ticks": 192.0,
+          "sun": 1.0,
+          "sky": 0.0,
+          "hand": "other",
+          "sealed": 1.0,
+          "table_near": 0.0,
+          "stuck": 11.0,
+          "inventory": {
+            "dirt": 2.0
+          }
+        },
+        "review_rows": 5,
+        "sha256": "bd24ca134a020d806ef250def65214cd08ac8257b9364041f7c15a4f33bfc87a",
+        "episode_state": "partial_success"
+      },
+      "baseline": {
+        "rows": 49,
+        "end_tick": 496,
+        "actions": {
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 46
+        },
+        "stationary_repeat_proxy": 0,
+        "repeat_candidates": 1,
+        "state_change": 4,
+        "known_safe_waits": 46,
+        "inventory_gains": {},
+        "first_verified": {
+          "task_sealed": {
+            "step": 3,
+            "ticks": 128,
+            "macro": "seal_above"
+          },
+          "net_material_seal": {
+            "step": 3,
+            "ticks": 128,
+            "macro": "seal_above"
+          },
+          "stay": {
+            "step": 49,
+            "ticks": 496,
+            "macro": "sneak"
+          }
+        },
+        "comparable_direct_rows": 3,
+        "equal_prefix_direct_rows": 3,
+        "prefix": {
+          "rows": 11,
+          "end_tick": 192,
+          "actions": {
+            "dig_down": 2,
+            "seal_above": 1,
+            "sneak": 8
+          },
+          "stationary_repeat_proxy": 0,
+          "repeat_candidates": 1,
+          "state_change": 3,
+          "known_safe_waits": 8,
+          "inventory_gains": {},
+          "first_verified": {
+            "task_sealed": {
+              "step": 3,
+              "ticks": 128,
+              "macro": "seal_above"
+            },
+            "net_material_seal": {
+              "step": 3,
+              "ticks": 128,
+              "macro": "seal_above"
+            }
+          }
+        },
+        "source": "p3-0-1796561944836/dev-a/shelter-1814",
+        "wall_seconds": 30.26,
+        "spawn": {
+          "x": -31.5,
+          "y": 67.0,
+          "z": 246.5,
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "dy": 0.0,
+          "dist": 0.0,
+          "stuck": 0.0,
+          "sky": 1.0,
+          "sealed": 0.0,
+          "hand": "air",
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "dirt": 0.0,
+          "cobblestone": 0.0,
+          "table_near": 0.0,
+          "table_offset": null
+        },
+        "env_milestones": {
+          "dig1": 48,
+          "dig2": 96,
+          "dig3": 96,
+          "sealed": 128,
+          "stay": 496
+        }
+      }
+    },
+    "D": {
+      "trial": "water-1261-01",
+      "task": "shelter",
+      "seed": 1261,
+      "record": {
+        "rows": 26,
+        "end_tick": 440,
+        "actions": {
+          "forward_jump": 6,
+          "sprint_jump": 12,
+          "forward": 1,
+          "turn_left_big": 1,
+          "turn_left": 2,
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 1
+        },
+        "stationary_repeat_proxy": 0,
+        "repeat_candidates": 13,
+        "state_change": 25,
+        "known_safe_waits": 1,
+        "inventory_gains": {},
+        "first_verified": {
+          "first_air_full": {
+            "step": 12,
+            "ticks": 184,
+            "macro": "sprint_jump"
+          },
+          "task_sealed": {
+            "step": 25,
+            "ticks": 432,
+            "macro": "seal_above"
+          }
+        },
+        "comparable_direct_rows": 13,
+        "endpoints": {
+          "air_full_surface": {
+            "step": 12,
+            "ticks": 184,
+            "macro": "sprint_jump"
+          },
+          "verified_ground_walk": {
+            "step": 15,
+            "ticks": 208,
+            "macro": "forward"
+          },
+          "dig3_after_escape": {
+            "step": 24,
+            "ticks": 400,
+            "macro": "dig_down"
+          }
+        },
+        "wall_seconds": 258.816,
+        "boot_seconds": 37.318,
+        "step_seconds": 23.125000000000004,
+        "median_wait": 6.691,
+        "min_endpoint_air": 84.0,
+        "spawn": {
+          "x": 46.5,
+          "y": 44.0,
+          "z": 175.5,
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "life": 20.0,
+          "food": 20.0,
+          "air": 252.0,
+          "ticks": 0.0,
+          "sun": 0.9529698,
+          "sky": 0.0,
+          "hand": "air",
+          "sealed": 0.0,
+          "table_near": 0.0,
+          "stuck": 0.0,
+          "inventory": {}
+        },
+        "last": {
+          "x": 56.3078709789919,
+          "y": 62.0,
+          "z": 189.61838113529825,
+          "yaw": -180.0,
+          "pitch": -70.0,
+          "life": 20.0,
+          "food": 20.0,
+          "air": 300.0,
+          "ticks": 440.0,
+          "sun": 1.0,
+          "sky": 0.0,
+          "hand": "other",
+          "sealed": 1.0,
+          "table_near": 0.0,
+          "stuck": 2.0,
+          "inventory": {
+            "dirt": 3.0
+          }
+        },
+        "review_rows": 20,
+        "sha256": "b7a836d57e263ed54f28c875371cef36d7ef647a5a95d84bec733337a3256f54",
+        "episode_state": "partial_success"
+      },
+      "baseline": {
+        "rows": 113,
+        "end_tick": 1024,
+        "actions": {
+          "forward_jump": 30,
+          "turn_right_big": 7,
+          "turn_left_big": 3,
+          "forward": 23,
+          "turn_right": 1,
+          "dig_down": 2,
+          "seal_above": 1,
+          "sneak": 46
+        },
+        "stationary_repeat_proxy": 3,
+        "repeat_candidates": 47,
+        "state_change": 64,
+        "known_safe_waits": 46,
+        "inventory_gains": {},
+        "first_verified": {
+          "first_air_full": {
+            "step": 23,
+            "ticks": 184,
+            "macro": "forward_jump"
+          },
+          "task_sealed": {
+            "step": 67,
+            "ticks": 656,
+            "macro": "seal_above"
+          },
+          "net_material_seal": {
+            "step": 67,
+            "ticks": 656,
+            "macro": "seal_above"
+          },
+          "stay": {
+            "step": 113,
+            "ticks": 1024,
+            "macro": "sneak"
+          }
+        },
+        "comparable_direct_rows": 26,
+        "equal_prefix_direct_rows": 23,
+        "prefix": {
+          "rows": 26,
+          "end_tick": 208,
+          "actions": {
+            "forward_jump": 25,
+            "turn_right_big": 1
+          },
+          "stationary_repeat_proxy": 0,
+          "repeat_candidates": 23,
+          "state_change": 26,
+          "known_safe_waits": 0,
+          "inventory_gains": {},
+          "first_verified": {
+            "first_air_full": {
+              "step": 23,
+              "ticks": 184,
+              "macro": "forward_jump"
+            }
+          }
+        },
+        "source": "p2-1-1796556569404/teacher-base/shelter-1261",
+        "wall_seconds": 38.85,
+        "spawn": {
+          "x": 46.5,
+          "y": 44.0,
+          "z": 175.5,
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 265.0,
+          "dy": 0.0,
+          "dist": 0.0,
+          "stuck": 0.0,
+          "sky": 0.0,
+          "sealed": 0.0,
+          "hand": "air",
+          "log": 0.0,
+          "planks": 0.0,
+          "stick": 0.0,
+          "crafting_table": 0.0,
+          "wooden_sword": 0.0,
+          "wooden_pickaxe": 0.0,
+          "meat": 0.0,
+          "dirt": 0.0,
+          "cobblestone": 0.0,
+          "table_near": 0.0
+        },
+        "env_milestones": {
+          "dig1": 576,
+          "dig2": 624,
+          "dig3": 624,
+          "sealed": 656,
+          "stay": 1024
+        },
+        "first_dry_confirmed_before_step": 28
+      }
+    }
+  },
+  "holdout_claim": false,
+  "qualification": "Manual replay review, no generalization or student-performance claim"
+}

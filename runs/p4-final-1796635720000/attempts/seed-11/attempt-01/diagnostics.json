@@ -1,0 +1,82 @@
+{
+  "seed": 11,
+  "seconds": 730.464,
+  "last_observed_tick": 16407,
+  "official": {
+    "seed": 11,
+    "survival_steps": 16407,
+    "survived_day": false,
+    "life": 0.0,
+    "food": 17,
+    "alive": false
+  },
+  "technical": null,
+  "observer_error": null,
+  "death_cause": "night_monster",
+  "macro_decisions": 1761,
+  "macro_counts": {
+    "forward": 66,
+    "turn_left_big": 5,
+    "turn_right_big": 1,
+    "turn_left": 6,
+    "chop": 58,
+    "look_up": 31,
+    "look_level": 1,
+    "sneak": 1593
+  },
+  "max_inventory": {
+    "log": 0,
+    "planks": 0,
+    "stick": 0,
+    "crafting_table": 0,
+    "wooden_pickaxe": 0,
+    "wooden_sword": 0,
+    "meat": 0,
+    "dirt": 1.0,
+    "cobblestone": 0,
+    "sealed": 0
+  },
+  "skill_events": [
+    {
+      "tick": 656,
+      "start": 608,
+      "macro": "chop",
+      "inventory_delta": {
+        "dirt": 1.0
+      },
+      "descent": 0.0,
+      "table_placed": false,
+      "ate": false,
+      "covered": true,
+      "food_before": 20.0,
+      "food_after": 20.0
+    },
+    {
+      "tick": 16407,
+      "start": 16360,
+      "macro": "chop",
+      "inventory_delta": {
+        "dirt": -1.0
+      },
+      "descent": 0.0,
+      "table_placed": false,
+      "ate": false,
+      "covered": true,
+      "food_before": 17.0,
+      "food_after": 17.0
+    }
+  ],
+  "repeated_stationary": {
+    "forward": 4,
+    "sneak": 1407,
+    "chop": 41
+  },
+  "longest_stationary_turn": 8,
+  "night_ticks": 4408,
+  "night_covered_ticks": 4338,
+  "milestones": {
+    "t6000": 6000,
+    "t12000": 12000
+  },
+  "frames": 1762
+}

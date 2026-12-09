@@ -1,0 +1,59 @@
+{
+  "plan": [
+    [
+      "dagger",
+      "runs/p3-4-1796629944324/dagger/bc.pt",
+      2032
+    ],
+    [
+      "ppo",
+      "runs/p3-4-1796629944324/ppo/checkpoints/step-2048.pt",
+      2032
+    ]
+  ],
+  "ppo_candidates": [
+    {
+      "history": 0.5517752915620804,
+      "survive_day": 0.18388713896274567,
+      "step": 2048,
+      "within_0_06": true,
+      "checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-2048.pt"
+    },
+    {
+      "history": 0.5500398576259613,
+      "survive_day": 0.18676164746284485,
+      "step": 1536,
+      "within_0_06": true,
+      "checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-1536.pt"
+    },
+    {
+      "history": 0.5512534156441689,
+      "survive_day": 0.17813285191853842,
+      "step": 2304,
+      "within_0_06": true,
+      "checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-2304.pt"
+    },
+    {
+      "history": 0.5360789820551872,
+      "survive_day": 0.18721406161785126,
+      "step": 1024,
+      "within_0_06": true,
+      "checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-1024.pt"
+    },
+    {
+      "history": 0.5324392728507519,
+      "survive_day": 0.1844723622004191,
+      "step": 512,
+      "within_0_06": true,
+      "checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-0512.pt"
+    }
+  ],
+  "ppo_candidate": {
+    "history": 0.5517752915620804,
+    "survive_day": 0.18388713896274567,
+    "step": 2048,
+    "within_0_06": true,
+    "checkpoint": "runs/p3-4-1796629944324/ppo/checkpoints/step-2048.pt"
+  },
+  "rule": "prefer historical loss within 0.06, then historical plus 0.35 times survive_day probability"
+}

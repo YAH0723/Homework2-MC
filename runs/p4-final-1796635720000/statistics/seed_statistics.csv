@@ -1,0 +1,11 @@
+﻿seed,survival_steps,completed_day,alive,life,food,death_cause,wall_seconds,minimum_life,macro_decisions,repeated_stationary_count,repeated_stationary_fraction,longest_stationary_turn,night_ticks,night_covered_ticks,camera_stall_count,camera_reversal_count,dig_attempts,dig_descent,seal_attempts,seal_milestone,eats,placed_tables,attempt
+11,16407,False,False,0.0,17,night_monster,730.464,0.0,1761,1452,0.8245315161839863,8,4408,4338,22,2,0,0,0,False,0,0,attempts/seed-11/attempt-01
+23,1447,False,False,0.0,19,drown,129.337,0.0,181,102,0.56353591160221,29,0,0,0,0,0,0,0,False,0,0,attempts/seed-23/attempt-01
+47,14573,False,False,0.0,17,night_monster,325.999,0.0,323,294,0.9102167182662538,1,2574,2315,0,0,0,0,0,False,0,0,attempts/seed-47/attempt-01
+83,20978,False,False,0.0,17,night_monster,975.834,0.0,449,426,0.9487750556792873,1,8979,587,0,0,0,0,0,False,0,0,attempts/seed-83/attempt-01
+149,23998,True,True,20.0,20,,607.039,20,505,500,0.9900990099009901,1,11999,11999,0,0,0,0,0,False,0,0,attempts/seed-149/attempt-01
+211,23990,True,True,16.0,20,,1394.008,15.0,2795,35,0.012522361359570662,18,11991,11991,0,2710,0,0,0,False,0,0,attempts/seed-211/attempt-01
+307,13938,False,False,0.0,19,night_monster,380.909,0.0,333,286,0.8588588588588588,3,1939,1343,0,0,0,0,0,False,0,0,attempts/seed-307/attempt-01
+401,18505,False,False,0.0,19,drown,793.716,0.0,2314,6,0.0025929127052722557,2013,6506,6506,0,0,0,0,0,False,0,0,attempts/seed-401/attempt-01
+503,18584,False,False,0.0,19,night_monster,612.153,0.0,673,321,0.4769687964338782,1,6585,6585,0,0,0,0,0,False,0,0,attempts/seed-503/attempt-01
+607,21926,False,False,0.0,20,night_monster,2875.246,0.0,526,447,0.8498098859315589,11,9927,9927,0,0,0,0,0,False,0,0,attempts/seed-607/attempt-01

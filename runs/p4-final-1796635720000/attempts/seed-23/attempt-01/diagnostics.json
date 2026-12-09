@@ -1,0 +1,46 @@
+{
+  "seed": 23,
+  "seconds": 129.337,
+  "last_observed_tick": 1447,
+  "official": {
+    "seed": 23,
+    "survival_steps": 1447,
+    "survived_day": false,
+    "life": 0.0,
+    "food": 19,
+    "alive": false
+  },
+  "technical": null,
+  "observer_error": null,
+  "death_cause": "drown",
+  "macro_decisions": 181,
+  "macro_counts": {
+    "turn_left_big": 50,
+    "forward": 41,
+    "forward_jump": 7,
+    "turn_right_big": 1,
+    "sneak": 82
+  },
+  "max_inventory": {
+    "log": 0,
+    "planks": 0,
+    "stick": 0,
+    "crafting_table": 0,
+    "wooden_pickaxe": 0,
+    "wooden_sword": 0,
+    "meat": 0,
+    "dirt": 0,
+    "cobblestone": 0,
+    "sealed": 0
+  },
+  "skill_events": [],
+  "repeated_stationary": {
+    "forward": 21,
+    "sneak": 81
+  },
+  "longest_stationary_turn": 29,
+  "night_ticks": 0,
+  "night_covered_ticks": 0,
+  "milestones": {},
+  "frames": 182
+}

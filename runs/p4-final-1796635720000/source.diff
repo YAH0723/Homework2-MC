@@ -1,0 +1,610 @@
+diff --git a/mc_rl/agents.py b/mc_rl/agents.py
+index e76c731..46927a1 100644
+--- a/mc_rl/agents.py
++++ b/mc_rl/agents.py
+@@ -160,7 +160,16 @@ class DaytimeScript(MacroAgent):
+         self.turns = 0
+ 
+     def choose(self, observation, state):
+-        raise NotImplementedError(
+-            "TODO(学生)：白天脚本：sun>0.5 时转向+挥击直到有原木；合成木板、木棍、工作台；"
+-            "然后蹲下（不进食、不打怪、不挖洞）"
+-        )
++        # TODO(学生)：公共白天基线，仅做基础合成。
++        if state["stick"] >= 1 and state["crafting_table"] >= 1:
++            return "sneak"
++        if state["stick"] < 1 and state["planks"] >= 2:
++            return "craft_stick"
++        if state["crafting_table"] < 1 and state["planks"] >= 4:
++            return "craft_table"
++        if state["log"] >= 1:
++            return "craft_planks"
++        if state["sun"] <= 0.5:
++            return "sneak"
++        self.turns += 1
++        return "turn_right" if self.turns % 2 else "chop"
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+index 0cf3267..42b3c7d 100644
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -52,6 +52,11 @@ class Expert:
+         self.turn_dir = 1
+         self.hazard_turns = 0
+         self.hazard_cooldown = 0
++        self.water_escape = False
++        self.dry_steps = 0
++        self.spawn_in_water = None
++        self.escape_heading = None
++        self.hunt_detour_steps = 0
+         self.place_tries = 0
+         self.mem = None
+         self.shaft_anchor = None
+@@ -130,8 +135,12 @@ class Expert:
+         return "forward_jump"
+ 
+     def sprint_jump(self, state, priv):
+-        if self.in_danger(state) or self._hazard_ahead(state, priv):
+-            return self.go_home(state, self.mem) if self.in_danger(state) else "turn_right_big"
++        if self.in_danger(state):
++            return self.go_home(state, self.mem)
++        if self._hazard_ahead(state, priv):
++            return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
++        if state["stuck"] >= 2:
++            return self._go(state, priv)
+         if abs(state["pitch"]) > 20:
+             return "look_level"
+         return "sprint_jump"
+@@ -139,6 +148,56 @@ class Expert:
+     def in_danger(self, state):
+         return state["air"] < 290 or state["dy"] < -8
+ 
++    def _escaping_water(self, state, priv):
++        from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, grid_index
++
++        grid = (priv or {}).get("grid")
++        has_grid = grid is not None and len(grid) == GRID_CELLS
++        in_water = has_grid and any(
++            grid[grid_index(0, y, 0)] == BLOCK_CODES["water"] for y in (0, 1)
++        )
++        if self.spawn_in_water is None:
++            self.spawn_in_water = in_water
++        if state["air"] < 290 or in_water:
++            self.water_escape = True
++            self.dry_steps = 0
++        if self.water_escape:
++            wet = in_water or (has_grid and grid[grid_index(0, -1, 0)] == BLOCK_CODES["water"])
++            # 游泳跳出水面时空气会立刻回满，脚下仍有水时继续脱险。
++            self.dry_steps = self.dry_steps + 1 if state["air"] >= 299 and not wet else 0
++            if self.dry_steps >= (2 if has_grid else 3):
++                self.water_escape = False
++                self.dry_steps = 0
++                self.escape_heading = None
++        return self.water_escape
++
++    def swim_to_land(self, state, priv, mem):
++        """有可站立岸块时朝岸上游；水域出生且看不见岸时沿同一方向探索。"""
++        from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_SHAPE
++
++        grid = (priv or {}).get("grid")
++        if grid is not None and len(grid) == GRID_CELLS:
++            sx, sy, sz = GRID_SHAPE
++            cells = np.asarray(grid).reshape(sy, sz, sx)
++            ground = np.isin(cells[:-2], [BLOCK_CODES[name] for name in ("dirt", "stone", "sand", "log")])
++            clear = (cells[1:-1] == BLOCK_CODES["air"]) & (cells[2:] == BLOCK_CODES["air"])
++            banks = np.argwhere(ground & clear).astype(np.float64)
++            if banks.size:
++                offsets = (priv or {}).get("grid_offset", (0., 0., 0.))
++                dy = banks[:, 0] + GRID_MIN[1] + 1 + offsets[1]
++                dz = banks[:, 1] + GRID_MIN[2] + 0.5 + offsets[2]
++                dx = banks[:, 2] + GRID_MIN[0] + 0.5 + offsets[0]
++                distance = np.hypot(dx, dz)
++                usable = (distance >= 1.0) & (dy >= -1.0) & (dy <= 3.0)
++                if usable.any():
++                    best = np.argmin(np.where(usable, distance + np.abs(dy), np.inf))
++                    self.escape_heading, _, _ = target_angles(dx[best], dy[best], dz[best])
++        if self.escape_heading is None:
++            if not self.spawn_in_water:
++                return self.go_home(state, mem)
++            self.escape_heading = state["yaw"]
++        return self._turn_towards(state, self.escape_heading) or "forward_jump"
++
+     def wander(self, state, priv=None):
+         """没有目标时的探索：沿一个方向走，躲开水和悬崖，偶尔换方向，撞墙就跳或绕开。"""
+         if self.in_danger(state):
+@@ -253,7 +312,13 @@ class Expert:
+         animals = [e for e in entities if e["name"] in ANIMALS]
+         ray = (priv or {}).get("ray")
+         if ray and ray["hit"] == "entity" and ray["type"] in ANIMALS and ray["distance"] <= 3.2:
++            self.hunt_detour_steps = 0
+             return "attack"
++        if self.hunt_detour_steps:
++            if self._hazard_ahead(state, priv):
++                return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
++            self.hunt_detour_steps -= 1
++            return "forward_jump" if state["stuck"] >= 2 else "forward"
+         targets = drops or animals
+         if not targets:
+             return self.wander(state, priv)
+@@ -265,11 +330,18 @@ class Expert:
+         if target in drops or horiz > 2.2:
+             if abs(state["pitch"]) > 30:
+                 return "look_level"
+-            if self._hazard_ahead(state, priv) and horiz > 3:
++            if horiz > 3 and self._hazard_ahead(state, priv):
++                # 先沿避险方向移动，再重新追踪；下一拍立刻对准原目标会抵消转向。
++                self.hunt_detour_steps = 3
+                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+             return self._go(state, priv)
+         look = self._pitch_towards(state, pitch, tolerance=15)
+-        return look or "attack"
++        if look:
++            return look
++        # 水平距离近也可能隔着方块。让原有移动技能清障，避免对同一面墙反复短挥击。
++        if ray and ray["hit"] == "block":
++            return self._go(state, priv)
++        return "attack"
+ 
+     def eat(self, state):
+         if state["hand"] not in MEAT_ITEMS or state.get(state["hand"], 0) < 1:
+@@ -288,7 +360,12 @@ class Expert:
+             return "craft_table"
+         if state["stick"] < (3 if want_tools else 1) and state["planks"] >= 2:
+             return "craft_stick"
+-        if want_table_placed and state["crafting_table"] >= 1 and not placed:
++        # 历史放置里程碑不会撤销，工具还缺时手里重新出现工作台要先放回。
++        can_craft_tool = want_tools and (
++            (state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1)
++            or (state["wooden_pickaxe"] < 1 and state["planks"] >= 3 and state["stick"] >= 2)
++        )
++        if want_table_placed and state["crafting_table"] >= 1 and (not placed or can_craft_tool):
+             self.place_tries += 1
+             if self.place_tries % 3 == 0:
+                 return "turn_right_big" if self.place_tries % 6 == 0 else "back"
+@@ -325,6 +402,12 @@ class Expert:
+         """原地挖 3 格竖井并封顶。脚下是沙子、石头、水时先走到泥土地上（徒手挖不出能封顶的方块）。"""
+         depth = self.shaft_depth(state)
+         seal_blocks = state["dirt"] + state["cobblestone"]
++        if depth is not None and depth >= 2:
++            self.committed = True
++            if state["sky"] < 0.5 and state["sealed"] >= 1:
++                if state["food"] < self.eat_below and state["meat"] >= 1:
++                    return self.eat(state)
++                return "sneak"
+         if state["wooden_pickaxe"] >= 1 and state["hand"] != "wooden_pickaxe":
+             return "equip_pickaxe"
+         if depth is None:
+@@ -336,12 +419,6 @@ class Expert:
+             self.shaft_anchor = (state["x"], state["y"], state["z"])
+             self.seal_tries = 0
+             return "dig_down"
+-        if depth >= 2:
+-            self.committed = True
+-        if state["sky"] < 0.5 and depth >= 2 and state["sealed"] >= 1:
+-            if state["food"] < self.eat_below and state["meat"] >= 1:
+-                return self.eat(state)
+-            return "sneak"
+         stone_blocked = self._ground(priv) == 5 and state["wooden_pickaxe"] < 1
+         if (depth < 3 and not (depth >= 2 and stone_blocked)) or seal_blocks < 1:
+             return "dig_down"
+@@ -459,8 +536,9 @@ class Expert:
+     def act(self, state, priv, mem, tracker):
+         name = self.task.name
+         self.mem = mem
+-        if state["air"] < 290 and name != "shelter":
+-            return self.go_home(state, mem)
++        if (name != "shelter" or not self.committed) and self._escaping_water(state, priv):
++            self.hunt_detour_steps = 0
++            return self.swim_to_land(state, priv, mem)
+         hungry = state["food"] < self.eat_below and state["meat"] >= 1
+         if name == "explore":
+             return self.wander(state, priv)
+@@ -521,6 +599,36 @@ class Expert:
+         有用的量：mem.ticks（当前刻）、state["dist"]（离出生点）、priv["nearest_log"/"nearest_animal"]、
+         tracker.collected / tracker.events、self.committed（已经挖下去了）。
+         """
+-        raise NotImplementedError(
+-            "TODO(学生)：设计老师的生存策略：白天在哪里做什么、什么时候躲、躲在哪里、饿了怎么办"
++        # TODO(学生)：调度已有的采集、工具、狩猎和庇护技能。
++        if self.shaft_anchor is not None or self.committed:
++            return self.shelter(state, tracker, priv)
++        if self.in_danger(state):
++            return self.go_home(state, mem)
++        if hungry:
++            return self.eat(state)
++
++        ready_for_night = (
++            self.task.name == "nightfall"
++            and tracker.collected["log"] >= 3
++            and (state["crafting_table"] >= 1 or tracker.events.get("table_placed"))
+         )
++        if (mem.ticks >= self.shelter_tick or state["life"] <= 8
++                or (mem.ticks >= self.safe_shelter_tick and ready_for_night)):
++            return self.shelter(state, tracker, priv)
++
++        if state["wooden_sword"] < 1 or state["wooden_pickaxe"] < 1:
++            if tracker.collected["log"] >= 3 or state["planks"] >= 6:
++                step = self.craft_chain(state, want_tools=True, tracker=tracker, sword_first=True)
++                if step:
++                    return step
++                offset = state.get("table_offset")
++                if offset and state["table_near"] < 0.5 and state["planks"] >= 3:
++                    yaw, _, _ = target_angles(*offset)
++                    return self._turn_towards(state, yaw) or self._go(state, priv)
++            return self.chop_toward(state, priv)
++
++        if mem.ticks < self.hunt_until and state["meat"] < 2:
++            return self.hunt(state, priv)
++        if mem.ticks >= self.safe_shelter_tick:
++            return self.shelter(state, tracker, priv)
++        return self.wander(state, priv)
+diff --git a/mc_rl/imitation.py b/mc_rl/imitation.py
+index a3202e4..7c0e50d 100644
+--- a/mc_rl/imitation.py
++++ b/mc_rl/imitation.py
+@@ -14,7 +14,7 @@ import torch
+ import torch.nn.functional as F
+ 
+ from mc_rl.macros import MACROS, NUM_MACROS
+-from mc_rl.models import ActorCritic, to_tensors
++from mc_rl.models import ActorCritic, LOOK_LEVEL_INDEX, PITCH_INDEX, to_tensors
+ from mc_rl.ppo import Curriculum, parse_seeds
+ from mc_rl.render import save_replay
+ from mc_rl.task_env import as_batch
+@@ -59,6 +59,10 @@ def collect(vec, policy, steps, tasks, seeds, beta=1.0, device="cpu", seed=0, ou
+         batch = as_batch([obs_list[i] for i in indices])
+         lab = np.array([labels[i] for i in indices])
+         use_expert = rng.random(len(indices)) < beta
++        if getattr(policy, "zero_level_mask", False):
++            blocked = (lab == LOOK_LEVEL_INDEX) & (batch["vec"][:, PITCH_INDEX] == 0)
++            lab[blocked] = -1
++            use_expert &= ~blocked
+         if policy is not None and not use_expert.all():
+             with torch.no_grad():
+                 student, _, _ = policy.act(to_tensors(batch, device))
+@@ -169,6 +173,8 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
+     keep = data["labels"] >= 0
+     keep &= data["labels"] < NUM_MACROS
+     keep &= data["mask"][np.arange(len(keep)), data["labels"].clip(0, NUM_MACROS - 1)]
++    if getattr(model, "zero_level_mask", False):
++        keep &= ~((data["labels"] == LOOK_LEVEL_INDEX) & (data["vec"][:, PITCH_INDEX] == 0))
+     data = {key: value[keep] for key, value in data.items()}
+     n = len(data["labels"])
+     if n < 2 or epochs < 1 or not 0 < val_frac < 1:
+@@ -219,10 +225,12 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
+         acc = evaluate_bc(model, data, val_idx, device)
+         history.append({"epoch": epoch + 1, "loss": float(np.mean(losses)), "split": split,
+                         "train_samples": len(train_idx), "val_samples": len(val_idx), **acc})
++        rare_acc = acc["val_rare_acc"]
++        rare_display = "n/a" if rare_acc is None else f"{rare_acc:.3f}"
+         log_fn(f"  BC epoch {epoch + 1:3d} loss {np.mean(losses):.3f} val_acc {acc['val_acc']:.3f} "
+-               f"rare_acc {acc['val_rare_acc']:.3f}")
+-        # 稀有动作（合成、放置、进食……）才是技能的关键，和总体准确率一起作为选模型的依据
+-        score = acc["val_acc"] + acc["val_rare_acc"]
++               f"rare_acc {rare_display} (n={acc['val_rare_samples']})")
++        # 只有验证集实际包含稀有标签时，稀有动作准确率才参与选轮。
++        score = acc["val_acc"] + (rare_acc or 0.0)
+         if score > best_score:
+             best_score = score
+             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+@@ -230,16 +238,28 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
+     if best_state is not None:
+         model.load_state_dict(best_state)
+         best = max((h for h in history if h.get("best")), key=lambda h: h["epoch"])
+-        log_fn(f"  BC 选用第 {best['epoch']} 轮（val_acc {best['val_acc']:.3f} rare_acc {best['val_rare_acc']:.3f}）")
++        best_rare = best["val_rare_acc"]
++        rare_display = "n/a" if best_rare is None else f"{best_rare:.3f}"
++        log_fn(f"  BC 选用第 {best['epoch']} 轮（val_acc {best['val_acc']:.3f} rare_acc {rare_display}）")
+     return model, history
+ 
+ 
+ def bc_step(model, optimizer, obs, labels, class_w, max_grad_norm=1.0):
+     """行为克隆的一步：带类别权重的交叉熵（logits 已按动作掩码处理），梯度裁剪，返回损失值。"""
+-    raise NotImplementedError(
+-        "TODO(学生)：logits = model(obs)[0]；带 class_w 的交叉熵；反传、裁剪梯度、更新；"
+-        "返回 float 损失"
+-    )
++    # TODO(学生)：类别权重在训练集上计算，由调用方传入。
++    optimizer.zero_grad()
++    logits, _ = model(obs)
++    if getattr(model, "zero_level_mask", False):
++        mask = model.policy_mask(obs)
++        valid = mask.gather(-1, labels.unsqueeze(-1)).squeeze(-1)
++        if not valid.any():
++            return 0.0
++        logits, labels = logits[valid], labels[valid]
++    loss = F.cross_entropy(logits, labels, weight=class_w)
++    loss.backward()
++    torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm, error_if_nonfinite=True)
++    optimizer.step()
++    return float(loss.detach())
+ 
+ 
+ @torch.no_grad()
+@@ -261,7 +281,8 @@ def evaluate_bc(model, data, idx, device, batch_size=1024):
+         per_class[MACROS[cls]] = float((pred[sel] == cls).mean())
+     return {
+         "val_acc": float((pred == labels).mean()) if len(labels) else 0.0,
+-        "val_rare_acc": float((pred[rare] == labels[rare]).mean()) if rare.any() else 1.0,
++        "val_rare_acc": float((pred[rare] == labels[rare]).mean()) if rare.any() else None,
++        "val_rare_samples": int(rare.sum()),
+         "per_class": per_class,
+     }
+ 
+diff --git a/mc_rl/models.py b/mc_rl/models.py
+index 90b627b..8eae289 100644
+--- a/mc_rl/models.py
++++ b/mc_rl/models.py
+@@ -9,11 +9,16 @@ import torch
+ from torch import nn
+ from torch.distributions import Categorical
+ 
++from mc_rl.features import VECTOR_NAMES
++from mc_rl.macros import MACRO_INDEX
++
+ # PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
+ # 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
+ POV_POOL = (4, 4)
+ 
+ NEG_INF = -1e8
++PITCH_INDEX = next(i for i, (name, _) in enumerate(VECTOR_NAMES) if name == "pitch")
++LOOK_LEVEL_INDEX = MACRO_INDEX["look_level"]
+ 
+ 
+ def _init(layer, gain=1.0):
+@@ -41,9 +46,13 @@ class PovEncoder(nn.Module):
+ 
+ 
+ class ActorCritic(nn.Module):
+-    def __init__(self, vec_dim, num_actions, arch="cnn", hidden=256, vec_hidden=128, pov_size=64):
++    def __init__(self, vec_dim, num_actions, arch="cnn", hidden=256, vec_hidden=128, pov_size=64,
++                 zero_level_mask=False):
+         super().__init__()
+         self.arch = arch
++        self.zero_level_mask = zero_level_mask
++        if zero_level_mask and vec_dim <= PITCH_INDEX:
++            raise ValueError("The zero-level mask requires the standard pitch feature")
+         self.vec_dim = vec_dim
+         self.num_actions = num_actions
+         self.hidden, self.vec_hidden, self.pov_size = hidden, vec_hidden, pov_size
+@@ -72,10 +81,24 @@ class ActorCritic(nn.Module):
+             h = self.trunk(torch.cat([self.pov(obs["pov"]), h], dim=-1))
+         return h
+ 
++    def policy_mask(self, obs):
++        """Restrict the student only when the standard pitch is exactly level."""
++        mask = obs.get("mask")
++        if not self.zero_level_mask:
++            return mask
++        if mask is None:
++            mask = torch.ones((*obs["vec"].shape[:-1], self.num_actions),
++                              dtype=torch.bool, device=obs["vec"].device)
++        if mask.shape[-1] <= LOOK_LEVEL_INDEX:
++            return mask
++        mask = mask.clone()
++        mask[..., LOOK_LEVEL_INDEX] &= obs["vec"][..., PITCH_INDEX] != 0
++        return mask
++
+     def forward(self, obs):
+         h = self.features(obs)
+         logits = self.pi(h)
+-        mask = obs.get("mask")
++        mask = self.policy_mask(obs)
+         if mask is not None and mask.shape[-1] > logits.shape[-1]:
+             # 旧模型没有后来追加的宏动作：这些动作的 logit 视为负无穷
+             pad = torch.full(logits.shape[:-1] + (mask.shape[-1] - logits.shape[-1],), NEG_INF,
+@@ -92,8 +115,11 @@ class ActorCritic(nn.Module):
+         return action, dist.log_prob(action), value
+ 
+     def config(self):
+-        return {"vec_dim": self.vec_dim, "num_actions": self.num_actions, "arch": self.arch,
+-                "hidden": self.hidden, "vec_hidden": self.vec_hidden, "pov_size": self.pov_size}
++        config = {"vec_dim": self.vec_dim, "num_actions": self.num_actions, "arch": self.arch,
++                  "hidden": self.hidden, "vec_hidden": self.vec_hidden, "pov_size": self.pov_size}
++        if self.zero_level_mask:
++            config["zero_level_mask"] = True
++        return config
+ 
+ 
+ def to_tensors(batch, device):
+diff --git a/mc_rl/ppo.py b/mc_rl/ppo.py
+index 9296de0..80c5e93 100644
+--- a/mc_rl/ppo.py
++++ b/mc_rl/ppo.py
+@@ -36,6 +36,8 @@ DEFAULTS = dict(
+     bc_coef=0.0,  # 纯 PPO 默认不使用专家；DAPG 显式传入正系数
+     bc_decay=0.97,
+     bc_min=0.0,
++    replay_bc_coef=0.0,
++    replay_batch=16,
+     total_ticks=2_000_000,
+     total_steps=100_000,  # 策略决策预算，与游戏刻数分开统计
+     max_episodes=100,
+@@ -192,10 +194,19 @@ def compute_gae(rewards, values, dones, last_value, gamma, lam):
+     rewards = np.asarray(rewards, dtype=np.float32)
+     values = np.asarray(values, dtype=np.float32)
+     dones = np.asarray(dones, dtype=np.float32)
+-    raise NotImplementedError(
+-        "TODO(学生)：按时间倒序计算 delta_t = r_t + gamma V(s_{t+1})(1-done_t) - V(s_t)，"
+-        "A_t = delta_t + gamma*lambda*(1-done_t)A_{t+1}；returns = A + V"
+-    )
++    # TODO(学生)：采样器已将截断观测的自举值加进该步奖励。
++    advantages = np.empty_like(rewards)
++    next_advantage = 0.0
++    next_value = last_value
++    for t in range(len(rewards) - 1, -1, -1):
++        if dones[t]:
++            next_value = 0.0
++            next_advantage = 0.0
++        delta = rewards[t] + gamma * next_value - values[t]
++        next_advantage = delta + gamma * lam * next_advantage
++        advantages[t] = next_advantage
++        next_value = values[t]
++    return advantages, advantages + values
+ 
+ 
+ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_coef, ent_coef, bc_coef):
+@@ -205,18 +216,88 @@ def ppo_loss(logits, value, mask, actions, old_logp, adv, ret, labels, clip, vf_
+     labels 是专家动作，-1 表示没有标签；bc_coef > 0 时加模仿交叉熵。
+     统计字典至少要有 pg_loss / vf_loss / entropy / approx_kl / clip_frac，有模仿项时加 bc_loss / bc_acc。
+     """
+-    raise NotImplementedError(
+-        "TODO(学生)：裁剪策略目标 + 价值 MSE - 熵（只对合法动作）+ 可选 BC 交叉熵；"
+-        "小批量只有 1 个样本时不要除以 std"
+-    )
+-
+-
+-def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
++    # TODO(学生)：策略、价值与持续模仿共享同一批 rollout 数据。
++    if adv.numel() > 1:
++        adv = (adv - adv.mean()) / adv.std(unbiased=False).clamp_min(1e-8)
++    masked_logits = logits.masked_fill(~mask, torch.finfo(logits.dtype).min)
++    distribution = torch.distributions.Categorical(logits=masked_logits)
++    log_ratio = distribution.log_prob(actions) - old_logp
++    ratio = log_ratio.exp()
++    clipped_ratio = ratio.clamp(1.0 - clip, 1.0 + clip)
++    pg_loss = -torch.minimum(ratio * adv, clipped_ratio * adv).mean()
++    vf_loss = F.mse_loss(value, ret)
++    entropy = distribution.entropy().mean()
++    loss = pg_loss + vf_coef * vf_loss - ent_coef * entropy
++    stats = {
++        "pg_loss": pg_loss.detach().item(),
++        "vf_loss": vf_loss.detach().item(),
++        "entropy": entropy.detach().item(),
++        "approx_kl": (torch.expm1(log_ratio.detach()) - log_ratio.detach()).mean().item(),
++        "clip_frac": ((ratio.detach() - 1.0).abs() > clip).float().mean().item(),
++    }
++    if bc_coef > 0:
++        in_range = (labels >= 0) & (labels < logits.shape[-1])
++        safe_labels = labels.clamp(0, logits.shape[-1] - 1)
++        valid = in_range & mask.gather(-1, safe_labels.unsqueeze(-1)).squeeze(-1)
++        stats["bc_valid_frac"] = valid.float().mean().item()
++        if valid.any():
++            teacher_logits = masked_logits[valid]
++            teacher_labels = labels[valid]
++            bc_loss = F.cross_entropy(teacher_logits, teacher_labels)
++            loss = loss + bc_coef * bc_loss
++            stats["bc_loss"] = bc_loss.detach().item()
++            stats["bc_acc"] = (teacher_logits.argmax(dim=-1) == teacher_labels).float().mean().item()
++    return loss, stats
++
++
++class ReplayBC:
++    """Masked supervised batches, balanced by the original task condition."""
++
++    def __init__(self, data, model, device, batch_size, seed=0):
++        from mc_rl.features import task_of_vectors
++
++        self.batch_size = int(batch_size)
++        if self.batch_size < 1:
++            raise ValueError("Replay BC requires a positive batch size")
++        self.rng = np.random.default_rng(seed)
++        self.device = device
++        self.observations = {key: data[key] for key in ("vec", "pov", "mask")}
++        self.labels = np.asarray(data["labels"], dtype=np.int64)
++        available = np.zeros(len(self.labels), dtype=bool)
++        with torch.no_grad():
++            for start in range(0, len(self.labels), 128):
++                sl = slice(start, start + 128)
++                vec = torch.as_tensor(data["vec"][sl], device=device)
++                mask = torch.as_tensor(data["mask"][sl], device=device, dtype=torch.bool)
++                mask = model.policy_mask({"vec": vec, "mask": mask}).cpu().numpy()
++                y = self.labels[sl]
++                safe = y.clip(0, model.num_actions - 1)
++                available[sl] = (y >= 0) & (y < model.num_actions) & mask[np.arange(len(y)), safe]
++        tasks = task_of_vectors(data["vec"])
++        self.groups = [np.flatnonzero(available & (tasks == task)) for task in np.unique(tasks[available])]
++        if not self.groups:
++            raise ValueError("Replay BC dataset contains no legal teacher labels")
++
++    def loss(self, model):
++        order = self.rng.permutation(len(self.groups))
++        ids = [self.rng.choice(self.groups[t]) for t in np.resize(order, self.batch_size)]
++        obs = to_tensors({key: value[ids] for key, value in self.observations.items()}, self.device)
++        labels = torch.as_tensor(self.labels[ids], device=self.device)
++        logits, _ = model(obs)
++        loss = F.cross_entropy(logits, labels)
++        accuracy = (logits.detach().argmax(dim=-1) == labels).float().mean().item()
++        return loss, accuracy
++
++
++def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False, replay=None):
+     """多轮小批量更新。value_only=True 时只训练价值头（共享特征 detach），用于从 BC 初始化后的预热。
+     近似 KL 超过 1.5×target_kl 时跳过这一步并结束本次更新。"""
+     n = len(data["actions"])
+     idx = np.arange(n)
+     stats = defaultdict(list)
++    replay_coef = cfg.get("replay_bc_coef", 0.0)
++    if replay_coef > 0 and replay is None and not value_only:
++        raise ValueError("Positive replay BC requires an explicit imitation dataset")
+     for _ in range(cfg["epochs"]):
+         np.random.shuffle(idx)
+         stop = False
+@@ -238,7 +319,7 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
+                 stats["vf_loss"].append(float(vf.detach()))
+             else:
+                 logits, value = model(obs)
+-                loss, part = ppo_loss(logits, value, obs["mask"], actions, old_logp, adv, ret, labels,
++                loss, part = ppo_loss(logits, value, model.policy_mask(obs), actions, old_logp, adv, ret, labels,
+                                       cfg["clip"], cfg["vf_coef"], cfg["ent_coef"], bc_coef)
+                 for key, val in part.items():
+                     stats[key].append(val)
+@@ -246,15 +327,24 @@ def ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=False):
+                     stats["early_stop"].append(1.0)
+                     stop = True
+                     break
++                if replay_coef > 0:
++                    replay_loss, replay_accuracy = replay.loss(model)
++                    loss = loss + replay_coef * replay_loss
++                    stats["replay_bc_loss"].append(replay_loss.detach().item())
++                    stats["replay_bc_acc"].append(replay_accuracy)
+                 loss.backward()
+-            torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["max_grad_norm"])
++            grad_norm = torch.nn.utils.clip_grad_norm_(
++                model.parameters(), cfg["max_grad_norm"], error_if_nonfinite=True
++            )
++            stats["grad_norm"].append(grad_norm.item())
+             optimizer.step()
+         if stop:
+             break
+     return {k: float(np.mean(v)) for k, v in stats.items()}
+ 
+ 
+-def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
++def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print,
++              replay_data=None, should_stop=None):
+     cfg = {**DEFAULTS, **cfg}
+     torch.manual_seed(cfg["seed"])
+     np.random.seed(cfg["seed"])
+@@ -277,6 +367,11 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
+     else:
+         model = ActorCritic(vector_size(len(TASKS)), NUM_MACROS, arch=cfg["arch"],
+                             pov_size=cfg.get("pov_size", 64)).to(device)
++    replay = None
++    if cfg["replay_bc_coef"] > 0:
++        if replay_data is None:
++            raise ValueError("Replay BC requires an explicit imitation dataset")
++        replay = ReplayBC(replay_data, model, device, cfg["replay_batch"], cfg["seed"] + 2)
+     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["lr"], eps=1e-5)
+     logger = Logger(run_dir)
+     with open(os.path.join(run_dir, "config.json"), "w") as handle:
+@@ -394,7 +489,10 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
+         warm = init is not None and update < cfg["critic_warmup"]
+         # 这批成绩是更新前的策略打出来的：best.pt 存更新前的权重
+         acting_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+-        stats = ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=warm)
++        stats = ppo_update(model, optimizer, data, cfg, bc_coef, device, value_only=warm, replay=replay)
++        stats["adv_quantiles"] = np.quantile(data["adv"], [0.05, 0.5, 0.95]).tolist()
++        stats["adv_std"] = float(data["adv"].std())
++        stats["ret_quantiles"] = np.quantile(data["ret"], [0.05, 0.5, 0.95]).tolist()
+         stats["value_only"] = float(warm)
+         update += 1
+         if not warm:
+@@ -435,6 +533,8 @@ def train_ppo(vec, cfg, run_dir, init=None, device="cuda", log_fn=print):
+             save_checkpoint(os.path.join(run_dir, "best.pt"), model,
+                             {**extra, "mean_score": mean_score, "select_score": select}, state_dict=acting_state)
+         logger.metric(row)
++        if should_stop is not None and should_stop(row, model):
++            break
+     save_checkpoint(os.path.join(run_dir, "last.pt"), model,
+                     {"update": update, "ticks": total_ticks, "decision_steps": decision_steps,
+                      "episodes": episodes_done, "cfg": cfg})

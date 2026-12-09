@@ -1,0 +1,102 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 11
+SEED_PROGRESS 11 4000 life=20.0 food=20.0
+SEED_PROGRESS 11 8000 life=20.0 food=20.0
+SEED_PROGRESS 11 12000 life=20.0 food=20.0
+SEED_PROGRESS 11 16000 life=15.833334 food=19.0
+Failed to delete the temporary minecraft directory.
+SEED_END 11 {"row": {"seed": 11, "survival_steps": 16407, "survived_day": false, "life": 0.0, "food": 17, "alive": false}, "technical": null, "observer_error": null, "seconds": 730.464}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 23
+SEED_END 23 {"row": {"seed": 23, "survival_steps": 1447, "survived_day": false, "life": 0.0, "food": 19, "alive": false}, "technical": null, "observer_error": null, "seconds": 129.337}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 47
+SEED_PROGRESS 47 4000 life=20.0 food=20.0
+SEED_PROGRESS 47 8000 life=20.0 food=20.0
+SEED_PROGRESS 47 12000 life=20.0 food=20.0
+SEED_END 47 {"row": {"seed": 47, "survival_steps": 14573, "survived_day": false, "life": 0.0, "food": 17, "alive": false}, "technical": null, "observer_error": null, "seconds": 325.999}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 83
+SEED_PROGRESS 83 4000 life=20.0 food=20.0
+SEED_PROGRESS 83 8000 life=20.0 food=20.0
+SEED_PROGRESS 83 12000 life=20.0 food=20.0
+SEED_PROGRESS 83 16000 life=20.0 food=20.0
+SEED_PROGRESS 83 20000 life=20.0 food=20.0
+SEED_END 83 {"row": {"seed": 83, "survival_steps": 20978, "survived_day": false, "life": 0.0, "food": 17, "alive": false}, "technical": null, "observer_error": null, "seconds": 975.834}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 149
+SEED_PROGRESS 149 4000 life=20.0 food=20.0
+SEED_PROGRESS 149 8000 life=20.0 food=20.0
+SEED_PROGRESS 149 12000 life=20.0 food=20.0
+SEED_PROGRESS 149 16000 life=20.0 food=20.0
+SEED_PROGRESS 149 20000 life=20.0 food=20.0
+SEED_END 149 {"row": {"seed": 149, "survival_steps": 23998, "survived_day": true, "life": 20.0, "food": 20, "alive": true}, "technical": null, "observer_error": null, "seconds": 607.039}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 211
+SEED_PROGRESS 211 4000 life=20.0 food=20.0
+SEED_PROGRESS 211 8000 life=20.0 food=20.0
+SEED_PROGRESS 211 12000 life=20.0 food=20.0
+SEED_PROGRESS 211 16000 life=20.0 food=20.0
+SEED_PROGRESS 211 20000 life=20.0 food=20.0
+SEED_END 211 {"row": {"seed": 211, "survival_steps": 23990, "survived_day": true, "life": 16.0, "food": 20, "alive": true}, "technical": null, "observer_error": null, "seconds": 1394.008}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 307
+SEED_PROGRESS 307 4000 life=20.0 food=20.0
+SEED_PROGRESS 307 8000 life=20.0 food=20.0
+SEED_PROGRESS 307 12000 life=20.0 food=20.0
+SEED_END 307 {"row": {"seed": 307, "survival_steps": 13938, "survived_day": false, "life": 0.0, "food": 19, "alive": false}, "technical": null, "observer_error": null, "seconds": 380.909}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 401
+SEED_PROGRESS 401 4000 life=20.0 food=20.0
+SEED_PROGRESS 401 8000 life=20.0 food=20.0
+SEED_PROGRESS 401 12000 life=20.0 food=20.0
+SEED_PROGRESS 401 16000 life=20.0 food=20.0
+SEED_END 401 {"row": {"seed": 401, "survival_steps": 18505, "survived_day": false, "life": 0.0, "food": 19, "alive": false}, "technical": null, "observer_error": null, "seconds": 793.716}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 503
+SEED_PROGRESS 503 4000 life=20.0 food=20.0
+SEED_PROGRESS 503 8000 life=20.0 food=20.0
+SEED_PROGRESS 503 12000 life=20.0 food=20.0
+SEED_PROGRESS 503 16000 life=20.0 food=20.0
+SEED_END 503 {"row": {"seed": 503, "survival_steps": 18584, "survived_day": false, "life": 0.0, "food": 19, "alive": false}, "technical": null, "observer_error": null, "seconds": 612.153}
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+SEED_START 607
+SEED_PROGRESS 607 4000 life=20.0 food=20.0
+SEED_PROGRESS 607 8000 life=20.0 food=20.0
+SEED_PROGRESS 607 12000 life=20.0 food=20.0
+SEED_PROGRESS 607 16000 life=20.0 food=20.0
+SEED_PROGRESS 607 20000 life=20.0 food=20.0
+SEED_END 607 {"row": {"seed": 607, "survival_steps": 21926, "survived_day": false, "life": 0.0, "food": 20, "alive": false}, "technical": null, "observer_error": null, "seconds": 2875.246}
+OFFICIAL_FINAL {"episodes": [{"seed": 11, "survival_steps": 16407, "survived_day": false, "life": 0.0, "food": 17, "alive": false, "completed_day": false}, {"seed": 23, "survival_steps": 1447, "survived_day": false, "life": 0.0, "food": 19, "alive": false, "completed_day": false}, {"seed": 47, "survival_steps": 14573, "survived_day": false, "life": 0.0, "food": 17, "alive": false, "completed_day": false}, {"seed": 83, "survival_steps": 20978, "survived_day": false, "life": 0.0, "food": 17, "alive": false, "completed_day": false}, {"seed": 149, "survival_steps": 23998, "survived_day": true, "life": 20.0, "food": 20, "alive": true, "completed_day": true}, {"seed": 211, "survival_steps": 23990, "survived_day": true, "life": 16.0, "food": 20, "alive": true, "completed_day": true}, {"seed": 307, "survival_steps": 13938, "survived_day": false, "life": 0.0, "food": 19, "alive": false, "completed_day": false}, {"seed": 401, "survival_steps": 18505, "survived_day": false, "life": 0.0, "food": 19, "alive": false, "completed_day": false}, {"seed": 503, "survival_steps": 18584, "survived_day": false, "life": 0.0, "food": 19, "alive": false, "completed_day": false}, {"seed": 607, "survival_steps": 21926, "survived_day": false, "life": 0.0, "food": 20, "alive": false, "completed_day": false}], "median_survival_steps": 18544.5, "survived_day_count": 2, "completed_day_count": 2, "completion_threshold": 23800, "max_episode_steps": 24000, "seeds": [11, 23, 47, 83, 149, 211, 307, 401, 503, 607], "pov_size": [64, 64]}

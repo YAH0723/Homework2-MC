@@ -1,0 +1,459 @@
+{
+  "p30_disjoint": {
+    "cases": {
+      "vision_same_task_roll": {
+        "flips": 83,
+        "n": 161,
+        "tv": 0.3492788076400757,
+        "mean_original_top_probability": 0.3034464120864868
+      },
+      "vision_black": {
+        "flips": 106,
+        "n": 161,
+        "tv": 0.3746764361858368,
+        "mean_original_top_probability": 0.22781533002853394
+      },
+      "vision_center_occlusion": {
+        "flips": 106,
+        "n": 161,
+        "tv": 0.5025641322135925,
+        "mean_original_top_probability": 0.291585236787796
+      },
+      "task_to_survive": {
+        "flips": 10,
+        "n": 161,
+        "tv": 0.05059589445590973,
+        "mean_original_top_probability": 0.44866615533828735
+      },
+      "stuck_zero": {
+        "flips": 20,
+        "n": 161,
+        "tv": 0.08561273664236069,
+        "mean_original_top_probability": 0.397300660610199
+      },
+      "pitch_zero_changes_mask": {
+        "flips": 3,
+        "n": 161,
+        "tv": 0.041535139083862305,
+        "mean_original_top_probability": 0.46711665391921997
+      },
+      "inventory_and_hand_zero_fixed_mask": {
+        "flips": 15,
+        "n": 161,
+        "tv": 0.06019064411520958,
+        "mean_original_top_probability": 0.4372209906578064
+      }
+    },
+    "current": {
+      "n": 161,
+      "valid": 161,
+      "acc": 0.47826087474823,
+      "recall": 0.4697831269259841,
+      "ce": 1.7273893356323242,
+      "per_action": {
+        "forward": [
+          7,
+          13
+        ],
+        "forward_jump": [
+          2,
+          9
+        ],
+        "back": [
+          0,
+          1
+        ],
+        "turn_left": [
+          0,
+          8
+        ],
+        "turn_right": [
+          0,
+          6
+        ],
+        "turn_left_big": [
+          3,
+          10
+        ],
+        "turn_right_big": [
+          1,
+          2
+        ],
+        "look_up": [
+          6,
+          9
+        ],
+        "look_down": [
+          1,
+          15
+        ],
+        "look_level": [
+          0,
+          1
+        ],
+        "chop": [
+          14,
+          30
+        ],
+        "sneak": [
+          11,
+          11
+        ],
+        "craft_planks": [
+          13,
+          15
+        ],
+        "craft_stick": [
+          4,
+          7
+        ],
+        "craft_table": [
+          1,
+          4
+        ],
+        "place_table": [
+          4,
+          4
+        ],
+        "craft_pickaxe": [
+          1,
+          4
+        ],
+        "craft_sword": [
+          2,
+          3
+        ],
+        "equip_sword": [
+          3,
+          3
+        ],
+        "dig_down": [
+          2,
+          4
+        ],
+        "seal_above": [
+          2,
+          2
+        ]
+      },
+      "by_seed": {
+        "1241": [
+          17,
+          46
+        ],
+        "1403": [
+          7,
+          8
+        ],
+        "1811": [
+          9,
+          16
+        ],
+        "1812": [
+          6,
+          13
+        ],
+        "1813": [
+          12,
+          23
+        ],
+        "1814": [
+          8,
+          9
+        ],
+        "1815": [
+          13,
+          29
+        ],
+        "1816": [
+          5,
+          17
+        ]
+      }
+    },
+    "tasks": {
+      "eat": 37,
+      "hunt": 55,
+      "shelter": 17,
+      "craft": 13,
+      "tools": 23,
+      "wood": 16
+    },
+    "greedy": {
+      "chop": 26,
+      "forward": 19,
+      "craft_planks": 40,
+      "craft_stick": 7,
+      "place_table": 9,
+      "craft_sword": 8,
+      "look_up": 13,
+      "look_down": 2,
+      "equip_sword": 3,
+      "turn_right_big": 3,
+      "dig_down": 2,
+      "seal_above": 2,
+      "sneak": 11,
+      "turn_left_big": 9,
+      "turn_left": 1,
+      "forward_jump": 2,
+      "craft_table": 1,
+      "look_level": 1,
+      "craft_pickaxe": 2
+    },
+    "sampling_expected": [
+      0.0,
+      13.4399995803833,
+      6.449999809265137,
+      0.20000000298023224,
+      8.100000381469727,
+      4.239999771118164,
+      11.149999618530273,
+      6.309999942779541,
+      14.5600004196167,
+      9.050000190734863,
+      6.050000190734863,
+      0.44999998807907104,
+      18.579999923706055,
+      0.0,
+      11.449999809265137,
+      21.899999618530273,
+      5.579999923706055,
+      3.9800000190734863,
+      0.0,
+      6.389999866485596,
+      2.75,
+      4.659999847412109,
+      2.430000066757202,
+      0.019999999552965164,
+      0.0,
+      0.0,
+      2.5399999618530273,
+      0.7200000286102295,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "own_argmax_mean_p": 0.4554295539855957,
+    "entropy_mean": 1.6313586235046387
+  },
+  "p34_dagger_seen": {
+    "cases": {
+      "vision_same_task_roll": {
+        "flips": 559,
+        "n": 759,
+        "tv": 0.3947414457798004,
+        "mean_original_top_probability": 0.17784416675567627
+      },
+      "vision_black": {
+        "flips": 572,
+        "n": 759,
+        "tv": 0.4749697148799896,
+        "mean_original_top_probability": 0.12348616123199463
+      },
+      "vision_center_occlusion": {
+        "flips": 588,
+        "n": 759,
+        "tv": 0.563872754573822,
+        "mean_original_top_probability": 0.22768118977546692
+      },
+      "task_to_survive": {
+        "flips": 0,
+        "n": 759,
+        "tv": 0.0,
+        "mean_original_top_probability": 0.3499717712402344
+      },
+      "stuck_zero": {
+        "flips": 208,
+        "n": 759,
+        "tv": 0.14405974745750427,
+        "mean_original_top_probability": 0.28853437304496765
+      },
+      "pitch_zero_changes_mask": {
+        "flips": 30,
+        "n": 759,
+        "tv": 0.049694810062646866,
+        "mean_original_top_probability": 0.3580285608768463
+      },
+      "inventory_and_hand_zero_fixed_mask": {
+        "flips": 125,
+        "n": 759,
+        "tv": 0.07746543735265732,
+        "mean_original_top_probability": 0.3488168716430664
+      }
+    },
+    "current": {
+      "n": 759,
+      "valid": 759,
+      "acc": 0.2555994689464569,
+      "recall": 0.3256559214186882,
+      "ce": 2.229663133621216,
+      "per_action": {
+        "forward": [
+          88,
+          122
+        ],
+        "forward_jump": [
+          13,
+          99
+        ],
+        "turn_left": [
+          6,
+          75
+        ],
+        "turn_right": [
+          10,
+          82
+        ],
+        "turn_left_big": [
+          6,
+          45
+        ],
+        "turn_right_big": [
+          1,
+          65
+        ],
+        "look_up": [
+          7,
+          47
+        ],
+        "look_down": [
+          0,
+          73
+        ],
+        "look_level": [
+          3,
+          32
+        ],
+        "attack": [
+          0,
+          7
+        ],
+        "chop": [
+          40,
+          79
+        ],
+        "sneak": [
+          7,
+          7
+        ],
+        "craft_planks": [
+          6,
+          11
+        ],
+        "craft_stick": [
+          0,
+          1
+        ],
+        "craft_table": [
+          0,
+          2
+        ],
+        "place_table": [
+          2,
+          2
+        ],
+        "craft_pickaxe": [
+          2,
+          3
+        ],
+        "craft_sword": [
+          1,
+          1
+        ],
+        "equip_sword": [
+          2,
+          2
+        ],
+        "equip_pickaxe": [
+          0,
+          1
+        ],
+        "dig_down": [
+          0,
+          2
+        ],
+        "seal_above": [
+          0,
+          1
+        ]
+      },
+      "by_seed": {
+        "2121": [
+          74,
+          354
+        ],
+        "2122": [
+          37,
+          185
+        ],
+        "2123": [
+          83,
+          220
+        ]
+      }
+    },
+    "tasks": {
+      "survive_day": 759
+    },
+    "greedy": {
+      "turn_left_big": 69,
+      "forward_jump": 75,
+      "forward": 203,
+      "look_up": 78,
+      "chop": 132,
+      "turn_left": 53,
+      "craft_stick": 23,
+      "craft_planks": 17,
+      "look_down": 4,
+      "look_level": 15,
+      "turn_right_big": 15,
+      "place_table": 7,
+      "craft_sword": 12,
+      "equip_sword": 5,
+      "craft_pickaxe": 7,
+      "turn_right": 28,
+      "dig_down": 2,
+      "sneak": 13,
+      "seal_above": 1
+    },
+    "sampling_expected": [
+      0.0,
+      103.06999969482422,
+      74.27999877929688,
+      0.49000000953674316,
+      70.54000091552734,
+      51.58000183105469,
+      85.80000305175781,
+      54.099998474121094,
+      73.33999633789062,
+      35.31999969482422,
+      36.560001373291016,
+      9.09000015258789,
+      85.2699966430664,
+      0.0,
+      8.539999961853027,
+      12.229999542236328,
+      14.949999809265137,
+      4.289999961853027,
+      0.0,
+      5.260000228881836,
+      3.690000057220459,
+      9.630000114440918,
+      4.71999979019165,
+      3.259999990463257,
+      0.0,
+      0.0,
+      10.649999618530273,
+      2.3499999046325684,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "own_argmax_mean_p": 0.3499717712402344,
+    "entropy_mean": 1.904659390449524
+  }
+}
