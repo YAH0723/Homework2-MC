@@ -1,0 +1,58 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+Traceback (most recent call last):
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/home/lenovo/projects/Homework2-MC/scripts/collect_route3.py", line 195, in <module>
+    main()
+  File "/home/lenovo/projects/Homework2-MC/scripts/collect_route3.py", line 184, in main
+    archive(job, env, folder)
+  File "/home/lenovo/projects/Homework2-MC/scripts/collect_route3.py", line 127, in archive
+    obs, reward, done, info = env.step(action)
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/task_env.py", line 110, in step
+    return self._execute_macro(macro, expand(macro, self.state, self.action_repeat), invalid)
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/task_env.py", line 122, in _execute_macro
+    raw, _r, done, info = self.base.step(merge_action(self.no_op, override))
+  File "/home/lenovo/projects/Homework2-MC/survive_day/wrappers.py", line 95, in step
+    observation, reward, done, info = self.env.step(current)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/env/_singleagent.py", line 31, in step
+    obs, rew, done, info = super().step(multi_agent_action)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/env/_multiagent.py", line 293, in step
+    obs = instance.client_socket_recv_message()
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/env/malmo.py", line 458, in client_socket_recv_message
+    return comms.recv_message(self.client_socket)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/env/comms.py", line 63, in recv_message
+    lengthbuf = recvall(sock, 4)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/env/comms.py", line 73, in recvall
+    newbuf = sock.recv(count)
+KeyboardInterrupt
+Command exited with non-zero status 130
+	Command being timed: "xvfb-run -a python -u -m scripts.collect_route3 --jobs runs/route3-chain-01/jobs.json --out runs/route3-chain-01/attempt-1 --limit 3000"
+	User time (seconds): 424.35
+	System time (seconds): 476.58
+	Percent of CPU this job got: 257%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:50.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2266156
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 177
+	Minor (reclaiming a frame) page faults: 721157
+	Voluntary context switches: 3260590
+	Involuntary context switches: 2326
+	Swaps: 0
+	File system inputs: 1662782
+	File system outputs: 1468488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 130

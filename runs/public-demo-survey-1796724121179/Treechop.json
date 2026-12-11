@@ -1,0 +1,78 @@
+{
+  "url": "https://zenodo.org/records/12659939/files/MineRLTreechop-v0.zip",
+  "member": "MineRLTreechop-v0/v3_glistening_okra_golum-22_10870-13891/rendered.npz",
+  "count": 210,
+  "fields": {
+    "reward.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$forward.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$left.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$back.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$right.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$jump.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$sneak.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$sprint.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$attack.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        2984
+      ]
+    },
+    "action$camera.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        2984,
+        2
+      ]
+    }
+  }
+}

@@ -40,7 +40,7 @@ MACRO_TABLE = (
     ("eat", "按住右键 5 拍进食"),
     ("dig_down", "看脚下并连续挖 6 拍"),
     ("seal_above", "抬头放泥土封顶"),
-    ("place_torch", "低头放火把"),
+    ("place_torch", "瞄准地面放火把"),
     # ---- 以下是扩展动作（追加在末尾，旧检查点不受影响）
     ("craft_furnace", "工作台旁用 8 块圆石合成熔炉"),
     ("place_furnace", "低头放下熔炉"),
@@ -202,8 +202,10 @@ def expand(name, state, repeat):
                      if state.get(raw, 0) >= 1), "cooked_beef")
         return [_face_table(state, repeat, "furnace_offset"), {"nearbySmelt": item}]
     if name == "place_torch":
+        # Malmo uses the torch item's default upright orientation. Aim at
+        # the floor even when starting from the upward sealing angle.
         return [
-            {"camera": _cam(_aim_pitch(pitch, 60.0, 120.0), 0.0, repeat)},
+            {"camera": _cam(_aim_pitch(pitch, 85.0, 180.0), 0.0, repeat)},
             {"place": "torch"},
         ]
     raise KeyError(name)

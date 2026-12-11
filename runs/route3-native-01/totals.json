@@ -1,0 +1,14 @@
+{
+  "steps": 632,
+  "legal": 632,
+  "ticks": 8040,
+  "elapsed_s": 557.58,
+  "reset_s": 264.24,
+  "episodes": 11,
+  "rate_with_resets": 1.1334696366440689,
+  "rate_without_resets": 2.1544964887161653,
+  "steps_by_split": {
+    "train": 432,
+    "dev": 200
+  }
+}

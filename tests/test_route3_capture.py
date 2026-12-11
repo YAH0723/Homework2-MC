@@ -1,0 +1,247 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+from mc_rl.expert import Expert
+from mc_rl.imitation import load_demos
+from mc_rl.mock_env import MockSurviveEnv
+from mc_rl.privileged import GRID_CELLS, grid_index
+from mc_rl.tasks import get_task
+from scripts.collect_route3 import NAMES, NativeEnv, archive, register, save, validate
+from scripts.export_route3 import downsample, export
+
+
+class Synthetic128(MockSurviveEnv):
+    def _pov(self):
+        # Synthetic, step-dependent frame strictly for serialization tests.
+        return np.full((128,128,3), int(self.x * 3) % 255, np.uint8)
+
+
+class TestRoute3Capture(unittest.TestCase):
+    job = dict(task='craft', seed=8002, steps=8, split='train')
+
+    def test_splits(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/'worlds'
+            register(path, [self.job])
+            register(path, [self.job])
+            self.assertEqual(len(path.read_text().splitlines()), 1)
+            with self.assertRaises(ValueError):
+                register(path, [dict(self.job, split='dev')])
+            for seed in (11, 607, -1, True):
+                with self.assertRaises(ValueError):
+                    validate([dict(self.job, seed=seed)])
+
+    def test_reject_resized_source(self):
+        env = NativeEnv(lambda seed: MockSurviveEnv(seed=seed), pov_size=128)
+        try:
+            with self.assertRaisesRegex(ValueError, 'native'):
+                env.reset('wood', 8003)
+        finally:
+            env.close()
+
+    def test_area(self):
+        image = np.zeros((128,128,3), np.uint8)
+        image[::2, ::2] = 255
+        np.testing.assert_array_equal(downsample(image), np.full((64,64,3),64))
+
+    def test_archive_and_alignment(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            save(root/'manifest.json', dict(jobs=[self.job], macros=NAMES, native=128))
+            env = NativeEnv(lambda seed: Synthetic128(seed=seed), record=True, pov_size=128)
+            try:
+                archive(self.job, env, root/'ep')
+            finally:
+                env.close()
+            report = export(root/'ep', root/'pair')
+            self.assertGreater(report['rows'], 0)
+            a, b = [load_demos([root/'pair'/f'demo-{n}.npz'], action_count=33) for n in (64,128)]
+            self.assertEqual(a['mask'].shape[1],33)
+            for key in ('labels','groups','mask','vec'):
+                np.testing.assert_array_equal(a[key], b[key])
+            np.testing.assert_array_equal(a['pov'], np.stack([downsample(p) for p in b['pov']]))
+            self.assertEqual(export(root/'ep', root/'review', [report['row_ids'][0]])['rows'], 1)
+            with self.assertRaises(FileExistsError):
+                export(root/'ep', root/'pair')
+            p = root/'ep/raw/000000.npz'
+            with np.load(p) as f:
+                damaged = dict(f)
+            damaged['pov'] = 255 - damaged['pov']
+            np.savez(p, **damaged)
+            with self.assertRaisesRegex(ValueError, 'Alignment'):
+                export(root/'ep', root/'bad')
+
+    def test_no_silent_action_remap(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'wide.npz'
+            np.savez(p, labels=[34], groups=[8002], mask=np.ones((1,45),bool),
+                     vec=np.zeros((1,67)), pov=np.zeros((1,128,128,3),np.uint8))
+            with self.assertRaisesRegex(ValueError, 'exceed'):
+                load_demos([p], action_count=33)
+            self.assertEqual(load_demos([p])['mask'].shape[1],45)
+
+    def test_near_bank_lock_stall_and_reset(self):
+        e = Expert()
+        e.reset(get_task('wood'))
+        grid = np.ones(GRID_CELLS, dtype=int)
+        grid[grid_index(1,0,0)] = grid[grid_index(0,0,2)] = 4
+        priv = dict(grid=grid, grid_offset=(-.8,0,-.5))
+        s = dict(x=.8,y=62,z=.5,yaw=-90,ticks=0)
+        mem = SimpleNamespace(last_macro='noop')
+        self.assertEqual(e.swim_to_land(s,priv,mem),'forward_jump')
+        self.assertEqual(e.bank,(1.5,63,.5))
+        mem.last_macro='forward_jump'
+        for _ in range(4):
+            s['ticks'] += 8
+            e.swim_to_land(s,priv,mem)
+        self.assertEqual(e.bank,(.5,63,2.5))
+        e.reset(get_task('wood'))
+        self.assertIsNone(e.bank)
+        self.assertFalse(e.bank_avoid)
+
+
+    def test_flooded_site_and_emergency_exit(self):
+        teacher = Expert()
+        teacher.reset(get_task('shelter'))
+        grid = np.ones(GRID_CELLS, dtype=int)
+        grid[grid_index(0,-1,0)] = 4
+        grid[grid_index(1,-2,0)] = 7
+        priv = dict(grid=grid)
+        self.assertTrue(teacher._flood_risk(priv))
+        s = dict(x=0., y=65., z=0., pitch=0., yaw=0., air=300, dy=0, stuck=0,
+                 wood=0, wooden_pickaxe=0, hand='air', dirt=0, cobblestone=0)
+        self.assertNotEqual(teacher.shelter(s,None,priv),'dig_down')
+        self.assertIsNone(teacher.shaft_anchor)
+        grid[grid_index(1,-2,0)] = 4
+        self.assertFalse(teacher._flood_risk(priv))
+        self.assertEqual(teacher.shelter(s,None,priv),'dig_down')
+        teacher.committed = True
+        grid[grid_index(0,0,0)] = 7
+        s['air'] = 280
+        self.assertNotEqual(teacher.act(s,priv,SimpleNamespace(spawn=None),None),'dig_down')
+        self.assertTrue(teacher.water_escape)
+        self.assertFalse(teacher.committed)
+        self.assertIsNone(teacher.shaft_anchor)
+
+    def test_search_budget_only_for_wood_starts(self):
+        validate([dict(self.job, search_limit=3)])
+        with self.assertRaises(ValueError):
+            validate([dict(self.job, task='shelter', search_limit=3)])
+
+
+    def test_log_pickup_requires_recent_executed_chop_and_expires(self):
+        from mc_rl.privileged import ENTITY_CODES, _build_handlers
+        _, handler, _ = _build_handlers()
+        table = handler().from_hero(dict(XPos=0,YPos=0,ZPos=0,priv_entities=[
+            dict(name='item',type='log',quantity=1,x=0,y=0,z=2)]))
+        self.assertEqual(int(table[0,0]), ENTITY_CODES['log'])
+        teacher = Expert()
+        teacher.reset(get_task('wood'))
+        teacher.mem = SimpleNamespace(last_macro='forward')
+        s = dict(ticks=48,yaw=0,stuck=0)
+        priv = dict(entities=[dict(name='log',dx=0,dy=0,dz=2)])
+        self.assertIsNone(teacher._collect_recent_log(s,priv))
+        teacher.mem.last_macro='chop'
+        self.assertEqual(teacher._collect_recent_log(s,priv),'forward')
+        teacher.mem.last_macro='forward'
+        s['ticks'] += 64
+        self.assertIsNone(teacher._collect_recent_log(s,priv))
+        teacher.reset(get_task('wood'))
+        self.assertIsNone(teacher._collect_recent_log(dict(s,ticks=0),priv))
+
+
+    def test_day_uses_resource_feedback_and_deadlines(self):
+        from mc_rl.task_env import TaskEnv
+        env = TaskEnv(lambda seed: MockSurviveEnv(seed=seed), expert=Expert())
+        try:
+            env.reset('survive_day', 8002)
+            e, tracker, mem = env.expert, env.tracker, env.mem
+            s = dict(env.state, food=20, meat=2, wooden_sword=1, wooden_pickaxe=1,
+                     stick=1, coal=1, torch=0)
+            self.assertEqual(e.act(s, {}, mem, tracker), 'craft_torch')
+            self.assertEqual(e.day_stage, 'torch')
+            self.assertEqual(e.act(dict(s, food=19), {}, mem, tracker), 'equip_meat')
+            self.assertEqual(e.day_reason, 'first_meal_with_reserve')
+            mem.ticks = 2784
+            e.act(dict(s, coal=0, torch=4), {}, mem, tracker)
+            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'supplies_ready'))
+            self.assertIsNone(e.shaft_anchor)
+            e.day_coal_since = 3000
+            mem.ticks = 7704
+            e.act(dict(s, coal=0), {}, mem, tracker)
+            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'coal_search_exhausted'))
+            self.assertIsNone(e.shaft_anchor)
+            self.assertEqual(e.act(dict(s, life=8, coal=0), {}, mem, tracker), 'equip_pickaxe')
+            self.assertEqual(e.day_reason, 'urgent_shelter')
+            mem.ticks = 9000
+            self.assertEqual(e.act(dict(s, coal=0), {}, mem, tracker), 'equip_pickaxe')
+            self.assertEqual(e.day_reason, 'daylight_budget')
+        finally:
+            env.close()
+
+    def test_day_coal_requires_air_face_and_shelter_light_requires_seal(self):
+        from mc_rl.task_env import TaskEnv
+        env = TaskEnv(lambda seed: MockSurviveEnv(seed=seed), expert=Expert())
+        try:
+            env.reset('survive_day', 8002)
+            e, tracker, mem = env.expert, env.tracker, env.mem
+            s = dict(env.state, meat=2, wooden_sword=1, wooden_pickaxe=1, stick=1, torch=0)
+            grid = np.full(GRID_CELLS, 5, dtype=int)
+            grid[grid_index(2,0,0)] = 6
+            priv = {"grid": grid}
+            self.assertFalse(e._exposed_coal(s, priv))
+            grid[grid_index(1,0,0)] = 1
+            self.assertEqual(e.act(s, priv, mem, tracker), 'equip_pickaxe')
+            self.assertEqual(e.day_reason, 'exposed_ore')
+            anchor = (s['x'], s['y'], s['z'])
+            e.shaft_anchor = tracker.dig_anchor = anchor
+            tracker.shaft_depth = 3
+            s = dict(s, y=s['y']-3, torch=4, sky=0, hand='wooden_pickaxe', dirt=1)
+            tracker.state = s
+            self.assertEqual(e.act(s, {}, mem, tracker), 'seal_above')
+            s['sealed'] = mem.sealed = 1
+            self.assertEqual(e.act(s, {}, mem, tracker), 'place_torch')
+            self.assertEqual(e.day_stage, 'lighting')
+            tracker.events['torch_sealed'] = 1
+            mem.last_macro = 'place_torch'
+            self.assertEqual(e.act(dict(s, torch=3), {}, mem, tracker), 'sneak')
+            self.assertEqual(e.day_reason, 'check_light')
+            mem.last_macro = 'sneak'
+            self.assertEqual(e.act(dict(s, torch=3, light=s['light'] + 1), {}, mem, tracker), 'sneak')
+            self.assertEqual(e.day_reason, 'shelter_lit')
+            self.assertEqual(e.act(s, {}, mem, tracker), 'turn_right_big')
+            e.reset(get_task('survive_day'))
+            self.assertIsNone(e.day_stage)
+            self.assertEqual(e.day_light_tries, 0)
+        finally:
+            env.close()
+
+    def test_hunt_recovers_from_stationary_attack_without_animal_ray(self):
+        from mc_rl.privileged import ANIMALS
+        e = Expert()
+        e.reset(get_task('survive_day'))
+        s = dict(wooden_sword=1, hand='wooden_sword', yaw=0, pitch=45, stuck=20)
+        animal = dict(name=ANIMALS[0], dx=0, dz=1, dy=0)
+        self.assertEqual(e.hunt(s, {'entities':[animal]}), 'turn_right_big')
+        self.assertEqual(e.hunt(s, {'entities':[animal]}), 'look_level')
+        ray = dict(hit='entity', type=animal['name'], distance=1.)
+        self.assertEqual(e.hunt(s, {'entities':[animal], 'ray':ray}), 'attack')
+
+    def test_scout_sprint_disabled_near_water(self):
+        grid = np.ones(GRID_CELLS, dtype=int)
+        grid[grid_index(3,-1,0)] = 7
+        self.assertTrue(Expert._water_near_scout({'grid':grid}))
+        grid[grid_index(3,-1,0)] = 4
+        self.assertFalse(Expert._water_near_scout({'grid':grid}))
+
+    def test_torch_macro_can_reach_floor_pitch_after_sealing(self):
+        from mc_rl.macros import expand
+        for repeat in (1, 8):
+            use = expand('place_torch', {'pitch':-70.}, repeat)
+            self.assertAlmostEqual(-70 + use[0]['camera'][0] * repeat, 85.)
+            self.assertEqual(use[-1], {'place':'torch'})

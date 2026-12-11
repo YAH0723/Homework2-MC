@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教师示范与模型输入</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;padding:20px;background:#111a23;color:#e6eef6;font:16px/1.55 "Microsoft YaHei",sans-serif}
+h1,h2,p{margin:0 0 8px}h1{font-size:26px}h2{font-size:18px}section{background:#1c2b37;padding:12px;border-radius:9px;margin:10px 0}
+small,.muted{color:#b7c9d8}a{color:#90caff}button,select{background:#263948;color:white;border:1px solid #557087;padding:5px 10px;border-radius:6px;font:inherit;cursor:pointer}
+button:hover{background:#286357}.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.grow{flex:1;min-width:100px}input{accent-color:#72e2b7}
+strong{color:#80ecc3}.badge{color:#ffd68b}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#111a23;border-radius:4px;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px;margin:9px 0}.metric{background:#111d27;padding:7px 9px;border-radius:5px}.metric b{font-size:18px}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:3px 7px;border-bottom:1px solid #3a4c5c}td.changed{color:#80ecc3}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}summary{cursor:pointer}#hint:empty{display:none}#events button{font-size:14px}
+@media(max-width:760px){body{padding:10px}.columns{grid-template-columns:1fr}.grid{gap:5px;font-size:13px}}
+</style>
+</head>
+<body>
+<h1>教师示范与模型输入</h1>
+<p id="summary" class="muted"></p>
+<section>
+<div class="row"><select id="episode" aria-label="示范轨迹"></select>
+<a id="replay">完整原始回放</a>
+<label id="only-wrap"><input id="only" type="checkbox">只看本局初筛候选</label></div>
+<div id="cases" class="row"></div>
+<div class="row"><button id="prev">上一步</button><button id="play">按游戏时间播放</button><button id="next">下一步</button>
+<label>速度 <select id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="20">20×</option></select></label><span id="step"></span></div>
+<div class="row"><label for="timeline">游戏刻</label><input id="timeline" class="grow" type="range" min="0" step="1"><span id="time"></span></div>
+<div class="row" id="events" aria-label="跳转到事件"></div>
+<small>左右键逐步查看。时间轴定位到最近的已记录决策，图像按宏动作记录。</small>
+</section>
+<section>
+<div class="row"><strong id="action"></strong><span class="badge" id="badge"></span></div>
+<div id="vitals" class="cards"></div>
+<p id="bag-summary" aria-label="执行前背包"></p>
+<div class="grid"><div>执行前 · 原生 128×128<canvas id="big" width="128" height="128"></canvas></div>
+<div>执行前 · 64×64<canvas id="small" width="64" height="64"></canvas></div>
+<div>执行后 · 原生 128×128<canvas id="after" width="128" height="128"></canvas></div></div>
+<p id="hint"></p>
+<div id="teacher-stage" class="muted"></div>
+<div id="change"></div>
+</section>
+<div class="columns">
+<section><h2>背包</h2>
+<label><input type="checkbox" id="zeros">显示数量为 0 的物品</label>
+<table><thead><tr><th>物品</th><th>执行前</th><th>执行后</th></tr></thead><tbody id="inventory"></tbody></table>
+<small>显示课程标准观测记录的全部物品类别及数量。</small></section>
+<section><h2>当前标准状态</h2>
+<table><thead><tr><th>字段</th><th>执行前</th><th>执行后</th></tr></thead><tbody id="state"></tbody></table></section>
+</div>
+<section><details><summary>展开模型实际输入 · 67 维向量和 33 个动作掩码</summary>
+<p id="input-meta"></p><p id="mask"></p>
+<table><thead><tr><th>编号</th><th>特征</th><th>决策时数值</th></tr></thead><tbody id="features"></tbody></table>
+</details></section>
+<section><details><summary>展开训练来源与初筛动作统计</summary>
+<table><thead><tr><th>动作</th><th>训练来源</th><th>初筛保留</th></tr></thead><tbody id="dist"></tbody></table>
+</details></section>
+<script>
+const data = /*DATA*/;
+const $ = id => document.getElementById(id);
+const names = {
+  log:'原木', planks:'木板', stick:'木棍', crafting_table:'工作台', wooden_pickaxe:'木镐',
+  wooden_sword:'木剑', dirt:'泥土', cobblestone:'圆石', coal:'煤炭', torch:'火把', furnace:'熔炉',
+  beef:'生牛肉', porkchop:'生猪肉', cooked_beef:'熟牛肉', cooked_porkchop:'熟猪肉',
+  mutton:'生羊肉', chicken:'生鸡肉', cooked_mutton:'熟羊肉', cooked_chicken:'熟鸡肉',
+  rabbit:'生兔肉', cooked_rabbit:'熟兔肉', air:'空气', other:'其他',
+  life:'生命', food:'饥饿', saturation:'饱和度', hand:'手持', ticks:'游戏刻', sun:'太阳亮度',
+  sky:'能看见天空', light:'光照', yaw:'朝向角', pitch:'俯仰角', sealed:'封顶记录',
+  table_near:'靠近工作台', stuck:'卡住计数', alive:'存活',
+  forward:'前进', forward_jump:'向前跳', turn_left:'左转', turn_right:'右转',
+  turn_left_big:'大幅左转', turn_right_big:'大幅右转', chop:'持续采集', attack:'短按攻击',
+  look_down:'低头', look_up:'抬头', look_level:'视角回正', dig_down:'向下挖掘',
+  sneak:'蹲伏', seal_above:'封顶', eat:'进食', equip_meat:'装备食物',
+  craft_planks:'制作木板', craft_stick:'制作木棍', craft_table:'合成工作台', place_table:'放置工作台',
+  craft_sword:'制作木剑', equip_sword:'装备木剑', craft_pickaxe:'制作木镐'
+};
+const stages = {escape:'脱困',wood:'取木',tools:'合成工具',food:'狩猎储粮',meal:'进食',
+  daylight:'白天补给与巡视',coal:'寻找煤矿',torch:'制作火把',shelter:'准备庇护',lighting:'庇护照明',wait:'在庇护处等待'};
+const reasons = {water:'检测到水域',continue_shaft:'继续当前庇护',unsafe_position:'位置危险',
+  urgent_shelter:'紧急庇护',hungry:'饥饿',first_meal_with_reserve:'可进食且有储备',
+  daylight_budget:'到达庇护时限',materials_ready:'合成材料就绪',return_to_table:'返回工作台',
+  daylight_food_opportunity:'附近有可尝试的食物来源',tool_materials:'需补工具材料',stock_food:'补充食物',coal_and_stick:'煤和木棍齐备',
+  replace_sticks:'补木棍',replace_planks:'补木板',replace_wood:'补原木',exposed_ore:'检测到露出煤矿',
+  scout_surface:'地表搜索',coal_search_exhausted:'煤矿搜索时限到',coal_water_limit:'找煤多次进水，结束该轮搜寻',supplies_ready:'材料齐备',
+  hungry_in_shelter:'庇护处进食',sealed_with_torch:'已封顶且有火把',
+  check_light:'等待并核对火把是否留住',torch_placement_exhausted:'放置火把多次未成功',shelter_lit:'庇护已点亮',
+  sealed_without_torch:'已封顶，当前无可用火把'};
+const events = {
+  log1:'首根原木', table:'工作台', shelter:'封顶成功', sealed:'封顶成功', fed:'结束时饥饿值达标',
+  t6000:'正午', t12000:'日落', t18000:'午夜', t24000:'全天门槛', '★lit':'火把放置成就'
+};
+const pinned = [
+  ['planks','制作木板','follow/002',28,'看库存每次如何把一根原木变成四块木板。'],
+  ['stick','制作木棍','follow/002',31,'木棍数量从 0 变为 4。'],
+  ['sword','制作木剑','follow/002',34,'工作台旁制作木剑。'],
+  ['equip-sword','装备木剑','follow/002',35,'注意手持栏的变化。'],
+  ['pickaxe','制作木镐','follow/002',36,'工作台旁制作木镐。'],
+  ['pickup','拾取原木','pickup/000',8,'前进后原木入包。'],
+  ['table','合成工作台','follow/002',32,'查看木板和工作台的变化。'],
+  ['place','放置工作台','follow/002',33,'工作台出现在游戏画面中。'],
+  ['shelter','成功封顶','follow/000',9,'这一步有材料消耗并触发官方里程碑。'],
+  ['missed-seal','封顶未计分','pilot/002',30,'角色偏离首次开挖位置，任务未记录封顶里程碑。'],
+  ['turn','转向歧义','pickup/000',7,'仅从当前学生画面很难确定必须左转。'],
+  ['no-log','探索未获木','pilot/000',39,'这局 90 步没有原木入包。']
+];
+const index = Object.fromEntries(data.state.map((name,i) => [name,i]));
+const replay = data.episodes;
+const samples = replay.reduce((n, ep) => n + ep.rows.length, 0);
+const approved = Object.values(data.kept).reduce((n, c) => n + c, 0);
+$('summary').textContent = replay.length + ' 局真实轨迹 · ' + samples + ' 次决策'
+  + (approved ? ' · ' + approved + ' 条初筛候选' : '') + ' · 128 与 64 使用同一决策时刻';
+let episode, selected = [], position, timer, frameRequest = 0;
+const cache = new Map();
+const value = (state,name) => state[index[name]];
+const get = (row,phase,name) => value(row[phase],name);
+const fmt = x => x == null ? '缺失' : typeof x === 'number' ? +x.toFixed(3) : x;
+const title = name => names[name] || name;
+const hand = item => item==='air' || item==='none' ? '空手' : title(item);
+const phase = ticks => ticks < 6000 ? '上午' : ticks < 12000 ? '下午' : ticks < 18000 ? '前半夜' : '后半夜';
+
+function draw(id, ep, n, dim, request) {
+  const path = ep.image[dim][Math.floor(n/64)];
+  if (!cache.has(path)) {
+    const image = new Image();
+    cache.set(path, new Promise((resolve,reject) => {
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = path;
+    }));
+    if (cache.size > 24) cache.delete(cache.keys().next().value);
+  }
+  const ctx = $(id).getContext('2d');
+  ctx.clearRect(0,0,dim,dim);
+  cache.get(path).then(image => {
+    if (request !== frameRequest) return;
+    const cell = n % 64;
+    ctx.drawImage(image,(cell%8)*dim,Math.floor(cell/8)*dim,dim,dim,0,0,dim,dim);
+  }).catch(() => { if (request === frameRequest) $('hint').textContent='画面加载失败，请保留旁边的 viewer-frames 文件夹。'; });
+}
+
+function table(id, keys, row, type='state') {
+  const tbody = $(id);
+  tbody.replaceChildren();
+  for (const key of keys) {
+    const a = get(row,'before',key), b = get(row,'after',key);
+    if (type === 'inventory' && !$('zeros').checked && !a && !b) continue;
+    const tr = tbody.insertRow();
+    tr.insertCell().textContent = title(key) + (type === 'inventory' ? ' · '+key : '');
+    tr.insertCell().textContent = key === 'hand' ? hand(a) : fmt(a);
+    const td = tr.insertCell();
+    td.textContent = key === 'hand' ? hand(b) : fmt(b);
+    if (a !== b) td.classList.add('changed');
+  }
+  if (!tbody.rows.length) tbody.insertRow().insertCell().textContent = '当前记录的物品数量均为 0。';
+}
+
+function show(j) {
+  position = Math.max(0, Math.min(j,selected.length-1));
+  const k = selected[position], r = episode.rows[k], request = ++frameRequest;
+  const start = get(r,'before','ticks'), end = get(r,'after','ticks');
+  $('step').textContent = '第 '+(k+1)+' / '+episode.rows.length+' 步';
+  $('timeline').value = start;
+  $('time').textContent = start+' → '+end+' 刻 · '+phase(start);
+  $('action').textContent = title(r.action)+' / '+r.action;
+  $('badge').textContent = r.keep != null ? '已初筛 · 候选第 '+(r.keep+1)+' 行' :
+    episode.split === 'train' ? '原始记录' : '开发 / 诊断记录';
+  $('vitals').replaceChildren();
+  for (const key of ['life','food','air','hand','light']) {
+    const card = document.createElement('div');
+    card.className = 'metric';
+    const max = {life:'/20',food:'/20',air:'/300',light:'/15'}[key] || '';
+    const fmtVital = phase => key === 'hand' ? hand(get(r,phase,key)) : fmt(get(r,phase,key))+max;
+    const text = fmtVital('before')+' → '+fmtVital('after');
+    card.append(title(key)+' ', Object.assign(document.createElement('b'),{textContent:text}));
+    $('vitals').append(card);
+  }
+  const items = data.state.slice(index.log);
+  const bag = items.filter(key=>get(r,'before',key)>0)
+    .map(key=>title(key)+' × '+fmt(get(r,'before',key)));
+  $('bag-summary').textContent = '动作前背包　'+(bag.join(' · ') || '空');
+  const delta = items.filter(a=>get(r,'before',a)!==get(r,'after',a))
+    .map(a=>title(a)+' '+fmt(get(r,'before',a))+' → '+fmt(get(r,'after',a)));
+  const milestones = r.milestones.map(m=>events[m]||m);
+  $('change').textContent = [...delta,...milestones].join(' · ');
+  const seal = r.action === 'seal_above' && get(r,'after','sealed') > get(r,'before','sealed');
+  const observedReason = r.reason==='shelter_lit' && get(r,'after','light')===0
+    ? '已触发放置记录，井内光照仍为 0' : reasons[r.reason]||r.reason;
+  $('teacher-stage').textContent = r.stage ? '教师阶段 '+(stages[r.stage]||r.stage)+' · '+observedReason : '';
+  $('hint').textContent = seal
+    ? '比较左右两图。左侧是低头看井底，右侧是抬头放置后的井顶。抬头与放置发生在同一个宏动作内。'
+    : pinned.find(c=>episode.id.startsWith(c[2])&&k===c[3])?.[4] || '';
+  table('inventory',items,r,'inventory');
+  table('state',['ticks','life','food','saturation','air','hand','sun','light','sky','x','y','z','yaw','pitch','sealed','table_near','stuck','alive'],r);
+  $('input-meta').textContent = episode.task+' · 决策标签 '+r.label
+    +' · 游戏刻特征 '+fmt(r.vec[data.features.indexOf('ticks')])+' = 动作前游戏刻 ÷ '+data.day+'（显示值四舍五入）';
+  $('mask').textContent = '允许动作 '+r.legal.length+' / '+data.macros.length+' · '+r.legal.map(i=>data.macros[i]).join('、');
+  const tbody = $('features');
+  tbody.replaceChildren();
+  for (const [i, name] of data.features.entries()) {
+    const tr = tbody.insertRow();
+    for (const text of [i,name,Number(r.vec[i]).toPrecision(6)]) tr.insertCell().textContent=text;
+  }
+  draw('big',episode,k,128,request);
+  draw('small',episode,k,64,request);
+  draw('after',episode,k+1,128,request);
+}
+
+function stop() {
+  clearTimeout(timer);
+  timer = null;
+  $('play').textContent = '按游戏时间播放';
+}
+
+function jumpTick(t) {
+  let i = selected.findIndex(k => get(episode.rows[k],'after','ticks') >= t);
+  show(i === -1 ? selected.length-1 : i);
+}
+
+function load(i, start = 0) {
+  stop();
+  episode = replay[i];
+  $('episode').value = i;
+  const hasReviewed = episode.rows.some(r => r.keep != null);
+  $('only-wrap').hidden = !hasReviewed;
+  if (!hasReviewed) $('only').checked = false;
+  selected = episode.rows.map((_,k)=>k).filter(k=>!$('only').checked||episode.rows[k].keep!=null);
+  $('replay').href = episode.id+'/replays/teacher.html';
+  $('timeline').max = episode.result.survival_steps;
+  const bar = $('events');
+  bar.replaceChildren();
+  const result = episode.result;
+  const status = result.died ? '死亡 · '+(result.death_cause||'死因未知') :
+    episode.task==='survive_day' && result.survival_steps>=data.completion ? '全天完成' :
+    result.success ? '任务完成' : '结束';
+  bar.append(status+' · '+result.survival_steps+' 刻');
+  function addJump(label, tick) {
+    const b = document.createElement('button');
+    b.textContent = label+' '+tick;
+    b.onclick = () => { stop(); jumpTick(tick); };
+    bar.append(b);
+  }
+  const jumps = Object.entries(result.milestones).map(([name,tick])=>[events[name]||name,tick]);
+  if (episode.task === 'survive_day' && result.survival_steps >= 6000) {
+    jumps.push(['出生',0],['末步',result.survival_steps]);
+    for (const key of ['planks','stick','wooden_pickaxe','wooden_sword','coal','torch']) {
+      const first = episode.rows.find(r=>get(r,'after',key)>get(r,'before',key));
+      if (first) jumps.push([title(key),get(first,'after','ticks')]);
+    }
+    const meat = ['beef','porkchop','mutton','chicken','rabbit','cooked_beef','cooked_porkchop',
+      'cooked_mutton','cooked_chicken','cooked_rabbit'];
+    const amount = (r,phase) => meat.reduce((n,key)=>n+(get(r,phase,key)||0),0);
+    const pickup = episode.rows.find(r=>amount(r,'after')>amount(r,'before'));
+    const eat = episode.rows.find(r=>r.action==='eat' && get(r,'after','food')>get(r,'before','food')
+      && amount(r,'after')<amount(r,'before'));
+    if (pickup) jumps.push(['肉类入包',get(pickup,'after','ticks')]);
+    const light = episode.rows.find(r=>r.action==='place_torch'
+      && get(r,'after','torch')<get(r,'before','torch'));
+    if (light) jumps.push(['放置火把',get(light,'after','ticks')]);
+    if (eat) jumps.push(['实际进食',get(eat,'after','ticks')]);
+  }
+  jumps.sort((a,b)=>a[1]-b[1]).forEach(([name,tick])=>addJump(name,tick));
+  const at = selected.findIndex(k=>k>=start);
+  show(at<0 ? selected.length-1 : at);
+}
+
+replay.forEach((ep,i)=>$('episode').add(new Option(ep.task+' · 地图 '+ep.seed+' · '+ep.id.split('/')[0],i)));
+const cases = pinned.flatMap(([key,label,prefix,k]) => {
+  const i = replay.findIndex(e=>e.id.startsWith(prefix));
+  if (i < 0) return [];
+  const b = document.createElement('button');
+  b.textContent=label;
+  b.onclick=()=>{ $('only').checked=false; load(i,k); };
+  $('cases').append(b);
+  return [{key,i,k}];
+});
+$('only').onchange = () => load(+$('episode').value,selected[position]);
+$('episode').onchange = () => load(+$('episode').value);
+$('timeline').oninput = () => { stop(); jumpTick(+$('timeline').value); };
+$('zeros').onchange = () => show(position);
+$('prev').onclick = () => { stop(); show(position-1); };
+$('next').onclick = () => { stop(); show(position+1); };
+$('play').onclick = () => {
+  if (timer) return stop();
+  if (position===selected.length-1) show(0);
+  $('play').textContent='暂停';
+  function next() {
+    if (position===selected.length-1) return stop();
+    const r = episode.rows[selected[position]];
+    const delay = (get(r,'after','ticks')-get(r,'before','ticks'))*50 / +$('speed').value;
+    timer = setTimeout(()=>{ show(position+1); next(); }, Math.max(40,delay));
+  }
+  next();
+};
+document.addEventListener('keydown', e => {
+  if (['INPUT','SELECT','BUTTON'].includes(e.target.tagName)) return;
+  if (e.key==='ArrowLeft') $('prev').click();
+  if (e.key==='ArrowRight') $('next').click();
+});
+for (const name of Object.keys(data.counts).sort((a,b)=>data.counts[b]-data.counts[a])) {
+  const row = $('dist').insertRow();
+  for (const text of [title(name)+' · '+name,data.counts[name],data.kept[name]||0])
+    row.insertCell().textContent=text;
+}
+const latestComplete = replay.reduce((index, ep, i) =>
+  ep.task==='survive_day' && !ep.result.died && ep.result.survival_steps>=data.completion ? i : index, 0);
+function openLink() {
+  const fragment = location.hash.slice(1);
+  const featured = cases.find(c=>c.key===fragment);
+  const params = new URLSearchParams(fragment);
+  const episodeNumber = Number(params.get('episode'));
+  const trial = Number.isInteger(episodeNumber) && episodeNumber>0 && episodeNumber<=replay.length
+    ? episodeNumber-1 : latestComplete;
+  load(featured?.i ?? trial, featured?.k ?? 0);
+  if (params.has('tick') && Number.isFinite(Number(params.get('tick')))) jumpTick(Number(params.get('tick')));
+}
+openLink();
+window.addEventListener('hashchange', openLink);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+64 [([245.5, 68.0, 104.5, 0.0], {'turn_right_big': 3, 'forward_jump': 1, 'chop': 28}, {}), ([236.5, 71.0, 243.5, 0.0], {'forward_jump': 30, 'turn_right_big': 2}, {})]
+{'n': 64, 'ticks': 1632, 'seconds': 38.56700811499991, 'reset': 49.06761833600012}
+transfer [('0', {'acc': 0.525, 'recall': 0.28847, 'loss': 1.70033}), ('25', {'acc': 0.54722, 'recall': 0.29534, 'loss': 1.51476}), ('50', {'acc': 0.50833, 'recall': 0.2766, 'loss': 1.62972}), ('100', {'acc': 0.41944, 'recall': 0.23575, 'loss': 1.79471})]
+scratch [(0, {'accuracy': 0.39722, 'recall': 0.09757, 'loss': 2.03657}), (1, {'accuracy': 0.54444, 'recall': 0.144, 'loss': 1.75579}), (2, {'accuracy': 0.33333, 'recall': 0.12609, 'loss': 2.10043})]
+128 [([244.5, 68.0, 105.5, 0.0], {'turn_right_big': 3, 'forward_jump': 3, 'chop': 26}, {}), ([236.5, 71.0, 244.5, 0.0], {'forward_jump': 32}, {})]
+{'n': 64, 'ticks': 1552, 'seconds': 41.85550475499997, 'reset': 45.34616111699995}
+transfer [('0', {'acc': 0.4, 'recall': 0.14211, 'loss': 1.72366}), ('25', {'acc': 0.51389, 'recall': 0.2169, 'loss': 1.54604}), ('50', {'acc': 0.5, 'recall': 0.24657, 'loss': 1.62999}), ('100', {'acc': 0.475, 'recall': 0.22387, 'loss': 1.72605})]
+scratch [(0, {'accuracy': 0.40278, 'recall': 0.1174, 'loss': 2.03544}), (1, {'accuracy': 0.54167, 'recall': 0.12317, 'loss': 1.76221}), (2, {'accuracy': 0.2, 'recall': 0.11072, 'loss': 2.52174})]
+min windows free, max WSL RSS 1553 7201

@@ -1,0 +1,576 @@
+[
+  {
+    "placements": [
+      {
+        "step": 277,
+        "tick": 2928.0,
+        "light_before": 0.0,
+        "light_after": 0.0,
+        "later_light": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "torch_before": 4.0,
+        "torch_after": 3.0,
+        "later_torch": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "stays_lit": false
+      }
+    ],
+    "final_light": 0.0,
+    "stages": [
+      {
+        "stage": "wood",
+        "reason": "tool_materials",
+        "tick": 0.0,
+        "step": 1
+      },
+      {
+        "stage": "tools",
+        "reason": "materials_ready",
+        "tick": 352.0,
+        "step": 15
+      },
+      {
+        "stage": "food",
+        "reason": "stock_food",
+        "tick": 456.0,
+        "step": 24
+      },
+      {
+        "stage": "coal",
+        "reason": "exposed_ore",
+        "tick": 2656.0,
+        "step": 269
+      },
+      {
+        "stage": "torch",
+        "reason": "coal_and_stick",
+        "tick": 2776.0,
+        "step": 273
+      },
+      {
+        "stage": "shelter",
+        "reason": "supplies_ready",
+        "tick": 2784.0,
+        "step": 274
+      },
+      {
+        "stage": "lighting",
+        "reason": "sealed_with_torch",
+        "tick": 2912.0,
+        "step": 277
+      },
+      {
+        "stage": "wait",
+        "reason": "shelter_lit",
+        "tick": 2928.0,
+        "step": 278
+      }
+    ],
+    "meals": [],
+    "torch_sealed": 1,
+    "collected": {
+      "log": 3.0,
+      "dirt": 4.0,
+      "crafting_table": 1.0,
+      "planks": 12.0,
+      "stick": 4.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0,
+      "coal": 1.0,
+      "torch": 5.0,
+      "cobblestone": 3.0
+    },
+    "seed": 85236,
+    "source": "attempt-2/000-survive_day-85236",
+    "completed": true,
+    "decisions": 2911,
+    "paired_rows": 2911,
+    "game_ticks": 23999.0,
+    "end_alive": 1.0,
+    "final_life": 20.0,
+    "final_food": 20.0,
+    "start_xyz": [
+      223.5,
+      65.0,
+      247.5
+    ],
+    "elapsed_s": 307.57812448999994,
+    "reset_s": 32.97990654399996,
+    "milestones": {
+      "log1": 120.0,
+      "table": 392.0,
+      "shelter": 2912.0,
+      "★lit": 2928.0,
+      "t6000": 6000.0,
+      "t12000": 12000.0,
+      "t18000": 18000.0,
+      "t24000": 23800.0,
+      "fed": 23999.0,
+      "★well_fed": 23999.0
+    },
+    "gains": {
+      "log": [
+        {
+          "ticks": 120.0,
+          "step": 5,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "turn_left"
+        },
+        {
+          "ticks": 232.0,
+          "step": 9,
+          "before": 1.0,
+          "after": 2.0,
+          "action": "chop"
+        },
+        {
+          "ticks": 352.0,
+          "step": 14,
+          "before": 2.0,
+          "after": 3.0,
+          "action": "chop"
+        }
+      ],
+      "planks": [
+        {
+          "ticks": 360.0,
+          "step": 15,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 368.0,
+          "step": 16,
+          "before": 4.0,
+          "after": 8.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 376.0,
+          "step": 17,
+          "before": 8.0,
+          "after": 12.0,
+          "action": "craft_planks"
+        }
+      ],
+      "stick": [
+        {
+          "ticks": 384.0,
+          "step": 18,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_stick"
+        }
+      ],
+      "crafting_table": [
+        {
+          "ticks": 392.0,
+          "step": 19,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_table"
+        }
+      ],
+      "wooden_sword": [
+        {
+          "ticks": 424.0,
+          "step": 21,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_sword"
+        }
+      ],
+      "wooden_pickaxe": [
+        {
+          "ticks": 456.0,
+          "step": 23,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_pickaxe"
+        }
+      ],
+      "meat": [],
+      "coal": [
+        {
+          "ticks": 2776.0,
+          "step": 272,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "chop"
+        }
+      ],
+      "torch": [
+        {
+          "ticks": 2784.0,
+          "step": 273,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_torch"
+        },
+        {
+          "ticks": 2936.0,
+          "step": 278,
+          "before": 3.0,
+          "after": 4.0,
+          "action": "sneak"
+        }
+      ],
+      "sealed": [
+        {
+          "ticks": 2912.0,
+          "step": 276,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "seal_above"
+        }
+      ]
+    },
+    "actions": {
+      "turn_left": 21,
+      "chop": 14,
+      "forward_jump": 44,
+      "look_up": 12,
+      "craft_planks": 3,
+      "craft_stick": 1,
+      "craft_table": 1,
+      "place_table": 1,
+      "craft_sword": 1,
+      "equip_sword": 1,
+      "craft_pickaxe": 1,
+      "turn_right_big": 57,
+      "turn_right": 6,
+      "look_level": 9,
+      "forward": 47,
+      "turn_left_big": 52,
+      "equip_pickaxe": 1,
+      "craft_torch": 1,
+      "dig_down": 2,
+      "seal_above": 1,
+      "place_torch": 1,
+      "sneak": 2634
+    },
+    "action_ticks": {
+      "turn_left": 168.0,
+      "chop": 672.0,
+      "forward_jump": 352.0,
+      "look_up": 96.0,
+      "craft_planks": 24.0,
+      "craft_stick": 8.0,
+      "craft_table": 8.0,
+      "place_table": 16.0,
+      "craft_sword": 16.0,
+      "equip_sword": 16.0,
+      "craft_pickaxe": 16.0,
+      "turn_right_big": 456.0,
+      "turn_right": 48.0,
+      "look_level": 72.0,
+      "forward": 376.0,
+      "turn_left_big": 416.0,
+      "equip_pickaxe": 16.0,
+      "craft_torch": 8.0,
+      "dig_down": 96.0,
+      "seal_above": 32.0,
+      "place_torch": 16.0,
+      "sneak": 21071.0
+    },
+    "eat_actions": 0
+  },
+  {
+    "placements": [],
+    "final_light": 0.0,
+    "stages": [
+      {
+        "stage": "wood",
+        "reason": "tool_materials",
+        "tick": 0.0,
+        "step": 1
+      },
+      {
+        "stage": "tools",
+        "reason": "materials_ready",
+        "tick": 456.0,
+        "step": 23
+      },
+      {
+        "stage": "food",
+        "reason": "stock_food",
+        "tick": 584.0,
+        "step": 34
+      },
+      {
+        "stage": "wood",
+        "reason": "tool_materials",
+        "tick": 2312.0,
+        "step": 172
+      },
+      {
+        "stage": "tools",
+        "reason": "materials_ready",
+        "tick": 3560.0,
+        "step": 233
+      },
+      {
+        "stage": "coal",
+        "reason": "exposed_ore",
+        "tick": 3672.0,
+        "step": 246
+      },
+      {
+        "stage": "shelter",
+        "reason": "coal_search_exhausted",
+        "tick": 7704.0,
+        "step": 494
+      },
+      {
+        "stage": "wait",
+        "reason": "sealed_without_torch",
+        "tick": 7832.0,
+        "step": 497
+      }
+    ],
+    "meals": [],
+    "torch_sealed": 0,
+    "collected": {
+      "log": 9.0,
+      "crafting_table": 1.0,
+      "planks": 20.0,
+      "stick": 8.0,
+      "wooden_sword": 2.0,
+      "wooden_pickaxe": 1.0,
+      "dirt": 34.0,
+      "cobblestone": 6.0
+    },
+    "seed": 85236,
+    "source": "attempt-3/000-survive_day-85236",
+    "completed": true,
+    "decisions": 2517,
+    "paired_rows": 2517,
+    "game_ticks": 23994.0,
+    "end_alive": 1.0,
+    "final_life": 19.333332,
+    "final_food": 17.0,
+    "start_xyz": [
+      223.5,
+      69.0,
+      250.5
+    ],
+    "elapsed_s": 463.60010477700007,
+    "reset_s": 28.64206082999999,
+    "milestones": {
+      "log1": 136.0,
+      "table": 496.0,
+      "t6000": 6000.0,
+      "shelter": 7832.0,
+      "t12000": 12000.0,
+      "t18000": 18000.0,
+      "t24000": 23800.0,
+      "fed": 23994.0
+    },
+    "gains": {
+      "log": [
+        {
+          "ticks": 136.0,
+          "step": 7,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "chop"
+        },
+        {
+          "ticks": 248.0,
+          "step": 11,
+          "before": 1.0,
+          "after": 2.0,
+          "action": "chop"
+        },
+        {
+          "ticks": 456.0,
+          "step": 22,
+          "before": 2.0,
+          "after": 3.0,
+          "action": "chop"
+        },
+        {
+          "ticks": 3560.0,
+          "step": 232,
+          "before": 0.0,
+          "after": 2.0,
+          "action": "turn_left_big"
+        },
+        {
+          "ticks": 3760.0,
+          "step": 253,
+          "before": 0.0,
+          "after": 3.0,
+          "action": "sprint_jump"
+        },
+        {
+          "ticks": 3776.0,
+          "step": 254,
+          "before": 3.0,
+          "after": 4.0,
+          "action": "sprint_jump"
+        }
+      ],
+      "planks": [
+        {
+          "ticks": 464.0,
+          "step": 23,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 472.0,
+          "step": 24,
+          "before": 4.0,
+          "after": 8.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 480.0,
+          "step": 25,
+          "before": 8.0,
+          "after": 12.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 3568.0,
+          "step": 233,
+          "before": 1.0,
+          "after": 5.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 3576.0,
+          "step": 234,
+          "before": 5.0,
+          "after": 9.0,
+          "action": "craft_planks"
+        }
+      ],
+      "stick": [
+        {
+          "ticks": 488.0,
+          "step": 26,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_stick"
+        },
+        {
+          "ticks": 3584.0,
+          "step": 235,
+          "before": 1.0,
+          "after": 5.0,
+          "action": "craft_stick"
+        }
+      ],
+      "crafting_table": [
+        {
+          "ticks": 496.0,
+          "step": 27,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_table"
+        }
+      ],
+      "wooden_sword": [
+        {
+          "ticks": 568.0,
+          "step": 32,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_sword"
+        },
+        {
+          "ticks": 3672.0,
+          "step": 245,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_sword"
+        }
+      ],
+      "wooden_pickaxe": [
+        {
+          "ticks": 584.0,
+          "step": 33,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_pickaxe"
+        }
+      ],
+      "meat": [],
+      "coal": [],
+      "torch": [],
+      "sealed": [
+        {
+          "ticks": 7832.0,
+          "step": 496,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "seal_above"
+        }
+      ]
+    },
+    "actions": {
+      "turn_left_big": 46,
+      "turn_left": 20,
+      "look_down": 6,
+      "chop": 62,
+      "look_level": 19,
+      "forward_jump": 55,
+      "forward": 34,
+      "craft_planks": 5,
+      "craft_stick": 2,
+      "craft_table": 1,
+      "place_table": 3,
+      "back": 1,
+      "craft_sword": 2,
+      "craft_pickaxe": 1,
+      "turn_right": 21,
+      "look_up": 22,
+      "turn_right_big": 39,
+      "attack": 3,
+      "equip_pickaxe": 1,
+      "sprint_jump": 150,
+      "dig_down": 2,
+      "seal_above": 1,
+      "sneak": 2021
+    },
+    "action_ticks": {
+      "turn_left_big": 368.0,
+      "turn_left": 160.0,
+      "look_down": 48.0,
+      "chop": 2976.0,
+      "look_level": 152.0,
+      "forward_jump": 440.0,
+      "forward": 272.0,
+      "craft_planks": 40.0,
+      "craft_stick": 16.0,
+      "craft_table": 8.0,
+      "place_table": 48.0,
+      "back": 8.0,
+      "craft_sword": 32.0,
+      "craft_pickaxe": 16.0,
+      "turn_right": 168.0,
+      "look_up": 176.0,
+      "turn_right_big": 312.0,
+      "attack": 48.0,
+      "equip_pickaxe": 16.0,
+      "sprint_jump": 2400.0,
+      "dig_down": 96.0,
+      "seal_above": 32.0,
+      "sneak": 16162.0
+    },
+    "eat_actions": 0
+  }
+]

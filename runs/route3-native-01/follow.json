@@ -1,0 +1,1 @@
+[{"task":"shelter","seed":85233,"steps":35,"split":"train"},{"task":"survive_day","seed":1802,"steps":80,"split":"train"},{"task":"tools","seed":85234,"steps":85,"search_limit":48,"split":"train"}]

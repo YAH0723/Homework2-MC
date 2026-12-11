@@ -107,6 +107,9 @@ class TaskEnv:
         invalid = not mask[action_index]
         if invalid:
             macro = "noop"
+        return self._execute_macro(macro, expand(macro, self.state, self.action_repeat), invalid)
+
+    def _execute_macro(self, macro, overrides, invalid=False):
         prev = self.state
         ticks_before = self.mem.ticks
         raw = None
@@ -115,7 +118,7 @@ class TaskEnv:
         executed = 0
         placed = set()
         before_step = prev
-        for override in expand(macro, prev, self.action_repeat):
+        for override in overrides:
             raw, _r, done, info = self.base.step(merge_action(self.no_op, override))
             executed += 1
             after_step = snapshot(raw, self.mem)

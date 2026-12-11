@@ -1,0 +1,190 @@
+[
+  {
+    "seed": 85235,
+    "source": "attempt-1/000-survive_day-85235",
+    "completed": true,
+    "decisions": 2902,
+    "paired_rows": 2902,
+    "game_ticks": 23999.0,
+    "end_alive": 1.0,
+    "final_life": 20.0,
+    "final_food": 20.0,
+    "start_xyz": [
+      -115.5,
+      73.0,
+      242.5
+    ],
+    "elapsed_s": 399.79962706599997,
+    "reset_s": 35.236664477,
+    "milestones": {
+      "log1": 184.0,
+      "table": 424.0,
+      "shelter": 2576.0,
+      "t6000": 6000.0,
+      "t12000": 12000.0,
+      "t18000": 18000.0,
+      "t24000": 23800.0,
+      "fed": 23999.0,
+      "★flawless": 23999.0,
+      "★well_fed": 23999.0
+    },
+    "gains": {
+      "log": [
+        {
+          "ticks": 184.0,
+          "step": 8,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "turn_left"
+        },
+        {
+          "ticks": 280.0,
+          "step": 10,
+          "before": 1.0,
+          "after": 2.0,
+          "action": "chop"
+        },
+        {
+          "ticks": 384.0,
+          "step": 13,
+          "before": 2.0,
+          "after": 3.0,
+          "action": "chop"
+        }
+      ],
+      "planks": [
+        {
+          "ticks": 392.0,
+          "step": 14,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 400.0,
+          "step": 15,
+          "before": 4.0,
+          "after": 8.0,
+          "action": "craft_planks"
+        },
+        {
+          "ticks": 408.0,
+          "step": 16,
+          "before": 8.0,
+          "after": 12.0,
+          "action": "craft_planks"
+        }
+      ],
+      "stick": [
+        {
+          "ticks": 416.0,
+          "step": 17,
+          "before": 0.0,
+          "after": 4.0,
+          "action": "craft_stick"
+        }
+      ],
+      "crafting_table": [
+        {
+          "ticks": 424.0,
+          "step": 18,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_table"
+        }
+      ],
+      "wooden_sword": [
+        {
+          "ticks": 456.0,
+          "step": 20,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_sword"
+        }
+      ],
+      "wooden_pickaxe": [
+        {
+          "ticks": 488.0,
+          "step": 22,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "craft_pickaxe"
+        }
+      ],
+      "meat": [
+        {
+          "ticks": 720.0,
+          "step": 47,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "forward"
+        },
+        {
+          "ticks": 1040.0,
+          "step": 85,
+          "before": 1.0,
+          "after": 2.0,
+          "action": "forward"
+        }
+      ],
+      "sealed": [
+        {
+          "ticks": 2576.0,
+          "step": 224,
+          "before": 0.0,
+          "after": 1.0,
+          "action": "seal_above"
+        }
+      ]
+    },
+    "actions": {
+      "turn_right_big": 12,
+      "chop": 14,
+      "forward_jump": 20,
+      "forward": 108,
+      "turn_left": 13,
+      "craft_planks": 3,
+      "craft_stick": 1,
+      "craft_table": 1,
+      "place_table": 1,
+      "craft_sword": 1,
+      "equip_sword": 1,
+      "craft_pickaxe": 1,
+      "turn_left_big": 18,
+      "attack": 6,
+      "turn_right": 8,
+      "look_level": 2,
+      "look_up": 4,
+      "look_down": 6,
+      "equip_pickaxe": 1,
+      "dig_down": 2,
+      "seal_above": 1,
+      "sneak": 2678
+    },
+    "action_ticks": {
+      "turn_right_big": 96.0,
+      "chop": 672.0,
+      "forward_jump": 160.0,
+      "forward": 864.0,
+      "turn_left": 104.0,
+      "craft_planks": 24.0,
+      "craft_stick": 8.0,
+      "craft_table": 8.0,
+      "place_table": 16.0,
+      "craft_sword": 16.0,
+      "equip_sword": 16.0,
+      "craft_pickaxe": 16.0,
+      "turn_left_big": 144.0,
+      "attack": 96.0,
+      "turn_right": 64.0,
+      "look_level": 16.0,
+      "look_up": 32.0,
+      "look_down": 48.0,
+      "equip_pickaxe": 16.0,
+      "dig_down": 128.0,
+      "seal_above": 32.0,
+      "sneak": 21423.0
+    },
+    "eat_actions": 0
+  }
+]

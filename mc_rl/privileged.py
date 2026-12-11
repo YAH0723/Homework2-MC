@@ -44,6 +44,7 @@ CODE_NAMES = {0: "other", 1: "air", 2: "log", 3: "leaves", 4: "dirt", 5: "stone"
 
 ENTITY_CODES = {
     "Cow": 1, "Pig": 2, "Sheep": 3, "Chicken": 4, "Rabbit": 15,
+    "log": 17, "log2": 18,  # dropped logs, teacher only
     "Zombie": 5, "Skeleton": 6, "Creeper": 7, "Spider": 8,
     "beef": 9, "porkchop": 10,
     "mutton": 13, "chicken": 14, "rabbit": 16,

@@ -1,0 +1,15 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+6301 40 22.2 {'log1': 320}
+6302 40 23.0 {}
+6303 35 46.0 {'log1': 416, 'log3': 832, 'planks': 840, 'stick': 856, 'table': 864, 'placed': 888}
+6304 22 9.9 {'log1': 136, 'log3': 328, 'planks': 336, 'stick': 352, 'table': 360, 'placed': 384}
+6305 40 12.0 {'log1': 320, 'log3': 544, 'planks': 552}
+6306 40 16.8 {}
+6307 40 27.0 {}
+6308 40 26.1 {'log1': 200}
+6309 40 12.2 {}

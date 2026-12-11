@@ -124,7 +124,7 @@ def collect(vec, policy, steps, tasks, seeds, beta=1.0, device="cpu", seed=0, ou
     return out, episodes
 
 
-def load_demos(paths, drop_tasks=(), drop_from=()):
+def load_demos(paths, drop_tasks=(), drop_from=(), *, action_count=None):
     """合并示范。drop_from 里的文件去掉 drop_tasks 这些任务的样本（例如旧专家在生存任务上的冒险策略）。
     任务由向量里的任务 one-hot 识别（features.task_of_vectors，兼容新旧两种向量长度）。"""
     from mc_rl.features import task_of_vectors
@@ -157,6 +157,13 @@ def load_demos(paths, drop_tasks=(), drop_from=()):
                       if a.shape[1] < width[key] else a for a in parts[key]]
     if not grouped:
         parts.pop("groups", None)
+    # Explicit fixed-head mode for Route 3. Never remap a newer action to an old one.
+    if action_count is not None:
+        if not 0 < action_count <= NUM_MACROS:
+            raise ValueError("Invalid action_count")
+        if any(np.any(y >= action_count) for y in parts["labels"]):
+            raise ValueError("Labels exceed requested action head; filter explicitly before loading")
+        parts["mask"] = [m[:, :action_count] for m in parts["mask"]]
     shapes = {a.shape[1:] for a in parts["pov"]}
     if len(shapes) > 1:
         raise ValueError("Demonstrations have different image sizes; train each resolution separately")
@@ -170,9 +177,10 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
 
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
+    num_actions = data["mask"].shape[1]
     keep = data["labels"] >= 0
-    keep &= data["labels"] < NUM_MACROS
-    keep &= data["mask"][np.arange(len(keep)), data["labels"].clip(0, NUM_MACROS - 1)]
+    keep &= data["labels"] < num_actions
+    keep &= data["mask"][np.arange(len(keep)), data["labels"].clip(0, num_actions - 1)]
     if getattr(model, "zero_level_mask", False):
         keep &= ~((data["labels"] == LOOK_LEVEL_INDEX) & (data["vec"][:, PITCH_INDEX] == 0))
     data = {key: value[keep] for key, value in data.items()}
@@ -180,7 +188,7 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
     if n < 2 or epochs < 1 or not 0 < val_frac < 1:
         raise ValueError("BC needs at least two valid samples, positive epochs and 0 < val_frac < 1")
     if model is None:
-        model = ActorCritic(vector_size(len(TASKS)), NUM_MACROS, arch=arch)
+        model = ActorCritic(vector_size(len(TASKS)), num_actions, arch=arch)
     if model.num_actions != data["mask"].shape[1]:
         raise ValueError("BC action head and masks differ. Load old checkpoints with upgrade=True.")
     model = model.to(device)
@@ -207,7 +215,7 @@ def train_bc(data, model=None, arch="cnn", epochs=20, batch_size=256, lr=3e-4, d
             raise ValueError(f"Need train and held-out seeds: use seeds with both seed % {period} == 1 and != 1")
         train_idx, val_idx = np.flatnonzero(~is_val), np.flatnonzero(is_val)
         split = "world_seed"
-    counts = np.bincount(data["labels"][train_idx], minlength=NUM_MACROS).astype(np.float64)
+    counts = np.bincount(data["labels"][train_idx], minlength=num_actions).astype(np.float64)
     freq = counts / max(counts.sum(), 1)
     weights = np.where(counts > 0, (1.0 / np.maximum(freq, 1e-6)) ** balance, 0.0)
     weights = weights / max((weights * freq).sum(), 1e-8)
@@ -303,7 +311,7 @@ def run_dagger(vec, model, rounds, steps, tasks, seeds, run_dir, device="cuda", 
                               device=device, seed=k, out_path=path, run_dir=run_dir, log_fn=log_fn,
                               task_weights=task_weights)
         paths.append(path)
-        data = load_demos(paths)
+        data = load_demos(paths, action_count=model.num_actions if model is not None else None)
         model, bc_hist = train_bc(data, model=model, epochs=epochs, device=device, log_fn=log_fn, lr=lr)
         summary = summarize_episodes(episodes)
         history.append({"round": k, "beta": beta, "samples": int(len(data["labels"])), "episodes": summary,

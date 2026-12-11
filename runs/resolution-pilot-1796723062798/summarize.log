@@ -1,0 +1,16 @@
+teacher 337 4312 195.26110810400002 214.84890281199998
+milestones [(6301, {'log1': 320}), (6302, {}), (6303, {'log1': 416, 'log3': 832, 'planks': 840, 'stick': 856, 'table': 864, 'placed': 888}), (6304, {'log1': 136, 'log3': 328, 'planks': 336, 'stick': 352, 'table': 360, 'placed': 384}), (6305, {'log1': 320, 'log3': 544, 'planks': 552}), (6306, {}), (6307, {}), (6308, {'log1': 200}), (6309, {})]
+64 7 {'seed': 7, 'train': 0.4977, 'accuracy': 0.1, 'recall': 0.1219, 'loss': 2.4234, 'shuffle': 0.1058, 'seconds': 0.9732, 'rss_mib': 330.6172}
+64 17 {'seed': 17, 'train': 0.4885, 'accuracy': 0.575, 'recall': 0.1111, 'loss': 1.6499, 'shuffle': 0.5708, 'seconds': 1.0179, 'rss_mib': 333.7422}
+64 27 {'seed': 27, 'train': 0.5853, 'accuracy': 0.325, 'recall': 0.1453, 'loss': 2.228, 'shuffle': 0.325, 'seconds': 1.0, 'rss_mib': 333.8984}
+mean 64 {'seed': 17.0, 'train': 0.5238, 'accuracy': 0.3333, 'recall': 0.1261, 'loss': 2.1004, 'shuffle': 0.3339, 'seconds': 0.9971, 'rss_mib': 332.7526}
+map {6307: 0.567, 6308: 0.117, 6309: 0.317}
+classes {'forward': (69, 0.507), 'forward_jump': (11, 0.091), 'turn_left': (6, 0.0), 'turn_right': (3, 0.0), 'turn_left_big': (2, 0.167), 'turn_right_big': (13, 0.179), 'look_down': (7, 0.0), 'look_level': (2, 0.0), 'chop': (7, 0.19)}
+128 7 {'seed': 7, 'train': 0.4608, 'accuracy': 0.0917, 'recall': 0.118, 'loss': 2.7527, 'shuffle': 0.095, 'seconds': 3.0042, 'rss_mib': 368.1055}
+128 17 {'seed': 17, 'train': 0.5484, 'accuracy': 0.3083, 'recall': 0.0765, 'loss': 2.2239, 'shuffle': 0.34, 'seconds': 2.9566, 'rss_mib': 368.7461}
+128 27 {'seed': 27, 'train': 0.5161, 'accuracy': 0.2, 'recall': 0.1377, 'loss': 2.5886, 'shuffle': 0.175, 'seconds': 2.897, 'rss_mib': 370.2383}
+mean 128 {'seed': 17.0, 'train': 0.5084, 'accuracy': 0.2, 'recall': 0.1107, 'loss': 2.5217, 'shuffle': 0.2033, 'seconds': 2.9526, 'rss_mib': 369.0299}
+map {6307: 0.425, 6308: 0.108, 6309: 0.067}
+classes {'forward': (69, 0.256), 'forward_jump': (11, 0.182), 'turn_left': (6, 0.056), 'turn_right': (3, 0.111), 'turn_left_big': (2, 0.0), 'turn_right_big': (13, 0.154), 'look_down': (7, 0.0), 'look_level': (2, 0.0), 'chop': (7, 0.238)}
+n 217 120 major forward_jump 0.09166666666666666
+train Counter({'forward_jump': 58, 'forward': 35, 'chop': 33, 'turn_right_big': 22, 'turn_left_big': 19, 'turn_left': 14, 'turn_right': 10, 'craft_planks': 8, 'look_up': 7, 'look_down': 5, 'craft_stick': 2, 'craft_table': 2, 'place_table': 2})

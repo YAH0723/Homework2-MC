@@ -1,0 +1,260 @@
+{
+  "url": "https://zenodo.org/records/12659939/files/MineRLObtainDiamond-v0.zip",
+  "member": "MineRLObtainDiamond-v0/v3_juvenile_apple_angel-7_117738-131163/rendered.npz",
+  "count": 122,
+  "fields": {
+    "reward.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "observation$inventory$coal.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$cobblestone.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$crafting_table.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$dirt.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$furnace.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$iron_axe.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$iron_ingot.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$iron_ore.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$iron_pickaxe.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$log.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$planks.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$stick.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$stone.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$stone_axe.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$stone_pickaxe.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$torch.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$wooden_axe.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$inventory$wooden_pickaxe.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$equipped_items.mainhand.damage.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$equipped_items.mainhand.maxDamage.npy": {
+      "descr": "<i4",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "observation$equipped_items.mainhand.type.npy": {
+      "descr": "<U14",
+      "fortran_order": false,
+      "shape": [
+        13333
+      ]
+    },
+    "action$forward.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$left.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$back.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$right.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$jump.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$sneak.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$sprint.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$attack.npy": {
+      "descr": "<i8",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$camera.npy": {
+      "descr": "<f4",
+      "fortran_order": false,
+      "shape": [
+        13332,
+        2
+      ]
+    },
+    "action$place.npy": {
+      "descr": "<U14",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$equip.npy": {
+      "descr": "<U14",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$craft.npy": {
+      "descr": "<U14",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$nearbyCraft.npy": {
+      "descr": "<U14",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    },
+    "action$nearbySmelt.npy": {
+      "descr": "<U10",
+      "fortran_order": false,
+      "shape": [
+        13332
+      ]
+    }
+  }
+}

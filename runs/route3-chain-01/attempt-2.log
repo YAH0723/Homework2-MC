@@ -1,0 +1,30 @@
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+{"job": {"task": "survive_day", "seed": 85236, "steps": 3000, "split": "dev"}, "rows": 2911, "actions": {"turn_left": 21, "chop": 14, "forward_jump": 44, "look_up": 12, "craft_planks": 3, "craft_stick": 1, "craft_table": 1, "place_table": 1, "craft_sword": 1, "equip_sword": 1, "craft_pickaxe": 1, "turn_right_big": 57, "turn_right": 6, "look_level": 9, "forward": 47, "turn_left_big": 52, "equip_pickaxe": 1, "craft_torch": 1, "dig_down": 2, "seal_above": 1, "place_torch": 1, "sneak": 2634}, "reset_s": 32.97990654399996, "elapsed_s": 307.57812448999994, "stop": "environment", "episode": {"task": "survive_day", "score": 100.0, "success": true, "milestones": {"log1": 120, "table": 392, "shelter": 2912, "t6000": 6000, "t12000": 12000, "t18000": 18000, "t24000": 23800, "fed": 23999}, "collected": {"log": 3.0, "dirt": 4.0, "crafting_table": 1.0, "planks": 12.0, "stick": 4.0, "wooden_sword": 1.0, "wooden_pickaxe": 1.0, "coal": 1.0, "torch": 5.0, "cobblestone": 3.0}, "events": {"torch_sealed": 1, "table_placed": 1, "hold_sword": 247, "torch_placed": 1}, "reward_parts": {"alive": 29.999, "damage": -2.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 25.0, "approach": 0.0, "milestone": 110.0, "achievement": 4.0}, "shaft_depth": 3.0, "max_dist": 19.46484008323578, "achievements": {"lit": 2928, "well_fed": 23999}, "seed": 85236, "survival_steps": 23999, "decisions": 2911, "full_chain": true, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 166.999}, "trace_sha": "ba6b2ce395ab1980a456f015fde70a51222687841d93741d404aeadcbb2a3410"}
+	Command being timed: "xvfb-run -a python -u -m scripts.collect_route3 --jobs runs/route3-chain-01/jobs-2.json --out runs/route3-chain-01/attempt-2 --limit 3000"
+	User time (seconds): 516.83
+	System time (seconds): 406.81
+	Percent of CPU this job got: 291%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:16.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2322672
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 174
+	Minor (reclaiming a frame) page faults: 832369
+	Voluntary context switches: 1684158
+	Involuntary context switches: 2581
+	Swaps: 0
+	File system inputs: 1661262
+	File system outputs: 1573568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

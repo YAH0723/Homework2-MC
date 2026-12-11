@@ -1,0 +1,11 @@
+{"job": {"task": "craft", "seed": 8002, "steps": 8, "split": "train"}, "rows": 8, "actions": {"turn_right_big": 1, "turn_left": 1, "forward_jump": 1, "forward": 2, "chop": 3}, "reset_s": 0.0008749380000381279, "elapsed_s": 0.01248462599994582, "stop": "collector_limit", "episode": {"task": "craft", "score": 10.0, "success": false, "milestones": {"log1": 136}, "collected": {"log": 2.0, "planks": 0.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.143, "milestone": 3.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 4.800000000000001, "achievements": {}, "seed": 8002, "survival_steps": 184, "decisions": 8, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 3.143}, "trace_sha": "704a9639f192798e1e6199a43db79155388e13f59459ddf27b83172928ed3145"}
+.../home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/herobraine/hero/mc.py:521: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/minerl/herobraine/hero/mc_constants.json' mode='r' encoding='UTF-8'>
+  all_data = json.load(open(mc_constants_file))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lenovo/miniconda3/envs/mc/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+......
+----------------------------------------------------------------------
+Ran 9 tests in 0.470s
+
+OK

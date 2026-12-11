@@ -1,0 +1,26 @@
+{
+  "seed": 85236,
+  "rows": 1260,
+  "shelter_preparation": 9000.0,
+  "first_dig": 9016.0,
+  "seal": 9176.0,
+  "end_ticks": 11824,
+  "stop": "collector_limit",
+  "life": 20.0,
+  "food": 20.0,
+  "collected": {
+    "log": 6.0,
+    "crafting_table": 1.0,
+    "planks": 24.0,
+    "stick": 8.0,
+    "wooden_sword": 1.0,
+    "wooden_pickaxe": 1.0,
+    "dirt": 4.0,
+    "meat": 3.0,
+    "raw_meat": 3.0
+  },
+  "after_seal_light": [
+    0.0
+  ],
+  "table_return_steps": 640
+}

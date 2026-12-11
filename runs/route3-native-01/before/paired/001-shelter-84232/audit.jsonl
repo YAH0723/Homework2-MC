@@ -1,0 +1,20 @@
+{"row": 0, "action": "dig_down", "evidence": ["descended"], "window_end": 0, "quality": "outcome"}
+{"row": 1, "action": "dig_down", "evidence": ["descended"], "window_end": 1, "quality": "outcome"}
+{"row": 2, "action": "seal_above", "evidence": ["seal_material_used", "seal_milestone"], "window_end": 2, "quality": "outcome"}
+{"row": 3, "action": "sneak", "evidence": [], "window_end": null, "quality": "unconfirmed"}
+{"row": 4, "action": "sneak", "evidence": [], "window_end": null, "quality": "unconfirmed"}
+{"row": 5, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 6, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 7, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 8, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 9, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 10, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 11, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 12, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 13, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 14, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 15, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 16, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 17, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 18, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
+{"row": 19, "action": "sneak", "evidence": [], "window_end": null, "quality": "repeated_wait"}
