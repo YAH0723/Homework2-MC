@@ -9,7 +9,7 @@ import numpy as np
 from mc_rl.expert import Expert
 from mc_rl.imitation import load_demos
 from mc_rl.mock_env import MockSurviveEnv
-from mc_rl.privileged import GRID_CELLS, grid_index
+from mc_rl.privileged import GRID_CELLS, grid_index, extract
 from mc_rl.tasks import get_task
 from scripts.collect_route3 import NAMES, NativeEnv, archive, register, save, validate
 from scripts.export_route3 import downsample, export
@@ -49,6 +49,32 @@ class TestRoute3Capture(unittest.TestCase):
         image[::2, ::2] = 255
         np.testing.assert_array_equal(downsample(image), np.full((64,64,3),64))
 
+    def test_full_teacher_inputs_are_separate_from_student_export(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            env=NativeEnv(lambda seed:Synthetic128(seed=seed),record=True,pov_size=128)
+            try:
+                archive(dict(self.job,steps=2),env,root/'ep',full_audit=True)
+            finally:
+                env.close()
+            files=sorted((root/'ep/teacher-input').glob('*.npz'))
+            self.assertTrue(files)
+            with np.load(files[0]) as data:
+                self.assertEqual(data['grid'].ndim,1)
+                self.assertIn('memory',json.loads(str(data['expert_before_json'])))
+                self.assertIn('x',json.loads(str(data['state_json'])))
+            with np.load(root/'ep/raw/000000.npz') as data:
+                self.assertNotIn('grid',data.files)
+                self.assertNotIn('expert_before_json',data.files)
+
+    def test_teacher_sensor_matches_fourteen_block_horizontal_bound(self):
+        from mc_rl.privileged import GRID_MIN, GRID_MAX
+        self.assertEqual((GRID_MIN[0],GRID_MAX[0]),(-14,14))
+        grid=np.ones(GRID_CELLS,dtype=np.int8)
+        grid[grid_index(12,1,0)]=2
+        privileged=extract(dict(priv_grid=grid,location_stats=dict(xpos=0.,ypos=64.,zpos=0.)))
+        np.testing.assert_allclose(privileged['logs'],[(12.5,1.5,.5)])
+
     def test_archive_and_alignment(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -83,7 +109,7 @@ class TestRoute3Capture(unittest.TestCase):
                      vec=np.zeros((1,67)), pov=np.zeros((1,128,128,3),np.uint8))
             with self.assertRaisesRegex(ValueError, 'exceed'):
                 load_demos([p], action_count=33)
-            self.assertEqual(load_demos([p])['mask'].shape[1],45)
+            self.assertEqual(load_demos([p],action_count=45)['mask'].shape[1],45)
 
     def test_near_bank_lock_stall_and_reset(self):
         e = Expert()

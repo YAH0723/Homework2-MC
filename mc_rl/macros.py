@@ -56,10 +56,12 @@ MOVES = {
     "back_left": ("back", "left"), "back_right": ("back", "right"),
     "jump": ("jump",), "mine_hold": ("attack",),
 }
-FINE = {"fine_left": (0, -5), "fine_right": (0, 5),
-        "fine_up": (-5, 0), "fine_down": (5, 0)}
+FINE = {"fine_left": (0, -1), "fine_right": (0, 1),
+        "fine_up": (-1, 0), "fine_down": (1, 0)}
 MACRO_TABLE += tuple((key, "+".join(keys)) for key, keys in MOVES.items())
-MACRO_TABLE += tuple((key, "5°") for key in FINE)
+MACRO_TABLE += tuple((key, "1°; visual45-fine1-v1") for key in FINE)
+SCAN = {"scan_left": (0,-3), "scan_right": (0,3)}
+MACRO_TABLE += tuple((key, "3°; visual47-scan3-v2") for key in SCAN)
 
 MACROS = tuple(name for name, _ in MACRO_TABLE)
 MACRO_INDEX = {name: index for index, name in enumerate(MACROS)}
@@ -115,8 +117,8 @@ def expand(name, state, repeat):
     pitch = state["pitch"]
     if name in MOVES:
         return [dict.fromkeys(MOVES[name], 1)]
-    if name in FINE:
-        delta, yaw = FINE[name]
+    if name in FINE or name in SCAN:
+        delta, yaw = (FINE if name in FINE else SCAN)[name]
         return [{"camera": _cam(np.clip(pitch + delta, -90, 90) - pitch, yaw, repeat)}]
     if name == "noop":
         return [{}]

@@ -30,14 +30,20 @@ def target_angles(dx, dy, dz):
 
 
 class Expert:
-    def __init__(self, seed=0, eat_below=15, shelter_tick=10800, hunt_until=9000, safe_shelter_tick=2400):
+    def __init__(self, seed=0, eat_below=15, shelter_tick=10800, hunt_until=9000, safe_shelter_tick=2400,
+                 visual_first=False, visibility_radius=14, scan_direction=1):
         self.rng = np.random.default_rng(seed)
         self.safe_shelter_tick = safe_shelter_tick
         self.eat_below = eat_below
         self.shelter_tick = shelter_tick
         self.hunt_until = hunt_until
+        self.visual_first = visual_first
+        self.visibility_radius = visibility_radius
+        self.scan_direction = scan_direction
 
     def reset(self, task):
+        from mc_rl.visible_tree import VisibleTreePolicy
+        self.visible_tree = VisibleTreePolicy(self.visibility_radius, self.scan_direction) if self.visual_first else None
         self.day_stage = None
         self.day_reason = None
         self.day_food_since = None
@@ -622,6 +628,8 @@ class Expert:
         self.mem = mem
         was_escaping = self.water_escape
         if self._escaping_water(state, priv):
+            if self.visible_tree is not None:
+                self.visible_tree.audit=dict(event='water_recovery',phase=self.visible_tree.phase)
             if name == "survive_day":
                 if not was_escaping and self.day_stage == "coal":
                     self.day_coal_water_entries += 1
@@ -640,6 +648,8 @@ class Expert:
         if name == "explore":
             return self.wander(state, priv)
         if name == "wood":
+            if self.visible_tree is not None:
+                return self.visible_tree.act(state, priv or {}, mem)
             return self.chop_toward(state, priv)
         if name == "craft":
             if tracker.collected["log"] < 3 and state["planks"] < 6 and state["crafting_table"] < 1 \

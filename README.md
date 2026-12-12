@@ -1,5 +1,19 @@
 # Minecraft 生存课程小组项目
 
+## 当前教师版本 · 2026-12-13
+
+从 [TEACHER_HANDOFF.md](TEACHER_HANDOFF.md) 开始，查看运行步骤、动作接口、实际结果与后续优化方向。
+
+规则教师支持可见树扫描、无树时沿陆地持续直行、画面侧面发现树后转向、走近和砍树。当前还存在拾取循环和树叶遮挡恢复问题。最新三图获得 0、2、1 个原木，学生尚未训练。
+
+- [逐帧示例与三批结果](teacher_release/evidence/land.html)可下载后在浏览器打开。
+- [Releases](https://github.com/YAH0723/Homework2-MC/releases/tag/teacher-20261213)提供当前源码包、交接文档和精简测试结果。
+- 使用已有 Python 3.8 / Java 8 / MineRL 0.4.4 环境，执行 `bash scripts/run_visible_teacher.sh runs/teacher-wood-demo`。
+
+教师专用网格、实体、准星和阶段信息与学生输入分开保存。当前使用 47 动作、2 刻重复、原生 128×128 输入和 14 格选树半径。细节、历史动作兼容限制和复现命令见交接说明。
+
+本仓库保留上游历史说明，部分历史权重和实验链接所指文件需要另行获取。下方内容沿用上游交接版本。
+
 **2026-12-11 组员请先读 [交接说明](TEAM_HANDOFF.md)。** 已同步最新规则教师、自动采集和配对导出工具。先处理重复回访，再补采进食和稳定照明。正式 P4 与三项公共基线见交接说明。
 
 [44 局教师回放](TEACHER_EPISODES.md) · [路线 3 训练方案](ROUTE3_TRAINING_PLAN.md) · [采集与实测](ROUTE3_CAPTURE.md) · [正式结果](P4_EVALUATION.md) · [组员基线](results/public_baselines_ar1_4483053/BASELINE_REPORT.md)

@@ -1,0 +1,167 @@
+[
+  {
+    "seed": 7504,
+    "split": "train",
+    "logs": 3,
+    "rows": 139,
+    "game_ticks": 458,
+    "stop": "collection_goal_logs",
+    "land_steps": 0,
+    "longest_straight": 0,
+    "headings": [],
+    "detections": [],
+    "locks": [
+      {
+        "row": 47,
+        "column": [
+          229,
+          210
+        ],
+        "distance": 9.65
+      }
+    ],
+    "attacks": 18,
+    "replay": "000-wood-7504/replays/teacher.html"
+  },
+  {
+    "seed": 7512,
+    "split": "dev",
+    "logs": 1,
+    "rows": 1103,
+    "game_ticks": 2406,
+    "stop": "environment",
+    "land_steps": 342,
+    "longest_straight": 146,
+    "headings": [
+      {
+        "row": 121,
+        "yaw": 0.0,
+        "reason": "initial"
+      },
+      {
+        "row": 159,
+        "yaw": -30.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 196,
+        "yaw": -75.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 245,
+        "yaw": -135.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 577,
+        "yaw": -12.0,
+        "reason": "initial"
+      },
+      {
+        "row": 788,
+        "yaw": 42.0,
+        "reason": "initial"
+      },
+      {
+        "row": 822,
+        "yaw": 102.0,
+        "reason": "wall_water_drop_or_headroom"
+      }
+    ],
+    "detections": [
+      {
+        "row": 293,
+        "yaw_error": 46.2,
+        "column": [
+          57,
+          269
+        ]
+      },
+      {
+        "row": 587,
+        "yaw_error": 33.53,
+        "column": [
+          58,
+          274
+        ]
+      },
+      {
+        "row": 972,
+        "yaw_error": 60.96,
+        "column": [
+          -14,
+          278
+        ]
+      }
+    ],
+    "locks": [
+      {
+        "row": 299,
+        "column": [
+          57,
+          269
+        ],
+        "distance": 13.54
+      },
+      {
+        "row": 598,
+        "column": [
+          58,
+          274
+        ],
+        "distance": 4.29
+      },
+      {
+        "row": 976,
+        "column": [
+          -14,
+          278
+        ],
+        "distance": 13.52
+      }
+    ],
+    "attacks": 20,
+    "replay": "001-wood-7512/replays/teacher.html"
+  },
+  {
+    "seed": 7505,
+    "split": "train",
+    "logs": 1,
+    "rows": 1080,
+    "game_ticks": 2400,
+    "stop": "environment",
+    "land_steps": 0,
+    "longest_straight": 0,
+    "headings": [],
+    "detections": [],
+    "locks": [
+      {
+        "row": 60,
+        "column": [
+          136,
+          217
+        ],
+        "distance": 13.58
+      },
+      {
+        "row": 197,
+        "column": [
+          139,
+          218
+        ],
+        "distance": 8.45
+      },
+      {
+        "row": 454,
+        "column": [
+          139,
+          217
+        ],
+        "distance": 2.39
+      }
+    ],
+    "attacks": 24,
+    "replay": "002-wood-7505/replays/teacher.html"
+  }
+]

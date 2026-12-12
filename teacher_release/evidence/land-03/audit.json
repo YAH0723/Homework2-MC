@@ -1,0 +1,250 @@
+[
+  {
+    "seed": 7504,
+    "split": "train",
+    "logs": 0,
+    "rows": 1200,
+    "game_ticks": 2400,
+    "stop": "environment",
+    "land_steps": 786,
+    "longest_straight": 199,
+    "headings": [
+      {
+        "row": 121,
+        "yaw": -30.0,
+        "reason": "initial"
+      },
+      {
+        "row": 526,
+        "yaw": 68.0,
+        "reason": "initial"
+      },
+      {
+        "row": 631,
+        "yaw": -142.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 730,
+        "yaw": 128.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 762,
+        "yaw": -37.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 823,
+        "yaw": 128.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 879,
+        "yaw": -52.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 952,
+        "yaw": 158.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 1002,
+        "yaw": -7.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 1069,
+        "yaw": 173.0,
+        "reason": "wall_water_drop_or_headroom"
+      }
+    ],
+    "detections": [
+      {
+        "row": 322,
+        "yaw_error": 28.51,
+        "column": [
+          273,
+          297
+        ]
+      },
+      {
+        "row": 328,
+        "yaw_error": 31.13,
+        "column": [
+          273,
+          297
+        ]
+      },
+      {
+        "row": 340,
+        "yaw_error": 32.9,
+        "column": [
+          273,
+          297
+        ]
+      },
+      {
+        "row": 350,
+        "yaw_error": 34.74,
+        "column": [
+          273,
+          297
+        ]
+      },
+      {
+        "row": 362,
+        "yaw_error": 36.9,
+        "column": [
+          273,
+          297
+        ]
+      }
+    ],
+    "locks": [
+      {
+        "row": 381,
+        "column": [
+          273,
+          297
+        ],
+        "distance": 10.43
+      }
+    ],
+    "attacks": 0,
+    "replay": "000-wood-7504/replays/teacher.html"
+  },
+  {
+    "seed": 7512,
+    "split": "dev",
+    "logs": 2,
+    "rows": 1015,
+    "game_ticks": 2400,
+    "stop": "environment",
+    "land_steps": 103,
+    "longest_straight": 66,
+    "headings": [
+      {
+        "row": 121,
+        "yaw": 0.0,
+        "reason": "initial"
+      },
+      {
+        "row": 401,
+        "yaw": 42.0,
+        "reason": "initial"
+      }
+    ],
+    "detections": [
+      {
+        "row": 187,
+        "yaw_error": 41.99,
+        "column": [
+          15,
+          279
+        ]
+      },
+      {
+        "row": 210,
+        "yaw_error": 44.31,
+        "column": [
+          15,
+          279
+        ]
+      },
+      {
+        "row": 231,
+        "yaw_error": 45.98,
+        "column": [
+          15,
+          279
+        ]
+      },
+      {
+        "row": 439,
+        "yaw_error": 41.16,
+        "column": [
+          4,
+          301
+        ]
+      },
+      {
+        "row": 455,
+        "yaw_error": 42.55,
+        "column": [
+          4,
+          301
+        ]
+      },
+      {
+        "row": 471,
+        "yaw_error": 43.79,
+        "column": [
+          4,
+          301
+        ]
+      },
+      {
+        "row": 489,
+        "yaw_error": 45.08,
+        "column": [
+          4,
+          301
+        ]
+      }
+    ],
+    "locks": [
+      {
+        "row": 234,
+        "column": [
+          15,
+          279
+        ],
+        "distance": 7.78
+      },
+      {
+        "row": 492,
+        "column": [
+          4,
+          301
+        ],
+        "distance": 12.34
+      },
+      {
+        "row": 600,
+        "column": [
+          3,
+          306
+        ],
+        "distance": 5.86
+      }
+    ],
+    "attacks": 37,
+    "replay": "001-wood-7512/replays/teacher.html"
+  },
+  {
+    "seed": 7505,
+    "split": "train",
+    "logs": 1,
+    "rows": 1045,
+    "game_ticks": 2400,
+    "stop": "environment",
+    "land_steps": 0,
+    "longest_straight": 0,
+    "headings": [],
+    "detections": [],
+    "locks": [
+      {
+        "row": 34,
+        "column": [
+          139,
+          217
+        ],
+        "distance": 9.68
+      }
+    ],
+    "attacks": 31,
+    "replay": "002-wood-7505/replays/teacher.html"
+  }
+]

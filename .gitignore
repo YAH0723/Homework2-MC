@@ -35,3 +35,7 @@ materials/
 *.vhdx
 .env
 .env.*
+
+# Portable teacher handoff and reviewed result summaries.
+!teacher_release/*.json
+!teacher_release/**/*.json

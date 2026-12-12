@@ -1,7 +1,7 @@
 """训练专用的特权观测。
 
 在 SurviveDayEnvSpec 的子类上多挂三个 Malmo 观测：
-- ObservationFromGrid：身边 21×9×21 的方块类型，编码成小整数；
+- ObservationFromGrid：水平 ±14 格、竖直 -12..8 格的方块类型，编码成小整数；
 - ObservationFromNearbyEntities：附近的动物、怪物和掉落物，转成相对坐标表；
 - ObservationFromRay：准星指着的方块或实体。
 
@@ -13,8 +13,8 @@ import math
 
 import numpy as np
 
-GRID_MIN = (-10, -3, -10)
-GRID_MAX = (10, 5, 10)
+GRID_MIN = (-14, -12, -14)
+GRID_MAX = (14, 8, 14)
 GRID_SHAPE = tuple(hi - lo + 1 for lo, hi in zip(GRID_MIN, GRID_MAX))  # x, y, z
 GRID_CELLS = GRID_SHAPE[0] * GRID_SHAPE[1] * GRID_SHAPE[2]
 
@@ -230,7 +230,8 @@ def _build_handlers():
 
         def from_hero(self, info):
             sight = info.get("LineOfSight") or {}
-            if not sight or not sight.get("inRange", True):
+            # inRange means interaction reach; visible trees can be farther away.
+            if not sight:
                 return np.zeros(3, dtype=np.float32)
             hit = RAY_HIT.get(str(sight.get("hitType", "none")), 0)
             kind = str(sight.get("type", ""))

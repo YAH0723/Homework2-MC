@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 7504,
+    "split": "train",
+    "logs": 3,
+    "rows": 351,
+    "game_ticks": 892,
+    "stop": "collection_goal_logs",
+    "land_steps": 99,
+    "longest_straight": 99,
+    "headings": [
+      {
+        "row": 121,
+        "yaw": -45.0,
+        "reason": "initial"
+      }
+    ],
+    "detections": [
+      {
+        "row": 223,
+        "yaw_error": 16.77,
+        "column": [
+          276,
+          256
+        ]
+      }
+    ],
+    "locks": [
+      {
+        "row": 224,
+        "column": [
+          276,
+          256
+        ],
+        "distance": 13.12
+      }
+    ],
+    "attacks": 19,
+    "replay": "000-wood-7504/replays/teacher.html"
+  },
+  {
+    "seed": 7512,
+    "split": "dev",
+    "logs": 0,
+    "rows": 1200,
+    "game_ticks": 2400,
+    "stop": "environment",
+    "land_steps": 300,
+    "longest_straight": 171,
+    "headings": [
+      {
+        "row": 121,
+        "yaw": -165.0,
+        "reason": "initial"
+      },
+      {
+        "row": 162,
+        "yaw": 90.0,
+        "reason": "wall_water_drop_or_headroom"
+      },
+      {
+        "row": 340,
+        "yaw": 135.0,
+        "reason": "wall_water_drop_or_headroom"
+      }
+    ],
+    "detections": [
+      {
+        "row": 442,
+        "yaw_error": 35.57,
+        "column": [
+          -90,
+          209
+        ]
+      }
+    ],
+    "locks": [
+      {
+        "row": 450,
+        "column": [
+          -90,
+          209
+        ],
+        "distance": 12.97
+      }
+    ],
+    "attacks": 0,
+    "replay": "001-wood-7512/replays/teacher.html"
+  },
+  {
+    "seed": 7505,
+    "split": "train",
+    "logs": 0,
+    "rows": 1200,
+    "game_ticks": 2400,
+    "stop": "environment",
+    "land_steps": 0,
+    "longest_straight": 0,
+    "headings": [],
+    "detections": [],
+    "locks": [
+      {
+        "row": 39,
+        "column": [
+          136,
+          217
+        ],
+        "distance": 12.31
+      },
+      {
+        "row": 165,
+        "column": [
+          139,
+          218
+        ],
+        "distance": 6.21
+      }
+    ],
+    "attacks": 0,
+    "replay": "002-wood-7505/replays/teacher.html"
+  }
+]

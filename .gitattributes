@@ -1,1 +1,2 @@
 runs/route3-*/** -text
+*.sh text eol=lf

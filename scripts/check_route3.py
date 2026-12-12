@@ -9,6 +9,7 @@ import torch
 
 from mc_rl.imitation import load_demos
 from mc_rl.models import ActorCritic, to_tensors
+from mc_rl.macros import MACROS, LEGACY_COUNT, NUM_MACROS
 from scripts.collect_route3 import sha, validate
 from scripts.export_route3 import downsample
 
@@ -18,6 +19,17 @@ def check(folder, models):
     meta = json.loads((folder / 'index.json').read_text())
     job = meta['job']
     validate([job])
+    count = meta.get('action_count', LEGACY_COUNT)
+    if (count not in (LEGACY_COUNT,45,NUM_MACROS)
+            or tuple(meta.get('action_names', MACROS[:count])) != MACROS[:count]
+            or meta.get('repeat',8) != (8 if count == LEGACY_COUNT else 2)
+            or meta.get('action_contract', 'legacy33') != {33:'legacy33',45:'visual45-fine1-v1',47:'visual47-scan3-v2'}[count]):
+        raise ValueError('Unknown action contract')
+    if (64,count) not in models:
+        torch.manual_seed(0)
+        models[64,count] = ActorCritic(67,count,pov_size=64,zero_level_mask=True).eval()
+        models[128,count] = ActorCritic(67,count,pov_size=128,zero_level_mask=True).eval()
+        models[128,count].load_state_dict(models[64,count].state_dict())
     if not meta['rows']:
         if meta['files'] or meta['row_ids']:
             raise ValueError('Inconsistent empty export')
@@ -29,17 +41,17 @@ def check(folder, models):
             raise ValueError(f'Hash mismatch {p}')
         with np.load(p) as f:
             np.testing.assert_array_equal(f['row_ids'], meta['row_ids'])
-        x = data[size] = load_demos([p], action_count=33)
+        x = data[size] = load_demos([p], action_count=count)
         n = meta['rows']
         if (x['pov'].shape != (n,size,size,3) or x['pov'].dtype != np.uint8
-                or x['vec'].shape != (n,67) or x['mask'].shape != (n,33)
+                or x['vec'].shape != (n,67) or x['mask'].shape != (n,count)
                 or not np.all(x['groups'] == job['seed'])
-                or not np.all((x['labels'] >= 0) & (x['labels'] < 33))
+                or not np.all((x['labels'] >= 0) & (x['labels'] < count))
                 or not x['mask'][np.arange(n), x['labels']].all()):
             raise ValueError(f'Invalid samples in {p}')
         for i in range(0, n, 64):
             batch = to_tensors({k:v[i:i+64] for k,v in x.items()}, 'cpu')
-            model = models[size]
+            model = models[size,count]
             logits, value = model(batch)
             valid = model.policy_mask(batch)
             labels = torch.as_tensor(x['labels'][i:i+64],dtype=torch.long)
@@ -59,9 +71,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('exports', nargs='+', type=Path, help='One or more paired/ or reviewed/ directories')
     args = p.parse_args()
-    torch.manual_seed(0)
-    models = {n:ActorCritic(67,33,pov_size=n,zero_level_mask=True).eval() for n in (64,128)}
-    models[128].load_state_dict(models[64].state_dict())
+    models = {}
     jobs, counts = [], Counter()
     for root in args.exports:
         paths = sorted(root.glob('*/index.json'))

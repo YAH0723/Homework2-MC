@@ -9,7 +9,7 @@ import numpy as np
 
 from scripts.collect_route3 import NAMES, encode, save, sha, validate
 from mc_rl.features import vectorize
-from mc_rl.macros import action_mask
+from mc_rl.macros import action_mask, MACROS, LEGACY_COUNT, NUM_MACROS
 from mc_rl.tasks import TASK_INDEX, TASKS
 
 
@@ -77,7 +77,16 @@ def export(folder, dest, approved=None):
     job = result['job']
     validate([job])
     manifest = json.loads((folder.parent/'manifest.json').read_text())
-    if manifest['macros'] != list(NAMES) or job not in manifest['jobs'] or manifest['native'] != 128:
+    names = tuple(manifest['macros'])
+    count = len(names)
+    contract = manifest.get('action_contract', 'legacy33')
+    repeat = manifest.get('repeat', 8)
+    if (count not in (LEGACY_COUNT, 45, NUM_MACROS) or names != MACROS[:count]
+            or (count == 45 and contract != 'visual45-fine1-v1')
+            or (count == NUM_MACROS and contract != 'visual47-scan3-v2')
+            or (count == LEGACY_COUNT and contract != 'legacy33')
+            or repeat != (8 if count == LEGACY_COUNT else 2)
+            or job not in manifest['jobs'] or manifest['native'] != 128):
         raise ValueError('Wrong source contract')
     trace = folder/'trace.jsonl'
     rows = [json.loads(line) for line in trace.read_text().splitlines()]
@@ -100,13 +109,13 @@ def export(folder, dest, approved=None):
             x = {k: data[k] for k in ('pov','vec','mask','labels','groups','env_mask')}
         a = r['before']
         v = vectorize(a, TASK_INDEX[job['task']], len(TASKS))
-        m = action_mask(a)[:33].copy()
+        m = action_mask(a)[:count].copy()
         if not np.array_equal(m, x.pop('env_mask')):
             raise ValueError(f'Environment mask mismatch {i}')
         if a['pitch'] == 0:
-            m[NAMES.index('look_level')] = False
+            m[names.index('look_level')] = False
         label = int(x['labels'])
-        proposed = NAMES.index(r['proposal'])
+        proposed = names.index(r['proposal'])
         if (i != r['row'] or (i and rows[i-1]['after'] != a)
                 or int(x['groups']) != job['seed'] or x['pov'].shape != (128,128,3)
                 or x['pov'].dtype != np.uint8 or not np.array_equal(x['pov'], frames[i])
@@ -144,10 +153,11 @@ def export(folder, dest, approved=None):
             np.savez_compressed(path, **arr, row_ids=np.asarray(chosen))
             hashes[path.name] = sha(path)
     summary = dict(source=str(folder), job=job, trace_sha=result['trace_sha'],
+                   action_count=count, action_names=names, action_contract=contract, repeat=repeat,
                    source_manifest_sha=sha(folder.parent/'manifest.json'), raw_digest=digest.hexdigest(),
                    selection='legal_unreviewed' if approved is None else 'reviewed',
                    row_ids=chosen, files=hashes, rows=len(chosen),
-                   actions={name:sum(rows[i]['executed']==name for i in chosen) for name in NAMES},
+                   actions={name:sum(rows[i]['executed']==name for i in chosen) for name in names},
                    quality=Counter(r['quality'] for r in audit),
                    evidence=Counter(e for r in audit for e in r['evidence']))
     save(dest/'index.json', summary)
