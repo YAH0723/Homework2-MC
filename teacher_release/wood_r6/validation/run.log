@@ -1,0 +1,335 @@
+[1/3] 检查环境和教师策略
+/root/miniconda3_baselines/envs/mc_baselines/bin/python
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/minerl/herobraine/hero/mc.py:521: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/minerl/herobraine/hero/mc_constants.json' mode='r' encoding='UTF-8'>
+  all_data = json.load(open(mc_constants_file))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+{"job": {"task": "wood", "seed": 8002, "steps": 3, "split": "train", "goal_logs": 3}, "rows": 3, "actions": {"scan_right": 3}, "reset_s": 0.0006572669999513892, "elapsed_s": 0.005781326999567682, "stop": "collector_limit", "episode": {"task": "wood", "score": 0, "success": false, "milestones": {}, "collected": {"log": 0.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.0, "milestone": 0.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 0.0, "achievements": {}, "seed": 8002, "survival_steps": 6, "decisions": 3, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 0.0}, "trace_sha": "8a70964937f08f3576a0f1ce535439193e88051e2c28688f025b2340017a3fa8"}
+{"event": "inventory_gain", "seed": 8002, "decisions": 7, "game_ticks": 136.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "inventory_gain", "seed": 8002, "decisions": 8, "game_ticks": 184.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"job": {"task": "craft", "seed": 8002, "steps": 8, "split": "train"}, "rows": 8, "actions": {"turn_right_big": 1, "turn_left": 1, "forward_jump": 1, "forward": 2, "chop": 3}, "reset_s": 0.0005155529997864505, "elapsed_s": 0.01043614699938189, "stop": "collector_limit", "episode": {"task": "craft", "score": 10.0, "success": false, "milestones": {"log1": 136}, "collected": {"log": 2.0, "planks": 0.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.143, "milestone": 3.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 4.800000000000001, "achievements": {}, "seed": 8002, "survival_steps": 184, "decisions": 8, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 3.143}, "trace_sha": "3e1286e3cbd9b89c1633573bc51c68ede8cec96f4900c42f471689bbb327bbc3"}
+{"job": {"task": "craft", "seed": 8002, "steps": 2, "split": "train"}, "rows": 2, "actions": {"turn_right_big": 1, "turn_left": 1}, "reset_s": 0.0003894909996233764, "elapsed_s": 0.0033844930003397167, "stop": "collector_limit", "episode": {"task": "craft", "score": 0, "success": false, "milestones": {}, "collected": {"log": 0.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.0, "milestone": 0.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 0.0, "achievements": {}, "seed": 8002, "survival_steps": 16, "decisions": 2, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 0.0}, "trace_sha": "0149c4a6266865c24c93434ec23c703693577a1b7728927102b1c6342242df31"}
+----------------------------------------------------------------------
+Ran 101 tests in 1.464s
+
+OK
+[2/3] 地形分类与恢复复测，共10局，先运行7526，再复查其他地图。
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/site-packages/gym/logger.py:30: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  warnings.warn(colorize('%s: %s'%('WARN', msg % args), 'yellow'))
+/root/miniconda3_baselines/envs/mc_baselines/lib/python3.8/runpy.py:127: RuntimeWarning: 'minerl.utils.process_watcher' found in sys.modules after import of package 'minerl.utils', but prior to execution of 'minerl.utils.process_watcher'; this may result in unpredictable behaviour
+  warn(RuntimeWarning(msg))
+{"event": "teacher_progress", "seed": 7526, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 429}
+{"event": "teacher_progress", "seed": 7526, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 429}
+{"event": "teacher_progress", "seed": 7526, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 429}
+{"event": "teacher_progress", "seed": 7526, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 429}
+{"event": "teacher_progress", "seed": 7526, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 429}
+{"event": "teacher_progress", "seed": 7526, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "noop", "nearby_logs": 429}
+{"event": "teacher_progress", "seed": 7526, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 406}
+{"event": "teacher_progress", "seed": 7526, "decisions": 80, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 403}
+{"event": "teacher_progress", "seed": 7526, "decisions": 90, "game_ticks": 200.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 355}
+{"event": "teacher_progress", "seed": 7526, "decisions": 100, "game_ticks": 260.0, "logs": 0.0, "life": 20.0, "macro": "mine_hold", "nearby_logs": 367}
+{"event": "teacher_progress", "seed": 7526, "decisions": 110, "game_ticks": 310.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 367}
+{"event": "teacher_progress", "seed": 7526, "decisions": 120, "game_ticks": 360.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 356}
+{"event": "inventory_gain", "seed": 7526, "decisions": 127, "game_ticks": 374.0, "before": 0.0, "logs": 2.0, "delta": 2.0}
+{"event": "teacher_progress", "seed": 7526, "decisions": 130, "game_ticks": 380.0, "logs": 2.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 327}
+{"event": "teacher_progress", "seed": 7526, "decisions": 140, "game_ticks": 400.0, "logs": 2.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 327}
+{"event": "teacher_progress", "seed": 7526, "decisions": 150, "game_ticks": 420.0, "logs": 2.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 327}
+{"event": "teacher_progress", "seed": 7526, "decisions": 160, "game_ticks": 500.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 327}
+{"event": "inventory_gain", "seed": 7526, "decisions": 163, "game_ticks": 506.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7526, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 163, "actions": {"scan_right": 62, "noop": 2, "fine_right": 3, "fine_down": 25, "forward": 24, "fine_up": 3, "forward_jump": 2, "chop": 18, "look_down": 3, "mine_hold": 7, "look_level": 2, "scan_left": 3, "turn_right": 2, "turn_left": 5, "fine_left": 2}, "reset_s": 30.57185658599974, "elapsed_s": 45.73832035099986, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 374, "log3": 506}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.013, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 9.402711770923203, "achievements": {}, "seed": 7526, "survival_steps": 506, "decisions": 163, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.013}, "trace_sha": "8809a4e0067dfb6a36276dab3102a7870d4b3d75eedac4f488c15c50ebbdbbea"}
+{"event": "teacher_progress", "seed": 7522, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 59}
+{"event": "teacher_progress", "seed": 7522, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 59}
+{"event": "teacher_progress", "seed": 7522, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 59}
+{"event": "teacher_progress", "seed": 7522, "decisions": 40, "game_ticks": 130.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 59}
+{"event": "teacher_progress", "seed": 7522, "decisions": 50, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "look_down", "nearby_logs": 62}
+{"event": "teacher_progress", "seed": 7522, "decisions": 60, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 62}
+{"event": "teacher_progress", "seed": 7522, "decisions": 70, "game_ticks": 260.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 61}
+{"event": "inventory_gain", "seed": 7522, "decisions": 79, "game_ticks": 278.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7522, "decisions": 80, "game_ticks": 280.0, "logs": 1.0, "life": 20.0, "macro": "fine_right", "nearby_logs": 65}
+{"event": "teacher_progress", "seed": 7522, "decisions": 90, "game_ticks": 300.0, "logs": 1.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 65}
+{"event": "inventory_gain", "seed": 7522, "decisions": 98, "game_ticks": 316.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7522, "decisions": 100, "game_ticks": 320.0, "logs": 2.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 69}
+{"event": "teacher_progress", "seed": 7522, "decisions": 110, "game_ticks": 340.0, "logs": 2.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 61}
+{"event": "teacher_progress", "seed": 7522, "decisions": 120, "game_ticks": 360.0, "logs": 2.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 61}
+{"event": "teacher_progress", "seed": 7522, "decisions": 130, "game_ticks": 400.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 61}
+{"event": "inventory_gain", "seed": 7522, "decisions": 137, "game_ticks": 454.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7522, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 137, "actions": {"scan_right": 35, "noop": 3, "fine_right": 7, "fine_down": 12, "chop": 18, "forward": 10, "scan_left": 16, "fine_left": 3, "look_down": 1, "look_level": 1, "turn_right": 5, "turn_left": 12, "look_up": 3, "fine_up": 11}, "reset_s": 17.88816036499975, "elapsed_s": 26.996922610999718, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 278, "log3": 454}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.086, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 4.163801212921061, "achievements": {}, "seed": 7522, "survival_steps": 454, "decisions": 137, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.086}, "trace_sha": "a819e680b2f8c2f858f6e9b71f87307360cce4cbfeb76140da1b6ec790cd0244"}
+{"event": "teacher_progress", "seed": 7523, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 80, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 90, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 111}
+{"event": "teacher_progress", "seed": 7523, "decisions": 100, "game_ticks": 220.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 115}
+{"event": "teacher_progress", "seed": 7523, "decisions": 110, "game_ticks": 280.0, "logs": 0.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 114}
+{"event": "teacher_progress", "seed": 7523, "decisions": 120, "game_ticks": 310.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 114}
+{"event": "teacher_progress", "seed": 7523, "decisions": 130, "game_ticks": 380.0, "logs": 0.0, "life": 20.0, "macro": "look_level", "nearby_logs": 113}
+{"event": "inventory_gain", "seed": 7523, "decisions": 136, "game_ticks": 392.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7523, "decisions": 140, "game_ticks": 400.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 120}
+{"event": "teacher_progress", "seed": 7523, "decisions": 150, "game_ticks": 420.0, "logs": 1.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 120}
+{"event": "teacher_progress", "seed": 7523, "decisions": 160, "game_ticks": 440.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 118}
+{"event": "teacher_progress", "seed": 7523, "decisions": 170, "game_ticks": 460.0, "logs": 1.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 120}
+{"event": "inventory_gain", "seed": 7523, "decisions": 179, "game_ticks": 478.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7523, "decisions": 180, "game_ticks": 480.0, "logs": 2.0, "life": 20.0, "macro": "noop", "nearby_logs": 112}
+{"event": "teacher_progress", "seed": 7523, "decisions": 190, "game_ticks": 500.0, "logs": 2.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 112}
+{"event": "teacher_progress", "seed": 7523, "decisions": 200, "game_ticks": 520.0, "logs": 2.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 112}
+{"event": "inventory_gain", "seed": 7523, "decisions": 210, "game_ticks": 600.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7523, "decisions": 210, "game_ticks": 600.0, "logs": 3.0, "life": 20.0, "macro": "forward", "nearby_logs": 111}
+{"job": {"task": "wood", "seed": 7523, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 210, "actions": {"scan_right": 106, "noop": 2, "fine_right": 7, "fine_down": 2, "forward": 15, "chop": 18, "scan_left": 8, "fine_left": 1, "look_up": 5, "fine_up": 10, "look_level": 2, "forward_jump": 2, "turn_right": 30, "turn_left": 2}, "reset_s": 20.699236841999664, "elapsed_s": 34.438051381999685, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 392, "log3": 600}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.053, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 4.12180234284986, "achievements": {}, "seed": 7523, "survival_steps": 600, "decisions": 210, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.053}, "trace_sha": "2c9898f4b788bac7bd44189c4bd8fd25a58acd7653121eb6f8a873b0740da987"}
+{"event": "teacher_progress", "seed": 7524, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "fine_right", "nearby_logs": 100}
+{"event": "teacher_progress", "seed": 7524, "decisions": 20, "game_ticks": 50.0, "logs": 0.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 120}
+{"event": "teacher_progress", "seed": 7524, "decisions": 30, "game_ticks": 130.0, "logs": 0.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 119}
+{"event": "inventory_gain", "seed": 7524, "decisions": 37, "game_ticks": 144.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7524, "decisions": 40, "game_ticks": 150.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 126}
+{"event": "teacher_progress", "seed": 7524, "decisions": 50, "game_ticks": 170.0, "logs": 1.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 126}
+{"event": "teacher_progress", "seed": 7524, "decisions": 60, "game_ticks": 250.0, "logs": 1.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 125}
+{"event": "inventory_gain", "seed": 7524, "decisions": 63, "game_ticks": 256.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7524, "decisions": 70, "game_ticks": 270.0, "logs": 2.0, "life": 20.0, "macro": "look_down", "nearby_logs": 125}
+{"event": "teacher_progress", "seed": 7524, "decisions": 80, "game_ticks": 330.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 125}
+{"event": "inventory_gain", "seed": 7524, "decisions": 89, "game_ticks": 368.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7524, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 89, "actions": {"scan_right": 14, "noop": 5, "fine_right": 8, "fine_down": 6, "forward": 9, "chop": 19, "fine_left": 1, "look_down": 6, "turn_left": 3, "scan_left": 7, "look_level": 2, "turn_right": 2, "look_up": 2, "fine_up": 5}, "reset_s": 17.86019190799925, "elapsed_s": 26.16868788099964, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 144, "log3": 368}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.16, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 4.134138539008514, "achievements": {}, "seed": 7524, "survival_steps": 368, "decisions": 89, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.16}, "trace_sha": "73babf914d8090c93419272be02471db9267ffb9cb24226a389c1c3ce4709d08"}
+{"event": "teacher_progress", "seed": 7525, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 12}
+{"event": "teacher_progress", "seed": 7525, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 2}
+{"event": "teacher_progress", "seed": 7525, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 80, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 90, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 100, "game_ticks": 200.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 110, "game_ticks": 220.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 120, "game_ticks": 240.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 130, "game_ticks": 260.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 140, "game_ticks": 280.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 150, "game_ticks": 300.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 160, "game_ticks": 320.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 170, "game_ticks": 340.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 180, "game_ticks": 360.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 190, "game_ticks": 380.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 200, "game_ticks": 400.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 210, "game_ticks": 420.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 220, "game_ticks": 440.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 230, "game_ticks": 460.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 240, "game_ticks": 480.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 250, "game_ticks": 500.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 5}
+{"event": "teacher_progress", "seed": 7525, "decisions": 260, "game_ticks": 520.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 5}
+{"event": "teacher_progress", "seed": 7525, "decisions": 270, "game_ticks": 540.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 5}
+{"event": "teacher_progress", "seed": 7525, "decisions": 280, "game_ticks": 560.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 5}
+{"event": "teacher_progress", "seed": 7525, "decisions": 290, "game_ticks": 580.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 13}
+{"event": "teacher_progress", "seed": 7525, "decisions": 300, "game_ticks": 600.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 15}
+{"event": "teacher_progress", "seed": 7525, "decisions": 310, "game_ticks": 620.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 15}
+{"event": "teacher_progress", "seed": 7525, "decisions": 320, "game_ticks": 680.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 17}
+{"event": "teacher_progress", "seed": 7525, "decisions": 330, "game_ticks": 730.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 16}
+{"event": "teacher_progress", "seed": 7525, "decisions": 340, "game_ticks": 790.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 16}
+{"event": "inventory_gain", "seed": 7525, "decisions": 346, "game_ticks": 822.0, "before": 0.0, "logs": 2.0, "delta": 2.0}
+{"event": "teacher_progress", "seed": 7525, "decisions": 350, "game_ticks": 830.0, "logs": 2.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 15}
+{"event": "teacher_progress", "seed": 7525, "decisions": 360, "game_ticks": 860.0, "logs": 2.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 15}
+{"event": "teacher_progress", "seed": 7525, "decisions": 370, "game_ticks": 910.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 15}
+{"event": "inventory_gain", "seed": 7525, "decisions": 374, "game_ticks": 948.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7525, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 374, "actions": {"turn_left_big": 4, "turn_left": 6, "forward_jump": 23, "turn_right": 13, "sneak": 1, "scan_right": 127, "noop": 5, "forward": 124, "fine_right": 6, "fine_down": 21, "fine_up": 12, "chop": 20, "fine_left": 3, "scan_left": 3, "look_down": 2, "look_level": 1, "look_up": 3}, "reset_s": 18.72533223100072, "elapsed_s": 39.435099874000116, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 822, "log3": 948}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.688, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 52.464471168441655, "achievements": {}, "seed": 7525, "survival_steps": 948, "decisions": 374, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.688}, "trace_sha": "03eacbe86f0ccf958a20b97734a7fbf1a9f680ded3b4a9cc5d0e8c7447c13e26"}
+{"event": "teacher_progress", "seed": 7527, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "look_down", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "look_down", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 80, "game_ticks": 210.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 79}
+{"event": "teacher_progress", "seed": 7527, "decisions": 90, "game_ticks": 240.0, "logs": 0.0, "life": 20.0, "macro": "noop", "nearby_logs": 72}
+{"event": "inventory_gain", "seed": 7527, "decisions": 91, "game_ticks": 242.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7527, "decisions": 100, "game_ticks": 260.0, "logs": 1.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 68}
+{"event": "teacher_progress", "seed": 7527, "decisions": 110, "game_ticks": 280.0, "logs": 1.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 68}
+{"event": "teacher_progress", "seed": 7527, "decisions": 120, "game_ticks": 360.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 67}
+{"event": "teacher_progress", "seed": 7527, "decisions": 130, "game_ticks": 380.0, "logs": 1.0, "life": 20.0, "macro": "fine_right", "nearby_logs": 67}
+{"event": "inventory_gain", "seed": 7527, "decisions": 137, "game_ticks": 454.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7527, "decisions": 140, "game_ticks": 460.0, "logs": 2.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 66}
+{"event": "teacher_progress", "seed": 7527, "decisions": 150, "game_ticks": 480.0, "logs": 2.0, "life": 20.0, "macro": "forward", "nearby_logs": 66}
+{"event": "inventory_gain", "seed": 7527, "decisions": 151, "game_ticks": 482.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7527, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 151, "actions": {"scan_right": 44, "look_down": 7, "noop": 7, "look_up": 1, "fine_up": 15, "fine_down": 22, "chop": 18, "look_level": 2, "forward": 7, "turn_left": 10, "scan_left": 8, "fine_left": 2, "turn_right": 7, "fine_right": 1}, "reset_s": 18.259439967000617, "elapsed_s": 30.39421712999956, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 242, "log3": 482}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.071, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 2.8986165562511785, "achievements": {}, "seed": 7527, "survival_steps": 482, "decisions": 151, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.071}, "trace_sha": "ce4c6f71b7c1eb1b7871b263db9c64a56ec2f0fcd1cca992e4b4bce912aa2b60"}
+{"event": "teacher_progress", "seed": 7528, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 126}
+{"event": "teacher_progress", "seed": 7528, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 117}
+{"event": "teacher_progress", "seed": 7528, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 94}
+{"event": "teacher_progress", "seed": 7528, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 97}
+{"event": "teacher_progress", "seed": 7528, "decisions": 50, "game_ticks": 130.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 96}
+{"event": "teacher_progress", "seed": 7528, "decisions": 60, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 95}
+{"event": "inventory_gain", "seed": 7528, "decisions": 63, "game_ticks": 186.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7528, "decisions": 70, "game_ticks": 200.0, "logs": 1.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 101}
+{"event": "teacher_progress", "seed": 7528, "decisions": 80, "game_ticks": 220.0, "logs": 1.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 101}
+{"event": "teacher_progress", "seed": 7528, "decisions": 90, "game_ticks": 240.0, "logs": 1.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 101}
+{"event": "teacher_progress", "seed": 7528, "decisions": 100, "game_ticks": 270.0, "logs": 1.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 101}
+{"event": "teacher_progress", "seed": 7528, "decisions": 110, "game_ticks": 300.0, "logs": 1.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 101}
+{"event": "teacher_progress", "seed": 7528, "decisions": 120, "game_ticks": 320.0, "logs": 1.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 101}
+{"event": "teacher_progress", "seed": 7528, "decisions": 130, "game_ticks": 400.0, "logs": 1.0, "life": 20.0, "macro": "look_level", "nearby_logs": 100}
+{"event": "inventory_gain", "seed": 7528, "decisions": 137, "game_ticks": 414.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7528, "decisions": 140, "game_ticks": 420.0, "logs": 2.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 98}
+{"event": "teacher_progress", "seed": 7528, "decisions": 150, "game_ticks": 440.0, "logs": 2.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 98}
+{"event": "teacher_progress", "seed": 7528, "decisions": 160, "game_ticks": 500.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 98}
+{"event": "inventory_gain", "seed": 7528, "decisions": 165, "game_ticks": 530.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7528, "steps": 1200, "split": "dev", "goal_logs": 3, "validation_group": "new_seed_3logs"}, "rows": 165, "actions": {"fine_up": 43, "noop": 4, "forward": 30, "forward_jump": 4, "fine_down": 24, "chop": 20, "scan_right": 8, "look_level": 2, "turn_left": 3, "scan_left": 8, "fine_left": 4, "look_up": 7, "turn_right": 3, "fine_right": 3, "look_down": 2}, "reset_s": 18.42929591199936, "elapsed_s": 30.0646206349993, "stop": "collection_goal_logs", "episode": {"task": "wood", "score": 75.0, "success": true, "milestones": {"log1": 186, "log3": 530}, "collected": {"log": 3.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.011, "milestone": 18.0, "achievement": 0.0}, "shaft_depth": 0.0, "max_dist": 13.40219902981733, "achievements": {}, "seed": 7528, "survival_steps": 530, "decisions": 165, "full_chain": false, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 18.011}, "trace_sha": "1ae7c3cd85280f279c24c4dd14adf6418a4876fdf3231c869989430bf2d342c4"}
+{"event": "teacher_progress", "seed": 7504, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7504, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7504, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7504, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7504, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7504, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7504, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 29}
+{"event": "teacher_progress", "seed": 7504, "decisions": 80, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 29}
+{"event": "teacher_progress", "seed": 7504, "decisions": 90, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 25}
+{"event": "teacher_progress", "seed": 7504, "decisions": 100, "game_ticks": 230.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 25}
+{"event": "teacher_progress", "seed": 7504, "decisions": 110, "game_ticks": 290.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 24}
+{"event": "teacher_progress", "seed": 7504, "decisions": 120, "game_ticks": 370.0, "logs": 0.0, "life": 20.0, "macro": "look_level", "nearby_logs": 23}
+{"event": "inventory_gain", "seed": 7504, "decisions": 127, "game_ticks": 384.0, "before": 0.0, "logs": 2.0, "delta": 2.0}
+{"event": "teacher_progress", "seed": 7504, "decisions": 130, "game_ticks": 390.0, "logs": 2.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 23}
+{"event": "teacher_progress", "seed": 7504, "decisions": 140, "game_ticks": 410.0, "logs": 2.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 23}
+{"event": "teacher_progress", "seed": 7504, "decisions": 150, "game_ticks": 440.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 23}
+{"event": "teacher_progress", "seed": 7504, "decisions": 160, "game_ticks": 510.0, "logs": 2.0, "life": 20.0, "macro": "forward", "nearby_logs": 22}
+{"event": "inventory_gain", "seed": 7504, "decisions": 162, "game_ticks": 514.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7504, "decisions": 170, "game_ticks": 530.0, "logs": 3.0, "life": 20.0, "macro": "look_up", "nearby_logs": 22}
+{"event": "teacher_progress", "seed": 7504, "decisions": 180, "game_ticks": 550.0, "logs": 3.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 22}
+{"event": "teacher_progress", "seed": 7504, "decisions": 190, "game_ticks": 630.0, "logs": 3.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 21}
+{"event": "inventory_gain", "seed": 7504, "decisions": 192, "game_ticks": 634.0, "before": 3.0, "logs": 4.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7504, "decisions": 200, "game_ticks": 650.0, "logs": 4.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 21}
+{"event": "teacher_progress", "seed": 7504, "decisions": 210, "game_ticks": 710.0, "logs": 4.0, "life": 20.0, "macro": "chop", "nearby_logs": 21}
+{"event": "inventory_gain", "seed": 7504, "decisions": 214, "game_ticks": 738.0, "before": 4.0, "logs": 5.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7504, "steps": 1200, "split": "train", "goal_logs": 5, "validation_group": "known_seed_5logs"}, "rows": 214, "actions": {"scan_right": 60, "noop": 7, "fine_right": 3, "fine_down": 19, "forward_jump": 2, "forward": 22, "fine_up": 40, "fine_left": 11, "chop": 31, "look_down": 1, "look_level": 2, "scan_left": 9, "look_up": 5, "turn_left": 1, "turn_right": 1}, "reset_s": 18.738105354001164, "elapsed_s": 34.01248174899956, "stop": "environment", "episode": {"task": "wood", "score": 100.0, "success": true, "milestones": {"log1": 384, "log3": 514, "log5": 738}, "collected": {"log": 5.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.377, "milestone": 24.0, "achievement": 4.0}, "shaft_depth": 0.0, "max_dist": 8.761442033802638, "achievements": {"speed": 738, "unhurt": 738}, "seed": 7504, "survival_steps": 738, "decisions": 214, "full_chain": true, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 28.377}, "trace_sha": "c8359599075b529b79885f59ce1acd92f9cc669fa92ca05675c7fbf14b047073"}
+{"event": "teacher_progress", "seed": 7512, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 80, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 90, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 100, "game_ticks": 200.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 110, "game_ticks": 220.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 120, "game_ticks": 240.0, "logs": 0.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 130, "game_ticks": 260.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 140, "game_ticks": 280.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 150, "game_ticks": 300.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 160, "game_ticks": 320.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 170, "game_ticks": 340.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 180, "game_ticks": 360.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 190, "game_ticks": 380.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 200, "game_ticks": 400.0, "logs": 0.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 210, "game_ticks": 420.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 220, "game_ticks": 440.0, "logs": 0.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 230, "game_ticks": 460.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 240, "game_ticks": 480.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 250, "game_ticks": 500.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 4}
+{"event": "teacher_progress", "seed": 7512, "decisions": 260, "game_ticks": 580.0, "logs": 0.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 270, "game_ticks": 600.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 280, "game_ticks": 640.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 290, "game_ticks": 670.0, "logs": 0.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 300, "game_ticks": 690.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 310, "game_ticks": 720.0, "logs": 0.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 3}
+{"event": "inventory_gain", "seed": 7512, "decisions": 313, "game_ticks": 726.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 320, "game_ticks": 740.0, "logs": 1.0, "life": 20.0, "macro": "look_up", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 330, "game_ticks": 760.0, "logs": 1.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 3}
+{"event": "teacher_progress", "seed": 7512, "decisions": 340, "game_ticks": 840.0, "logs": 1.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 2}
+{"event": "teacher_progress", "seed": 7512, "decisions": 350, "game_ticks": 870.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 2}
+{"event": "inventory_gain", "seed": 7512, "decisions": 359, "game_ticks": 888.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 360, "game_ticks": 890.0, "logs": 2.0, "life": 20.0, "macro": "noop", "nearby_logs": 2}
+{"event": "teacher_progress", "seed": 7512, "decisions": 370, "game_ticks": 910.0, "logs": 2.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 2}
+{"event": "teacher_progress", "seed": 7512, "decisions": 380, "game_ticks": 960.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 2}
+{"event": "inventory_gain", "seed": 7512, "decisions": 384, "game_ticks": 998.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 390, "game_ticks": 1010.0, "logs": 3.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 1}
+{"event": "teacher_progress", "seed": 7512, "decisions": 400, "game_ticks": 1030.0, "logs": 3.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 1}
+{"event": "teacher_progress", "seed": 7512, "decisions": 410, "game_ticks": 1060.0, "logs": 3.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 1}
+{"event": "teacher_progress", "seed": 7512, "decisions": 420, "game_ticks": 1140.0, "logs": 3.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 0}
+{"event": "inventory_gain", "seed": 7512, "decisions": 421, "game_ticks": 1142.0, "before": 3.0, "logs": 4.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 430, "game_ticks": 1160.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 440, "game_ticks": 1180.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 450, "game_ticks": 1200.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 460, "game_ticks": 1220.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 470, "game_ticks": 1240.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 480, "game_ticks": 1260.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 490, "game_ticks": 1280.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 500, "game_ticks": 1300.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 510, "game_ticks": 1320.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 520, "game_ticks": 1340.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 530, "game_ticks": 1360.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 540, "game_ticks": 1380.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 550, "game_ticks": 1400.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 560, "game_ticks": 1420.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 570, "game_ticks": 1440.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 580, "game_ticks": 1460.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 590, "game_ticks": 1480.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 600, "game_ticks": 1500.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 610, "game_ticks": 1520.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 620, "game_ticks": 1540.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 0}
+{"event": "teacher_progress", "seed": 7512, "decisions": 630, "game_ticks": 1560.0, "logs": 4.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 31}
+{"event": "teacher_progress", "seed": 7512, "decisions": 640, "game_ticks": 1580.0, "logs": 4.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 36}
+{"event": "teacher_progress", "seed": 7512, "decisions": 650, "game_ticks": 1600.0, "logs": 4.0, "life": 20.0, "macro": "forward", "nearby_logs": 42}
+{"event": "teacher_progress", "seed": 7512, "decisions": 660, "game_ticks": 1620.0, "logs": 4.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 56}
+{"event": "teacher_progress", "seed": 7512, "decisions": 670, "game_ticks": 1640.0, "logs": 4.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 42}
+{"event": "teacher_progress", "seed": 7512, "decisions": 680, "game_ticks": 1660.0, "logs": 4.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 84}
+{"event": "teacher_progress", "seed": 7512, "decisions": 690, "game_ticks": 1680.0, "logs": 4.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 127}
+{"event": "teacher_progress", "seed": 7512, "decisions": 700, "game_ticks": 1720.0, "logs": 4.0, "life": 20.0, "macro": "chop", "nearby_logs": 127}
+{"event": "teacher_progress", "seed": 7512, "decisions": 710, "game_ticks": 1780.0, "logs": 4.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 126}
+{"event": "teacher_progress", "seed": 7512, "decisions": 720, "game_ticks": 1800.0, "logs": 4.0, "life": 20.0, "macro": "scan_left", "nearby_logs": 132}
+{"event": "inventory_gain", "seed": 7512, "decisions": 729, "game_ticks": 1818.0, "before": 4.0, "logs": 5.0, "delta": 1.0}
+{"job": {"task": "wood", "seed": 7512, "steps": 1200, "split": "dev", "goal_logs": 5, "validation_group": "known_seed_5logs"}, "rows": 729, "actions": {"scan_right": 252, "noop": 15, "forward_jump": 17, "forward": 188, "turn_left": 19, "scan_left": 18, "fine_left": 15, "fine_up": 91, "look_level": 6, "turn_right": 14, "fine_right": 14, "fine_down": 37, "chop": 36, "look_up": 7}, "reset_s": 17.56448404299954, "elapsed_s": 55.85184371899959, "stop": "environment", "episode": {"task": "wood", "score": 100.0, "success": true, "milestones": {"log1": 726, "log3": 998, "log5": 1818}, "collected": {"log": 5.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.644, "milestone": 24.0, "achievement": 2.0}, "shaft_depth": 0.0, "max_dist": 54.141088284093726, "achievements": {"unhurt": 1818}, "seed": 7512, "survival_steps": 1818, "decisions": 729, "full_chain": true, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 26.644}, "trace_sha": "5a5b63ad375b33d4cf3d1d85c070a4ec0d8de34a7eb3990bb7b5070911319109"}
+{"event": "teacher_progress", "seed": 7505, "decisions": 10, "game_ticks": 20.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 40}
+{"event": "teacher_progress", "seed": 7505, "decisions": 20, "game_ticks": 40.0, "logs": 0.0, "life": 20.0, "macro": "forward_jump", "nearby_logs": 47}
+{"event": "teacher_progress", "seed": 7505, "decisions": 30, "game_ticks": 60.0, "logs": 0.0, "life": 20.0, "macro": "noop", "nearby_logs": 47}
+{"event": "teacher_progress", "seed": 7505, "decisions": 40, "game_ticks": 80.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 47}
+{"event": "teacher_progress", "seed": 7505, "decisions": 50, "game_ticks": 100.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 47}
+{"event": "teacher_progress", "seed": 7505, "decisions": 60, "game_ticks": 120.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 57}
+{"event": "teacher_progress", "seed": 7505, "decisions": 70, "game_ticks": 140.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 59}
+{"event": "teacher_progress", "seed": 7505, "decisions": 80, "game_ticks": 160.0, "logs": 0.0, "life": 20.0, "macro": "fine_left", "nearby_logs": 58}
+{"event": "teacher_progress", "seed": 7505, "decisions": 90, "game_ticks": 180.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 56}
+{"event": "teacher_progress", "seed": 7505, "decisions": 100, "game_ticks": 200.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 59}
+{"event": "teacher_progress", "seed": 7505, "decisions": 110, "game_ticks": 220.0, "logs": 0.0, "life": 20.0, "macro": "fine_down", "nearby_logs": 53}
+{"event": "teacher_progress", "seed": 7505, "decisions": 120, "game_ticks": 300.0, "logs": 0.0, "life": 20.0, "macro": "forward", "nearby_logs": 52}
+{"event": "teacher_progress", "seed": 7505, "decisions": 130, "game_ticks": 320.0, "logs": 0.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 57}
+{"event": "teacher_progress", "seed": 7505, "decisions": 140, "game_ticks": 350.0, "logs": 0.0, "life": 20.0, "macro": "chop", "nearby_logs": 57}
+{"event": "inventory_gain", "seed": 7505, "decisions": 146, "game_ticks": 412.0, "before": 0.0, "logs": 1.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7505, "decisions": 150, "game_ticks": 420.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 56}
+{"event": "teacher_progress", "seed": 7505, "decisions": 160, "game_ticks": 440.0, "logs": 1.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 56}
+{"event": "teacher_progress", "seed": 7505, "decisions": 170, "game_ticks": 460.0, "logs": 1.0, "life": 20.0, "macro": "turn_right", "nearby_logs": 51}
+{"event": "teacher_progress", "seed": 7505, "decisions": 180, "game_ticks": 480.0, "logs": 1.0, "life": 20.0, "macro": "scan_right", "nearby_logs": 51}
+{"event": "inventory_gain", "seed": 7505, "decisions": 188, "game_ticks": 496.0, "before": 1.0, "logs": 2.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7505, "decisions": 190, "game_ticks": 500.0, "logs": 2.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 56}
+{"event": "teacher_progress", "seed": 7505, "decisions": 200, "game_ticks": 520.0, "logs": 2.0, "life": 20.0, "macro": "look_up", "nearby_logs": 55}
+{"event": "teacher_progress", "seed": 7505, "decisions": 210, "game_ticks": 550.0, "logs": 2.0, "life": 20.0, "macro": "chop", "nearby_logs": 55}
+{"event": "teacher_progress", "seed": 7505, "decisions": 220, "game_ticks": 620.0, "logs": 2.0, "life": 20.0, "macro": "look_level", "nearby_logs": 54}
+{"event": "inventory_gain", "seed": 7505, "decisions": 227, "game_ticks": 634.0, "before": 2.0, "logs": 3.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7505, "decisions": 230, "game_ticks": 640.0, "logs": 3.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 54}
+{"event": "teacher_progress", "seed": 7505, "decisions": 240, "game_ticks": 660.0, "logs": 3.0, "life": 20.0, "macro": "look_up", "nearby_logs": 54}
+{"event": "teacher_progress", "seed": 7505, "decisions": 250, "game_ticks": 680.0, "logs": 3.0, "life": 20.0, "macro": "fine_up", "nearby_logs": 54}
+{"event": "teacher_progress", "seed": 7505, "decisions": 260, "game_ticks": 760.0, "logs": 3.0, "life": 20.0, "macro": "turn_left", "nearby_logs": 53}
+{"event": "inventory_gain", "seed": 7505, "decisions": 261, "game_ticks": 762.0, "before": 3.0, "logs": 4.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7505, "decisions": 270, "game_ticks": 780.0, "logs": 4.0, "life": 20.0, "macro": "fine_right", "nearby_logs": 53}
+{"event": "inventory_gain", "seed": 7505, "decisions": 280, "game_ticks": 860.0, "before": 4.0, "logs": 5.0, "delta": 1.0}
+{"event": "teacher_progress", "seed": 7505, "decisions": 280, "game_ticks": 860.0, "logs": 5.0, "life": 20.0, "macro": "noop", "nearby_logs": 52}
+{"job": {"task": "wood", "seed": 7505, "steps": 1200, "split": "train", "goal_logs": 5, "validation_group": "known_seed_5logs"}, "rows": 280, "actions": {"turn_right_big": 2, "turn_right": 25, "forward_jump": 30, "turn_left": 14, "sneak": 1, "look_up": 13, "noop": 8, "look_down": 1, "fine_down": 28, "scan_right": 16, "fine_right": 8, "fine_up": 49, "forward": 37, "fine_left": 7, "scan_left": 7, "chop": 30, "look_level": 4}, "reset_s": 18.888905742000134, "elapsed_s": 36.57264899999973, "stop": "environment", "episode": {"task": "wood", "score": 100.0, "success": true, "milestones": {"log1": 412, "log3": 634, "log5": 860}, "collected": {"log": 5.0}, "events": {}, "reward_parts": {"alive": 0.0, "damage": 0.0, "death": 0.0, "hunger": 0.0, "night_exposed": 0.0, "night_sheltered": 0.0, "approach": 0.168, "milestone": 24.0, "achievement": 2.0}, "shaft_depth": 0.0, "max_dist": 13.599875074098325, "achievements": {"unhurt": 860}, "seed": 7505, "survival_steps": 860, "decisions": 280, "full_chain": true, "died": false, "death_cause": null, "life": 20.0, "food": 20.0, "return_": 26.168}, "trace_sha": "3effbb42d6637fdc881555d37dc7c3867c209bfb06841478670589dccde6015f"}
+[3/3] 核验两种分辨率的样本和教师轨迹
+batch/paired/000-wood-7526 161
+batch/paired/001-wood-7522 134
+batch/paired/002-wood-7523 208
+batch/paired/003-wood-7524 84
+batch/paired/004-wood-7525 369
+batch/paired/005-wood-7527 144
+batch/paired/006-wood-7528 161
+batch/paired/007-wood-7504 207
+batch/paired/008-wood-7512 714
+batch/paired/009-wood-7505 272
+Paired rows by split (including repeated runs): {'dev': 1975, 'train': 479}
+7526 3 0 0 0 0 1
+7522 3 0 0 0 0 1
+7523 3 0 0 0 0 1
+7524 3 0 0 0 0 1
+7525 3 99 44 4 1 1
+7527 3 0 0 0 0 2
+7528 3 0 0 0 0 1
+7504 5 0 0 0 0 1
+7512 5 153 78 2 3 2
+7505 5 0 0 0 0 1
