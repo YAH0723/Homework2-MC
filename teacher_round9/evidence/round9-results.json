@@ -1,0 +1,1946 @@
+{
+  "episodes": [
+    {
+      "run": "workspace\\Homework2-MC-mining-20261214\\runs\\teacher-dev-86245-U9557zUk",
+      "result": {
+        "job": {
+          "task": "survive_day",
+          "seed": 86245,
+          "steps": 3100,
+          "split": "dev"
+        },
+        "rows": 2796,
+        "actions": {
+          "look_down": 180,
+          "forward": 169,
+          "forward_jump": 35,
+          "walk_turn_left": 16,
+          "turn_right": 46,
+          "walk_turn_right": 15,
+          "look_up": 167,
+          "chop": 36,
+          "turn_left_big": 48,
+          "turn_right_big": 63,
+          "turn_left": 43,
+          "equip_air": 9,
+          "mine_hold": 221,
+          "sneak": 1426,
+          "look_level": 3,
+          "fine_down": 42,
+          "craft_planks": 3,
+          "craft_stick": 1,
+          "craft_table": 1,
+          "place_table": 1,
+          "craft_sword": 1,
+          "craft_pickaxe": 1,
+          "strafe_left": 3,
+          "equip_sword": 1,
+          "attack": 10,
+          "forward_left": 3,
+          "strafe_right": 1,
+          "forward_right": 2,
+          "fine_right": 4,
+          "creep_forward": 169,
+          "fine_left": 7,
+          "fine_up": 65,
+          "equip_pickaxe": 2,
+          "dig_down": 1,
+          "seal_above": 1
+        },
+        "reset_s": 25.31581293199997,
+        "elapsed_s": 364.235255289,
+        "stop": "environment",
+        "episode": {
+          "task": "survive_day",
+          "score": 90.0,
+          "success": true,
+          "milestones": {
+            "log1": 352,
+            "table": 3488,
+            "t6000": 6000,
+            "t12000": 12000,
+            "t18000": 18000,
+            "t24000": 23800,
+            "fed": 23998
+          },
+          "collected": {
+            "log": 14.0,
+            "crafting_table": 2.0,
+            "planks": 12.0,
+            "stick": 4.0,
+            "wooden_sword": 1.0,
+            "wooden_pickaxe": 1.0,
+            "meat": 4.0,
+            "raw_meat": 4.0,
+            "dirt": 39.0,
+            "cobblestone": 11.0
+          },
+          "events": {
+            "torch_sealed": 0,
+            "table_placed": 1,
+            "hold_sword": 273
+          },
+          "reward_parts": {
+            "alive": 29.998,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 24.7,
+            "approach": 0.0,
+            "milestone": 95.0,
+            "achievement": 4.0
+          },
+          "shaft_depth": 3.0,
+          "max_dist": 74.36081016014842,
+          "achievements": {
+            "flawless": 23998,
+            "well_fed": 23998
+          },
+          "seed": 86245,
+          "survival_steps": 23998,
+          "decisions": 2796,
+          "full_chain": false,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 153.698
+        },
+        "trace_sha": "ae26442a297069acf2437bae98ae820e7d1dd53ebc6d66169ea31ea470be3b31",
+        "mining_camp": {
+          "phase": "emergency",
+          "entry": [
+            -258,
+            64,
+            239
+          ],
+          "home": null,
+          "door": null,
+          "room_cells": 0,
+          "room_ready": false,
+          "closed": true,
+          "stairs": 1,
+          "branch_steps": 0,
+          "coal_mined": 0,
+          "cut_steps": 10,
+          "cut_attempts": 1,
+          "stone_reached": false,
+          "stone_level": null,
+          "stone_mined": 11.0,
+          "rock_steps": 0,
+          "torches": [],
+          "retreat_reason": "night_without_coal",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 0,
+            "eaten_cooked_confirmed": 0,
+            "recipe_failures": 0
+          },
+          "emergency": {
+            "start_tick": 13000.0,
+            "anchor": [
+              -257.4984787835019,
+              63.0,
+              240.64694298589632
+            ],
+            "depth": 3.0,
+            "closed": true,
+            "reason": "sealed_without_torch"
+          }
+        },
+        "course_compatible": true
+      },
+      "phase_seconds": {
+        "supplies": 182.8000000000009,
+        "food": 125.20000000000059,
+        "daylight_cut": 336.399999999998,
+        "surface_return": 3.1999999999999997,
+        "relocate": 2.0,
+        "site": 0.4,
+        "emergency": 549.8999999999859
+      },
+      "first_items": {
+        "log": 17.6,
+        "wooden_sword": 176.0,
+        "wooden_pickaxe": 176.8,
+        "meat": 200.8,
+        "cobblestone": 511.2
+      },
+      "manifest": {
+        "jobs": [
+          {
+            "task": "survive_day",
+            "seed": 86245,
+            "steps": 3100,
+            "split": "dev"
+          }
+        ],
+        "macros": [
+          "noop",
+          "forward",
+          "forward_jump",
+          "back",
+          "turn_left",
+          "turn_right",
+          "turn_left_big",
+          "turn_right_big",
+          "look_up",
+          "look_down",
+          "look_level",
+          "attack",
+          "chop",
+          "use",
+          "sneak",
+          "craft_planks",
+          "craft_stick",
+          "craft_table",
+          "craft_torch",
+          "place_table",
+          "craft_pickaxe",
+          "craft_sword",
+          "equip_sword",
+          "equip_pickaxe",
+          "equip_meat",
+          "eat",
+          "dig_down",
+          "seal_above",
+          "place_torch",
+          "craft_furnace",
+          "place_furnace",
+          "smelt_meat",
+          "sprint_jump",
+          "strafe_left",
+          "strafe_right",
+          "forward_left",
+          "forward_right",
+          "back_left",
+          "back_right",
+          "jump",
+          "mine_hold",
+          "fine_left",
+          "fine_right",
+          "fine_up",
+          "fine_down",
+          "equip_air",
+          "walk_turn_left",
+          "walk_turn_right",
+          "creep_forward",
+          "place_block"
+        ],
+        "native": 128,
+        "repeat": 8,
+        "action_schema": "mine50-daylight-creep-place-repeat8-v1",
+        "vector_size": 71,
+        "source": "rule_teacher",
+        "hashes": {
+          "agents.py": "3b981c686b89f796fbee1e8e16b756c5deea3337ce0e0e09e1af0bf4390ba6ab",
+          "camp_cooking.py": "f163a661ad173c7af2348916a88edde62ba96e161955de8502fa28b4797b0e94",
+          "collect_route3.py": "56d69d1ac237e29696d09fd97b8bd5f54597327d23e95d0c268d283fa5ef0c6d",
+          "daylight_roof.py": "57cad07e475936139af2d91e1bcc03abf65a466637232b469276381dda90dacd",
+          "display.py": "ceb05f8d4c4ede2364b6b5c6b4ac486d6de708eb75ec98606439693e792ea601",
+          "entity_blocker.py": "d30d2adcc38c2792cf68675cb2a0824b4e8e0e849c7a4f8792fa091a84241232",
+          "evaluate.py": "bbb7efe0462a556d1e45bf60abdefba57d0c74dd6eb9521ba6b1f3e49fbe4903",
+          "expert.py": "ed88e4441e12409313315ba4dec5b6d320a256920a9683658f92153b9c0b1572",
+          "export_route3.py": "9ab08129f7cd0ab5b98c570db1bfd4838a6da431a140528c37cb2e22fdf05325",
+          "features.py": "4c2a9b65d23482c5b4d422db72219eec00a6fca85a8bf1af41486c7595b53dd9",
+          "imitation.py": "1160a16fab59eacf729b1faf4c949c5c9c56decfb706d8d1c362db0e63428dc7",
+          "layered_trench.py": "a4bde5d143607fa8d6064d085662ad70e129737eeec3958dd91de3bf09ba6f9f",
+          "macros.py": "2ad2b759f0d97433563a07bb590814fd3ebd09c6761ba69840d5f9a80dc95d3f",
+          "mining_camp.py": "c6eab7855e5811b521c79b21c7015b115db913c25b654f9227aab22e89c11deb",
+          "mock_env.py": "731b318a2d05b567f666e66741434433c5649078ccb2603b714fb75bf05951bb",
+          "models.py": "21c797447de9568c147c411b13899ec3f8077dde9a580c415796f0db88ae52da",
+          "night_fallback.py": "a80fa308cb80edbe1b26cf0017c980398b0703cd455193fc10a2a7016e89fe0e",
+          "ppo.py": "6110b90c07758a38bcea187d058136491104858cccb58de53693a125af98c6d4",
+          "privileged.py": "a4c66ca3c8b45b49940f86c5bad4d0b6b88aebc670f63f273cd8d7f8f7a5d1d0",
+          "render.py": "e40440891abb82c0cb770d50276a354e404108040e53673b57388ff1dac74e00",
+          "tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+          "task_env.py": "cd334ac527adeda7cd9a34e36b50f7538a13e16e31449c82b0c2a0a1d501e479",
+          "teacher_navigation.py": "b4aa6d02ac89976ba65ec6338f3c0f6072095a0848a9dc604bfce5b3580e8846",
+          "teacher_sight.py": "22c967ad52ffac74fb9d5aae313979a714f55545af9110d0f50ca7cff9fd2b16",
+          "vec_env.py": "9e8a1e29e79e729e3ba53437c6022e3bc1f01d09859fc279a3c8dafcf726a6b2",
+          "wood_preparation.py": "0849a534deda8acab6d6201dbf95da337a090aeb2c4de622a7aedd932f7c215e",
+          "__init__.py": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824"
+        }
+      },
+      "max_daylight_depth": 5.0,
+      "ever_stone_reached": true,
+      "max_completed_rows_in_workface": 5,
+      "special_chapters": [
+        {
+          "seconds": 650.0,
+          "title": "入夜无煤，启动挖三填一"
+        },
+        {
+          "seconds": 657.2,
+          "title": "应急井封顶确认"
+        }
+      ],
+      "verification": {
+        "action_schema": "mine50-daylight-creep-place-repeat8-v1",
+        "rows": 2796,
+        "bottom_actions_checked": 3000,
+        "course_actions_valid": true,
+        "charcoal_actions": 0,
+        "source_snapshot_intact": true,
+        "current_sources_match_snapshot": true,
+        "source_matches": {
+          "agents.py": true,
+          "camp_cooking.py": true,
+          "collect_route3.py": true,
+          "daylight_roof.py": true,
+          "display.py": true,
+          "entity_blocker.py": true,
+          "evaluate.py": true,
+          "expert.py": true,
+          "export_route3.py": true,
+          "features.py": true,
+          "imitation.py": true,
+          "layered_trench.py": true,
+          "macros.py": true,
+          "mining_camp.py": true,
+          "mock_env.py": true,
+          "models.py": true,
+          "night_fallback.py": true,
+          "ppo.py": true,
+          "privileged.py": true,
+          "render.py": true,
+          "tasks.py": true,
+          "task_env.py": true,
+          "teacher_navigation.py": true,
+          "teacher_sight.py": true,
+          "vec_env.py": true,
+          "wood_preparation.py": true,
+          "__init__.py": true
+        },
+        "protected_source_hashes": {
+          "survive_day/constants.py": "5709f9cd0906f3d07d917d26a9d8a81683e44fd71c457b218e71f87e2ba7dcfb",
+          "survive_day/eval.py": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+          "survive_day/scoring.py": "e18a9ab1eac6068bd665aa32499ecaa3f02f3ddd52e714c07488e61ed501ae37",
+          "survive_day/survive_specs.py": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+          "survive_day/wrappers.py": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3",
+          "survive_day/__init__.py": "895df17af05aa372b7d350122a3a3f0636502933a1f02484d75bf2739824f885"
+        },
+        "camp": {
+          "phase": "emergency",
+          "entry": [
+            -258,
+            64,
+            239
+          ],
+          "home": null,
+          "door": null,
+          "room_cells": 0,
+          "room_ready": false,
+          "closed": true,
+          "stairs": 1,
+          "branch_steps": 0,
+          "coal_mined": 0,
+          "cut_steps": 10,
+          "cut_attempts": 1,
+          "stone_reached": false,
+          "stone_level": null,
+          "stone_mined": 11.0,
+          "rock_steps": 0,
+          "torches": [],
+          "retreat_reason": "night_without_coal",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 0,
+            "eaten_cooked_confirmed": 0,
+            "recipe_failures": 0
+          },
+          "emergency": {
+            "start_tick": 13000.0,
+            "anchor": [
+              -257.4984787835019,
+              63.0,
+              240.64694298589632
+            ],
+            "depth": 3.0,
+            "closed": true,
+            "reason": "sealed_without_torch"
+          }
+        },
+        "task_score_is_not_final_course_grade": true
+      },
+      "video": {
+        "label": "第09轮 · 自然出生种子 86245",
+        "controlled": false,
+        "episode": "workspace\\Homework2-MC-mining-20261214\\runs\\teacher-dev-86245-U9557zUk\\run\\000-survive_day-86245",
+        "result": {
+          "job": {
+            "task": "survive_day",
+            "seed": 86245,
+            "steps": 3100,
+            "split": "dev"
+          },
+          "rows": 2796,
+          "actions": {
+            "look_down": 180,
+            "forward": 169,
+            "forward_jump": 35,
+            "walk_turn_left": 16,
+            "turn_right": 46,
+            "walk_turn_right": 15,
+            "look_up": 167,
+            "chop": 36,
+            "turn_left_big": 48,
+            "turn_right_big": 63,
+            "turn_left": 43,
+            "equip_air": 9,
+            "mine_hold": 221,
+            "sneak": 1426,
+            "look_level": 3,
+            "fine_down": 42,
+            "craft_planks": 3,
+            "craft_stick": 1,
+            "craft_table": 1,
+            "place_table": 1,
+            "craft_sword": 1,
+            "craft_pickaxe": 1,
+            "strafe_left": 3,
+            "equip_sword": 1,
+            "attack": 10,
+            "forward_left": 3,
+            "strafe_right": 1,
+            "forward_right": 2,
+            "fine_right": 4,
+            "creep_forward": 169,
+            "fine_left": 7,
+            "fine_up": 65,
+            "equip_pickaxe": 2,
+            "dig_down": 1,
+            "seal_above": 1
+          },
+          "reset_s": 25.31581293199997,
+          "elapsed_s": 364.235255289,
+          "stop": "environment",
+          "episode": {
+            "task": "survive_day",
+            "score": 90.0,
+            "success": true,
+            "milestones": {
+              "log1": 352,
+              "table": 3488,
+              "t6000": 6000,
+              "t12000": 12000,
+              "t18000": 18000,
+              "t24000": 23800,
+              "fed": 23998
+            },
+            "collected": {
+              "log": 14.0,
+              "crafting_table": 2.0,
+              "planks": 12.0,
+              "stick": 4.0,
+              "wooden_sword": 1.0,
+              "wooden_pickaxe": 1.0,
+              "meat": 4.0,
+              "raw_meat": 4.0,
+              "dirt": 39.0,
+              "cobblestone": 11.0
+            },
+            "events": {
+              "torch_sealed": 0,
+              "table_placed": 1,
+              "hold_sword": 273
+            },
+            "reward_parts": {
+              "alive": 29.998,
+              "damage": 0.0,
+              "death": 0.0,
+              "hunger": 0.0,
+              "night_exposed": 0.0,
+              "night_sheltered": 24.7,
+              "approach": 0.0,
+              "milestone": 95.0,
+              "achievement": 4.0
+            },
+            "shaft_depth": 3.0,
+            "max_dist": 74.36081016014842,
+            "achievements": {
+              "flawless": 23998,
+              "well_fed": 23998
+            },
+            "seed": 86245,
+            "survival_steps": 23998,
+            "decisions": 2796,
+            "full_chain": false,
+            "died": false,
+            "death_cause": null,
+            "life": 20.0,
+            "food": 20.0,
+            "return_": 153.698
+          },
+          "trace_sha": "ae26442a297069acf2437bae98ae820e7d1dd53ebc6d66169ea31ea470be3b31",
+          "mining_camp": {
+            "phase": "emergency",
+            "entry": [
+              -258,
+              64,
+              239
+            ],
+            "home": null,
+            "door": null,
+            "room_cells": 0,
+            "room_ready": false,
+            "closed": true,
+            "stairs": 1,
+            "branch_steps": 0,
+            "coal_mined": 0,
+            "cut_steps": 10,
+            "cut_attempts": 1,
+            "stone_reached": false,
+            "stone_level": null,
+            "stone_mined": 11.0,
+            "rock_steps": 0,
+            "torches": [],
+            "retreat_reason": "night_without_coal",
+            "failure": null,
+            "cooking": {
+              "cooked_confirmed": 0,
+              "eaten_cooked_confirmed": 0,
+              "recipe_failures": 0
+            },
+            "emergency": {
+              "start_tick": 13000.0,
+              "anchor": [
+                -257.4984787835019,
+                63.0,
+                240.64694298589632
+              ],
+              "depth": 3.0,
+              "closed": true,
+              "reason": "sealed_without_torch"
+            }
+          },
+          "course_compatible": true
+        },
+        "chapters": [
+          {
+            "row": 0,
+            "seconds": 0.0,
+            "title": "采木与准备工具"
+          },
+          {
+            "seconds": 17.6,
+            "title": "首次拾取原木"
+          },
+          {
+            "seconds": 176.0,
+            "title": "木剑制作完成"
+          },
+          {
+            "seconds": 176.8,
+            "title": "木镐制作完成"
+          },
+          {
+            "row": 274,
+            "seconds": 182.8,
+            "title": "下矿前备食物"
+          },
+          {
+            "seconds": 200.8,
+            "title": "实际拾取食物"
+          },
+          {
+            "row": 576,
+            "seconds": 308.0,
+            "title": "沿整行分层开挖"
+          },
+          {
+            "seconds": 511.2,
+            "title": "实际获得圆石，已到石层"
+          },
+          {
+            "row": 1250,
+            "seconds": 578.0,
+            "title": "返回地表，转移工作面"
+          },
+          {
+            "row": 1258,
+            "seconds": 581.2,
+            "title": "更换浅层工作面"
+          },
+          {
+            "row": 1263,
+            "seconds": 583.2,
+            "title": "寻找露天干燥入口"
+          },
+          {
+            "row": 1264,
+            "seconds": 583.6,
+            "title": "沿整行分层开挖"
+          },
+          {
+            "row": 1430,
+            "seconds": 650.0,
+            "title": "入夜无煤：挖三填一避难"
+          },
+          {
+            "seconds": 650.0,
+            "title": "入夜无煤，启动挖三填一"
+          },
+          {
+            "seconds": 657.2,
+            "title": "应急井封顶确认"
+          }
+        ],
+        "videos": [
+          {
+            "file": "自然全流程-完整原速.mp4",
+            "speed": 1,
+            "seconds": 1201.9,
+            "bytes": 22449491,
+            "sha256": "0a3c079401a0161fa5fc751ed9f55886b21644a536226ad59d8e9cde0ae06cab"
+          },
+          {
+            "file": "自然全流程-四倍速.mp4",
+            "speed": 4,
+            "seconds": 300.5,
+            "bytes": 15584396,
+            "sha256": "7a6eed61688bdf8bd49c2a99a451b46547df3322649ff0b6ab25dbc374d70e23"
+          }
+        ],
+        "final_state": {
+          "alive": 1.0,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 5.0,
+          "air": 300.0,
+          "xp": 10.0,
+          "sun": 0.93071574,
+          "sky_light": 0.70457256,
+          "light": 0.0,
+          "sky": 0.0,
+          "x": -257.4984787835019,
+          "y": 60.0,
+          "z": 240.64694298589632,
+          "pitch": -45.0,
+          "yaw": 270.0,
+          "rain": 0.0,
+          "hand": "wooden_pickaxe",
+          "log": 11.0,
+          "planks": 1.0,
+          "stick": 1.0,
+          "crafting_table": 1.0,
+          "wooden_pickaxe": 1.0,
+          "wooden_sword": 1.0,
+          "dirt": 38.0,
+          "cobblestone": 11.0,
+          "coal": 0.0,
+          "torch": 0.0,
+          "furnace": 0.0,
+          "beef": 0.0,
+          "porkchop": 0.0,
+          "cooked_beef": 0.0,
+          "cooked_porkchop": 0.0,
+          "mutton": 3.0,
+          "chicken": 1.0,
+          "cooked_mutton": 0.0,
+          "cooked_chicken": 0.0,
+          "rabbit": 0.0,
+          "cooked_rabbit": 0.0,
+          "meat": 4.0,
+          "raw_meat": 4.0,
+          "cooked": 0.0,
+          "dy": -10.0,
+          "dist": 68.03236348279435,
+          "ticks": 23998.0,
+          "sealed": 1.0,
+          "table_near": 0.0,
+          "table_offset": null,
+          "damage_recent": 0.0,
+          "stuck": 0.0,
+          "furnace_offset": null,
+          "furnace_near": 0.0,
+          "home_rel": -1.8084216432918083
+        },
+        "final_camp": {
+          "phase": "emergency",
+          "entry": [
+            -258,
+            64,
+            239
+          ],
+          "home": null,
+          "door": null,
+          "room_cells": 0,
+          "room_ready": false,
+          "closed": true,
+          "stairs": 1,
+          "branch_steps": 0,
+          "coal_mined": 0,
+          "cut_steps": 10,
+          "cut_attempts": 1,
+          "stone_reached": false,
+          "stone_level": null,
+          "stone_mined": 11.0,
+          "rock_steps": 0,
+          "torches": [],
+          "retreat_reason": "night_without_coal",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 0,
+            "eaten_cooked_confirmed": 0,
+            "recipe_failures": 0
+          },
+          "emergency": {
+            "start_tick": 13000.0,
+            "anchor": [
+              -257.4984787835019,
+              63.0,
+              240.64694298589632
+            ],
+            "depth": 3.0,
+            "closed": true,
+            "reason": "sealed_without_torch"
+          }
+        },
+        "decisions": 2796,
+        "ticks": 23998.0
+      },
+      "controlled": false,
+      "limitation": ""
+    },
+    {
+      "run": "workspace\\Homework2-MC-mining-20261214\\runs\\mining-diagnostic-cooking01",
+      "result": {
+        "job": {
+          "task": "survive_day",
+          "seed": 88770,
+          "steps": 1800,
+          "split": "diagnostic"
+        },
+        "rows": 1200,
+        "actions": {
+          "look_down": 180,
+          "look_up": 180,
+          "fine_down": 68,
+          "equip_air": 14,
+          "mine_hold": 226,
+          "fine_up": 105,
+          "forward": 7,
+          "sneak": 71,
+          "creep_forward": 195,
+          "turn_left_big": 57,
+          "equip_pickaxe": 13,
+          "craft_torch": 4,
+          "place_torch": 2,
+          "turn_left": 13,
+          "fine_left": 14,
+          "turn_right_big": 11,
+          "turn_right": 18,
+          "fine_right": 11,
+          "place_table": 1,
+          "craft_furnace": 1,
+          "place_furnace": 1,
+          "smelt_meat": 4,
+          "craft_pickaxe": 1,
+          "eat": 1,
+          "place_block": 2
+        },
+        "reset_s": 29.555512908000026,
+        "elapsed_s": 149.600062149,
+        "stop": "environment",
+        "episode": {
+          "task": "survive_day",
+          "score": 10.0,
+          "success": false,
+          "milestones": {
+            "t6000": 6000
+          },
+          "collected": {
+            "log": 0.0,
+            "dirt": 52.0,
+            "cobblestone": 13.0,
+            "coal": 8.0,
+            "torch": 16.0,
+            "furnace": 1.0,
+            "cooked": 4.0,
+            "wooden_pickaxe": 1.0
+          },
+          "events": {
+            "torch_sealed": 0,
+            "torch_placed": 2,
+            "table_placed": 1,
+            "furnace_placed": 1,
+            "hold_meat": 42,
+            "ate": 1
+          },
+          "reward_parts": {
+            "alive": 12.27,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 5.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 0.0,
+          "max_dist": 13.108691377186657,
+          "achievements": {},
+          "seed": 88770,
+          "survival_steps": 9816,
+          "decisions": 1200,
+          "full_chain": false,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 20.0,
+          "return_": 17.27
+        },
+        "trace_sha": "6119eed803d3fd14f35fcf4e8c7a80e409d282152fff135ab59beea77a4f187e",
+        "mining_camp": {
+          "phase": "wait",
+          "entry": [
+            0,
+            70,
+            0
+          ],
+          "home": [
+            3,
+            64,
+            10
+          ],
+          "door": [
+            2,
+            64,
+            9
+          ],
+          "room_cells": 9,
+          "room_ready": true,
+          "closed": true,
+          "stairs": 6,
+          "branch_steps": 4,
+          "coal_mined": 8.0,
+          "cut_steps": 44,
+          "cut_attempts": 0,
+          "stone_reached": true,
+          "stone_level": 64,
+          "stone_mined": 13.0,
+          "rock_steps": 0,
+          "torches": [
+            [
+              0,
+              64,
+              9
+            ],
+            [
+              4,
+              64,
+              10
+            ]
+          ],
+          "retreat_reason": "coal_target_met",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 4.0,
+            "eaten_cooked_confirmed": 1.0,
+            "recipe_failures": 0
+          },
+          "route_goal": [
+            2,
+            64,
+            10
+          ],
+          "route_waypoint": [
+            2,
+            64,
+            10
+          ]
+        },
+        "course_compatible": true
+      },
+      "phase_seconds": {
+        "site": 1.2000000000000002,
+        "daylight_cut": 294.00000000000045,
+        "first_light": 1.6,
+        "room": 110.00000000000043,
+        "room_stations": 6.800000000000002,
+        "cook": 5.6,
+        "repair": 0.8,
+        "branch": 49.599999999999895,
+        "home": 14.000000000000007,
+        "close": 6.800000000000002,
+        "wait": 0.4
+      },
+      "first_items": {
+        "cobblestone": 266.8,
+        "coal": 274.8,
+        "torch": 295.6,
+        "cooked": 414.4,
+        "wooden_pickaxe": 415.2
+      },
+      "manifest": {
+        "controlled": true,
+        "training_data": false,
+        "natural_spawning": true,
+        "hunger_enabled": true,
+        "initial_food": 18,
+        "initial_raw_meat": 4,
+        "night_no_coal": false,
+        "soil_layers": 5,
+        "preset": "tools,food,flat stone/dirt and coal at a known coordinate; controller receives only normal filtered observations",
+        "hashes": {
+          "agents.py": "3b981c686b89f796fbee1e8e16b756c5deea3337ce0e0e09e1af0bf4390ba6ab",
+          "camp_cooking.py": "f163a661ad173c7af2348916a88edde62ba96e161955de8502fa28b4797b0e94",
+          "daylight_roof.py": "57cad07e475936139af2d91e1bcc03abf65a466637232b469276381dda90dacd",
+          "display.py": "ceb05f8d4c4ede2364b6b5c6b4ac486d6de708eb75ec98606439693e792ea601",
+          "entity_blocker.py": "d30d2adcc38c2792cf68675cb2a0824b4e8e0e849c7a4f8792fa091a84241232",
+          "evaluate.py": "bbb7efe0462a556d1e45bf60abdefba57d0c74dd6eb9521ba6b1f3e49fbe4903",
+          "expert.py": "ed88e4441e12409313315ba4dec5b6d320a256920a9683658f92153b9c0b1572",
+          "features.py": "4c2a9b65d23482c5b4d422db72219eec00a6fca85a8bf1af41486c7595b53dd9",
+          "imitation.py": "1160a16fab59eacf729b1faf4c949c5c9c56decfb706d8d1c362db0e63428dc7",
+          "layered_trench.py": "a4bde5d143607fa8d6064d085662ad70e129737eeec3958dd91de3bf09ba6f9f",
+          "macros.py": "2ad2b759f0d97433563a07bb590814fd3ebd09c6761ba69840d5f9a80dc95d3f",
+          "mining_camp.py": "c6eab7855e5811b521c79b21c7015b115db913c25b654f9227aab22e89c11deb",
+          "mock_env.py": "731b318a2d05b567f666e66741434433c5649078ccb2603b714fb75bf05951bb",
+          "models.py": "21c797447de9568c147c411b13899ec3f8077dde9a580c415796f0db88ae52da",
+          "night_fallback.py": "a80fa308cb80edbe1b26cf0017c980398b0703cd455193fc10a2a7016e89fe0e",
+          "ppo.py": "6110b90c07758a38bcea187d058136491104858cccb58de53693a125af98c6d4",
+          "privileged.py": "a4c66ca3c8b45b49940f86c5bad4d0b6b88aebc670f63f273cd8d7f8f7a5d1d0",
+          "render.py": "e40440891abb82c0cb770d50276a354e404108040e53673b57388ff1dac74e00",
+          "tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+          "task_env.py": "cd334ac527adeda7cd9a34e36b50f7538a13e16e31449c82b0c2a0a1d501e479",
+          "teacher_navigation.py": "b4aa6d02ac89976ba65ec6338f3c0f6072095a0848a9dc604bfce5b3580e8846",
+          "teacher_sight.py": "22c967ad52ffac74fb9d5aae313979a714f55545af9110d0f50ca7cff9fd2b16",
+          "vec_env.py": "9e8a1e29e79e729e3ba53437c6022e3bc1f01d09859fc279a3c8dafcf726a6b2",
+          "wood_preparation.py": "0849a534deda8acab6d6201dbf95da337a090aeb2c4de622a7aedd932f7c215e",
+          "__init__.py": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824"
+        }
+      },
+      "max_daylight_depth": 6.0,
+      "ever_stone_reached": true,
+      "max_completed_rows_in_workface": 5,
+      "special_chapters": [
+        {
+          "seconds": 418.0,
+          "title": "实际进食，饥饿值恢复"
+        }
+      ],
+      "verification": {
+        "action_schema": "mine50-daylight-creep-place-repeat8-v1",
+        "rows": 1200,
+        "bottom_actions_checked": 1227,
+        "course_actions_valid": true,
+        "charcoal_actions": 0,
+        "source_snapshot_intact": true,
+        "current_sources_match_snapshot": true,
+        "source_matches": {
+          "agents.py": true,
+          "camp_cooking.py": true,
+          "daylight_roof.py": true,
+          "display.py": true,
+          "entity_blocker.py": true,
+          "evaluate.py": true,
+          "expert.py": true,
+          "features.py": true,
+          "imitation.py": true,
+          "layered_trench.py": true,
+          "macros.py": true,
+          "mining_camp.py": true,
+          "mock_env.py": true,
+          "models.py": true,
+          "night_fallback.py": true,
+          "ppo.py": true,
+          "privileged.py": true,
+          "render.py": true,
+          "tasks.py": true,
+          "task_env.py": true,
+          "teacher_navigation.py": true,
+          "teacher_sight.py": true,
+          "vec_env.py": true,
+          "wood_preparation.py": true,
+          "__init__.py": true
+        },
+        "protected_source_hashes": {
+          "survive_day/constants.py": "5709f9cd0906f3d07d917d26a9d8a81683e44fd71c457b218e71f87e2ba7dcfb",
+          "survive_day/eval.py": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+          "survive_day/scoring.py": "e18a9ab1eac6068bd665aa32499ecaa3f02f3ddd52e714c07488e61ed501ae37",
+          "survive_day/survive_specs.py": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+          "survive_day/wrappers.py": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3",
+          "survive_day/__init__.py": "895df17af05aa372b7d350122a3a3f0636502933a1f02484d75bf2739824f885"
+        },
+        "camp": {
+          "phase": "wait",
+          "entry": [
+            0,
+            70,
+            0
+          ],
+          "home": [
+            3,
+            64,
+            10
+          ],
+          "door": [
+            2,
+            64,
+            9
+          ],
+          "room_cells": 9,
+          "room_ready": true,
+          "closed": true,
+          "stairs": 6,
+          "branch_steps": 4,
+          "coal_mined": 8.0,
+          "cut_steps": 44,
+          "cut_attempts": 0,
+          "stone_reached": true,
+          "stone_level": 64,
+          "stone_mined": 13.0,
+          "rock_steps": 0,
+          "torches": [
+            [
+              0,
+              64,
+              9
+            ],
+            [
+              4,
+              64,
+              10
+            ]
+          ],
+          "retreat_reason": "coal_target_met",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 4.0,
+            "eaten_cooked_confirmed": 1.0,
+            "recipe_failures": 0
+          },
+          "route_goal": [
+            2,
+            64,
+            10
+          ],
+          "route_waypoint": [
+            2,
+            64,
+            10
+          ]
+        },
+        "task_score_is_not_final_course_grade": true
+      },
+      "video": {
+        "label": "第09轮 · 有煤工作间与烤肉专项（预设工具和食物）",
+        "controlled": true,
+        "episode": "workspace\\Homework2-MC-mining-20261214\\runs\\mining-diagnostic-cooking01\\episode",
+        "result": {
+          "job": {
+            "task": "survive_day",
+            "seed": 88770,
+            "steps": 1800,
+            "split": "diagnostic"
+          },
+          "rows": 1200,
+          "actions": {
+            "look_down": 180,
+            "look_up": 180,
+            "fine_down": 68,
+            "equip_air": 14,
+            "mine_hold": 226,
+            "fine_up": 105,
+            "forward": 7,
+            "sneak": 71,
+            "creep_forward": 195,
+            "turn_left_big": 57,
+            "equip_pickaxe": 13,
+            "craft_torch": 4,
+            "place_torch": 2,
+            "turn_left": 13,
+            "fine_left": 14,
+            "turn_right_big": 11,
+            "turn_right": 18,
+            "fine_right": 11,
+            "place_table": 1,
+            "craft_furnace": 1,
+            "place_furnace": 1,
+            "smelt_meat": 4,
+            "craft_pickaxe": 1,
+            "eat": 1,
+            "place_block": 2
+          },
+          "reset_s": 29.555512908000026,
+          "elapsed_s": 149.600062149,
+          "stop": "environment",
+          "episode": {
+            "task": "survive_day",
+            "score": 10.0,
+            "success": false,
+            "milestones": {
+              "t6000": 6000
+            },
+            "collected": {
+              "log": 0.0,
+              "dirt": 52.0,
+              "cobblestone": 13.0,
+              "coal": 8.0,
+              "torch": 16.0,
+              "furnace": 1.0,
+              "cooked": 4.0,
+              "wooden_pickaxe": 1.0
+            },
+            "events": {
+              "torch_sealed": 0,
+              "torch_placed": 2,
+              "table_placed": 1,
+              "furnace_placed": 1,
+              "hold_meat": 42,
+              "ate": 1
+            },
+            "reward_parts": {
+              "alive": 12.27,
+              "damage": 0.0,
+              "death": 0.0,
+              "hunger": 0.0,
+              "night_exposed": 0.0,
+              "night_sheltered": 0.0,
+              "approach": 0.0,
+              "milestone": 5.0,
+              "achievement": 0.0
+            },
+            "shaft_depth": 0.0,
+            "max_dist": 13.108691377186657,
+            "achievements": {},
+            "seed": 88770,
+            "survival_steps": 9816,
+            "decisions": 1200,
+            "full_chain": false,
+            "died": false,
+            "death_cause": null,
+            "life": 20.0,
+            "food": 20.0,
+            "return_": 17.27
+          },
+          "trace_sha": "6119eed803d3fd14f35fcf4e8c7a80e409d282152fff135ab59beea77a4f187e",
+          "mining_camp": {
+            "phase": "wait",
+            "entry": [
+              0,
+              70,
+              0
+            ],
+            "home": [
+              3,
+              64,
+              10
+            ],
+            "door": [
+              2,
+              64,
+              9
+            ],
+            "room_cells": 9,
+            "room_ready": true,
+            "closed": true,
+            "stairs": 6,
+            "branch_steps": 4,
+            "coal_mined": 8.0,
+            "cut_steps": 44,
+            "cut_attempts": 0,
+            "stone_reached": true,
+            "stone_level": 64,
+            "stone_mined": 13.0,
+            "rock_steps": 0,
+            "torches": [
+              [
+                0,
+                64,
+                9
+              ],
+              [
+                4,
+                64,
+                10
+              ]
+            ],
+            "retreat_reason": "coal_target_met",
+            "failure": null,
+            "cooking": {
+              "cooked_confirmed": 4.0,
+              "eaten_cooked_confirmed": 1.0,
+              "recipe_failures": 0
+            },
+            "route_goal": [
+              2,
+              64,
+              10
+            ],
+            "route_waypoint": [
+              2,
+              64,
+              10
+            ]
+          },
+          "course_compatible": true
+        },
+        "chapters": [
+          {
+            "row": 0,
+            "seconds": 0.0,
+            "title": "寻找露天干燥入口"
+          },
+          {
+            "row": 3,
+            "seconds": 1.2,
+            "title": "沿整行分层开挖"
+          },
+          {
+            "seconds": 266.8,
+            "title": "实际获得圆石，已到石层"
+          },
+          {
+            "row": 685,
+            "seconds": 274.4,
+            "title": "首次拾取实际煤"
+          },
+          {
+            "seconds": 274.8,
+            "title": "实际获得煤"
+          },
+          {
+            "row": 737,
+            "seconds": 295.2,
+            "title": "首次合成火把"
+          },
+          {
+            "seconds": 295.6,
+            "title": "实际合成火把"
+          },
+          {
+            "row": 741,
+            "seconds": 296.8,
+            "title": "火把放置消耗确认"
+          },
+          {
+            "row": 963,
+            "seconds": 389.6,
+            "title": "火把放置消耗确认"
+          },
+          {
+            "row": 1004,
+            "seconds": 406.8,
+            "title": "布置工作台与熔炉"
+          },
+          {
+            "row": 1009,
+            "seconds": 409.2,
+            "title": "获得熔炉"
+          },
+          {
+            "row": 1018,
+            "seconds": 413.6,
+            "title": "工作间烤肉与进食"
+          },
+          {
+            "row": 1019,
+            "seconds": 414.4,
+            "title": "回工作间补做木镐"
+          },
+          {
+            "seconds": 414.4,
+            "title": "实际烤出熟肉"
+          },
+          {
+            "row": 1020,
+            "seconds": 415.2,
+            "title": "工作间烤肉与进食"
+          },
+          {
+            "seconds": 415.2,
+            "title": "木镐制作完成"
+          },
+          {
+            "seconds": 418.0,
+            "title": "实际进食，饥饿值恢复"
+          },
+          {
+            "row": 1025,
+            "seconds": 420.0,
+            "title": "有长度限制的水平支矿道"
+          },
+          {
+            "row": 1147,
+            "seconds": 469.6,
+            "title": "沿记忆路线返回营地"
+          },
+          {
+            "row": 1182,
+            "seconds": 483.6,
+            "title": "两格高封口"
+          },
+          {
+            "row": 1199,
+            "seconds": 490.4,
+            "title": "已封闭营地等待"
+          }
+        ],
+        "videos": [
+          {
+            "file": "厚土专项-完整原速.mp4",
+            "speed": 1,
+            "seconds": 492.8,
+            "bytes": 14531073,
+            "sha256": "36e8297627074074e8b4155b445ae18dc680139583aab3c1d4828e2e21b25319"
+          },
+          {
+            "file": "厚土专项-四倍速.mp4",
+            "speed": 4,
+            "seconds": 123.2,
+            "bytes": 10561324,
+            "sha256": "36ac178a6b27e7f3530c5f39a7043b5c12f24ca6e998b9f4dec3035d2eeed5c1"
+          }
+        ],
+        "final_state": {
+          "alive": 1.0,
+          "life": 20.0,
+          "food": 20.0,
+          "saturation": 20.0,
+          "air": 300.0,
+          "xp": 10.0,
+          "sun": 1.0,
+          "sky_light": 1.0,
+          "light": 0.0,
+          "sky": 0.0,
+          "x": 2.526043167249761,
+          "y": 64.0,
+          "z": 10.515133592571647,
+          "pitch": 33.65982,
+          "yaw": -180.0,
+          "rain": 0.0,
+          "hand": "wooden_pickaxe",
+          "log": 22.0,
+          "planks": 9.0,
+          "stick": 2.0,
+          "crafting_table": 0.0,
+          "wooden_pickaxe": 1.0,
+          "wooden_sword": 0.0,
+          "dirt": 50.0,
+          "cobblestone": 5.0,
+          "coal": 4.0,
+          "torch": 14.0,
+          "furnace": 0.0,
+          "beef": 0.0,
+          "porkchop": 0.0,
+          "cooked_beef": 3.0,
+          "cooked_porkchop": 0.0,
+          "mutton": 0.0,
+          "chicken": 0.0,
+          "cooked_mutton": 0.0,
+          "cooked_chicken": 0.0,
+          "rabbit": 0.0,
+          "cooked_rabbit": 0.0,
+          "meat": 3.0,
+          "raw_meat": 0.0,
+          "cooked": 3.0,
+          "dy": -6.0,
+          "dist": 10.218011146628122,
+          "ticks": 9816.0,
+          "sealed": 0.0,
+          "table_near": 1.0,
+          "table_offset": [
+            0.9520771463832158,
+            0.5,
+            1.3612102497370522
+          ],
+          "damage_recent": 0.0,
+          "stuck": 0.0,
+          "furnace_offset": [
+            0.9520771463832158,
+            0.5,
+            -1.4387897502629485
+          ],
+          "furnace_near": 1.0,
+          "home_rel": -11.436487168548638
+        },
+        "final_camp": {
+          "phase": "wait",
+          "entry": [
+            0,
+            70,
+            0
+          ],
+          "home": [
+            3,
+            64,
+            10
+          ],
+          "door": [
+            2,
+            64,
+            9
+          ],
+          "room_cells": 9,
+          "room_ready": true,
+          "closed": true,
+          "stairs": 6,
+          "branch_steps": 4,
+          "coal_mined": 8.0,
+          "cut_steps": 44,
+          "cut_attempts": 0,
+          "stone_reached": true,
+          "stone_level": 64,
+          "stone_mined": 13.0,
+          "rock_steps": 0,
+          "torches": [
+            [
+              0,
+              64,
+              9
+            ],
+            [
+              4,
+              64,
+              10
+            ]
+          ],
+          "retreat_reason": "coal_target_met",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 4.0,
+            "eaten_cooked_confirmed": 1.0,
+            "recipe_failures": 0
+          },
+          "route_goal": [
+            2,
+            64,
+            10
+          ],
+          "route_waypoint": [
+            2,
+            64,
+            10
+          ]
+        },
+        "decisions": 1200,
+        "ticks": 9816.0
+      },
+      "controlled": true,
+      "limitation": ""
+    },
+    {
+      "run": "workspace\\Homework2-MC-mining-20261214\\runs\\mining-diagnostic-safety02",
+      "result": {
+        "job": {
+          "task": "survive_day",
+          "seed": 88770,
+          "steps": 1800,
+          "split": "diagnostic"
+        },
+        "rows": 192,
+        "actions": {
+          "look_down": 3,
+          "look_up": 5,
+          "equip_air": 2,
+          "dig_down": 1,
+          "sneak": 175,
+          "mine_hold": 3,
+          "turn_right_big": 2,
+          "seal_above": 1
+        },
+        "reset_s": 26.123051035000003,
+        "elapsed_s": 47.068009253000014,
+        "stop": "environment",
+        "episode": {
+          "task": "survive_day",
+          "score": 10.0,
+          "success": false,
+          "milestones": {
+            "shelter": 208
+          },
+          "collected": {
+            "log": 0.0,
+            "dirt": 3.0
+          },
+          "events": {
+            "torch_sealed": 0
+          },
+          "reward_parts": {
+            "alive": 2.0,
+            "damage": 0.0,
+            "death": 0.0,
+            "hunger": 0.0,
+            "night_exposed": 0.0,
+            "night_sheltered": 0.0,
+            "approach": 0.0,
+            "milestone": 15.0,
+            "achievement": 0.0
+          },
+          "shaft_depth": 3.0,
+          "max_dist": 0.0,
+          "achievements": {},
+          "seed": 88770,
+          "survival_steps": 1600,
+          "decisions": 192,
+          "full_chain": false,
+          "died": false,
+          "death_cause": null,
+          "life": 20.0,
+          "food": 18.0,
+          "return_": 17.0
+        },
+        "trace_sha": "a87483dd4c7d0f33485353ea9b720c2500fb8964c971bff7c39fb4a37bae9532",
+        "mining_camp": {
+          "phase": "emergency",
+          "entry": [
+            0,
+            70,
+            0
+          ],
+          "home": null,
+          "door": null,
+          "room_cells": 0,
+          "room_ready": false,
+          "closed": true,
+          "stairs": 0,
+          "branch_steps": 0,
+          "coal_mined": 0,
+          "cut_steps": 0,
+          "cut_attempts": 0,
+          "stone_reached": false,
+          "stone_level": null,
+          "stone_mined": 0,
+          "rock_steps": 0,
+          "torches": [],
+          "retreat_reason": "night_without_coal",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 0,
+            "eaten_cooked_confirmed": 0,
+            "recipe_failures": 0
+          },
+          "emergency": {
+            "start_tick": 40.0,
+            "anchor": [
+              0.5,
+              70.0,
+              0.5
+            ],
+            "depth": 3.0,
+            "closed": true,
+            "reason": "sealed_without_torch"
+          }
+        },
+        "course_compatible": true
+      },
+      "phase_seconds": {
+        "site": 1.2000000000000002,
+        "daylight_cut": 0.8,
+        "emergency": 78.00000000000003
+      },
+      "first_items": {},
+      "manifest": {
+        "controlled": true,
+        "training_data": false,
+        "natural_spawning": true,
+        "hunger_enabled": true,
+        "initial_food": 18,
+        "initial_raw_meat": 4,
+        "night_no_coal": true,
+        "soil_layers": 1,
+        "preset": "near-night dirt without coal",
+        "hashes": {
+          "agents.py": "3b981c686b89f796fbee1e8e16b756c5deea3337ce0e0e09e1af0bf4390ba6ab",
+          "camp_cooking.py": "f163a661ad173c7af2348916a88edde62ba96e161955de8502fa28b4797b0e94",
+          "daylight_roof.py": "57cad07e475936139af2d91e1bcc03abf65a466637232b469276381dda90dacd",
+          "display.py": "ceb05f8d4c4ede2364b6b5c6b4ac486d6de708eb75ec98606439693e792ea601",
+          "entity_blocker.py": "d30d2adcc38c2792cf68675cb2a0824b4e8e0e849c7a4f8792fa091a84241232",
+          "evaluate.py": "bbb7efe0462a556d1e45bf60abdefba57d0c74dd6eb9521ba6b1f3e49fbe4903",
+          "expert.py": "ed88e4441e12409313315ba4dec5b6d320a256920a9683658f92153b9c0b1572",
+          "features.py": "4c2a9b65d23482c5b4d422db72219eec00a6fca85a8bf1af41486c7595b53dd9",
+          "imitation.py": "1160a16fab59eacf729b1faf4c949c5c9c56decfb706d8d1c362db0e63428dc7",
+          "layered_trench.py": "a4bde5d143607fa8d6064d085662ad70e129737eeec3958dd91de3bf09ba6f9f",
+          "macros.py": "2ad2b759f0d97433563a07bb590814fd3ebd09c6761ba69840d5f9a80dc95d3f",
+          "mining_camp.py": "c6eab7855e5811b521c79b21c7015b115db913c25b654f9227aab22e89c11deb",
+          "mock_env.py": "731b318a2d05b567f666e66741434433c5649078ccb2603b714fb75bf05951bb",
+          "models.py": "21c797447de9568c147c411b13899ec3f8077dde9a580c415796f0db88ae52da",
+          "night_fallback.py": "a80fa308cb80edbe1b26cf0017c980398b0703cd455193fc10a2a7016e89fe0e",
+          "ppo.py": "6110b90c07758a38bcea187d058136491104858cccb58de53693a125af98c6d4",
+          "privileged.py": "a4c66ca3c8b45b49940f86c5bad4d0b6b88aebc670f63f273cd8d7f8f7a5d1d0",
+          "render.py": "e40440891abb82c0cb770d50276a354e404108040e53673b57388ff1dac74e00",
+          "tasks.py": "db2f8602c262424678cf637633a49598235b4a3dd16264ef15b2bc69285f5c3a",
+          "task_env.py": "cd334ac527adeda7cd9a34e36b50f7538a13e16e31449c82b0c2a0a1d501e479",
+          "teacher_navigation.py": "b4aa6d02ac89976ba65ec6338f3c0f6072095a0848a9dc604bfce5b3580e8846",
+          "teacher_sight.py": "22c967ad52ffac74fb9d5aae313979a714f55545af9110d0f50ca7cff9fd2b16",
+          "vec_env.py": "9e8a1e29e79e729e3ba53437c6022e3bc1f01d09859fc279a3c8dafcf726a6b2",
+          "wood_preparation.py": "0849a534deda8acab6d6201dbf95da337a090aeb2c4de622a7aedd932f7c215e",
+          "__init__.py": "87a450e107c64a1b539ba15121202ed0755092374074387d661572f4d97e2824"
+        }
+      },
+      "max_daylight_depth": 0,
+      "ever_stone_reached": false,
+      "max_completed_rows_in_workface": 0,
+      "special_chapters": [
+        {
+          "seconds": 2.0,
+          "title": "入夜无煤，启动挖三填一"
+        },
+        {
+          "seconds": 10.4,
+          "title": "应急井封顶确认"
+        }
+      ],
+      "verification": {
+        "action_schema": "mine50-daylight-creep-place-repeat8-v1",
+        "rows": 192,
+        "bottom_actions_checked": 200,
+        "course_actions_valid": true,
+        "charcoal_actions": 0,
+        "source_snapshot_intact": true,
+        "current_sources_match_snapshot": true,
+        "source_matches": {
+          "agents.py": true,
+          "camp_cooking.py": true,
+          "daylight_roof.py": true,
+          "display.py": true,
+          "entity_blocker.py": true,
+          "evaluate.py": true,
+          "expert.py": true,
+          "features.py": true,
+          "imitation.py": true,
+          "layered_trench.py": true,
+          "macros.py": true,
+          "mining_camp.py": true,
+          "mock_env.py": true,
+          "models.py": true,
+          "night_fallback.py": true,
+          "ppo.py": true,
+          "privileged.py": true,
+          "render.py": true,
+          "tasks.py": true,
+          "task_env.py": true,
+          "teacher_navigation.py": true,
+          "teacher_sight.py": true,
+          "vec_env.py": true,
+          "wood_preparation.py": true,
+          "__init__.py": true
+        },
+        "protected_source_hashes": {
+          "survive_day/constants.py": "5709f9cd0906f3d07d917d26a9d8a81683e44fd71c457b218e71f87e2ba7dcfb",
+          "survive_day/eval.py": "8bcd11b8d6344e3f551235c7b704fd81a84a80b4b545886fc660769a354716b3",
+          "survive_day/scoring.py": "e18a9ab1eac6068bd665aa32499ecaa3f02f3ddd52e714c07488e61ed501ae37",
+          "survive_day/survive_specs.py": "0367c90e5551314feebbc7df87beeaf1ee698d8f70597e902d60e1a988f9ae60",
+          "survive_day/wrappers.py": "31d97f0b6ce098525c576128cc3a995590b7e0cb89ff8449a7eeee7a43ab9bb3",
+          "survive_day/__init__.py": "895df17af05aa372b7d350122a3a3f0636502933a1f02484d75bf2739824f885"
+        },
+        "camp": {
+          "phase": "emergency",
+          "entry": [
+            0,
+            70,
+            0
+          ],
+          "home": null,
+          "door": null,
+          "room_cells": 0,
+          "room_ready": false,
+          "closed": true,
+          "stairs": 0,
+          "branch_steps": 0,
+          "coal_mined": 0,
+          "cut_steps": 0,
+          "cut_attempts": 0,
+          "stone_reached": false,
+          "stone_level": null,
+          "stone_mined": 0,
+          "rock_steps": 0,
+          "torches": [],
+          "retreat_reason": "night_without_coal",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 0,
+            "eaten_cooked_confirmed": 0,
+            "recipe_failures": 0
+          },
+          "emergency": {
+            "start_tick": 40.0,
+            "anchor": [
+              0.5,
+              70.0,
+              0.5
+            ],
+            "depth": 3.0,
+            "closed": true,
+            "reason": "sealed_without_torch"
+          }
+        },
+        "task_score_is_not_final_course_grade": true
+      },
+      "video": {
+        "label": "第09轮 · 入夜无煤避难专项",
+        "controlled": true,
+        "episode": "workspace\\Homework2-MC-mining-20261214\\runs\\mining-diagnostic-safety02\\episode",
+        "result": {
+          "job": {
+            "task": "survive_day",
+            "seed": 88770,
+            "steps": 1800,
+            "split": "diagnostic"
+          },
+          "rows": 192,
+          "actions": {
+            "look_down": 3,
+            "look_up": 5,
+            "equip_air": 2,
+            "dig_down": 1,
+            "sneak": 175,
+            "mine_hold": 3,
+            "turn_right_big": 2,
+            "seal_above": 1
+          },
+          "reset_s": 26.123051035000003,
+          "elapsed_s": 47.068009253000014,
+          "stop": "environment",
+          "episode": {
+            "task": "survive_day",
+            "score": 10.0,
+            "success": false,
+            "milestones": {
+              "shelter": 208
+            },
+            "collected": {
+              "log": 0.0,
+              "dirt": 3.0
+            },
+            "events": {
+              "torch_sealed": 0
+            },
+            "reward_parts": {
+              "alive": 2.0,
+              "damage": 0.0,
+              "death": 0.0,
+              "hunger": 0.0,
+              "night_exposed": 0.0,
+              "night_sheltered": 0.0,
+              "approach": 0.0,
+              "milestone": 15.0,
+              "achievement": 0.0
+            },
+            "shaft_depth": 3.0,
+            "max_dist": 0.0,
+            "achievements": {},
+            "seed": 88770,
+            "survival_steps": 1600,
+            "decisions": 192,
+            "full_chain": false,
+            "died": false,
+            "death_cause": null,
+            "life": 20.0,
+            "food": 18.0,
+            "return_": 17.0
+          },
+          "trace_sha": "a87483dd4c7d0f33485353ea9b720c2500fb8964c971bff7c39fb4a37bae9532",
+          "mining_camp": {
+            "phase": "emergency",
+            "entry": [
+              0,
+              70,
+              0
+            ],
+            "home": null,
+            "door": null,
+            "room_cells": 0,
+            "room_ready": false,
+            "closed": true,
+            "stairs": 0,
+            "branch_steps": 0,
+            "coal_mined": 0,
+            "cut_steps": 0,
+            "cut_attempts": 0,
+            "stone_reached": false,
+            "stone_level": null,
+            "stone_mined": 0,
+            "rock_steps": 0,
+            "torches": [],
+            "retreat_reason": "night_without_coal",
+            "failure": null,
+            "cooking": {
+              "cooked_confirmed": 0,
+              "eaten_cooked_confirmed": 0,
+              "recipe_failures": 0
+            },
+            "emergency": {
+              "start_tick": 40.0,
+              "anchor": [
+                0.5,
+                70.0,
+                0.5
+              ],
+              "depth": 3.0,
+              "closed": true,
+              "reason": "sealed_without_torch"
+            }
+          },
+          "course_compatible": true
+        },
+        "chapters": [
+          {
+            "row": 0,
+            "seconds": 0.0,
+            "title": "寻找露天干燥入口"
+          },
+          {
+            "row": 3,
+            "seconds": 1.2,
+            "title": "浅阶梯与露天明沟"
+          },
+          {
+            "row": 5,
+            "seconds": 2.0,
+            "title": "入夜无煤：挖三填一避难"
+          },
+          {
+            "seconds": 2.0,
+            "title": "入夜无煤，启动挖三填一"
+          },
+          {
+            "seconds": 10.4,
+            "title": "应急井封顶确认"
+          }
+        ],
+        "videos": [
+          {
+            "file": "无煤避难专项-完整原速.mp4",
+            "speed": 1,
+            "seconds": 82.0,
+            "bytes": 449238,
+            "sha256": "bc42723055f4fe972be7d7c8529b9e0797c3ceb7dfe97e49602de385d560d2e4"
+          },
+          {
+            "file": "无煤避难专项-四倍速.mp4",
+            "speed": 4,
+            "seconds": 20.5,
+            "bytes": 233815,
+            "sha256": "621c6edb5fb2bb57fb2eb831c07d28704351cd1d25e575b9a7a16652375baf99"
+          }
+        ],
+        "final_state": {
+          "alive": 1.0,
+          "life": 20.0,
+          "food": 18.0,
+          "saturation": 20.0,
+          "air": 300.0,
+          "xp": 0.0,
+          "sun": 0.0,
+          "sky_light": 0.2,
+          "light": 0.0,
+          "sky": 0.0,
+          "x": 0.5,
+          "y": 67.0,
+          "z": 0.5,
+          "pitch": -45.0,
+          "yaw": 210.0,
+          "rain": 0.0,
+          "hand": "air",
+          "log": 24.0,
+          "planks": 12.0,
+          "stick": 8.0,
+          "crafting_table": 1.0,
+          "wooden_pickaxe": 1.0,
+          "wooden_sword": 1.0,
+          "dirt": 2.0,
+          "cobblestone": 0.0,
+          "coal": 0.0,
+          "torch": 0.0,
+          "furnace": 0.0,
+          "beef": 4.0,
+          "porkchop": 0.0,
+          "cooked_beef": 0.0,
+          "cooked_porkchop": 0.0,
+          "mutton": 0.0,
+          "chicken": 0.0,
+          "cooked_mutton": 0.0,
+          "cooked_chicken": 0.0,
+          "rabbit": 0.0,
+          "cooked_rabbit": 0.0,
+          "meat": 4.0,
+          "raw_meat": 4.0,
+          "cooked": 0.0,
+          "dy": -3.0,
+          "dist": 0.0,
+          "ticks": 1600.0,
+          "sealed": 1.0,
+          "table_near": 0.0,
+          "table_offset": null,
+          "damage_recent": 0.0,
+          "stuck": 0.0,
+          "furnace_offset": null,
+          "furnace_near": 0.0,
+          "home_rel": 150.0
+        },
+        "final_camp": {
+          "phase": "emergency",
+          "entry": [
+            0,
+            70,
+            0
+          ],
+          "home": null,
+          "door": null,
+          "room_cells": 0,
+          "room_ready": false,
+          "closed": true,
+          "stairs": 0,
+          "branch_steps": 0,
+          "coal_mined": 0,
+          "cut_steps": 0,
+          "cut_attempts": 0,
+          "stone_reached": false,
+          "stone_level": null,
+          "stone_mined": 0,
+          "rock_steps": 0,
+          "torches": [],
+          "retreat_reason": "night_without_coal",
+          "failure": null,
+          "cooking": {
+            "cooked_confirmed": 0,
+            "eaten_cooked_confirmed": 0,
+            "recipe_failures": 0
+          },
+          "emergency": {
+            "start_tick": 40.0,
+            "anchor": [
+              0.5,
+              70.0,
+              0.5
+            ],
+            "depth": 3.0,
+            "closed": true,
+            "reason": "sealed_without_torch"
+          }
+        },
+        "decisions": 192,
+        "ticks": 1600.0
+      },
+      "controlled": true,
+      "limitation": ""
+    }
+  ],
+  "tests": {
+    "mining-regressions.log": {
+      "total": 239,
+      "skipped": 1
+    },
+    "mining-protocol-tests.log": {
+      "total": 35,
+      "skipped": 0
+    },
+    "night-cooking-protocol-tests.log": {
+      "total": 6,
+      "skipped": 0
+    }
+  },
+  "limits": {
+    "wood_stage": null,
+    "coal_stage": null,
+    "total_game_ticks": 24000
+  },
+  "wood_stock_planks": 48,
+  "student_training": false,
+  "charcoal": false
+}
