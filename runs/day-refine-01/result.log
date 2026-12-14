@@ -1,0 +1,10 @@
+elapsed 1100.77219133 reset 33.08809116499998 stop environment
+result 23999 20.0 16.0 False {'log1': 144, 'table': 776, 't6000': 6008, 'shelter': 10648, 't12000': 12000, 't18000': 18000, 't24000': 23800, 'fed': 23999}
+inventory collected {'log': 3.0, 'crafting_table': 1.0, 'planks': 12.0, 'stick': 4.0, 'wooden_sword': 1.0, 'wooden_pickaxe': 1.0, 'cobblestone': 2.0}
+rows 2649 selected 615 rejected 0 removed_waits 2034
+sneak 2098 kept 64
+stage counts Counter({'wait': 1669, 'daylight': 433, 'coal': 242, 'food': 230, 'wood': 62, 'tools': 9, 'shelter': 4})
+hand at confirmed soft block chops Counter({'air': 33})
+most common horizontal positions in food stage, rounded to 0.1 [((219.3, 251.7), 178), ((219.3, 251.4), 27)]
+equipment changes [(11, 'equip_air', 'other', 'air'), (69, 'equip_sword', 'other', 'wooden_sword'), (77, 'equip_air', 'wooden_sword', 'air'), (976, 'equip_pickaxe', 'air', 'wooden_pickaxe')]
+compact data exactly matched original selected rows. Before/after placement labels aligned.

@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>86243 · 找煤路线对照</title>
+<style>
+*{box-sizing:border-box}body{background:#101b25;color:#e8f2f4;font:16px/1.6 "Microsoft YaHei",sans-serif;margin:18px auto;padding:0 18px;max-width:1200px}
+h1,h2,p{margin:0 0 8px}h1{font-size:24px}h2{font-size:18px}
+p,small{color:#b6cbd7}section{background:#192b3a;border-radius:10px;padding:14px;min-width:0}
+a{color:#9cdcff}button{cursor:pointer;font:inherit;color:#deeff4;background:#254456;border:1px solid #44667e;border-radius:6px;padding:5px 11px}
+select{background:#10212b;color:#dceefa;font:inherit;padding:6px;border:1px solid #44667e;border-radius:6px}button:hover{background:#27605c}#play{background:#91e4c3;color:#102523;font-weight:bold}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+canvas{width:100%;display:block;margin:8px 0 10px;background:#101b25;border-radius:6px;cursor:crosshair}
+input{flex:1;min-width:140px;accent-color:#84e5cf}b{color:#ffcf83}strong{color:#8be3ce}
+summary{cursor:pointer}details{margin-top:12px}#legend{margin-top:10px}button:focus-visible,a:focus-visible{outline:2px solid #ffd58c}
+@media(max-width:800px){.charts{grid-template-columns:1fr}body{padding:0 10px}}
+</style>
+<h1>86243　教师找煤时走了多远</h1>
+<p>两局使用同一个地图种子，出生点和采木路线有差异。地图朝北，比例一致，各自以路线中心居中显示。格线相隔 8 个方块。</p>
+<section>
+<div class="row"><button id="play">▶ 一起播放</button><button id="old">看旧版绕圈</button><button id="turn">首次改向</button><select id="redirect" aria-label="跳转到一次改向"></select><button id="equal">同等时长</button><button id="all">看完整路线</button></div>
+<div class="row">从各自开始找煤算起<input type="range" min="0" id="bar" step="8" aria-label="已过游戏刻"><b id="clock"></b></div>
+<div id="legend"><span style="color:#fff">○ 起点</span>　<strong>绿线为走过的路</strong>　<b>黄线为最近 80 步</b>　<span style="color:#f996af">◆ 改向</span>　<span style="color:#92ccff">● 当前位置</span>　<small>点击轨迹或选择改向时刻，再点「看这一刻」。</small></div>
+</section>
+<div class="charts" id="charts"></div>
+<details><summary>统计口径</summary>
+<p>从备有至少两块肉后首次搜索煤矿起，计至拿到煤、转入庇护或本局结束。保留期间的清叶、绕障和其他插入动作。「同等时长」取较短一局的持续时间，按两局各自已完成的动作统计。</p>
+<p>路程累加每步前后水平坐标间的距离。净位移是起点到当前位置的直线距离。区域数统计实际进入的不同 8×8 方块区域，不代表看见了其中所有地形。再次进入已走过的区域记一次重访，正常绕障也可能产生重访。轨迹来自真实日志，没有补画未见地形。</p></details>
+<script>
+const tracks=/*TRACKS*/;
+const $=id=>document.getElementById(id);
+const duration=t=>t.points.at(-1)[0]-t.points[0][0];
+const maximum=Math.max(...tracks.map(duration));
+const extent=pts=>{
+ const xs=pts.map(p=>p[1]),zs=pts.map(p=>p[2]);
+ const x=Math.min(...xs),X=Math.max(...xs),z=Math.min(...zs),Z=Math.max(...zs);
+ return [(x+X)/2,(z+Z)/2,Math.max(X-x,Z-z)];
+};
+const extents=tracks.map(t=>extent(t.points)),size=Math.ceil((Math.max(...extents.map(e=>e[2]))+16)/8)*8,scale=600/size;
+let timer,progress=maximum;
+$('bar').max=Math.ceil(maximum/8)*8;
+for(let i=0;i<2;i++){
+ const section=document.createElement('section');
+ section.innerHTML='<div class="row"><h2>第 '+(i+11)+' 版 · '+(i?'分区搜索':'原有搜索')+'</h2><a style="margin-left:auto" id="go'+i+'">看这一刻 ↗</a></div><div id="summary'+i+'"></div><canvas id="map'+i+'" width="600" height="600"></canvas><small id="info'+i+'"></small>';
+ $('charts').append(section);
+ const c=$('map'+i);
+ c.onclick=ev=>{
+  stop();
+  const b=c.getBoundingClientRect(),x=(ev.clientX-b.left)*600/b.width,z=(ev.clientY-b.top)*600/b.height;
+  let best=Infinity,at=0;
+  for(const p of tracks[i].points){
+   const d=Math.hypot(300+(p[1]-extents[i][0])*scale-x,300+(p[2]-extents[i][1])*scale-z);
+   if(d<best){best=d;at=p[0]}
+  }
+  draw(at-tracks[i].points[0][0]);
+ };
+}
+function draw(time){
+ progress=Math.min(maximum,time);$('bar').value=progress;$('clock').textContent='已过 '+progress+' 刻';
+ tracks.forEach((t,i)=>{
+  const pts=t.points.filter(p=>p[0]<=t.points[0][0]+progress),a=pts[0],b=pts.at(-1),ctx=$('map'+i).getContext('2d');
+  const [cx,cz]=extents[i],x=v=>300+(v-cx)*scale,z=v=>300+(v-cz)*scale;
+  ctx.clearRect(0,0,600,600);ctx.lineWidth=1;ctx.strokeStyle='#243b4d';
+  ctx.beginPath();
+  for(let j=0;j<=size/8;j++){
+   const u=x(Math.ceil((cx-size/2)/8)*8+j*8),v=z(Math.ceil((cz-size/2)/8)*8+j*8);
+   ctx.moveTo(u,0);ctx.lineTo(u,600);ctx.moveTo(0,v);ctx.lineTo(600,v)
+  }
+  ctx.stroke();
+  let length=0,last=null,entries=0,areas=new Set();
+  for(const [j,p] of pts.entries()){
+   let tile=Math.floor(p[1]/8)+','+Math.floor(p[2]/8);
+   if(last!==tile){areas.add(tile);entries++;last=tile}
+   if(j)length+=Math.hypot(p[1]-pts[j-1][1],p[2]-pts[j-1][2]);
+  }
+  for(const [seq,color,width] of [[pts,'#67ddba',3],[pts.slice(-81),'#ffd27d',4]]){
+   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';
+   seq.forEach(p=>ctx.lineTo(x(p[1]),z(p[2])));ctx.stroke();
+  }
+  for(const p of pts.filter(p=>p[4].startsWith('coal_'))){
+   ctx.save();ctx.translate(x(p[1]),z(p[2]));ctx.rotate(Math.PI/4);ctx.fillStyle='#f996af';ctx.fillRect(-5,-5,10,10);ctx.restore();
+  }
+  ctx.beginPath();ctx.arc(x(a[1]),z(a[2]),8,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.arc(x(b[1]),z(b[2]),6,0,Math.PI*2);ctx.fillStyle='#92ccff';ctx.fill();
+  ctx.font='17px Microsoft YaHei';ctx.fillText('北 ↑',12,24);
+  $('go'+i).href=(i?'':'../day-nav-11/')+'NARRATED.html#row='+b[3];
+  $('summary'+i).innerHTML='路程 <strong>'+length.toFixed(1)+'</strong> 格　净位移 <b>'+Math.hypot(b[1]-a[1],b[2]-a[2]).toFixed(1)+'</b> 格　经过 <strong>'+areas.size+'</strong> 个区域';
+  $('info'+i).textContent='游戏刻 '+a[0]+' → '+b[0]+'　重访 '+(entries-areas.size)+' 次　'+(progress>=duration(t)?'搜索段结束':'');
+ });
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ 一起播放'}
+$('bar').oninput=()=>{stop();draw(+$('bar').value)};
+$('equal').onclick=()=>{stop();draw(Math.min(...tracks.map(duration)))};
+$('all').onclick=()=>{stop();draw(maximum)};
+$('old').onclick=()=>{stop();draw(7904-tracks[0].points[0][0])};
+const changes=tracks[1].points.filter(p=>p[4].startsWith('coal_')),change=changes[0];
+$('redirect').hidden=!change;
+$('redirect').innerHTML='<option value="">选择改向时刻</option>'+changes.map((p,j)=>'<option value="'+p[0]+'">第 '+(j+1)+' 次 · '+p[0]+' 刻</option>').join('');
+$('redirect').onchange=()=>{
+ const time=Number($('redirect').value);
+ if(time){stop();draw(time-tracks[1].points[0][0]);$('redirect').value=''}
+};
+$('turn').hidden=!change;
+$('turn').onclick=()=>{stop();if(change)draw(change[0]-tracks[1].points[0][0])};
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(progress>=maximum)draw(0);
+ $('play').textContent='暂停';
+ timer=setInterval(()=>{draw(progress+16);if(progress>=maximum)stop()},80);
+};
+draw(Math.min(...tracks.map(duration)));
+</script></html>

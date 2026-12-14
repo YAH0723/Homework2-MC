@@ -1,0 +1,253 @@
+"""为已封存的 86243 第十版单局回放生成同步文字说明，不调用环境。"""
+from pathlib import Path
+import json, math, hashlib
+
+root=Path(__file__).resolve().parent
+folder=root/'run/000-survive_day-86243'
+trace=(folder/'trace.jsonl').read_bytes()
+assert hashlib.sha256(trace).hexdigest()==json.loads((folder/'result.json').read_text())['trace_sha']
+rows=[json.loads(line) for line in trace.splitlines()]
+assert rows and rows[-1]["done"]
+html=(root/'QUALITY.html').read_text()
+data=json.loads(html.split("const data = ",1)[1].split(";\n",1)[0])
+ep,=data["episodes"]
+assert len(ep["rows"])==len(rows) and ep["seed"]==86243
+for i,(view,r) in enumerate(zip(ep["rows"],rows)):
+    assert r["row"]==i and view['action']==r["executed"] and view['nav']==r['audit']['navigation']
+    for phase in ("before","after"):
+        assert view[phase]==[r[phase].get(k) for k in data["state"]]
+
+items=dict(log='原木',planks='木板',stick='木棍',crafting_table='工作台',wooden_pickaxe='木镐',wooden_sword='木剑',mutton='生羊肉',dirt='泥土',coal='煤炭',cobblestone='圆石',torch='火把',beef='生牛肉',porkchop='生猪肉',rabbit='生兔肉',chicken='生鸡肉')
+verbs=dict(forward='向前走',forward_jump='向前跳',sneak='蹲下',turn_left_big='向左大转',turn_right_big='向右大转',turn_left='左转',turn_right='右转',walk_turn_left='边走边左转',walk_turn_right='边走边右转',look_up='抬头',look_down='低头',look_level='恢复平视',forward_left='斜向左前方走',forward_right='斜向右前方走',fine_right='向右微调',fine_down='向下微调',sprint_jump='冲刺跳',strafe_right='向右横移')
+fixed=dict(craft_planks='把一根原木拆成四块木板，备好合成材料。', craft_stick='用两块木板做四根木棍，准备做工具柄。',craft_table='用四块木板合成一张工作台。',place_table='把工作台放到身边，接下来要在旁边做工具。',craft_sword='在工作台旁做木剑，准备狩猎。',craft_pickaxe='在工作台旁做木镐，准备采煤。',equip_sword='猎物已经进入准星，先拿出木剑。',attack='准星对着近处猎物，挥剑攻击。')
+replan=dict(scan_horizon='走了一段路，顺便看看旁边有没有新的目标',inspect_ground='还没看清前面的落脚处，先确认地面',inspect_ceiling='准备跳台阶，先看头顶有没有挡住',aim_leaves='视野被近处的叶子夹住，先对准叶片',check_flank='直路受阻，先看看树干旁边还有没有路',lift_gaze='刚才镜头朝下，抬起来看远处',yaw_conflict='刚才连续左右来回转，先解除旧目标',no_progress='这条路线一直没有进展，先换个方向')
+obstacles=dict(wall='直路被挡住',bypass='继续走刚才选的绕行路线',corner='前面有拐角',drop='前面有落差',unseen='落脚处还没看清',liquid='前方有水或其他液体')
+
+replan.update(aim_trunk="准星碰到树叶，但树干有一部分露在外面，先瞄准那里",
+              aim_animal="已经接近猎物，先瞄准再判断是否要绕路",
+              clear_exit="尝试打开通路",blocked_edge="上次前进没有效果，换一条路",
+              route_cycle="重复走到相同的位置，暂时换一条路",lost_lock="镜头反复转动，重新寻找目标")
+verbs.update(back="后退",strafe_left="向左横移",jump="原地跳",fine_up="向上微调",fine_left="向左微调")
+fixed.update(craft_torch="用煤和木棍做火把。",equip_pickaxe="准备用木镐开采。",eat="已有食物并且可以吃，尝试补充饥饿值。",
+             equip_meat="拿出背包里的食物。",dig_down="准备庇护，尝试向下挖一层。",seal_above="抬头放置方块，尝试封住头顶的入口。",
+             place_torch="尝试把火把放在庇护内。")
+def goal(r):
+    a=r['audit'];b=r["before"]
+    if a["day_reason"]=="water":return f"水域脱困 · 连续离水确认 {a['dry_steps']}/2"
+    if a['day_reason']=='probe_stone':return "寻找煤矿 · 试挖石壁"
+    if a['day_stage']=="wood":return f"采集原木 · 当前 {b['log']:g} 根"
+    if a['day_stage']=="food":return f"寻找食物 · 已有 {b['meat']:g} 块肉"
+    return dict(coal="寻找煤矿",tools="制作工具与处理工作台",torch="准备火把",meal="准备进食",shelter="准备庇护",lighting="尝试照明",wait="留在庇护中",escape="脱险",daylight="白天巡视").get(a["day_stage"],"观察周围")
+
+def why(r):
+    i=r['row'];b=r['before'];a=r['audit'];n=a['navigation'];k=n.get('kind')
+    act=r['executed'];v=verbs.get(act);rc=a["day_reason"];ray=(a["ray"] or {}).get("type")
+    if rc=="water":
+        if n.get('replan')=="scan_bank":return v+"，刚才在水里前进受阻，先环视四周找出口。"
+        if n.get('replan')=="new_water_lane":return v+"，试试重新观察后选出的方向。"
+        if act=="sneak":return "刚有一次看起来像上岸，先蹲下等下一次确认。"
+        if act=="forward_jump":return "还没连续两次确认离水，向前跳，尝试浮起来靠岸。"
+        return v+"，调整脱困方向。"
+    if n.get('replan')=="clear_aim_gap" and act=="mine_hold":
+        return "再调一次就会回到先前被挡住的角度。先清一层叶片，再重新观察。"
+    if act in fixed:return fixed[act]
+    if rc=="pack_prepare":return "先切换到空手，准备回收工作台。"
+    if rc=="pack_table":return "工具已经做好，尝试拆下工作台带走。"
+    if act=="equip_air":return "换成空手处理准星下的方块。"
+    if act=="mine_hold":
+        if rc=="probe_stone":return "这片石壁够大，先用木镐试挖准星下的石头，看看后面有没有露出煤。"
+        return "准星下有树叶，先短按清一层，再看能否直接对准原木。"
+    if act=="chop":return "准星落在"+dict(log="原木",coal_ore="煤矿",stone="石头",leaves="树叶",dirt="泥土").get(ray,"眼前的方块")+"上，持续采集。"
+    if act=="sneak":
+        if b["sealed"]:return "头顶已经封住，留在庇护里等待。"
+        return "暂时蹲下，等待下一次状态更新。"
+    if act=="noop":return "这一步没有执行移动或采集。"
+    assert v,(i,act)
+    if a["pickup_active"]:return v+"，先捡附近掉落的原木。"
+    if n.get("release")=="nearer_log":return "新看到的原木明显更近，改选这根，"+v+"。"
+    if rc=="finish_detour":return v+"，猎物暂时离开画面，先走完刚才的绕行。"
+    if rc=="check_last_sighting":return v+"，回看上次见到猎物的方向。"
+    if k=="pickup":return v+"，靠近地上的肉。"
+    if n.get('replan') in replan:return replan[n["replan"]]+'，所以'+v+'。'
+    if k=="return_surface":return v+"，朝之前看到的地表入口走。"
+    if k=="exit":return v+"，试试旁边的出口。"
+    if rc=="probe_stone":aim="对准选中的石壁位置"
+    elif k=="animal": aim="靠近猎物" if act.startswith(("forward","walk")) else "对准猎物"
+    elif k=='log':aim="朝记住的树干位置调整" if n.get("tree_source")=="memory" else "对准选中的树干"
+    elif k=="coal_ore":aim="靠近露出的煤矿"
+    elif k=="coal_drop":aim="拾取地上的煤炭"
+    elif k=='leaves':aim="从树叶附近找树干"
+    elif rc=="scout_food":aim="看看附近有没有猎物"
+    elif rc=="scout_surface":aim="寻找露在外面的煤矿"
+    elif a["day_stage"]=="wood":aim="继续找木头"
+    elif a["day_stage"]=="tools":aim="处理工作台"
+    elif a["day_stage"] in ("shelter","lighting"):aim="寻找适合庇护的位置"
+    else:aim="查看周围的地形"
+    if act=="sprint_jump": return "前面选出一段可以加速的路，冲刺跳过去，"+aim+"。"
+    if act=="forward_jump" and n.get('mode')=='direct':return "前面有一格高差，尝试跳过去，"+aim+"。"
+    if n.get("mode")=="local_astar":return obstacles.get(n.get("obstacle"),"直路不好走")+"，"+v+"，"+aim+"。"
+    return v+"，"+aim+"。"
+
+
+def effect(r):
+    b,c=r["before"],r["after"];i=r["row"];act=r["executed"]
+    changed=[f"{label} {b[k]:g} → {c[k]:g}" for k,label in items.items() if b[k]!=c[k]]
+    if b["hand"]!=c["hand"]:
+        h=items.get(c["hand"],dict(air="空手",other="其他物品").get(c["hand"],c["hand"]))
+        changed.append("手持变为"+h)
+    if i==len(rows)-1:
+        return f"{c['ticks']:g} 刻结束，生命 {c['life']:g}，饥饿值 {c['food']:g}。"
+    if act=="place_table" and c['table_near']: changed.append("已检测到身旁的工作台")
+    if c["sealed"]>b["sealed"]:changed.append("检测到封顶")
+    if changed:return "，".join(changed)+"。"
+    if act=="mine_hold":
+        t=(rows[i+1]["audit"]["ray"] or {}).get("type")
+        if r['audit']["day_reason"]=="probe_stone":
+            return "下一步准星"+dict(stone="仍在石块上。",coal_ore="已经对着煤矿。").get(t,"不再指向石块。")
+        return {"leaves":"下一步准星仍是树叶。","log":"下一步已看到原木，可以砍树了。","dirt":"下一步准星落在泥土上。"}.get(t,"下一步准星不再指向树叶。")
+    if act=="chop":return "背包中的物品数量暂时没有变化。"
+    if act=="attack":return "这一击之后，背包里的肉还没增加。"
+    if act=="sneak":
+        if r['audit']['day_reason']=='water':
+            return "下一步仍在脱困。" if rows[i+1]['audit']['water_escape'] else "下一步已退出脱困状态。"
+        return "角色仍在原来的位置。" if math.dist([b[k] for k in 'xyz'],[c[k] for k in 'xyz'])<.05 else "坐标有变化，可在下方查看。"
+    if act.startswith(("look","fine_down","fine_up")):return f"俯仰角从 {b['pitch']:.0f}° 变到 {c['pitch']:.0f}°。"
+    dx=math.hypot(c["x"]-b["x"],c["z"]-b["z"])
+    dy=c["y"]-b["y"];turn=round((c['yaw']-b['yaw']+180)%360-180)
+    summary=[]
+    if turn: summary.append(f"{'向右' if turn>0 else '向左'}转了 {abs(turn)}°")
+    if not turn or dx>=.1:summary.append("水平位置几乎没变" if dx<.05 else f"水平移动 {dx:.2f} 格")
+    if abs(dy)>=.1:summary.append(f"{'升高' if dy>0 else '降低'} {abs(dy):.1f} 格")
+    if b["air"]!=c["air"]:summary.append(f"空气 {b['air']:g} → {c['air']:g}")
+    return "，".join(summary)+"。"
+
+lines=[[goal(r),why(r),effect(r)] for r in rows]
+assert all(x and "None" not in x for part in lines for x in part)
+stops={}
+def pin(label,fn,desc=None):
+    for r in rows:
+        i=r['row']
+        if i not in stops and fn(r,r["audit"],r["audit"]["navigation"]):
+            stops[i]=(label,desc or lines[i][1])
+            return
+pin('微调后清叶',lambda r,a,n:n.get("replan")=="clear_aim_gap" and r["executed"]=="mine_hold")
+pin('出生',lambda r,a,n:True,'开局要收集至少十五根原木，再做工作台和工具。' + lines[0][1] + '')
+pin('就近采木',lambda r,a,n:n.get('release')=='nearer_log','新看见的原木明显更近，改选这里。差距小于约半格时，教师仍会保留原目标。')
+pin('对准露出的树干',lambda r,a,n:n.get('replan')=='aim_trunk')
+pin('短按清叶',lambda r,a,n:n.get('clear_leaf') and r['executed']=='mine_hold')
+pin('从记忆中找树',lambda r,a,n:n.get('tree_source')=='memory' and r['executed'] not in ('mine_hold','chop'))
+pin('收齐原木',lambda r,a,n:r['before']['log']<15<=r['after']['log'],'这一步之后，背包里有了至少十五根原木，达到备木目标。接下来只取做工具需要的份量。')
+pin('收回工作台',lambda r,a,n:a['day_reason']=='pack_table' and r['after']['crafting_table']>r['before']['crafting_table'])
+pin('近处先瞄准',lambda r,a,n:n.get("replan")=="aim_animal")
+pin('近处发现猎物',lambda r,a,n:n.get("kind")=="animal")
+pin('食物入包',lambda r,a,n:r['after']['meat']>r['before']['meat'])
+pin('寻找露出的煤',lambda r,a,n:a['day_reason']=='scout_surface')
+pin('受阻后环视',lambda r,a,n:n.get("replan")=="scan_bank")
+pin('试试新方向',lambda r,a,n:n.get("replan")=="new_water_lane")
+pin('进入水域',lambda r,a,n:a['day_reason']=='water')
+pin('结束水域脱困',lambda r,a,n:r['row']>0 and rows[r["row"]-1]['audit']['water_escape'] and not a['water_escape'],'前一次检查已初步离水，这一步程序退出了水域脱困分支，恢复日程。')
+pin('试挖石壁',lambda r,a,n:a['day_reason']=='probe_stone' and r['executed']=='mine_hold')
+pin('对准煤矿',lambda r,a,n:a['day_reason']=='exposed_ore' and r['executed']=='chop')
+pin('煤炭入包',lambda r,a,n:r['after']['coal']>r['before']['coal'])
+pin('确认封顶',lambda r,a,n:r['after']['sealed']>r['before']['sealed'])
+for name,label in [('chop','首次持续采集'),('craft_planks','开始做木板'),('craft_table','合成工作台'),('craft_sword','制作木剑'),('craft_pickaxe','制作木镐'),('attack','开始攻击'),('eat','尝试进食'),('craft_torch','做火把'),('dig_down','开始挖掘'),('place_torch','尝试照明')]:
+    pin(label,lambda r,a,n:r['executed']==name)
+for t,name in [(6000,'正午'),(10800,'庇护时间'),(12000,'日落'),(18000,'午夜')]:
+    pin(name,lambda r,a,n:r['before']['ticks']>=t)
+stops[len(rows)-1]=('本局结束',lines[-1][1])
+chapters=[(i,*stops[i]) for i in sorted(stops)]
+print([(r,txt) for r,txt,_ in chapters])
+
+def replace(a,b):
+    global html
+    assert html.count(a)==1,a
+    html=html.replace(a,b)
+
+replace("86243 · 全天教师回放","86243 · 就近采木、试挖与水域脱困")
+replace("</style>","""
+#story{background:#10232a;border-left:4px solid #80ecc3;border-radius:6px;margin:9px 0;padding:9px 14px}
+#storyLine{font-size:18px;line-height:1.6;margin:4px 0}
+#storyResult{color:#c2d6e9}
+#tour{color:#09241e;background:#80ecc3;font-weight:bold;border-color:#80ecc3}
+#topics{max-width:100%} #extras{margin-top:8px} #extras summary{color:#9dc8e8}
+#showcase{margin:0 auto} #storyAction{color:#ffda94} #counter{font-variant-numeric:tabular-nums}
+button:focus-visible,select:focus-visible{outline:2px solid #ffda94}
+h1{font-size:22px} body{padding-top:12px}section{padding:10px}
+@media(max-width:760px){#storyLine{font-size:16px} #story{padding:7px 9px}}
+</style>""")
+html=html[:html.index('<h1>')]+"""<h1>86243　新版教师的一天</h1>
+<p class="muted">「看重点」每 5 秒跳到下一个片段。想看连续动作就点「完整播放」，用 ← → 逐步看。解说按本局教师代码与真实日志编写。</p>
+<p hidden id="summary"></p>
+<section id="showcase">
+<div class="row"><button id="tour">▶ 看重点</button><button id="backKey">上一段</button>
+<select id="topics" aria-label="选择解说片段"></select><button id="nextKey">下一段</button>
+<span id="counter" class="muted"></span><a href="QUALITY.html">原版回放</a></div>
+"""+html[html.index('<div class="row"><button id="prev">'):]
+replace('<div class="row" id="events"',"""<details id="extras"><summary>按事件定位 · 画面与走位图例</summary>
+<small>橙圈是目标，黄线是计划路线，蓝点是新落脚点。扇形表示平视时的大致视野，实际可见范围还受角度和方块遮挡影响。</small>
+<div class="row"><select id="episode" aria-label="示范轨迹"></select>
+<a id="replay">完整原始回放</a>
+<label id="only-wrap"><input id="only" type="checkbox">只看本局初筛候选</label></div>
+<div id="cases" class="row"></div>
+<div class="row" id="events" """)
+replace('<small>左右键逐步查看。时间轴定位到最近的已记录决策，图像按宏动作记录。</small>', '</details>')
+replace('<div class="row"><strong id="action"></strong><span class="badge" id="badge"></span></div>',"""<div id="story">
+<div class="row"><strong id="storyGoal"></strong><span id="storyAction"></span><span class="muted" id="action"></span><span id="badge" hidden></span></div>
+<p id="storyLine"></p><div id="storyResult"></div></div>""")
+replace('按游戏时间播放</button>','完整播放</button>')
+replace("  $('play').textContent = '按游戏时间播放';","  $('play').textContent = '完整播放';\n  $('tour').textContent='▶ 看重点';")
+replace('<option value="1" selected>1×</option>', '<option value="0.2">慢看 0.2×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>')
+replace("  forward:'前进',", "  walk_turn_right:'边走边右转', walk_turn_left:'边走边左转', forward_left:'左前走', forward_right:'右前走', strafe_right:'向右横移', fine_down:'向下微调', fine_right:'向右微调', sprint_jump:'冲刺跳', equip_air:'切到空手', forward:'前进',")
+replace("  $('step').textContent =", """  narrate(k);
+  $('step').textContent =""")
+replace("function show(j) {","""const chapters = """+json.dumps(chapters,ensure_ascii=False)+""";
+const words = """+json.dumps(lines,ensure_ascii=False)+""";
+let keyIndex=0;
+function narrate(k) {
+  const idx=chapters.findIndex(c=>c[0]>k);
+  keyIndex=idx<0?chapters.length-1:Math.max(0,idx-1);
+  const [start,headline,guide]=chapters[keyIndex], [goal,why,result]=words[k];
+  $('topics').value=String(keyIndex);
+  $('counter').textContent=(keyIndex+1)+' / '+chapters.length+' 段';
+  $('storyGoal').textContent=goal;
+  $('storyAction').textContent=start===k?' · '+headline:'';
+  $('storyLine').textContent=start===k?guide:why;
+  $('storyResult').textContent='执行后　'+result;
+}
+function cue(ix){
+  stop();
+  const i=Math.max(0,Math.min(chapters.length-1,ix));
+  show(chapters[i][0]);
+}
+chapters.forEach(([k,headline],i)=>{
+  const time=get(replay[0].rows[k],'before','ticks');
+  $('topics').add(new Option(time+' 刻 · '+headline,i));
+});
+$('topics').onchange=()=>cue(+$('topics').value);
+$('backKey').onclick=()=>cue(position===chapters[keyIndex][0]?keyIndex-1:keyIndex);
+$('nextKey').onclick=()=>cue(keyIndex+1);
+$('tour').onclick=()=>{
+  if(timer){stop();return;}
+  show(keyIndex===chapters.length-1?0:chapters[keyIndex][0]);
+  $('tour').textContent='暂停解说';
+  function advance(){
+    if(keyIndex>=chapters.length-1){stop();return;}
+    timer=setTimeout(()=>{show(chapters[keyIndex+1][0]);advance();},5000);
+  }
+  advance();
+};
+function show(j) {""")
+replace("get(episode.rows[k],'after','ticks') >= t", "get(episode.rows[k],'after','ticks') > t")
+replace("$('play').onclick = () => {\n  if (timer) return stop();", """$('play').onclick = () => {
+  if (timer && $('tour').textContent==='暂停解说') stop();
+  if (timer) return stop();""")
+replace("  if(timer){stop();return;}","  if(timer && $('tour').textContent==='暂停解说'){stop();return;}\n  stop();")
+replace("  $('hint').textContent = seal", "  $('hint').hidden=true;\n  $('hint').textContent = seal")
+replace("  $('teacher-stage').textContent =", "  $('teacher-stage').hidden=true;\n  $('teacher-stage').textContent =")
+replace('<div id="vitals" class="cards"></div>\n<p id="bag-summary" aria-label="执行前背包"></p>\n','')
+replace('<div id="path" style=',"""<div id="vitals" class="cards"></div>
+<p id="bag-summary" aria-label="执行前背包"></p>
+<div id="path" style=""")
+(root/'NARRATED.html').write_text(html)
+print(len(lines),'decisions,',len(chapters),'highlights')
+

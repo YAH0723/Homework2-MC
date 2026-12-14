@@ -13,7 +13,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from mc_rl.macros import MACROS, NUM_MACROS
+from mc_rl.macros import ACTION_SCHEMA, HUMAN_COUNT, MACROS, NUM_MACROS, compatible, schema_for
 from mc_rl.models import ActorCritic, LOOK_LEVEL_INDEX, PITCH_INDEX, to_tensors
 from mc_rl.ppo import Curriculum, parse_seeds
 from mc_rl.render import save_replay
@@ -85,7 +85,7 @@ def collect(vec, policy, steps, tasks, seeds, beta=1.0, device="cpu", seed=0, ou
         if not out_path or not data["labels"]:
             return
         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-        np.savez_compressed(out_path, **{key: np.stack(value) for key, value in data.items()})
+        np.savez_compressed(out_path, action_schema=ACTION_SCHEMA, **{key: np.stack(value) for key, value in data.items()})
         with open(os.path.splitext(out_path)[0] + "_episodes.jsonl", "w") as handle:
             for ep in episodes:
                 handle.write(json.dumps(ep, ensure_ascii=False) + "\n")
@@ -137,18 +137,31 @@ def load_demos(paths, drop_tasks=(), drop_from=(), *, action_count=None):
     grouped = True
     for path in paths:
         with np.load(path) as data:
+            width = data["mask"].shape[1]
+            schema = str(data["action_schema"]) if "action_schema" in data else None
+            # A legacy export sliced to the shared prefix may retain the
+            # parent manifest. Its labels must also fit that prefix.
+            prefix = (width <= HUMAN_COUNT and schema in (None, ACTION_SCHEMA, schema_for(46))
+                      and not (data["labels"] >= width).any())
+            old_padded = (width in (46, NUM_MACROS) and schema is None
+                          and not (data["labels"] >= HUMAN_COUNT).any())
+            if not (prefix or old_padded or compatible(width, schema)):
+                raise ValueError(f"Incompatible macro protocol: {path}")
             keep = np.ones(len(data["labels"]), dtype=bool)
             if drop_idx and os.path.abspath(path) in drop_from:
                 keep = ~np.isin(task_of_vectors(data["vec"]), drop_idx)
             for key in ("vec", "pov", "mask", "labels"):
-                parts[key].append(data[key][keep])
+                values = data[key][keep]
+                if key == "mask" and old_padded:
+                    # Untagged arrays may only describe the common 45 controls.
+                    values[:, HUMAN_COUNT:] = False
+                parts[key].append(values)
             if "groups" in data:
                 parts["groups"].append(data["groups"][keep])
             else:
                 grouped = False
     # 旧版本的示范向量更短、动作更少：在末尾补 0 / False（新增特征和动作都追加在末尾）
     from mc_rl.features import vector_size
-    from mc_rl.macros import NUM_MACROS
 
     width = {"vec": max([vector_size()] + [a.shape[1] for a in parts["vec"]]),
              "mask": max([NUM_MACROS] + [a.shape[1] for a in parts["mask"]])}
@@ -159,7 +172,7 @@ def load_demos(paths, drop_tasks=(), drop_from=(), *, action_count=None):
         parts.pop("groups", None)
     # Explicit fixed-head mode for Route 3. Never remap a newer action to an old one.
     if action_count is not None:
-        if not 0 < action_count <= NUM_MACROS:
+        if not 0 < action_count <= NUM_MACROS or action_count == 47:
             raise ValueError("Invalid action_count")
         if any(np.any(y >= action_count) for y in parts["labels"]):
             raise ValueError("Labels exceed requested action head; filter explicitly before loading")

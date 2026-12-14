@@ -1,0 +1,355 @@
+--- a/mc_rl/agents.py
++++ b/mc_rl/agents.py
+@@ -88,8 +88,7 @@
+             return self._action(self.queue.pop(0), observation, env)
+         state = snapshot(observation, self.mem)
+         if self.pending is not None and self.prev_state is not None:
+-            macro = self.pending
+-            self.mem.observe(state)
++            self.mem.observe(state, previous=self.prev_state, macro=self.pending)
+             state = snapshot(observation, self.mem)
+         name = self.choose(observation, state)
+         self.macros.append(name)
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -73,6 +73,7 @@
+         self.escape_heading = None
+         self.hunt_detour_steps = 0
+         self.place_tries = 0
++        self._reset_workbench(0)
+         self.mem = None
+         self.shaft_anchor = None
+         self.committed = False
+@@ -434,20 +435,28 @@
+             or (state["wooden_pickaxe"] < 1 and state["planks"] >= 3 and state["stick"] >= 2)
+         )
+         if want_table_placed and state["crafting_table"] >= 1 and (not placed or can_craft_tool):
+-            self.place_tries += 1
+-            if self.place_tries % 3 == 0:
+-                return "turn_right_big" if self.place_tries % 6 == 0 else "back"
+-            return "place_table"
++            return self._place_table()
+         if want_tools and state["table_near"] > 0.5:
+-            if sword_first:
+-                if state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1:
+-                    return "craft_sword"
+-                if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
+-                    return "equip_sword"
+-            if state["wooden_pickaxe"] < 1 and state["planks"] >= 3 and state["stick"] >= 2:
+-                return "craft_pickaxe"
++            return self._craft_at_table(state, sword_first)
++        return None
++
++    def _place_table(self):
++        self.place_tries += 1
++        if self.place_tries % 3 == 0:
++            return "turn_right_big" if self.place_tries % 6 == 0 else "back"
++        return "place_table"
++
++    @staticmethod
++    def _craft_at_table(state, sword_first):
++        if sword_first:
+             if state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1:
+                 return "craft_sword"
++            if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
++                return "equip_sword"
++        if state["wooden_pickaxe"] < 1 and state["planks"] >= 3 and state["stick"] >= 2:
++            return "craft_pickaxe"
++        if state["wooden_sword"] < 1 and state["planks"] >= 2 and state["stick"] >= 1:
++            return "craft_sword"
+         return None
+ 
+     def shaft_depth(self, state):
+@@ -764,6 +773,78 @@
+             return self._day_action("food", "daylight_food_opportunity", self.hunt(state, local))
+         return self._day_action("daylight", reason, self.wander(state, priv))
+ 
++    def _reset_workbench(self, placements):
++        self.table_placements = placements
++        self.table_return_steps = 0
++        self.table_craft_failures = 0
++        self.pack_chops = 0
++        self.pack_moves = 0
++
++    def _day_tools(self, state, priv, tracker):
++        # A placement milestone persists even when the table is gone. Count only
++        # executed, unsuccessful recipes against this particular location.
++        if self.mem.last_macro in ("craft_sword", "craft_pickaxe"):
++            item = "wooden_sword" if self.mem.last_macro == "craft_sword" else "wooden_pickaxe"
++            if state[item] <= tracker.prev[item]:
++                self.table_craft_failures += 1
++            else:
++                self.table_craft_failures = 0
++        carrying = state["crafting_table"] >= 1
++        offset = state.get("table_offset")
++        usable = not carrying and self.table_craft_failures < 2
++        nearby = usable and state["table_near"] > 0.5
++        # Bound both distance and time, even if an obstacle keeps reversing the turn.
++        can_return = (usable and not nearby and offset is not None
++                      and math.hypot(*offset) <= 8 and self.table_return_steps < 8)
++        build = not (carrying or nearby or can_return)
++
++        # Reserve only the ingredients for the missing tools and, if needed, a table.
++        sword = state["wooden_sword"] < 1
++        pick = state["wooden_pickaxe"] < 1
++        sticks = state["stick"] < sword + 2 * pick
++        planks = 2 * sword + 3 * pick + 2 * sticks + 4 * build
++        if state["planks"] + 4 * state["log"] < planks:
++            return self._day_action("wood", "tool_materials", self.chop_toward(state, priv))
++        if state["planks"] < planks:
++            return self._day_action("tools", "materials_ready", "craft_planks")
++        if sticks:
++            return self._day_action("tools", "materials_ready", "craft_stick")
++        if carrying:
++            return self._day_action("tools", "place_carried_table", self._place_table())
++        if nearby:
++            return self._day_action("tools", "use_local_table", self._craft_at_table(state, True))
++        if can_return:
++            self.table_return_steps += 1
++            yaw, _, _ = target_angles(*offset)
++            return self._day_action("tools", "return_to_table",
++                                    self._turn_towards(state, yaw) or self._go(state, priv))
++        reason = "rebuild_table" if self.table_placements else "first_table"
++        return self._day_action("tools", reason, "craft_table")
++
++    def _pack_table(self, state, priv):
++        """Only break a confirmed table. Picking it up requires an inventory gain."""
++        if not self.table_placements or state["crafting_table"] or not state["table_near"]:
++            return None
++        ray = priv.get("ray") or {}
++        if (ray.get("hit") == "block" and ray.get("type") == "crafting_table"
++                and ray["distance"] <= REACH and self.pack_chops < 2):
++            if state["hand"] == "wooden_sword" and self.mem.last_macro != "equip_pickaxe":
++                return self._day_action("tools", "pack_prepare", "equip_pickaxe")
++            self.pack_chops += 1
++            return self._day_action("tools", "pack_table", "chop")
++        if self.pack_moves >= 5:
++            return None
++        for drop in priv.get("entities", []):
++            if drop["name"] != "crafting_table" or abs(drop["dy"]) > 1.5:
++                continue
++            yaw, _, distance = target_angles(drop["dx"], drop["dy"], drop["dz"])
++            if distance > REACH or self._hazard_ahead(state, priv):
++                continue
++            self.pack_moves += 1
++            turn = self._turn_towards(state, yaw) if distance > .5 else None
++            return self._day_action("tools", "pickup_table", turn or "forward")
++        return None
++
+     def _full_day(self, state, priv, mem, tracker, hungry):
+         ticks = mem.ticks
+         if self.shaft_anchor is not None or self.committed:
+@@ -777,17 +858,15 @@
+             return self._day_action("meal", "hungry" if hungry else "first_meal_with_reserve", self.eat(state))
+         if ticks >= min(self.hunt_until, self.shelter_tick):
+             return self._day_shelter(state, priv, tracker, "daylight_budget")
++        placements = tracker.events.get("table_placed", 0)
++        if placements != self.table_placements:
++            self._reset_workbench(placements)
++            self.place_tries = 0
+         if state["wooden_sword"] < 1 or state["wooden_pickaxe"] < 1:
+-            if tracker.collected["log"] >= 3 or state["planks"] >= 6:
+-                action = self.craft_chain(state, want_tools=True, tracker=tracker, sword_first=True)
+-                if action:
+-                    return self._day_action("tools", "materials_ready", action)
+-                offset = state.get("table_offset")
+-                if offset and state["table_near"] < .5 and state["planks"] >= 3:
+-                    yaw, _, _ = target_angles(*offset)
+-                    return self._day_action("tools", "return_to_table",
+-                                            self._turn_towards(state, yaw) or self._go(state, priv))
+-            return self._day_action("wood", "tool_materials", self.chop_toward(state, priv))
++            return self._day_tools(state, priv, tracker)
++        pack = self._pack_table(state, priv or {})
++        if pack:
++            return pack
+ 
+         if self.day_food_since is None:
+             self.day_food_since = ticks
+--- a/mc_rl/features.py
++++ b/mc_rl/features.py
+@@ -89,7 +89,15 @@
+         self.meals = 0
+         self.last_macro = "noop"
+ 
+-    def observe(self, state):
++    def observe(self, state, *, previous=None, macro=None):
++        if macro is not None:
++            self.last_macro = macro
++        # Use only standard inventory feedback. Crafting another table does not
++        # invalidate a nearby one, picking it up after mining normally does.
++        if (previous is not None and macro != "craft_table"
++                and state["crafting_table"] > previous["crafting_table"]
++                and self.table_near(state)):
++            self.table_pos = None
+         pos = (state["x"], state["y"], state["z"])
+         if self.spawn is None:
+             self.spawn = pos
+--- a/mc_rl/privileged.py
++++ b/mc_rl/privileged.py
+@@ -34,17 +34,18 @@
+     "flowing_lava": 8,
+     "sand": 9,
+     "gravel": 9,
++    "crafting_table": 10,
+     "tallgrass": 1,
+     "double_plant": 1,
+     "red_flower": 1,
+     "yellow_flower": 1,
+ }
+ CODE_NAMES = {0: "other", 1: "air", 2: "log", 3: "leaves", 4: "dirt", 5: "stone",
+-              6: "coal_ore", 7: "water", 8: "lava", 9: "sand"}
++              6: "coal_ore", 7: "water", 8: "lava", 9: "sand", 10: "crafting_table"}
+ 
+ ENTITY_CODES = {
+     "Cow": 1, "Pig": 2, "Sheep": 3, "Chicken": 4, "Rabbit": 15,
+-    "log": 17, "log2": 18,  # dropped logs, teacher only
++    "log": 17, "log2": 18, "crafting_table": 19,  # dropped items, teacher only
+     "Zombie": 5, "Skeleton": 6, "Creeper": 7, "Spider": 8,
+     "beef": 9, "porkchop": 10,
+     "mutton": 13, "chicken": 14, "rabbit": 16,
+--- a/mc_rl/task_env.py
++++ b/mc_rl/task_env.py
+@@ -130,7 +130,6 @@
+                 break
+         self.mem.ticks = int(info.get("survival_steps", ticks_before + executed * self.action_repeat))
+         self.mem.decisions += 1
+-        self.mem.last_macro = macro
+         current = snapshot(raw, self.mem)
+         if macro == "place_table" and "crafting_table" in placed:
+             self.mem.place_table(prev)
+@@ -138,7 +137,7 @@
+             self.mem.place_furnace(prev)
+         if macro == "seal_above" and placed.intersection(("dirt", "cobblestone")):
+             self.mem.sealed += 1
+-        self.mem.observe(current)
++        self.mem.observe(current, previous=prev, macro=macro)
+         self.state = snapshot(raw, self.mem)
+         self.priv = extract(raw)
+         self.history.append(self.state)
+--- a/tests/test_route3_capture.py
++++ b/tests/test_route3_capture.py
+@@ -154,6 +154,124 @@
+         teacher.reset(get_task('wood'))
+         self.assertIsNone(teacher._collect_recent_log(dict(s,ticks=0),priv))
+ 
++
++    def _workbench_scene(self):
++        from mc_rl.task_env import TaskEnv
++        env = TaskEnv(lambda seed: MockSurviveEnv(seed=seed), expert=Expert())
++        self.addCleanup(env.close)
++        env.reset("survive_day", 8002)
++        env.tracker.events["table_placed"] = 1
++        env.tracker.collected["log"] = 3
++        env.state.update(wooden_pickaxe=1, wooden_sword=0, stick=5, planks=11,
++                         table_near=0, table_offset=(0, 0, 52), yaw=0)
++        return env
++
++    def test_table_pickup_updates_collection_and_inference_memory(self):
++        from mc_rl.agents import MacroAgent
++        from mc_rl.macros import MACRO_INDEX
++        from mc_rl.task_env import TaskEnv
++
++        env = TaskEnv(lambda seed: MockSurviveEnv(seed=seed))
++        self.addCleanup(env.close)
++        env.reset("survive_day", 8002)
++        env.mem.place_table(env.state)
++        env.base.items.append([env.base.x, env.base.z, "crafting_table"])
++        env.step(MACRO_INDEX["chop"])
++        self.assertEqual(env.state["crafting_table"], 1)
++        self.assertEqual(env.state["table_near"], 0)
++        self.assertIsNone(env.state["table_offset"])
++
++        class PickupAgent(MacroAgent):
++            def choose(self, observation, state):
++                return "chop"
++
++        for repeat in (1, 8):
++            with self.subTest(repeat=repeat):
++                base = MockSurviveEnv(seed=8002, action_repeat=repeat, privileged=False)
++                self.addCleanup(base.close)
++                obs = base.reset()
++                agent = PickupAgent()
++                agent.mem.place_table(env.state)
++                base.items.append([base.x, base.z, "crafting_table"])
++                for _ in range(48 // repeat):
++                    obs, _, _, _ = base.step(agent(obs, base))
++                agent(obs, base)
++                self.assertEqual(agent.prev_state["crafting_table"], 1)
++                self.assertEqual(agent.prev_state["table_near"], 0)
++                self.assertIsNone(agent.prev_state["table_offset"])
++
++    def test_crafting_spare_does_not_forget_nearby_table(self):
++        env = self._workbench_scene()
++        env.mem.place_table(env.state)
++        after = dict(env.state, crafting_table=1, planks=env.state["planks"] - 4)
++        env.mem.observe(after, previous=env.state, macro="craft_table")
++        self.assertTrue(env.mem.table_near(after))
++
++    def test_day_rebuild_and_reuse_carried_table(self):
++        env = self._workbench_scene()
++        teacher, state = env.expert, env.state
++        def act():
++            return teacher.act(state, {}, env.mem, env.tracker)
++
++        self.assertEqual(act(), "craft_table")
++        self.assertEqual(teacher.day_reason, "rebuild_table")
++        state.update(planks=3)
++        act()
++        self.assertEqual(teacher.day_stage, "wood")
++        state.update(log=1)
++        self.assertEqual(act(), "craft_planks")
++        state.update(log=0, crafting_table=1, stick=1)
++        self.assertEqual(act(), "place_table")
++        state.update(crafting_table=0, table_near=1, table_offset=(0, 0, 1))
++        env.tracker.events["table_placed"] += 1
++        self.assertEqual(act(), "craft_sword")
++        self.assertEqual(env.tracker.events["table_placed"], 2)
++
++    def test_day_return_timeout_and_unusable_location(self):
++        env = self._workbench_scene()
++        teacher, state = env.expert, env.state
++        state.update(table_offset=(0, 0, 6))
++        def act():
++            return teacher.act(state, {}, env.mem, env.tracker)
++
++        for _ in range(8):
++            self.assertEqual(act(), "forward")
++        self.assertEqual(act(), "craft_table")
++        state.update(table_near=1, table_offset=(0, 0, 2))
++        self.assertEqual(act(), "craft_sword")
++        env.mem.last_macro = "craft_sword"
++        self.assertEqual(act(), "craft_sword")
++        self.assertEqual(act(), "craft_table")
++        teacher.reset(get_task("survive_day"))
++        env.mem.last_macro = "noop"
++        self.assertEqual(act(), "craft_sword")
++        env.mem.ticks = 9000
++        self.assertEqual(act(), "equip_pickaxe")
++        self.assertEqual(teacher.day_stage, "shelter")
++
++    def test_day_pack_requires_real_table_and_bounded_pickup(self):
++        from mc_rl.privileged import ENTITY_CODES, encode_block, extract
++        env = self._workbench_scene()
++        teacher, state = env.expert, env.state
++        state.update(wooden_sword=1, hand="wooden_sword", table_near=1, table_offset=(0, 0, 1))
++        raw = dict(priv_grid=np.zeros(GRID_CELLS, dtype=np.int8),
++                   priv_ray=[1, encode_block("crafting_table"), 1.2])
++        def act():
++            return teacher.act(state, extract(raw), env.mem, env.tracker)
++
++        self.assertEqual(act(), "equip_pickaxe")
++        state["hand"] = "wooden_pickaxe"
++        self.assertEqual([act(), act()], ["chop", "chop"])
++        self.assertEqual(act(), "equip_sword")
++        raw.update(priv_ray=[1, encode_block("dirt"), 1.2],
++                   priv_entities=[[ENTITY_CODES["crafting_table"], 0, 0, 1, 1]])
++        for _ in range(5):
++            self.assertEqual(act(), "forward")
++        self.assertEqual(act(), "equip_sword")
++        teacher.reset(get_task("survive_day"))
++        self.assertEqual(act(), "forward")
++        state["crafting_table"] = 1
++        self.assertEqual(act(), "equip_sword")
+ 
+     def test_day_uses_resource_feedback_and_deadlines(self):
+         from mc_rl.task_env import TaskEnv

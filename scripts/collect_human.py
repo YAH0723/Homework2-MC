@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageTk
 
 from mc_rl.features import pov_array
-from mc_rl.macros import MACROS, MACRO_INDEX, LEGACY_COUNT
+from mc_rl.macros import ACTION_SCHEMA, MACROS, MACRO_INDEX, LEGACY_COUNT
 from mc_rl.task_env import TaskEnv, make_base_factory
 from survive_day.constants import EVAL_SEEDS
 from survive_day.wrappers import action_for_repeat
@@ -39,7 +39,8 @@ def export(directory, size, target):
     if rows:
         tmp = target.with_suffix(".tmp")
         with tmp.open("xb") as out:
-            np.savez_compressed(out, **dict(zip(("pov", "vec", "mask", "labels", "groups"),
+            metadata = {"action_schema": ACTION_SCHEMA} if len(rows[0][2]) == len(MACROS) else {}
+            np.savez_compressed(out, **metadata, **dict(zip(("pov", "vec", "mask", "labels", "groups"),
                                                 map(np.stack, zip(*rows)))))
         tmp.replace(target)
     return len(rows)
@@ -94,7 +95,7 @@ class Capture:
         self.meta = dict(format_version=2, task=task, seed=seed, environment=kind, source=source,
                          training_approval="pending_ta" if kind == "minerl" and source == "human_pending_ta"
                          else "engineering_only", started_utc=datetime.now(timezone.utc).isoformat(),
-                         macros=list(MACROS), action_repeat=REPEAT, pov_size=size,
+                         macros=list(MACROS), action_schema=ACTION_SCHEMA, action_repeat=REPEAT, pov_size=size,
                          requested_resolution=resolution, checkpoint_sha256=digest)
         self.log = (self.directory / "steps.jsonl").open("x", encoding="utf8")
         self.frame = self.observation = self.last = None

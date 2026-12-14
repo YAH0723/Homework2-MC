@@ -1,0 +1,24 @@
+height 0 shore 0 x 0.5 11 forward_jump cross_water (0.5, 64, 3.5) 
+height 0 shore 0 x 0.7413 10 forward_jump cross_water (0.5, 64, 3.5) 
+height 0 shore 1 x 0.5 11 forward_jump cross_water (0.5, 65, 3.5) 
+height 0 shore 1 x 0.7413 10 forward_jump cross_water (0.5, 65, 3.5) 
+height 0 shore 2 x 0.5 11 forward_jump cross_water (0.5, 66, 3.5) 
+height 0 shore 2 x 0.7413 10 forward_jump cross_water (0.5, 66, 3.5) 
+height 0 shore None x 0.5 10 forward_jump cross_water None 
+height 0 shore None x 0.7413 9 forward_jump cross_water None 
+height 1 shore 0 x 0.5 11 forward_jump cross_water (0.5, 63, 3.5) 
+height 1 shore 0 x 0.7413 10 forward_jump cross_water (0.5, 63, 3.5) 
+height 1 shore 1 x 0.5 11 forward_jump cross_water (0.5, 64, 3.5) 
+height 1 shore 1 x 0.7413 10 forward_jump cross_water (0.5, 64, 3.5) 
+height 1 shore 2 x 0.5 11 forward_jump cross_water (0.5, 65, 3.5) 
+height 1 shore 2 x 0.7413 10 forward_jump cross_water (0.5, 65, 3.5) 
+height 1 shore None x 0.5 10 forward_jump cross_water None 
+height 1 shore None x 0.7413 9 forward_jump cross_water None 
+height 2 shore 0 x 0.5 11 forward_jump cross_water (0.5, 62, 3.5) 
+height 2 shore 0 x 0.7413 9 forward_jump cross_water (-0.5, 62, 3.5) 
+height 2 shore 1 x 0.5 11 forward_jump cross_water (0.5, 63, 3.5) 
+height 2 shore 1 x 0.7413 9 forward_jump cross_water (-0.5, 63, 3.5) 
+height 2 shore 2 x 0.5 11 forward_jump cross_water (0.5, 64, 3.5) 
+height 2 shore 2 x 0.7413 9 forward_jump cross_water (-0.5, 64, 3.5) 
+height 2 shore None x 0.5 10 forward_jump cross_water None 
+height 2 shore None x 0.7413 9 forward_jump cross_water None 

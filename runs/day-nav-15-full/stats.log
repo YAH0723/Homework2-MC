@@ -1,0 +1,7 @@
+15001.0 1623 {'food': 20.0, 'life': 0.0, 'meat': 0.0, 'log': 0.0, 'planks': 0.0, 'crafting_table': 0.0, 'torch': 0.0, 'coal': 0.0, 'sealed': 1.0, 'alive': 0.0} 0
+longest {'begin': 5992, 'end': 6112, 'decisions': 15, 'x0': -145.73, 'y0': 77.0, 'z0': 244.16, 'x1': -145.73, 'y1': 77.0, 'z1': 244.16, 'horizontal': 0.0}
+Counter({'sealed_without_torch': 607, 'scout_surface': 347, 'morning_reserve': 269, 'scan_last_sighting': 105, 'check_nearby': 96, 'reach_last_sighting': 95, 'tool_materials': 31, 'pursue_prey': 22, 'check_last_sighting': 14, 'continue_shaft': 12, 'clear_view': 9, 'materials_ready': 4, 'place_carried_table': 4, 'use_local_table': 2, 'pack_table': 2, 'first_table': 1, 'pack_prepare': 1, 'finish_detour': 1, 'dry_site_before_dusk': 1})
+water 0 []
+bank 0 []
+hunts 2
+events [(4272, 4288, 'craft_pickaxe', {'wooden_pickaxe': [0.0, 1.0]}), (4344, 4392, 'chop', {'crafting_table': [0.0, 1.0]}), (7016, 7032, 'attack', {'mutton': [0.0, 2.0]}), (10048, 10080, 'seal_above', {'sealed': [0.0, 1.0]}), (14976, 14984, 'look_down', {'mutton': [2.0, 0.0], 'crafting_table': [1.0, 0.0], 'wooden_sword': [1.0, 0.0], 'wooden_pickaxe': [1.0, 0.0]})]

@@ -1,0 +1,258 @@
+[
+  {
+    "name": "day-nav-03",
+    "spawn": [
+      225.5,
+      69.0,
+      248.5
+    ],
+    "day_cells": 246,
+    "gather": {
+      "log": 3.0,
+      "crafting_table": 2.0,
+      "planks": 12.0,
+      "stick": 4.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0,
+      "meat": 2.0,
+      "raw_meat": 2.0,
+      "coal": 2.0,
+      "torch": 4.0,
+      "cobblestone": 4.0
+    },
+    "early_logs": 3.0,
+    "wood_left": 0.0,
+    "elapsed_s": 649.368644957,
+    "ticks": 23999.0,
+    "food": 20.0,
+    "life": 20.0,
+    "sealed": 1.0,
+    "light": 14.0,
+    "steps": 2896,
+    "goals": {
+      "count": 116,
+      "first": [
+        [
+          36,
+          21.333,
+          160.16
+        ]
+      ],
+      "max_horizontal": 21.333,
+      "beyond_seven": 95,
+      "yaw_beyond_40": 61
+    },
+    "pitch": 3,
+    "window": [
+      745,
+      426,
+      1170
+    ],
+    "entrance_checks": 0,
+    "later_sky": 0,
+    "first_entry": null,
+    "new_cells": {
+      "null": 1151,
+      "blocked_edge": 19,
+      "route_cycle": 1
+    },
+    "first_good": [],
+    "events": {
+      "torch_sealed": 1,
+      "table_placed": 1,
+      "hold_sword": 359,
+      "torch_placed": 1
+    },
+    "milestones": {
+      "log1": 136,
+      "table": 440,
+      "t6000": 6000,
+      "shelter": 10192,
+      "t12000": 12000,
+      "t18000": 18000,
+      "t24000": 23800,
+      "fed": 23999
+    },
+    "light_placement": [
+      [
+        1171,
+        10208.0,
+        0.0,
+        14.0
+      ]
+    ]
+  },
+  {
+    "name": "day-nav-04",
+    "spawn": [
+      224.5,
+      65.0,
+      246.5
+    ],
+    "day_cells": 83,
+    "gather": {
+      "log": 7.0,
+      "crafting_table": 2.0,
+      "dirt": 3.0,
+      "planks": 12.0,
+      "stick": 4.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0,
+      "coal": 1.0,
+      "torch": 4.0,
+      "meat": 1.0,
+      "raw_meat": 1.0,
+      "cobblestone": 3.0
+    },
+    "early_logs": 7.0,
+    "wood_left": 4.0,
+    "elapsed_s": 1978.419257133,
+    "ticks": 23999.0,
+    "food": 20.0,
+    "life": 20.0,
+    "sealed": 1.0,
+    "light": 0.0,
+    "steps": 2869,
+    "goals": {
+      "count": 15,
+      "first": [
+        [
+          158,
+          6.254,
+          14.15
+        ]
+      ],
+      "max_horizontal": 6.254,
+      "beyond_seven": 0,
+      "yaw_beyond_40": 0
+    },
+    "pitch": 16,
+    "window": [
+      983,
+      158,
+      1140
+    ],
+    "entrance_checks": 0,
+    "later_sky": 0,
+    "first_entry": null,
+    "new_cells": {
+      "null": 1081,
+      "inspect_ground": 14,
+      "no_walkable_exit": 1,
+      "scan_horizon": 28,
+      "clear_exit": 2,
+      "blocked_edge": 13,
+      "route_cycle": 2
+    },
+    "first_good": [],
+    "events": {
+      "torch_sealed": 1,
+      "table_placed": 1,
+      "hold_sword": 956,
+      "torch_placed": 1
+    },
+    "milestones": {
+      "log1": 432,
+      "table": 1504,
+      "t6000": 6000,
+      "shelter": 10168,
+      "t12000": 12000,
+      "t18000": 18000,
+      "t24000": 23800,
+      "fed": 23999
+    },
+    "light_placement": [
+      [
+        1141,
+        10184.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "name": "day-nav-05",
+    "spawn": [
+      226.5,
+      69.0,
+      248.5
+    ],
+    "day_cells": 360,
+    "gather": {
+      "log": 6.0,
+      "crafting_table": 2.0,
+      "planks": 12.0,
+      "stick": 4.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0,
+      "meat": 1.0,
+      "raw_meat": 1.0,
+      "dirt": 3.0
+    },
+    "early_logs": 6.0,
+    "wood_left": 3.0,
+    "elapsed_s": 679.4683173369999,
+    "ticks": 23999.0,
+    "food": 20.0,
+    "life": 20.0,
+    "sealed": 1.0,
+    "light": 0.0,
+    "steps": 2897,
+    "goals": {
+      "count": 85,
+      "first": [
+        [
+          108,
+          5.684,
+          20.96
+        ]
+      ],
+      "max_horizontal": 6.886,
+      "beyond_seven": 0,
+      "yaw_beyond_40": 5
+    },
+    "pitch": 3,
+    "window": [
+      193,
+      416,
+      608
+    ],
+    "entrance_checks": 34,
+    "later_sky": 5,
+    "first_entry": [
+      203,
+      [
+        207.64482794838145,
+        70,
+        262.659032090577
+      ]
+    ],
+    "new_cells": {
+      "inspect_ground": 3,
+      "null": 1094,
+      "scan_horizon": 33,
+      "route_cycle": 4,
+      "no_progress": 2,
+      "blocked_edge": 22
+    },
+    "first_good": [
+      203
+    ],
+    "events": {
+      "torch_sealed": 0,
+      "table_placed": 1,
+      "hold_sword": 1038
+    },
+    "milestones": {
+      "log1": 312,
+      "table": 1272,
+      "t6000": 6000,
+      "shelter": 10088,
+      "t12000": 12000,
+      "t18000": 18000,
+      "t24000": 23800,
+      "fed": 23999
+    },
+    "light_placement": []
+  }
+]

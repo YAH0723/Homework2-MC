@@ -1,0 +1,151 @@
+--- a/mc_rl/features.py
++++ b/mc_rl/features.py
+@@ -63,6 +63,13 @@
+         array = np.asarray(hand).reshape(-1)
+         hand = str(array[0]) if array.size else "air"
+     return hand if hand in HAND_ITEMS else ("air" if hand in ("none", "") else "other")
++
++
++# 移动受阻按宏动作结算。原地跳跃、原地作业和挖井前的自动居中不算赶路。
++HORIZONTAL_MOVES = frozenset((
++    "forward", "back", "forward_jump", "sprint_jump",
++    "strafe_left", "strafe_right", "forward_left", "forward_right", "back_left", "back_right",
++))
+ 
+ 
+ class EpisodeMemory:
+@@ -104,9 +111,11 @@
+         drop = max(0.0, self.last_life - state["life"])
+         self.damage_recent = 0.8 * self.damage_recent + drop
+         self.last_life = state["life"]
+-        if self.last_pos is not None:
++        if macro in HORIZONTAL_MOVES and self.last_pos is not None:
+             moved = math.hypot(pos[0] - self.last_pos[0], pos[2] - self.last_pos[2])
+             self.stuck = self.stuck + 1 if moved < 0.15 else 0
++        else:
++            self.stuck = 0
+         self.last_pos = pos
+ 
+     @staticmethod
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -97,20 +97,15 @@
+         return None
+ 
+     def _go(self, state, priv=None):
+-        if state["stuck"] >= 2:
+-            ray = (priv or {}).get("ray")
+-            # 被树叶、泥土、沙子挡住：直接挖开（徒手挖这些很快），石头挖不动就绕。
+-            if ray and ray["hit"] == "block" and ray["type"] in ("leaves", "dirt", "sand") and ray["distance"] <= 2.0:
+-                return "chop"
+-            if state["stuck"] >= 3 and state["stuck"] % 4 == 3:
+-                return "look_up" if state["pitch"] > -10 else "look_level"
+-            # 转身不会移动，stuck 会一直涨；所以每 4 拍转一次，其余时间跳着往前顶。
+-            if state["stuck"] % 4 == 0:
+-                if state["stuck"] >= 16:
+-                    self.turn_dir = -self.turn_dir
+-                return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+-            return "forward_jump"
+-        return "forward"
++        if state["stuck"] < 2:
++            return "forward"
++        # 非移动动作会结束连续受阻计数。两次跳进仍无水平进展时直接换方向。
++        if state["stuck"] >= 4:
++            return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
++        ray = (priv or {}).get("ray")
++        if ray and ray["hit"] == "block" and ray["type"] in ("leaves", "dirt", "sand") and ray["distance"] <= 2.0:
++            return "chop"
++        return "forward_jump"
+ 
+     def _hazard_ahead(self, state, priv):
+         """正前方是水、岩浆，或者紧挨着一个至少 4 格深的坑。连续转了一圈都有危险就不再管（避免原地打转）。"""
+--- a/tests/test_route3_capture.py
++++ b/tests/test_route3_capture.py
+@@ -154,6 +154,87 @@
+         teacher.reset(get_task('wood'))
+         self.assertIsNone(teacher._collect_recent_log(dict(s,ticks=0),priv))
+ 
++
++    def test_stuck_only_counts_failed_horizontal_movement(self):
++        from mc_rl.features import EpisodeMemory, snapshot
++        from mc_rl.macros import MACROS, expand
++
++        memory = EpisodeMemory()
++        start = snapshot({})
++        start.update(x=.5, z=.5)
++        memory.observe(start)
++        # Include the extended human controls. Centered digging is not a walk.
++        for name in MACROS:
++            with self.subTest(macro=name):
++                steps = expand(name, start, 8)
++                walking = any(step.get(k) for step in steps for k in ("forward", "back", "left", "right"))
++                memory.observe(start, previous=start, macro="forward")
++                memory.observe(start, previous=start, macro=name)
++                self.assertEqual(memory.stuck, 2 if walking else 0)
++                moved = dict(start, x=start["x"]+.25)
++                memory.observe(moved, previous=start, macro="strafe_right")
++                self.assertEqual(memory.stuck, 0)
++                memory.observe(start, previous=moved, macro="strafe_left")
++        memory.observe(dict(start, x=.51), previous=start, macro="forward_jump")
++        self.assertEqual(memory.stuck, 1)
++        memory.reset()
++        self.assertEqual(memory.stuck, 0)
++
++    def test_blocked_movement_reaches_turn_and_resumes_walking(self):
++        from mc_rl.features import EpisodeMemory, snapshot
++
++        teacher = Expert()
++        teacher.reset(get_task("survive_day"))
++        memory = EpisodeMemory()
++        state = snapshot({})
++        memory.observe(state)
++        for expected in ("forward", "forward", "forward_jump", "forward_jump", "turn_right_big"):
++            action = teacher._go(state)
++            self.assertEqual(action, expected)
++            memory.observe(state, previous=state, macro=action)
++            state = snapshot({}, memory)
++        self.assertEqual(teacher._go(state), "forward")
++        wall = {"ray": {"hit": "block", "type": "leaves", "distance": 1.}}
++        for action in ("craft_table", "equip_sword", "turn_left", "look_level", "sneak"):
++            memory.observe(state, previous=state, macro=action)
++        self.assertEqual(teacher._go(snapshot({}, memory), wall), "forward")
++
++    def test_stuck_training_and_agent_count_once_per_macro(self):
++        from mc_rl.agents import MacroAgent
++        from mc_rl.macros import MACRO_INDEX
++        from mc_rl.task_env import TaskEnv
++
++        class Stationary(MockSurviveEnv):
++            def _tick(self, action, first):
++                super()._tick(dict(action, forward=0), first)
++
++        actions = ["forward", "forward_jump", "look_up", "sprint_jump", "sneak"]
++        env = TaskEnv(lambda seed: Stationary(seed=seed))
++        self.addCleanup(env.close)
++        env.reset("survive_day", 8002)
++        counts = []
++        for action in actions:
++            env.step(MACRO_INDEX[action])
++            counts.append(env.state["stuck"])
++        self.assertEqual(counts, [1, 2, 0, 1, 0])
++
++        class Scripted(MacroAgent):
++            def choose(self, observation, state):
++                return actions[len(self.macros)] if len(self.macros) < len(actions) else "noop"
++
++        for repeat in (1, 8):
++            base = Stationary(seed=8002, action_repeat=repeat, privileged=False)
++            self.addCleanup(base.close)
++            obs = base.reset()
++            agent = Scripted()
++            for i, expected in enumerate(counts):
++                obs, _, _, _ = base.step(agent(obs, base))
++                self.assertEqual(agent.pending, actions[i])
++                while agent.queue:
++                    obs, _, _, _ = base.step(agent(obs, base))
++                self.assertEqual(agent.mem.stuck, counts[i-1] if i else 0)
++            agent(obs, base)
++            self.assertEqual(agent.mem.stuck, counts[-1])
+ 
+     def _workbench_scene(self):
+         from mc_rl.task_env import TaskEnv

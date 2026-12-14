@@ -1,0 +1,8 @@
+eligible rows Counter({85236: 634, 85235: 223, 85231: 89, 1802: 79, 84231: 78}) train 391 dev 712
+train action types 21 dev types 21 dev covered 668
+repeat / switch 267 445
+single67 repeat/switch 52 71 correct 123 accuracy 0.1728 mean_class_recall 0.2273 correct_by_map {85236: 109, 84231: 14}
+single71 repeat/switch 57 63 correct 120 accuracy 0.1685 mean_class_recall 0.2192 correct_by_map {85236: 107, 84231: 13}
+previous_action repeat/switch 87 87 correct 174 accuracy 0.2444 mean_class_recall 0.3135 correct_by_map {85236: 153, 84231: 21}
+two_frames repeat/switch 46 67 correct 113 accuracy 0.1587 mean_class_recall 0.184 correct_by_map {85236: 101, 84231: 12}
+both repeat/switch 90 77 correct 167 accuracy 0.2346 mean_class_recall 0.3134 correct_by_map {85236: 149, 84231: 18}

@@ -1,0 +1,9 @@
+runs/teacher-table-01/run/000-survive_day-85236/trace.jsonl
+row 82 chop after old/new 47.0 0 tables 0.0 1.0
+row 86 before, _go isolated only: ['chop', 'forward']
+row 86 chop after old/new 51.0 0 tables 1.0 1.0
+row 90 forward_jump after old/new 0.0 0 tables 1.0 1.0
+row 281 approx. angle before turn (rounded target) 138.73652428702712
+2489 {'old >=2': 2201, 'old >=2 after nonmove': 2121, 'old >=2 before tick 9000': 350, 'new >=2': 56, 'new >=2 after nonmove': 0, 'new >=2 before tick 9000': 56, 'attempts': 337, 'blocked': 118}
+runs/route3-daylight-01/attempt-1/000-survive_day-85236/trace.jsonl
+1260 {'old >=2': 1056, 'old >=2 after nonmove': 882, 'old >=2 before tick 9000': 723, 'new >=2': 19, 'new >=2 after nonmove': 0, 'new >=2 before tick 9000': 19, 'attempts': 344, 'blocked': 186}

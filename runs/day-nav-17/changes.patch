@@ -1,0 +1,311 @@
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -23,6 +23,11 @@
+     return tuple(v - state[k] for k, v in zip("xyz", point))
+ 
+ 
++# Horizontal distance to known water. Cells at least three blocks inland
++# carry no extra cost. Always use the teacher's filtered grid.
++BANK_OFFSETS = sorted((math.hypot(i,j),i,j) for i in range(-2,3) for j in range(-2,3))
++
++
+ class Terrain:
+     """World cells (x, feet y, z). Unsupported or unobserved cells are not ground."""
+ 
+@@ -30,7 +35,30 @@
+         self.grid = grid
+         self.origin = tuple(math.floor(state[k]) for k in "xyz")
+         x, y, z = self.origin
+-        self.start = next(((x, h, z) for h in (y, y-1, y-2) if self.stand(x, h, z)), self.origin)
++        self.has_water = BLOCK_CODES["water"] in grid
++        self._banks = {}
++        # A player can remain at the old Y on the edge of the block just
++        # removed. A floor seen two cells below is not the player's height.
++        self.rim = []
++        if abs(state["y"]-y)<.01 and self.block(x,y-1,z)==AIR:
++            for dx,dz in DIRECTIONS:
++                a,b = x+dx,z+dz
++                if (abs(a+.5-state["x"])<.80 and abs(b+.5-state["z"])<.80
++                        and self.stand(a,y,b)):
++                    self.rim.append((a,y,b))
++        self.start = self.origin if self.rim else next(
++            ((x,h,z) for h in (y,y-1,y-2) if self.stand(x,h,z)), self.origin)
++
++    def bank_cost(self, cell):
++        """Soft dry-land preference. It must never block the only path or swimming."""
++        if not self.has_water:
++            return 0.
++        if cell not in self._banks:
++            x,y,z = cell
++            self._banks[cell] = next((3.-d for d,i,j in BANK_OFFSETS
++                                      if any(self.block(x+i,h,z+j)==BLOCK_CODES["water"]
++                                             for h in (y-1,y-2,y))), 0.)
++        return self._banks[cell]
+ 
+     def block(self, x, y, z):
+         ox, oy, oz = self.origin
+@@ -101,7 +129,8 @@
+                     continue
+                 if step < 0 and any(self.block(a, j, b) != AIR for j in range(h+2, y+2)):
+                     continue
+-                yield (a, h, b), (9 if wet else 1) + .45*abs(step) + (.65 if step == -2 else 0)
++                shore = 0. if water else self.bank_cost((a,h,b))
++                yield (a, h, b), (9 if wet else 1) + .45*abs(step) + (.65 if step == -2 else 0) + shore
+                 break
+ 
+     def route_start(self, water):
+@@ -368,7 +397,7 @@
+             self.roam = self.lock = self.animal = self.goal = None
+             self.still = self.failures = 0
+ 
+-    def _lane(self, s, offset, sweep=0., distance=1.85):
++    def _lane(self, s, offset, sweep=0., distance=1.85, *, inland=False):
+         """Check a short flat footprint, including the insides of diagonal corners."""
+         t = self.terrain
+         x, y, z = t.start
+@@ -395,6 +424,8 @@
+                     if cell not in checked:
+                         if not t.stand(*cell) or (t.start,cell) in self.failed:
+                             return None
++                        if inland and t.bank_cost(cell):
++                            return None
+                         checked.add(cell)
+         return edge
+ 
+@@ -616,7 +647,8 @@
+                     self.note["corner"] = True
+                     return "forward_right" if dx*(ez-z)-dz*(ex-x) > 0 else "forward_left"
+         if (kind == "scout" and straight >= 5 and h == y and s["food"] >= 12
+-                and not s["stuck"] and all(t.block(x+j*dx,y+2,z+j*dz) == AIR for j in range(6))):
++                and not s["stuck"] and all(t.block(x+j*dx,y+2,z+j*dz) == AIR
++                                           and not t.bank_cost((x+j*dx,y,z+j*dz)) for j in range(6))):
+             return "sprint_jump"
+         return "forward"
+ 
+@@ -725,8 +757,10 @@
+                 continue
+             dx,dy,dz = delta(s,goal)
+             yaw = math.degrees(math.atan2(-dx,dz))
+-            _,problem = self.terrain.straight(s,yaw,min(2.,math.hypot(dx,dz)),self.failed)
++            line,problem = self.terrain.straight(s,yaw,min(2.3,math.hypot(dx,dz)),self.failed)
+             cost = base + (5 if problem else 0)
++            if line:
++                cost += 3*self.terrain.bank_cost(line[-1])
+             if cost<score:
+                 best,score = goal,cost
+         return best
+@@ -734,6 +768,8 @@
+     def scout(self, s, priv, *, coal=False):
+         """Commit to a reachable local destination, favor new ground and daylight."""
+         t = self.terrain
++        if t.bank_cost(t.start):
++            self.note["water_distance"] = round(3-t.bank_cost(t.start),2)
+         if self.note.get("replan") == "lost_lock":
+             return "turn_right_big"
+         if coal:
+@@ -780,7 +816,7 @@
+                     error = (self.coal.heading-s["yaw"]+180)%360-180
+                     if abs(error)>25:
+                         sign = 1 if error>0 else -1
+-                edge = self._lane(s,0,30*sign)
++                edge = self._lane(s,0,30*sign,distance=2.3 if t.has_water else 1.85,inland=True)
+                 opposite = "walk_turn_left" if sign > 0 else "walk_turn_right"
+                 if edge and (not self.looks or self.looks[-1] != opposite):
+                     self.edge = edge
+@@ -791,6 +827,15 @@
+                 self.roam = None
+                 self.note["replan"] = "scan_horizon"
+                 return "turn_right_big" if self.glance_right else "turn_left_big"
++        # Reconsider a waypoint if a newly visible bank is on its approach.
++        # Retain a committed inland detour and the long-term search bearing.
++        if self.roam and t.has_water:
++            end = tuple(map(math.floor,self.roam))
++            dx,_,dz = delta(s,self.roam)
++            line,_ = t.straight(s,math.degrees(math.atan2(-dx,dz)),min(2.3,math.hypot(dx,dz)),self.failed)
++            if t.bank_cost(end) or (line and t.bank_cost(line[-1])>t.bank_cost(t.start)):
++                self.note["bank_reselect"] = True
++                self.roam = None
+         if self.roam and math.hypot(self.roam[0]-s["x"], self.roam[2]-s["z"]) > 1.4:
+             action = self.plan(s, "scout", self.roam, .6)
+             if action and action != "arrived":
+@@ -814,6 +859,7 @@
+                     # Keep a broad bearing instead of zigzagging to the least
+                     # visited individual cell. Prefer unbroken ground ahead.
+                     cost = min(10,seen)*1.25 + turn/28 - radius*.40 + abs(dy)*.55
++                    cost += 5*t.bank_cost((a,y+dy,b))
+                     if coal:
+                         cost += self.coal.cost(s,goal)
+                     if t.block(a,y+dy-1,b) == BLOCK_CODES["leaves"]:
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -1060,13 +1060,43 @@
+         self.day_light_before = self.nav.roam = self.nav.goal = None
+         return self._relocate_shaft(state,priv)
+ 
++    def _near_bank(self, s):
++        # Prefer a dry buffer during site selection, without delaying urgent shelter.
++        t = self.nav.terrain
++        return (t is not None and s["life"]>8 and s["ticks"]<self.hunt_until
++                and t.bank_cost(t.origin)>0)
++
+     def _relocate_shaft(self, s, priv):
++        t = self.nav.terrain
++        if t.rim:
++            # Look onto the supporting bank before walking, not across the
++            # hole. Check the entire forward macro, not just the first cell.
++            x,y,z = t.origin
++            for cell in sorted(t.rim,key=t.bank_cost):
++                a,_,b = cell
++                if (t.start,cell) in self.nav.failed:
++                    continue
++                self.nav.note.update(replan="step_off_rim",support=cell)
++                if abs(s["pitch"])>45:
++                    return "look_level"
++                turn = self._turn_towards(s,target_angles(a-x,0,b-z)[0])
++                if turn:
++                    return turn
++                edge = self.nav._lane(s,0,distance=2.1)
++                if edge and edge[1]==cell:
++                    self.nav.edge=edge
++                    return "forward"
++                if s["pitch"]<25:
++                    return "look_down"
++                self.nav.failed[t.start,cell]=self.nav.now+88
++                self.nav.note.pop("replan",None)
+         distance = math.dist(self.bad_shaft,(s["x"],s["z"]))
+         if distance>=2 and abs(s["y"]-round(s["y"]))<.06:
+             ground = self._ground(priv)
+             if ground in (0,11) and s["pitch"]<70:
+                 return "look_down"
+-            if (ground==4 or (ground==5 and s["wooden_pickaxe"])) and not self._flood_risk(priv):
++            if ((ground==4 or (ground==5 and s["wooden_pickaxe"]))
++                    and not self._flood_risk(priv) and not self._near_bank(s)):
+                 self.bad_shaft = None
+                 return None
+         if abs(s["pitch"])>45:
+@@ -1969,7 +1999,7 @@
+             ground = self._ground(priv)
+             if ground in (0, 11) and s["pitch"] < 80:
+                 return self._day_action("daylight", "inspect_ground", "look_down")
+-            if ground in (4, 5) and not self._flood_risk(priv):
++            if ground in (4, 5) and not self._flood_risk(priv) and not self._near_bank(s):
+                 return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
+             return self._day_action("daylight", "find_dry_site", nav.scout(s, priv))
+ 
+--- /dev/null
++++ b/tests/test_teacher_inland.py
+@@ -0,0 +1,114 @@
++"""Local dry-land preferences and recovery after a dig at a block edge."""
++import math
++import unittest
++
++import numpy as np
++
++from mc_rl.expert import Expert
++from mc_rl.features import snapshot
++from mc_rl.macros import expand
++from mc_rl.privileged import BLOCK_CODES as B, GRID_CELLS, grid_index
++from mc_rl.tasks import get_task
++from mc_rl.teacher_navigation import Navigator, Terrain
++from mc_rl.teacher_sight import TeacherSight
++
++
++class InlandTests(unittest.TestCase):
++    def setUp(self):
++        self.s = dict(snapshot({}), x=.5, y=64., z=.5, pitch=25., yaw=0.,
++                      life=20, sky=1, ticks=800, wooden_pickaxe=1)
++        self.g = np.ones(GRID_CELLS, dtype=np.int8)
++        self.fill(lambda x, z: "dirt")
++
++    def fill(self, material):
++        for x in range(-10,11):
++            for z in range(-10,11):
++                self.g[grid_index(x,-1,z)] = B[material(x,z)]
++
++    def test_visible_river_on_either_side_biases_scout_inland(self):
++        for side in (-1,1):
++            for distance in (1,2):
++                with self.subTest(side=side, distance=distance):
++                    self.fill(lambda x,z: "water" if side*x >= distance else "dirt")
++                    p = TeacherSight().observe(self.s,dict(grid=self.g))
++                    n = Navigator()
++                    n.observe(self.s,p,None)
++                    n.roam = (.5,64,5.5)
++                    n.scout(self.s,p,coal=True)
++                    self.assertTrue(n.note["bank_reselect"])
++                    self.assertLess((n.note["goal"][0]-.5)*side,0)
++                    self.assertEqual(n.coal.heading,0.)
++                    self.assertLess(n.note["water_distance"],3.)
++
++    def test_hidden_water_does_not_change_the_bearing(self):
++        for x in range(-5,6):
++            self.g[grid_index(x,-1,-1)] = B["water"]
++        p = TeacherSight().observe(self.s,dict(grid=self.g))
++        n = Navigator()
++        n.observe(self.s,p,None)
++        self.assertFalse(n.terrain.has_water)
++        self.assertEqual(n.scout(self.s,p,coal=True),"forward")
++        self.assertNotIn("water_distance",n.note)
++
++    def test_only_dry_corridor_remains_usable(self):
++        self.fill(lambda x,z: "water" if x else "dirt")
++        t = Terrain(self.s,self.g)
++        self.assertEqual(t.route((.5,64,4.5),.1,{}),[(0,64,z) for z in range(1,5)])
++        n = Navigator()
++        n.observe(self.s,dict(grid=self.g),None)
++        self.assertEqual(n.scout(self.s,dict(grid=self.g),coal=True),"forward")
++
++    def test_avoid_glance_towards_shore_and_prefer_dry_site(self):
++        self.fill(lambda x,z: "water" if x>=2 else "dirt")
++        e = Expert()
++        e.reset(get_task("survive_day"))
++        e.nav.observe(self.s,dict(grid=self.g),None)
++        self.assertTrue(e.nav._lane(self.s,0,-30))
++        self.assertIsNone(e.nav._lane(self.s,0,-30,inland=True))
++        self.assertTrue(e._near_bank(self.s))
++        self.assertFalse(e._near_bank(dict(self.s,ticks=e.hunt_until)))
++        self.assertFalse(e._near_bank(dict(self.s,life=6)))
++
++    def hole(self):
++        for h in (-1,-2):
++            self.g[grid_index(0,h,0)] = B["air"]
++        self.g[grid_index(0,-3,0)] = B["dirt"]
++
++    def test_rim_support_is_not_a_substitute_for_a_landing(self):
++        self.hole()
++        for s in (self.s,dict(self.s,x=.79,y=64.23)):
++            t = Terrain(s,self.g)
++            self.assertFalse(t.rim)
++            self.assertEqual(t.start[1],62)
++        for block in ("water","lava","air"):
++            self.g[grid_index(1,-1,0)] = B[block]
++            self.assertFalse(Terrain(dict(self.s,x=.79),self.g).rim)
++
++    def test_turn_toward_checked_support_before_leaving_a_rim(self):
++        self.hole()
++        for dx,dz in ((-1,0),(1,0),(0,1),(0,-1)):
++            with self.subTest(dx=dx,dz=dz):
++                s = dict(self.s,x=.5+dx*.27,z=.5+dz*.27,pitch=85.,
++                         yaw=math.degrees(math.atan2(dx,-dz)))
++                e = Expert()
++                e.reset(get_task("survive_day"))
++                e.bad_shaft = (s["x"],s["z"])
++                last = "sneak"
++                for i in range(6):
++                    p = e.sight.observe(s,dict(grid=self.g))
++                    e.nav.observe(s,p,last)
++                    a = e._relocate_shaft(s,p)
++                    self.assertEqual(e.nav.terrain.start[1],64)
++                    self.assertEqual(e.nav.note["replan"],"step_off_rim")
++                    if a=="forward":
++                        break
++                    self.assertTrue(a.startswith(("turn_","look_")))
++                    for step in expand(a,s,8):
++                        dp,dy = step.get("camera",(0.,0.))
++                        s["pitch"] += dp*8
++                        s["yaw"] += dy*8
++                    s["ticks"] += 8
++                    last = a
++                self.assertEqual(a,"forward")
++                self.assertEqual(e.nav.edge[1],(dx,64,dz))
++                self.assertLessEqual(i,4)

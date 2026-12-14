@@ -1,0 +1,478 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -404,3 +404,13 @@
+ - 本次只运行一次冻结的第 13 版规则教师，开发地图 86243，出生坐标 (-161.5, 86, 247.5)，与上一版同种子但出生点有差异。单环境，原生 128×128，动作重复 8，48 个宏动作。环境自然结束，存活 23999 刻，生命 20，饥饿 20。2791 次决策均合法，采集耗时 402.0 秒。已核验 128 和 64 配对，未训练或修改教师、任务与权重。实跑快照位于 run/source，原始画面在 WSL 的 run/000-survive_day-86243/raw。
+ - 第 3704 刻攒够 15 根原木，3792 刻已做出木剑、木镐。尝试拆工作台两次，出发时工作台库存仍为零。3896 刻无肉出发找煤，3920 和 3976 刻看见牛并临时追逐，4008 刻挥剑一次。4040 刻恢复原搜索方向 285°，没有收获肉。第 4288 刻开始试挖石壁，4672 刻圆石入包，未获煤或火把。
+ - 第 7632 至 10512 刻连续转向 360 步，水平位置离该段起点最远 0.255 格，导航日志有 341 步标记 no_walkable_exit。第 9944 刻转入寻找干地后仍原地转向。第 10800 刻已封顶，泥土由 5 减至 4，未照明。保留本段失败证据，不把导航程序没能选出路线视为地形确实无路。
++
++## 2026-12-14 · 第 14 版全天教师锁定猎物，核查第 13 版水边连续转向
++
++[狩猎代码变更](runs/day-nav-14/changes.patch) · [坡面离线对照](runs/day-nav-14/replay_slope.log) · [闭环模拟](runs/day-nav-14/encounter_mock.log)
++
++- [第 13 版第 3976 刻](runs/day-nav-13/NARRATED.html#tick=3976)已经开始朝牛转向，3984 刻向下瞄准，3992 刻切换手持，4008 刻执行一次攻击。[4024 刻](runs/day-nav-13/NARRATED.html#tick=4024)牛仍被识别，位置变低。陆地导航对超过 40° 的俯仰角强制回正。4032 刻画面还能看到部分牛身，教师的受限实体列表已没有牛。按最后位置估算，身体采样点在水平视线下约 47°，超过 40° 的半视角。旧代码只回看一次就清空记录，4040 刻恢复找煤，没有肉入包。
++- 第 14 版保留 15 根原木和工具目标。找煤途中遇到动物即将搜索目标切到狩猎，按种类和最后可见坐标跟踪。接近低处猎物及掉落物时保留向下的视角。短暂失去目标后回看并根据已知地形靠近最后目击点，再检查附近。取消 640 刻到时退出。追逐活体时，核对执行过攻击且对应生肉库存增加，才允许正常恢复找煤。单独看到掉落的肉仍可拾取。脱险、必要进食和庇护优先。课程独立 hunt 与学生策略未改。
++- 实体表没有唯一编号，无法证明每块肉都来自锁定的同一个体，同种动物交叉时可能认错。目标永久消失或没有掉肉时，新版可能一直寻找至庇护时限，仍要观察真实代价。
++- 第 13 版没有保存完整三维地形。用日志里的位置、可见实体、准星及朝向，在同一模拟斜坡上逐步回放输入。新旧两版在 4024 刻分别选择前进和回正，4040 刻分别为低头寻找和退出狩猎。该对照没有重演后续真实游戏。两种 Mock 场景均在取得羊肉后恢复找煤，无动物时不专门寻找。46 与 48 动作配置各 152 项通过、1 项可选任务跳过。没有新开真实游戏或训练。
++- [第 13 版连续转向](runs/day-nav-13/NARRATED.html#turns)从 7632 到 10512 刻。360 步全部为陆上状态，空气 300，bank 为空。341 步为 no_walkable_exit，其中 320 步标记 drop。地面直走和局部 A* 不允许规划横穿水域。没有可用的陆地出口时，程序循环右转。第 10520 刻庇护选址开始向前跳。[第 10552 刻](runs/day-nav-13/NARRATED.html#tick=10552)实际入水后才锁定岸点 (-161.5, 65, 358.5)，10616 刻确认上岸。没有证据表明教师站在原位置时已识别该岸点。本次按要求解释水边行为，未改变涉水策略。
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -18,6 +18,7 @@
+ REACH = 4.0
+ NIGHT_START = 13000
+ MORNING_LOG_TARGET = 15
++PREY_LOOT = dict(Cow="beef", Pig="porkchop", Sheep="mutton", Chicken="chicken", Rabbit="rabbit")
+ 
+ 
+ def wrap(angle):
+@@ -56,8 +57,8 @@
+         self.survey_leg = 0
+         self.survey_origin = None
+         self.focus = None
+-        self.encounter_until = None
+-        self.encounter_retry = 0
++        self.encounter_count = None
++        self.prey_attacked = False
+         self.day_stage = None
+         self.day_reason = None
+         self.day_coal_since = None
+@@ -771,7 +772,18 @@
+         if name == "survive_day":
+             self.nav.observe(state, priv, getattr(mem, "last_macro", None))
+             if self.nav.note.get("replan") == "yaw_conflict":
+-                self.last_prey = self.prey_step = None
++                self.prey_step = None
++            # Check before eating can consume a newly collected item.
++            if self.last_prey and self.encounter_count is not None:
++                target = self.last_prey[1]
++                item = PREY_LOOT.get(target, target)
++                if target in ANIMALS and mem.last_macro == "attack":
++                    self.prey_attacked = True
++                if state[item] > self.encounter_count and (target in MEAT_DROPS or self.prey_attacked):
++                    self.nav.note["hunt_collected"] = item
++                    self._end_encounter()
++                else:
++                    self.encounter_count = state[item]
+         was_escaping = self.water_escape
+         if self._escaping_water(state, priv):
+             if name == "survive_day":
+@@ -1215,7 +1227,7 @@
+             nav.animal = (name,goal)
+             nav.note["entity"] = name
+             nav.note["source"] = "visible"
+-            self.last_prey = (nav.now, name, goal) if living else None
++            self.last_prey = (nav.now, name, goal)
+             self.prey_step = None
+             if living and action.startswith("turn_") and nav.edge:
+                 # Turning to negotiate an obstacle can put the animal off
+@@ -1478,56 +1490,136 @@
+ 
+     def _end_encounter(self):
+         self.last_prey = self.prey_step = self.nav.animal = None
+-        self.encounter_until = None
++        self.encounter_count = None
++        self.prey_attacked = False
+         self.hunt_detour_steps = 0
+-
+-    def _route_encounter(self, s, priv, tracker):
+-        """Interrupt travel only for visible prey, loot, or a just-seen detour."""
++        self.aim_retry_after = 0
++
++    def _visible_prey(self, s, priv):
++        """Associate visible observations only. Entity observations have no persistent ID."""
++        def delta3(obj):
++            return obj["dx"], obj["dy"], obj["dz"]
++
++        ray = priv.get("ray") or {}
++        hit = (ray.get("hit") == "entity" and ray.get("type") in ANIMALS
++               and ray.get("distance", math.inf) <= 3.2)
++        objects = [o for o in priv.get("entities", ()) if o["name"] in ANIMALS + MEAT_DROPS
++                   and abs(o["dy"]) <= 5]
++        # A ray can touch the edge of an animal even if its centre was occluded.
++        struck = None
++        if hit:
++            yaw, pitch = map(math.radians, (s["yaw"], s["pitch"]))
++            flat = ray["distance"] * math.cos(pitch)
++            contact = dict(name=ray["type"], dx=-math.sin(yaw)*flat, dz=math.cos(yaw)*flat,
++                           dy=EYE-ray["distance"]*math.sin(pitch)-.78)
++            struck = min((o for o in objects if o["name"] == ray["type"]),
++                         key=lambda o: math.dist(delta3(o), delta3(contact)), default=None)
++            if (struck is None or abs(struck["dy"] - contact["dy"]) > 2.0
++                    or math.hypot(struck["dx"]-contact["dx"], struck["dz"]-contact["dz"]) > 1.4):
++                struck = contact
++                objects.append(contact)
++        candidates = []
++        for i, obj in enumerate(objects):
++            name = obj["name"]
++            goal = world(s, delta3(obj))
++            if self.last_prey:
++                seen, target, point = self.last_prey
++                if name != target and not (self.prey_attacked and name == PREY_LOOT.get(target)):
++                    continue
++                # Allow a knockback or short sprint, not a switch to a distant herd.
++                distance = math.dist(point, goal)
++                if distance > min(5.5, 3.5 + max(0, self.mem.ticks-seen)/32):
++                    continue
++                rank = (name not in MEAT_DROPS, distance)
++            else:
++                rank = (name not in ANIMALS, obj is not struck, math.hypot(*delta3(obj)))
++            candidates.append((rank, i, goal))
++        if not candidates:
++            return None
++        _, i, goal = min(candidates)
++        obj = objects[i]
++        local = dict(priv, entities=[obj])
++        if hit and obj is not struck:
++            local["ray"] = None
++        return obj["name"], goal, local
++
++    def _recover_prey(self, s):
++        """Reacquire around the last sighting, never query the hidden animal position."""
+         nav, now = self.nav, self.mem.ticks
+-        if self.encounter_until is not None and now >= self.encounter_until:
+-            # Give the travel route a chance to leave an unreachable herd.
+-            self.encounter_retry = now + 96
+-        if (now < self.encounter_retry or now >= self.hunt_until - 560 or
+-                (self.encounter_until is not None and s["meat"] > tracker.prev["meat"])):
+-            return self._end_encounter()
+-
+-        ray = priv.get("ray") or {}
+-        visible = (ray.get("hit") == "entity" and ray.get("type") in ANIMALS
+-                   and ray.get("distance", math.inf) <= 3.2)
+-        if visible or any(e["name"] in ANIMALS + MEAT_DROPS for e in priv.get("entities", ())):
+-            action = self._day_food(s, priv) if nav.terrain else self.hunt(s, priv)
++        seen, name, point = self.last_prey
++        age = now - seen
++        if self.prey_step and nav.terrain and age <= 32 and not s["stuck"]:
++            action = nav.plan(s, "detour", self.prey_step, .2)
++            if action and action != "arrived":
++                if not action.startswith("turn_"):
++                    self.prey_step = None
++                nav.note["source"] = "seen_path"
++                return self._day_action("food", "finish_detour", action)
++        self.prey_step = None
++        dx, dy, dz = delta(s, point)
++        yaw, pitch, dist = target_angles(dx, dy + (.2 if name in MEAT_DROPS else .78), dz)
++        nav.note.update(kind="last_seen", goal=point, source="memory", entity=name, age=age)
++        if age <= 64:
++            turn = self._turn_towards(s, yaw) if dist > .45 else None
++            look = self._pitch_towards(s, pitch, 10)
++            if turn or look:
++                return self._day_action("food", "check_last_sighting", turn or look)
++        if dist > 1.0 and nav.terrain:
++            action = nav.plan(s, "last_seen", point, .85, partial=True)
++            if action and action != "arrived":
++                return self._day_action("food", "reach_last_sighting", action)
++        # Check a different nearby vantage after looking around. Do not drop the
++        # lock or restart the coal search merely because the animal left view.
++        if age > 64 and nav.terrain and (age // 8) % 10 >= 6:
++            t = nav.terrain
++            spots = sorted((v for v, _ in t.neighbors(t.start)),
++                           key=lambda v: (nav.visited[v[0],v[2]], math.dist(v, point)))
++            for x, y, z in spots:
++                if math.hypot(x+.5-point[0], z+.5-point[2]) <= 4:
++                    action = nav.plan(s, "hunt_scan", (x+.5,y,z+.5), .2)
++                    if action and action != "arrived":
++                        return self._day_action("food", "check_nearby", action)
++        glance = self._pitch_towards(s, max(-15, min(45, pitch)), 12)
++        return self._day_action("food", "scan_last_sighting", glance or "turn_right_big")
++
++    def _route_encounter(self, s, priv):
++        """Take over the travel objective until the expected meat reaches inventory."""
++        nav = self.nav
++        if nav.note.get("hunt_collected"):
++            return None
++        found = self._visible_prey(s, priv)
++        if not self.last_prey and not found:
++            return None
++        if self.encounter_count is None:
++            target = found[0] if found else self.last_prey[1]
++            item = PREY_LOOT.get(target, target)
++            self.encounter_count = s[item]
++            if self.focus == "coal" and nav.terrain:
++                nav.coal.pause(s["yaw"])
++            nav.roam = None
++        self.focus = "food"
++        if found:
++            name, point, local = found
++            self.last_prey = (self.mem.ticks, name, point)
++            self.prey_step = None
++            action = self._day_food(s, local) if nav.terrain else self.hunt(s, local)
+             if action:
+-                if self.encounter_until is None:
+-                    self.encounter_until = now + 640
+-                    if self.focus == "coal" and nav.terrain:
+-                        nav.coal.pause(s["yaw"])
+-                    nav.roam = None
+-                return self._day_action("food", "daylight_food_opportunity", action)
+-        elif nav.terrain and self.last_prey:
+-            seen, name, point = self.last_prey
+-            if self.prey_step and now-seen <= 32 and not s["stuck"]:
+-                action = nav.plan(s,"detour",self.prey_step,.2)
+-                if action and action != "arrived":
+-                    if not action.startswith("turn_"):
+-                        self.prey_step = None
+-                    nav.note["source"] = "seen_path"
+-                    return self._day_action("food","finish_detour",action)
+-            self.prey_step = None
+-            dx,dy,dz = delta(s, point)
+-            yaw, _, dist = target_angles(dx,dy+.6,dz)
+-            turn = self._turn_towards(s, yaw)
+-            if now-seen <= 48 and dist > .8 and (turn or abs(s["pitch"]) > 20):
+-                nav.note.update(kind="last_seen",goal=point,source="memory",
+-                                entity=name,age=now-seen)
+-                self.last_prey = None
+-                return self._day_action("food","check_last_sighting",turn or "look_level")
+-        return self._end_encounter()
++                nav.note.update(entity=name, goal=point, source="visible")
++                reason = "collect_meat" if name in MEAT_DROPS else "pursue_prey"
++                return self._day_action("food", reason, action)
++        return self._recover_prey(s)
+ 
+     def _day_resources(self, s, priv, tracker):
+-        """Coal is the travel objective. Meat inventory never starts a search."""
++        """Find coal until a local encounter, then resume after confirmed pickup."""
+         nav, now = self.nav, self.mem.ticks
+         need_coal = s["torch"] < 1
+         self.focus = "coal" if need_coal else None
++        if now >= min(self.hunt_until, self.shelter_tick) - 560:
++            self._end_encounter()
++        elif self.last_prey or not (need_coal and s["coal"]):
++            encounter = self._route_encounter(s, priv)
++            if encounter:
++                return encounter
+         if need_coal and s["coal"]:
+             if s["stick"]:
+                 return self._day_action("torch", "coal_and_stick", "craft_torch")
+@@ -1557,13 +1649,9 @@
+                         action = self._turn_towards(s,yaw) or "forward"
+                     if action:
+                         return self._day_action("coal", "collect_coal", action)
+-        # Do not abandon mining or picking up coal to chase an animal.
+         if need_coal and ray.get("type") == "coal_ore":
+             points = self._exposed_coal(s, priv)
+             return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
+-        encounter = self._route_encounter(s, priv, tracker)
+-        if encounter:
+-            return encounter
+ 
+         if not need_coal:
+             if not nav.terrain:
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -484,7 +484,7 @@
+             if abs(diff)>=40:
+                 return "turn_right_big" if diff>0 else "turn_left_big"
+             return "turn_right" if diff>0 else "turn_left"
+-        if abs(s["pitch"])>40:
++        if abs(s["pitch"])>40 and key[0] not in ("animal", "pickup", "last_seen"):
+             return "look_level"
+         # Check the heading that the selected macro will actually execute.
+         line,problem = t.straight(s,s["yaw"],length,self.failed)
+@@ -578,7 +578,7 @@
+             return "turn_right_big" if angle > 0 else "turn_left_big"
+         if abs(angle) >= 12:
+             return "turn_right" if angle > 0 else "turn_left"
+-        if abs(s["pitch"]) > 40:
++        if abs(s["pitch"]) > 40 and kind not in ("animal", "pickup", "last_seen"):
+             return "look_level"
+         if h > y:
+             return "forward_jump"
+diff --git a/tests/test_teacher_hunt_lock.py b/tests/test_teacher_hunt_lock.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_teacher_hunt_lock.py
+@@ -0,0 +1,103 @@
++"""Regression fixtures for daytime hunting, no world or seed lookup."""
++import unittest
++import numpy as np
++from mc_rl.expert import Expert
++from mc_rl.features import EpisodeMemory, snapshot
++from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, grid_index
++from mc_rl.tasks import TaskTracker, get_task
++
++
++class HuntLockTest(unittest.TestCase):
++    def setUp(self):
++        self.grid = np.ones(GRID_CELLS, dtype=np.int8)
++        for x in range(-10,11):
++            for z in range(-10,11):
++                self.grid[grid_index(x,-1,z)] = BLOCK_CODES["dirt"]
++        self.s = dict(snapshot({}),x=.5,y=64.,z=.5,yaw=0.,pitch=15.,ticks=0,
++                      wooden_sword=1,wooden_pickaxe=1,food=20,meat=0,hand="wooden_sword")
++        self.e=Expert()
++        self.m=EpisodeMemory()
++        self.m.observe(self.s)
++        task=get_task("survive_day")
++        self.e.reset(task)
++        self.t=TaskTracker(task)
++        self.t.start(self.s.copy(),self.m)
++        self.cow=dict(name="Cow",dx=0.,dy=0.,dz=2.)
++
++    def act(self,t,*entities,ray=None):
++        self.s["ticks"]=self.m.ticks=t
++        raw=dict(grid=self.grid,entities=entities,ray=ray)
++        a=self.e.act(self.s,raw,self.m,self.t)
++        self.m.last_macro=a
++        return a
++
++    def test_downhill_knockback_does_not_level_camera(self):
++        # Relative geometry observed after a hit from above a slope.
++        self.s.update(yaw=330.,pitch=45.,x=.24,z=.56)
++        for x in range(4):
++            for z in range(4):
++                if x or z:
++                    self.grid[grid_index(x,-1,z)]=BLOCK_CODES["air"]
++                    self.grid[grid_index(x,-2 if max(x,z)==1 else -3,z)]=BLOCK_CODES["dirt"]
++        near=dict(self.cow,dx=.71,dy=-1.,dz=1.08)
++        hit=dict(hit="entity",type="Cow",distance=1.73)
++        self.assertEqual(self.act(1000,near,ray=hit),"attack")
++        lower=dict(self.cow,dx=1.79,dy=-1.96,dz=1.99)
++        self.assertNotEqual(self.act(1016,lower),"look_level")
++        self.assertEqual(self.e.last_prey[0],1016)
++        self.assertEqual(self.e.day_stage,"food")
++        self.s.update(yaw=315.,pitch=0.)
++        self.assertEqual(self.act(1024),"look_down")
++        self.assertEqual(self.act(1032),"look_down")
++        self.assertEqual(self.e.day_stage,"food")
++        self.s.update(pitch=45.)
++        self.assertEqual(self.act(1040,near,ray=hit),"attack")
++
++    def test_same_species_nearest_last_position_wins_over_closer_bystanders(self):
++        self.act(1000,dict(self.cow,dx=1.,dz=4.))
++        target=dict(self.cow,dx=1.1,dz=4.25)
++        self.act(1008,self.cow,dict(self.cow,name="Pig"),target,
++                 ray=dict(hit="entity",type="Pig",distance=2.))
++        self.assertEqual(self.e.last_prey,(1008,"Cow",(1.6,64.,4.75)))
++        self.assertNotEqual(self.m.last_macro,"attack")
++        self.act(1016,dict(self.cow,name="Pig",dz=1.6))
++        self.assertEqual(self.e.last_prey,(1008,"Cow",(1.6,64.,4.75)))
++        self.assertEqual(self.e.day_stage,"food")
++
++    def test_existing_loose_beef_cannot_finish_a_live_cow_encounter(self):
++        self.act(1000,self.cow)
++        self.act(1008,self.cow,dict(self.cow,name="beef",dz=1.5))
++        self.assertEqual(self.e.last_prey[1],"Cow")
++        self.s.update(meat=1,beef=1)
++        self.act(1016,self.cow)
++        self.assertEqual(self.e.day_stage,"food")
++        self.assertNotIn("hunt_collected",self.e.nav.note)
++
++    def test_only_new_matching_meat_releases_lock(self):
++        self.s.update(meat=1,beef=1)
++        self.act(1000)
++        self.act(1008,self.cow,ray=dict(hit="entity",type="Cow",distance=2.))
++        self.s.update(porkchop=1,meat=2)
++        self.act(1016,dict(self.cow,name="porkchop"))
++        self.assertEqual(self.e.day_stage,"food")
++        self.s.update(pitch=35.)
++        self.act(1024,dict(self.cow,name="beef"),dict(self.cow,name="Pig"))
++        self.assertEqual(self.e.nav.note["kind"],"pickup")
++        self.act(1032)
++        self.assertEqual(self.e.day_stage,"food")
++        self.s.update(meat=3,beef=2)
++        self.act(1040,self.cow)
++        self.assertEqual(self.e.day_reason,"scout_surface")
++        self.assertEqual(self.e.nav.note["coal_heading"],0)
++        self.assertIsNone(self.e.last_prey)
++
++    def test_visible_prey_interrupts_ore_and_lock_survives_unrelated_ore(self):
++        self.grid[grid_index(0,1,3)] = BLOCK_CODES["coal_ore"]
++        ray=dict(hit="block",type="coal_ore",distance=2.6)
++        self.act(1000,dict(self.cow,dx=1.),ray=ray)
++        self.assertEqual(self.e.day_stage,"food")
++        self.act(1016,ray=ray)
++        self.assertEqual(self.e.day_stage,"food")
++        self.s.update(life=7,pitch=85.)
++        self.act(1024)
++        self.assertEqual(self.e.day_stage,"shelter")
+diff --git a/tests/test_teacher_navigation.py b/tests/test_teacher_navigation.py
+--- a/tests/test_teacher_navigation.py
++++ b/tests/test_teacher_navigation.py
+@@ -243,11 +243,12 @@
+         self.priv["entities"]=[dict(name="Sheep",dx=0,dy=0,dz=3)]
+         self.act(1008)
+         self.assertEqual(self.e.day_stage,"food")
+-        self.assertEqual(self.e.focus,"coal")
++        self.assertEqual(self.e.focus,"food")
+         self.priv.update(ray=dict(hit="entity",type="Sheep",distance=2.))
+         self.assertEqual(self.act(1016),"equip_sword")
+         self.s.update(hand="wooden_sword")
+         self.assertEqual(self.act(1024),"attack")
++        self.mem.last_macro = "attack"
+         self.s.update(yaw=90,pitch=30)
+         self.priv.update(ray=None,entities=[dict(name="mutton",dx=-1,dy=0,dz=0)])
+         self.assertEqual(self.act(1176),"forward")
+@@ -262,7 +263,7 @@
+         self.assertNotIn("coal_redirect",self.e.nav.note)
+         self.assertIsNone(self.e.last_prey)
+ 
+-    def test_prey_loss_does_not_start_a_food_patrol(self):
++    def test_short_loss_keeps_the_last_visible_target(self):
+         self.s.update(food=20,meat=0,pitch=25)
+         self.priv["entities"]=[dict(name="Cow",dx=0,dy=0,dz=4)]
+         self.act(900)
+@@ -272,25 +273,25 @@
+         self.act(908)
+         self.assertEqual(self.e.day_reason,"check_last_sighting")
+         self.act(916)
+-        self.assertEqual(self.e.day_reason,"scout_surface")
+-        self.assertEqual(self.e.nav.note["coal_heading"],0)
+-        self.assertIsNone(self.e.last_prey)
+-
+-    def test_chase_is_bounded_and_cannot_delay_shelter(self):
++        self.assertEqual(self.e.day_stage,"food")
++        self.assertEqual(self.e.last_prey[1],"Cow")
++        self.assertEqual(self.e.nav.coal.resume_heading,0)
++
++    def test_no_timer_abandons_prey_but_shelter_still_preempts(self):
+         self.s.update(meat=0,pitch=20)
+         self.priv["entities"]=[dict(name="Pig",dx=0,dy=0,dz=2)]
+         self.act(1000)
+         self.assertEqual(self.e.day_stage,"food")
+         for tick in (1640,1648):
+             self.act(tick)
+-            self.assertEqual(self.e.day_reason,"scout_surface")
++            self.assertEqual(self.e.day_stage,"food")
+         self.act(1800)
+         self.assertEqual(self.e.day_stage,"food")
+         self.s["pitch"]=85
+         self.act(10000)
+         self.assertEqual(self.e.day_stage,"shelter")
+         self.e.reset(get_task("survive_day"))
+-        self.assertIsNone(self.e.encounter_until)
++        self.assertIsNone(self.e.last_prey)
+         self.assertIsNone(self.e.nav.coal.heading)
+ 
+     def test_symbolic_day_never_calls_empty_hunt(self):
+@@ -305,8 +306,14 @@
+             self.assertEqual(self.e.day_stage,"coal")
+         self.priv.update(ray=dict(hit="entity",type="Cow",distance=2.))
+         self.assertEqual(self.act(1016),"equip_sword")
++        self.s.update(hand="wooden_sword")
++        self.assertEqual(self.act(1024),"attack")
++        self.mem.last_macro="attack"
+         self.priv={}
+-        self.act(1024)
++        self.act(1040)
++        self.assertEqual(self.e.day_stage,"food")
++        self.s.update(beef=1,meat=1)
++        self.act(1048)
+         self.assertEqual(self.e.day_reason,"scout_surface")
+ 
+     def test_full_supplies_do_not_idle_or_start_shaft_before_dusk(self):
+diff --git a/tests/test_teacher_sight.py b/tests/test_teacher_sight.py
+--- a/tests/test_teacher_sight.py
++++ b/tests/test_teacher_sight.py
+@@ -73,7 +73,8 @@
+         self.assertFalse(v["logs"])
+         self.assertEqual(v["grid"][grid_index(2,1,4)],SUPPORT)
+         self.act(80,dict(cow,dx=2.))
+-        self.assertNotEqual(self.e.nav.note.get("kind"),"last_seen")
++        self.assertEqual(self.e.day_stage,"food")
++        self.assertEqual(self.e.last_prey,(8,"Cow",goal))
+         self.s["ticks"]=300
+         self.assertEqual(self.view()["grid"][grid_index(2,1,4)],0)
+         self.e.reset(get_task("survive_day"))

@@ -1,0 +1,27 @@
+Recorded 6384.0 forward_jump {'hit': 'block', 'type': 'dirt', 'distance': 0.34640857577323914} [-157.5762079157254, 64.0, 364.30000001192093, 180.0, 30.0, 0.0] [-157.5, 66.0, 363.5] {'blocked_jumps': 1}
+Recorded 6392.0 turn_right_big {'hit': 'block', 'type': 'dirt', 'distance': 0.34640857577323914} [-157.5762079157254, 64.46710885415816, 364.30000001192093, 180.0, 30.0, 1.0] None {'blocked_jumps': 2, 'replan': 'scan_bank', 'scan_turns': 0}
+Assumptions: water at feet, two solid layers, free above. Synthetic changes after first decision.
+Modelled wall dirt external removal after 3 mining decisions
+6392 64.47 30.0 65 look_down inspect_support (-158, 65, 363)
+6400 64.62 45.0 65 look_down inspect_support (-158, 65, 363)
+6408 64.0 60.0 65 look_down inspect_support (-158, 65, 363)
+6416 64.0 75.0 64 look_up aim_bank (-158, 65, 363)
+6424 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6432 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6440 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6448 64.0 60.0 65 forward_jump climb_step (-158, 65, 363)
+PASS. Climb command only. No real landing simulated.
+Modelled wall stone external removal after 6 mining decisions
+6392 64.47 30.0 65 look_down inspect_support (-158, 65, 363)
+6400 64.62 45.0 65 look_down inspect_support (-158, 65, 363)
+6408 64.0 60.0 65 look_down inspect_support (-158, 65, 363)
+6416 64.0 75.0 64 look_up aim_bank (-158, 65, 363)
+6424 64.0 60.0 65 equip_pickaxe cut_bank (-158, 65, 363)
+6432 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6440 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6448 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6456 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6464 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6472 64.0 60.0 65 mine_hold cut_bank (-158, 65, 363)
+6480 64.0 60.0 65 forward_jump climb_step (-158, 65, 363)
+PASS. Climb command only. No real landing simulated.

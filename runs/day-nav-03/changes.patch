@@ -1,0 +1,841 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -318,3 +318,12 @@
+ - 依据课程接口和原版 EpisodeMemory，工作台记忆仅由本局标准观测、自己执行的放置与背包变化估计。状态向量从 67 维追加到 71 维。原 45 动作末尾增加切换空手，共 46 项。旧模型保留，禁止直接混用 47 动作分支。P4 在 139 条既有开发观测上原动作 logits、价值、确定性动作一致。已修正火把放稳确认并与实际亮度区分。支持单独导出等待压缩候选。
+ - 非正式开发地图 85236，规则教师单局 2649 步，23999 刻自然结束，生命 20、食物 16，耗时 1100.8 秒含重置。合成两件工具，33 次软方块持续采集为空手。10504 刻开始换镐，10648 刻有效封顶。没有取得肉或煤，无真实进食和照明。旧火把轨迹离线复算通过。压缩副本保留 615 行含 64 次蹲伏，原始记录保留，开发样本不进训练。
+ - 运行后续修正针对追猎撞树后立即折返、两次合成之间过早装备。这两点仅做了受控回归，尚未真实复测。全量 90 通过、1 可选项跳过。下一次先查跨图采肉采煤和长时间等待，不扩大采集。上一步动作记忆在近邻诊断中比第二帧更有潜力，尚无学生收益证据。本次仅增加上述 1 局真实教师开发交互，BC/DAgger/PPO 及正式评测均无新增运行。未改冻结权重、正式部署文件或官方受保护文件。
++
++## 2026-12-13 全天教师目标锁定、局部 A* 与动态补给
++
++[最终整天回放](runs/day-nav-03/QUALITY.html) · [各次结果](runs/day-nav-03/NOTES.md) · [本次补丁](runs/day-nav-03/changes.patch) · [中间版进食](runs/day-nav-02/QUALITY.html#eat)
++
++- 全天真实教师按世界方块锁定和按同类邻近位置续跟，使用局部支撑、净空、液体与坡差规划。按实际落脚点重算，移动受阻暂避有向边，重复尝试同一目标同一条边时短暂换目标。工具和资源按实际库存调度，搜索到期或物资齐备后不再自动长蹲。学生与评测接口保持不变。
++- 开发图 85236 的三次连续实测各自自然结束于 23998、23999、23999 刻，均生命与饥饿 20。累计 8730 次教师决策、71996 游戏刻，含重置 1883.8 秒。只增加开发示范，无新训练和正式评测。同图自然出生不同，不能推断跨图稳定性。
++- 最终版 2896 步，制成木剑木镐并收回工作台，拾肉 2、煤 2、制作火把 4。10192 刻封顶，10208 刻光照 0→14 并保持。饥饿始终满，未吃。调度修订版在 10016 刻有真实进食，但未点亮。与改前比，树干前无效跳进 69→0、开局最长连转 12→4、白天封顶前最长连蹲 429→0。
++- 后续重点是矿区的区域性徘徊。最终版行 456–1161 的 706 步只覆盖 52 个水平格且无备用木料入包，不能把走动等同于进展。全量 102 通过，1 项可选扩展跳过。原始和等待压缩的同源 128/64 配对核对通过，全部保留为开发数据。
+diff --git a/ROUTE3_CAPTURE.md b/ROUTE3_CAPTURE.md
+--- a/ROUTE3_CAPTURE.md
++++ b/ROUTE3_CAPTURE.md
+@@ -118,3 +118,13 @@
+ [真实复测](runs/route3-daylight-01/QUALITY.html)在同一开发种子 85236 上自然出生。拿到 3 份肉。9000 刻开始准备庇护，9016 刻首次下挖，9176 刻确认封顶。因验证上限在 11824 刻结束，生命与饥饿均 20。封顶后光照仍为零。该局有 640 步处于返回工作台阶段，地面补给效率仍有问题。整段用于核对时序，正式生存成绩与训练均未改动。
+ 
+ 1260 条原生 128 与对应 64 通过配对、合法标签及模型前向检查。全量 76 项中 75 通过，1 项可选任务跳过。 [复测汇总](runs/route3-daylight-01/SUMMARY.json)。
++
++## 2026-12-13 全天教师导航与调度
++
++在真实 `survive_day` 的教师采集中，局部 A* 只读当前 21×9×21 网格。优先使用同一方块坐标，动物按种类和最近位置接续跟踪。每步只执行一个现有宏动作，根据落脚点重算。未知地形、液体和无支撑落脚点不作可通行地面。计划允许上 1 格、下至多 2 格。离散动作和惯性可能让实际落点偏离计划。
++
++`trace.jsonl` 的 `audit.navigation` 可含 kind、goal、path（计划前 10 格）、length、corner、replan、skipped。只有本步有对应证据才填。记录的 `search_focus` 是搜索偏好，实际行为以 day_reason 与 executed 为准。位置、生命与物资仍以 before 和 after 核对。学生输入保持 71 维向量、46 个宏动作及其合法掩码、标准画面，不传入目标或路径。
++
++- 移动后水平位移小于 0.15 格且还在同一出发格时，暂避该有向边 88 刻。镜头转动不清除禁行时间。
++- 对同一目标，最近 12 次带路径的移动中若 240 刻内 3 次尝试同一有向边，暂避该目标 320 刻。这个判据专门覆盖坐标有变化却来回折返的情况。
++- [最新版回放](runs/day-nav-03/QUALITY.html)可切换 64×64 画面和路径图。黄线是计划，绿线是实际位置历史，蓝点是执行后位置。点击同图对照可访问此前各局。完整数据在 WSL 同名目录，开发轨迹不用于训练。详见[结果与局限](runs/day-nav-03/NOTES.md)。
+diff --git a/ROUTE3_TRAINING_PLAN.md b/ROUTE3_TRAINING_PLAN.md
+--- a/ROUTE3_TRAINING_PLAN.md
++++ b/ROUTE3_TRAINING_PLAN.md
+@@ -48,7 +48,7 @@
+ 
+ ### 全天教师示范
+ 
+-综合生存示范从自然出生开始，以同一局连续覆盖白天、入夜和第一夜结束。使用 survive_day，关闭搜索提前退出，按 3000 个宏决策配置上限，实际由环境结束、死亡或课程任务时限控制。每条记录保留动作前后游戏刻，支持复盘技能与时间的关系。全天完成沿用课程口径，达到至少 23800 刻且角色存活。短技能局用于定向补充材料、操作和恢复样本，无法替代完整技能衔接。训练导出的夜间等待可限权，完整原图、状态和动作仍永久保留。
++综合生存示范从自然出生开始，以同一局连续覆盖白天、入夜和第一夜结束。使用 survive_day，关闭搜索提前退出，按 3100 个宏决策配置采集上限，实际由环境结束、死亡或课程任务时限控制。每条记录保留动作前后游戏刻，支持复盘技能与时间的关系。全天完成沿用课程口径，达到至少 23800 刻且角色存活。短技能局用于定向补充材料、操作和恢复样本，无法替代完整技能衔接。训练导出的夜间等待可限权，完整原图、状态和动作仍永久保留。
+ 
+ #### 全天技能路线模板（已实现，真实技能仍需复核）
+ 
+@@ -57,11 +57,11 @@
+ |建议窗口|阶段|完成与切换依据|
+ |---|---|---|
+ |清晨起，约 0–3000 刻|脱困、探索、采木，再制作并放置工作台、制作工具|用真实原木入包、工作台放置与剑镐入包确认。累计 3 根原木作为常规目标。若没有进展，改变目标或选择安全备选|
+-|工具齐备至约 10500 刻|获取食物与照明材料|根据当前可达资源决定先后，有可达煤矿时装备镐、尝试取得煤并用木棍合成火把。狩猎以真实拾肉确认，符合进食条件时装备并吃。对寻煤和追猎设尝试时限，到期停止并记录缺失原因，不为补火把反复盲挖|
+-|约 10500–12600 刻|找安全地点，挖井封顶，已有火把时尝试在已确认庇护内放置|给定位与施工留时间。遭遇危险时提前进入避险。封顶看材料放置与井内遮蔽记录，火把看独立的放置记录。到 10800 刻将庇护作为优先目标，终止可选搜索|
++|工具齐备至约 10500 刻|获取食物与照明材料|根据当前可达资源决定先后，有可达煤矿时装备镐、尝试取得煤并用木棍合成火把。狩猎以真实拾肉确认，符合进食条件时装备并吃。每 640 刻复核食物和煤的搜索偏好，眼前可用资源能打断当前方向。缺资源时继续找机会，不为补火把反复盲挖|
++|约 9940–12600 刻|找安全地点，挖井封顶，已有火把时尝试在已确认庇护内放置|给定位与施工留时间。遭遇危险时提前进入避险。封顶看材料放置与井内遮蔽记录，火把看独立的放置记录。到 10800 刻将庇护作为优先目标，终止可选搜索|
+ |封顶后至自然结束|夜间等待，必要时进食或应急脱困|检查生命、饥饿和遮蔽。饥饿恢复并消耗肉类才记实际进食。最终至少 23800 刻且活着才记全天完成|
+ 
+-这些时间是建议窗口。当前对储粮给最多 2200 刻，找煤给最多 4000 刻。食材、火把齐全或搜索耗尽后，仅在附近有限补给、选择干燥地点，检查四个朝向后等候。10500 刻前后正常开挖，10800 刻作紧急庇护兜底，低生命可提前。收集主线以完整生存为单位，缺少肉、饱食或煤矿不可达时保留真实失败。封顶后的放置记录和光照上升分开核对。等待压缩使用 [采集脚本](ROUTE3_CAPTURE.md) 导出独立训练候选，不删除原始状态。教师输出每步的阶段、目标、切换条件、失败及里程碑，作为数据旁表。学生依旧使用标准画面、状态和掩码。阶段标签和教师特权只用于审计与筛选。
++真实全天教师在有局部网格时使用导航分支。工具按缺口生产，白天优先拾取掉落物、补齐口粮和火把。满足基本需求后，就近尝试备料（最多补到 4 根原木和 4 份肉，每 800 刻限制备木与追猎尝试），其余时间向较少走过的地点勘察。约 9940 刻起可选择干地开挖，10500 刻转入常规庇护，10800 刻紧急兜底。低生命可提前。无网格的兼容分支仍保留旧窗口，不能用它推断真实全天教师的调度。收集主线以完整生存为单位，缺少肉、饱食或煤矿不可达时保留真实失败。封顶后的放置记录和光照上升分开核对。等待压缩使用 [采集脚本](ROUTE3_CAPTURE.md) 导出独立训练候选，不删除原始状态。教师输出每步的阶段、目标、切换条件、失败及里程碑，作为数据旁表。学生依旧使用标准画面、状态和掩码。阶段标签和教师特权只用于审计与筛选。
+ 
+ 先在多张非正式开发地图用相同步数和原生 128 协议比较原教师与新路线，记录出生差异、完成首日率、实际采煤与点亮庇护、实际进食、死亡和提早结束原因。看到新路线在资源条件允许时能串联火把且保住全天能力后，再扩采训练地图。完整保留夜间等待和失败轨迹，BC 采用分段抽样限制重复蹲伏，保留着手庇护、进食与天亮前后的状态。开发地图不进入训练。先做同源 64/128 BC 与闭环对比，再按此前安排推进 DAgger 和混合 PPO。
+ 
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -10,6 +10,7 @@
+ import numpy as np
+ 
+ from mc_rl.features import MEAT_ITEMS
++from mc_rl.teacher_navigation import Navigator, delta, world
+ from mc_rl.privileged import ANIMALS, MEAT_DROPS
+ 
+ EYE = 1.62
+@@ -38,12 +39,16 @@
+         self.hunt_until = hunt_until
+ 
+     def reset(self, task):
++        self.nav = Navigator()
++        self.focus = None
++        self.focus_until = 0
+         self.day_stage = None
+         self.day_reason = None
+         self.day_food_since = None
+         self.day_coal_since = None
+         self.day_food_restock_moves = 0
+         self.reserve_moves = 0
++        self.reserve_until = 0
+         self.day_site_checks = 0
+         self.site_search = 0
+         self.day_coal_water_entries = 0
+@@ -282,6 +287,8 @@
+         if pickup:
+             self.pickup_active = True
+             return pickup
++        if self.nav.terrain is not None and kinds in (("log",), ("coal_ore",)):
++            return self._day_block(state, priv, kinds[0], points)
+         ray = (priv or {}).get("ray")
+         if ray and ray["hit"] == "block" and ray["type"] in kinds and ray["distance"] <= REACH:
+             self.chops += 1
+@@ -631,6 +638,8 @@
+         name = self.task.name
+         self.pickup_active = False
+         self.mem = mem
++        if name == "survive_day":
++            self.nav.observe(state, priv, getattr(mem, "last_macro", None))
+         was_escaping = self.water_escape
+         if self._escaping_water(state, priv):
+             if name == "survive_day":
+@@ -768,6 +777,113 @@
+             return self._day_action("wait", "torch_placement_exhausted", "sneak")
+         return self._day_action("wait", "sealed_without_torch", "sneak")
+ 
++    def _day_block(self, state, priv, kind, points):
++        """Keep an exact world block, not the rounded key of the current nearest tree."""
++        nav = self.nav
++        ray = priv.get("ray") or {}
++        if points is None:
++            points = priv.get("logs", []) if kind == "log" else self._blocks(priv, (kind,))
++        candidates = []
++        for point in points:
++            goal = world(state, point)
++            key = (kind, *map(math.floor, goal))
++            locked = key == nav.lock
++            dx, dy, dz = point
++            if not locked and not -1.1 <= dy <= 4.1:
++                continue
++            if key in nav.avoid:
++                continue
++            cost = math.hypot(dx, dz) + .8 * abs(dy-1)
++            candidates.append((not locked, cost, key, goal))
++        if ray.get("type") == kind and ray["distance"] <= REACH:
++            nav.note.update(kind=kind, direct_hit=True)
++            return "chop"
++        for _, _, key, goal in sorted(candidates)[:8]:
++            dx, dy, dz = delta(state, goal)
++            yaw, pitch, distance = target_angles(dx,dy,dz)
++            near = math.hypot(distance, dy-EYE) <= 3.55
++            if near:
++                nav.note.update(kind=kind, goal=goal, path=[], length=0)
++                nav.goal = key
++                action = "arrived"
++            else:
++                action = nav.plan(state, kind, goal, 2.15)
++            if not action:
++                continue
++            nav.lock, self.target = key, key[1:]
++            if action != "arrived":
++                return action
++            turn = self._turn_towards(state, yaw) if distance > .18 else None
++            look = self._pitch_towards(state, pitch, tolerance=8.)
++            if turn or look:
++                return turn or look
++            if ray.get("type") in ("leaves","dirt","sand","log") and ray["distance"] <= REACH:
++                return "chop"
++            # Walk closer if the coarse camera missed. Never hit an unseen target.
++            action = nav.plan(state, kind, goal, 1.2)
++            if action and action != "arrived":
++                return action
++            if abs(wrap(yaw-state["yaw"])) > 3 and distance > .18:
++                return "fine_right" if wrap(yaw-state["yaw"]) > 0 else "fine_left"
++            if abs(pitch-state["pitch"]) > 3 and abs(state["pitch"]) < 85:
++                return "fine_down" if pitch > state["pitch"] else "fine_up"
++            nav.avoid[key] = nav.now+96
++            nav.lock = self.target = None
++        nav.lock = self.target = None
++        return nav.scout(state, priv)
++
++    def _day_food(self, state, priv):
++        """A dropped item takes precedence. Track a moving animal by type and last position."""
++        nav = self.nav
++        ray = priv.get("ray") or {}
++        if ray.get("type") in ANIMALS and ray["distance"] <= 3.2:
++            nav.note.update(kind="animal", direct_hit=True)
++            return self.hunt(state, priv)
++        candidates = []
++        for obj in priv.get("entities", []):
++            name = obj["name"]
++            if name not in ANIMALS + MEAT_DROPS:
++                continue
++            goal = world(state, (obj["dx"], obj["dy"], obj["dz"]))
++            if abs(obj["dy"]) > 5:
++                continue
++            match = nav.animal and nav.animal[0] == name and math.dist(goal,nav.animal[1]) < 3.5
++            candidates.append((name not in MEAT_DROPS, not match, math.hypot(*delta(state,goal)), name, goal))
++        for living, _, _, name, goal in sorted(candidates)[:5]:
++            dx, dy, dz = delta(state,goal)
++            yaw, pitch, dist = target_angles(dx,dy+.6,dz)
++            role = "animal" if living else "pickup"
++            if abs(dy) <= 1.5 and dist < (2.35 if living else 1.25):
++                nav.note.update(kind=role, goal=goal, length=0, path=[])
++                nav.goal = (role, *map(math.floor, goal))
++                if nav.goal in nav.avoid:
++                    continue
++                action = "arrived"
++            else:
++                action = nav.plan(state, role, goal, 1.75 if living else .85, partial=True)
++            if not action:
++                continue
++            nav.animal = (name,goal)
++            nav.note["entity"] = name
++            if action != "arrived":
++                return action
++            turn = self._turn_towards(state, yaw) if dist > .35 else None
++            if turn:
++                return turn
++            if not living:
++                return "forward"
++            look = self._pitch_towards(state, pitch, tolerance=10.)
++            if look:
++                return look
++            if ray.get("type") in ("log","leaves","dirt") and ray["distance"] < dist:
++                return "chop"
++            if state["stuck"] >= 2:
++                nav.avoid[nav.goal] = nav.now+80
++                continue
++            return "forward"
++        nav.animal = None
++        return None
++
+     def _daylight_supplies(self, state, priv, reason):
+         """Use the remaining safe daylight after the lighting objective ends."""
+         nearby = [entity for entity in (priv or {}).get("entities", [])
+@@ -794,6 +910,9 @@
+         if self.day_site_checks < 4:
+             self.day_site_checks += 1
+             return self._day_action("daylight", "survey_site", "turn_right_big")
++        if reason != "supplies_ready":
++            action = self.nav.scout(state, priv) if self.nav.terrain else self.wander(state, priv)
++            return self._day_action("daylight", "resume_exploration", action)
+         return self._day_action("daylight", reason, "sneak")
+ 
+     def _reset_workbench(self, placements):
+@@ -833,6 +952,12 @@
+         if sticks:
+             return self._day_action("tools", "materials_ready", "craft_stick")
+         if carrying:
++            # A failed downward placement on a canopy can be blocked by leaves
++            # in our own cell. Clear the confirmed obstruction before retrying.
++            ray = (priv or {}).get("ray") or {}
++            if (self.nav.terrain and self.mem.last_macro == "place_table"
++                    and ray.get("type") == "leaves" and ray.get("distance", 9) < 1.8):
++                return self._day_action("tools", "clear_table_site", "chop")
+             return self._day_action("tools", "place_carried_table", self._place_table())
+         if nearby:
+             return self._day_action("tools", "use_local_table", self._craft_at_table(state, sword))
+@@ -872,11 +997,13 @@
+         ticks = mem.ticks
+         if self.shaft_anchor is not None or self.committed:
+             return self._day_shelter(state, priv, tracker, "continue_shaft")
+-        if self.in_danger(state):
++        # A dry valley below a treetop spawn is not a water emergency.
++        if self.in_danger(state) and (not self.nav.terrain or state["air"] < 290):
+             return self._day_action("escape", "unsafe_position", self.go_home(state, mem))
+         if state["life"] <= 8 or ticks >= self.shelter_tick:
+             return self._day_shelter(state, priv, tracker, "urgent_shelter")
+-        can_meal = state["food"] < 20 and state["meat"] >= 2 and not tracker.events.get("ate")
++        can_meal = (state["food"] < 20 and state["meat"] >= 1 and
++                    (state["meat"] >= 2 or state["food"] <= 18) and not tracker.events.get("ate"))
+         if hungry or can_meal:
+             return self._day_action("meal", "hungry" if hungry else "first_meal_with_reserve", self.eat(state))
+         if ticks >= min(self.hunt_until, self.shelter_tick):
+@@ -891,6 +1018,8 @@
+         if pack:
+             return pack
+ 
++        if self.nav.terrain is not None:
++            return self._day_resources(state, priv, tracker)
+         if self.day_food_since is None:
+             self.day_food_since = ticks
+         if state["meat"] < (1 if tracker.events.get("ate") else 2) and ticks - self.day_food_since < 2200:
+@@ -922,6 +1051,83 @@
+                 return self._day_action("coal", "scout_surface", action)
+             return self._daylight_supplies(state, priv, "coal_search_exhausted")
+         return self._daylight_supplies(state, priv, "supplies_ready")
++
++    def _day_resources(self, s, priv, tracker):
++        """Opportunities and actual stock outrank the current search window."""
++        nav, now = self.nav, self.mem.ticks
++        need_coal = s["torch"] < 1
++        need_food = s["meat"] < (1 if tracker.events.get("ate") else 2)
++        if need_coal and s["coal"]:
++            if s["stick"]:
++                return self._day_action("torch", "coal_and_stick", "craft_torch")
++            if s["planks"] >= 2:
++                return self._day_action("torch", "replace_sticks", "craft_stick")
++            if s["log"]:
++                return self._day_action("torch", "replace_planks", "craft_planks")
++            return self._day_action("torch", "replace_wood", self.chop_toward(s,priv))
++
++        if not (need_coal or need_food):
++            # A torch and a meal are the minimum, not a reason to crouch until
++            # night. Gather spares on the way, then survey dry, unvisited ground.
++            self.focus = None
++            if now >= self.hunt_until - 560:
++                if self._ground(priv) in (4, 5) and not self._flood_risk(priv):
++                    return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
++                return self._day_action("daylight", "find_dry_site", nav.scout(s, priv))
++            if self.reserve_until <= now:
++                self.reserve_moves = self.day_food_restock_moves = 0
++                self.reserve_until = now + 800
++            if s["log"] < 4 and (priv.get("logs") or self.pickup_until > now):
++                # Leave a difficult tree after a bounded attempt and try the next area.
++                if self.reserve_moves < 48:
++                    self.reserve_moves += 1
++                    return self._day_action("wood", "nearby_reserve", self.chop_toward(s, priv))
++            if s["meat"] < 4 and self.day_food_restock_moves < 80:
++                local = [e for e in priv.get("entities", ()) if e["name"] in ANIMALS + MEAT_DROPS
++                         and abs(e["dy"]) <= 2 and math.hypot(e["dx"], e["dz"]) <= 9]
++                if local:
++                    action = self._day_food(s, dict(priv, entities=local))
++                    if action:
++                        self.day_food_restock_moves += 1
++                        return self._day_action("food", "daylight_food_opportunity", action)
++            return self._day_action("daylight", "survey_terrain", nav.scout(s, priv))
++        entities = priv.get("entities", [])
++        ray = priv.get("ray") or {}
++        if need_coal:
++            for obj in entities:
++                if obj["name"] == "coal" and abs(obj["dy"]) <= 2:
++                    target = world(s, (obj["dx"],obj["dy"],obj["dz"]))
++                    action = nav.plan(s, "coal_drop", target, .8)
++                    if action == "arrived":
++                        yaw = target_angles(obj["dx"],obj["dy"],obj["dz"])[0]
++                        action = self._turn_towards(s,yaw) or "forward"
++                    if action:
++                        return self._day_action("coal", "collect_coal", action)
++        # Revisit available skills after short commitments. No permanent timeout
++        # for an unmet need. Exhaustion of a search window changes area, not to idle.
++        points = self._exposed_coal(s, priv) if need_coal else []
++        ore = need_coal and (points or ray.get("type") == "coal_ore")
++        food = need_food and (any(obj["name"] in ANIMALS + MEAT_DROPS for obj in entities)
++                              or ray.get("type") in ANIMALS)
++        urgent_food = need_food and (ray.get("type") in ANIMALS or
++                                    any(obj["name"] in MEAT_DROPS for obj in entities))
++        if self.focus is None or now >= self.focus_until or self.focus == "food" and not need_food or self.focus == "coal" and not need_coal:
++            self.focus = "food" if need_food and (not need_coal or self.focus != "food") else "coal"
++            self.focus_until = now + 640
++            nav.roam = None
++        if ore and not urgent_food and (not food or self.focus == "coal" or
++                ray.get("type") == "coal_ore" or min((math.hypot(*p) for p in points), default=99) <= 4):
++            return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
++        if food:
++            action = self._day_food(s,priv)
++            if action:
++                return self._day_action("food", "stock_food", action)
++        if ore:
++            return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
++        if now >= self.hunt_until-560 and self._ground(priv) in (4,5) and not self._flood_risk(priv):
++            return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
++        return self._day_action(self.focus, "scout_food" if self.focus == "food" else "scout_surface",
++                                nav.scout(s,priv))
+ 
+     def _day_tool(self, action, state, priv):
+         """Switch on the actual block, not on the objective of the current phase."""
+diff --git a/mc_rl/privileged.py b/mc_rl/privileged.py
+--- a/mc_rl/privileged.py
++++ b/mc_rl/privileged.py
+@@ -45,7 +45,7 @@
+ 
+ ENTITY_CODES = {
+     "Cow": 1, "Pig": 2, "Sheep": 3, "Chicken": 4, "Rabbit": 15,
+-    "log": 17, "log2": 18, "crafting_table": 19,  # dropped items, teacher only
++    "log": 17, "log2": 18, "crafting_table": 19, "coal": 20,  # dropped items, teacher only
+     "Zombie": 5, "Skeleton": 6, "Creeper": 7, "Spider": 8,
+     "beef": 9, "porkchop": 10,
+     "mutton": 13, "chicken": 14, "rabbit": 16,
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+new file mode 100644
+--- /dev/null
++++ b/mc_rl/teacher_navigation.py
+@@ -0,0 +1,247 @@
++"""Short, feedback-controlled routes for the privileged full-day teacher only."""
++from collections import Counter, deque
++from heapq import heappop, heappush
++import math
++
++from mc_rl.features import HORIZONTAL_MOVES
++from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_MAX, grid_index
++
++AIR = BLOCK_CODES["air"]
++SOLID = frozenset(BLOCK_CODES[k] for k in (
++    "log", "leaves", "dirt", "stone", "coal_ore", "sand", "crafting_table"))
++DIRECTIONS = ((1, 0), (0, 1), (-1, 0), (0, -1))
++
++
++def world(state, point):
++    return tuple(state[k] + v for k, v in zip("xyz", point))
++
++
++def delta(state, point):
++    return tuple(v - state[k] for k, v in zip("xyz", point))
++
++
++class Terrain:
++    """World cells (x, feet y, z). Unsupported or unobserved cells are not ground."""
++
++    def __init__(self, state, grid):
++        self.grid = grid
++        self.origin = tuple(math.floor(state[k]) for k in "xyz")
++        x, y, z = self.origin
++        self.start = next(((x, h, z) for h in (y, y-1, y-2) if self.stand(x, h, z)), self.origin)
++
++    def block(self, x, y, z):
++        ox, oy, oz = self.origin
++        x, y, z = x-ox, y-oy, z-oz
++        if not (GRID_MIN[0] <= x <= GRID_MAX[0] and GRID_MIN[1] <= y <= GRID_MAX[1]
++                and GRID_MIN[2] <= z <= GRID_MAX[2]):
++            return 0
++        return int(self.grid[grid_index(x, y, z)])
++
++    def stand(self, x, y, z):
++        return (self.block(x, y-1, z) in SOLID and self.block(x, y, z) == AIR
++                and self.block(x, y+1, z) == AIR)
++
++    def neighbors(self, pos):
++        x, y, z = pos
++        for dx, dz in DIRECTIONS:
++            a, b = x+dx, z+dz
++            for step in (0, 1, -1, -2):
++                h = y + step
++                if not self.stand(a, h, b):
++                    continue
++                if step > 0 and self.block(x, y+2, z) != AIR:
++                    continue
++                if step < 0 and any(self.block(a, j, b) != AIR for j in range(h+2, y+2)):
++                    continue
++                yield (a, h, b), 1 + .45*abs(step) + (.65 if step == -2 else 0)
++                break
++
++    def route(self, goal, radius, forbidden, *, partial=False):
++        """A* to a standing spot in range, or an improving frontier for distant entities."""
++        gx, gy, gz = goal
++        def remaining(p):
++            return max(0., math.hypot(p[0]+.5-gx, p[2]+.5-gz)-radius)
++        def rank(p):
++            return remaining(p) + max(0., abs(p[1]-gy)-1.6)
++        start = self.start
++        best = start
++        parent = {start: None}
++        cost = {start: 0.}
++        heap = [(remaining(start), 0., start)]
++        while heap:
++            _, g, u = heappop(heap)
++            if g > cost[u]:
++                continue
++            if rank(u) < rank(best):
++                best = u
++            if remaining(u) < 1e-5 and abs(u[1]-gy) <= 1.6:
++                best = u
++                break
++            for v, step in self.neighbors(u):
++                if (u, v) in forbidden or g+step >= cost.get(v, math.inf):
++                    continue
++                cost[v], parent[v] = g+step, u
++                heappush(heap, (g+step+remaining(v), g+step, v))
++        else:
++            if not partial or best == start:
++                return None
++        path = []
++        while best != start:
++            path.append(best)
++            best = parent[best]
++        return path[::-1]
++
++
++class Navigator:
++    """Keep steering across decisions. Only observed, executed moves penalize edges."""
++
++    def __init__(self):
++        self.recent = deque(maxlen=12)
++        self.failed = {}
++        self.avoid = {}
++        self.visited = Counter()
++        self.goal = self.edge = self.roam = self.lock = None
++        self.animal = None
++        self.anchor = None
++        self.still = self.failures = 0
++        self.terrain = None
++        self.note = {}
++
++    def observe(self, s, priv, last):
++        self.note = {}
++        self.terrain = None
++        grid = (priv or {}).get("grid")
++        if grid is None or len(grid) != GRID_CELLS:
++            return
++        self.terrain = Terrain(s, grid)
++        self.now = s["ticks"]
++        self.failed = {k:t for k,t in self.failed.items() if t > self.now}
++        self.avoid = {k:t for k,t in self.avoid.items() if t > self.now}
++        x, z = s["x"], s["z"]
++        self.visited[(math.floor(x), math.floor(z))] += 1
++        # Crafting, shelter and deliberate waits do not constitute a stalled route.
++        if last not in HORIZONTAL_MOVES and not (last or "").startswith(("turn_", "fine_", "look_")):
++            self.goal = None
++        if (self.anchor is None or self.goal is None or
++                math.hypot(x-self.anchor[0], z-self.anchor[1]) >= .85):
++            self.anchor, self.still, self.failures = (x,z), 0, 0
++        else:
++            self.still += 1
++        if last in HORIZONTAL_MOVES and s["stuck"] >= 1:
++            self.failures += 1
++            if self.edge is not None and self.terrain.start == self.edge[0]:
++                self.failed[self.edge] = self.now + 88
++                self.note["replan"] = "blocked_edge"
++        if last in HORIZONTAL_MOVES and self.edge and self.goal:
++            # The eight-tick macro can overshoot a corner by a whole cell.
++            # Repeated real motion along the same approach can be a loop even
++            # when the displacement-based "stuck" flag is always zero.
++            step = (self.goal, self.edge)
++            self.recent.append((self.now, step))
++            if sum(k == step and self.now-t <= 240 for t,k in self.recent) >= 3:
++                self.note.update(replan="route_cycle", skipped=self.goal)
++                self.avoid[self.goal] = self.now + 320
++                self.failed[self.edge] = self.now + 88
++                self.roam = self.lock = self.animal = self.goal = None
++                self.recent.clear()
++        self.edge = None
++        if self.failures >= 4 or (self.goal is not None and self.still >= 14):
++            self.note["replan"] = "no_progress"
++            if self.goal is not None:
++                self.avoid[self.goal] = self.now+240
++            self.roam = self.lock = self.animal = self.goal = None
++            self.still = self.failures = 0
++
++    def plan(self, s, kind, goal, radius, partial=False):
++        """Return a macro, 'arrived', or None. No plan crosses unobserved terrain."""
++        key = (kind, *map(math.floor, goal))
++        if key in self.avoid:
++            return None
++        t = self.terrain
++        path = t.route(goal, radius, self.failed, partial=partial)
++        if path is None:
++            self.avoid[key] = self.now+96
++            return None
++        self.goal = key
++        self.note.update(kind=kind, goal=goal, path=path[:10], length=len(path))
++        if not path:
++            return "arrived"
++        self.edge = (t.start, path[0])
++        x, y, z = t.start
++        a, h, b = path[0]
++        dx, dz = a-x, b-z
++        straight = 1
++        for j, v in enumerate(path[1:5], 2):
++            if v != (x+j*dx, h, z+j*dz):
++                break
++            straight += 1
++        # The 8-tick forward macro moves more than one cell. Follow a straight
++        # stretch and avoid changing heading solely to recenter by a fraction.
++        yaw = math.degrees(math.atan2(-dx, dz))
++        angle = (yaw-s["yaw"]+180) % 360 - 180
++        if abs(angle) > 100 and len(path) <= 2 and h == y and abs(angle) >= 165:
++            return "back"
++        if abs(angle) >= 40:
++            return "turn_right_big" if angle > 0 else "turn_left_big"
++        if abs(angle) >= 12:
++            return "turn_right" if angle > 0 else "turn_left"
++        if abs(s["pitch"]) > 25:
++            return "look_level"
++        if h > y:
++            return "forward_jump"
++        if len(path) == 2 and h == y and path[1][1] == y:
++            # Aim for the last two flat cells in one shorter diagonal stride.
++            # Only cut an open corner or slide along a confirmed solid wall.
++            ex, _, ez = path[1]
++            if abs(ex-x) == abs(ez-z) == 1:
++                side = (ex-dx, y, ez-dz)
++                clear = t.stand(*side) or t.block(*side) in SOLID
++                if clear and (t.start, side) not in self.failed:
++                    self.note["corner"] = True
++                    return "forward_right" if dx*(ez-z)-dz*(ex-x) > 0 else "forward_left"
++        if (kind == "scout" and straight >= 5 and h == y and s["food"] >= 12
++                and not s["stuck"] and all(t.block(x+j*dx,y+2,z+j*dz) == AIR for j in range(6))):
++            return "sprint_jump"
++        return "forward"
++
++    def scout(self, s, priv):
++        """Commit to a reachable local destination, favor new ground and daylight."""
++        t = self.terrain
++        if self.roam and math.hypot(self.roam[0]-s["x"], self.roam[2]-s["z"]) > 1.4:
++            action = self.plan(s, "scout", self.roam, .6)
++            if action and action != "arrived":
++                return action
++        self.roam = None
++        x, y, z = t.start
++        candidates = []
++        for radius in (8, 5, 3):
++            for angle in range(0, 360, 30):
++                r = math.radians(angle)
++                a, b = x-round(radius*math.sin(r)), z+round(radius*math.cos(r))
++                for dy in (0, -1, 1, -2, 2):
++                    if not t.stand(a,y+dy,b):
++                        continue
++                    goal = (a+.5,y+dy,b+.5)
++                    turn = abs((angle-s["yaw"]+180)%360-180)
++                    seen = sum(self.visited[(a+i,b+j)] for i,j in DIRECTIONS+((0,0),))
++                    cost = min(20,seen)*2 + turn/50 - radius*.35 + abs(dy)*.45
++                    if t.block(a,y+dy-1,b) == BLOCK_CODES["leaves"]:
++                        cost += 1.5
++                    candidates.append((cost,goal))
++                    break
++        for _, goal in sorted(candidates)[:10]:
++            action = self.plan(s, "scout", goal, .6)
++            if action and action != "arrived":
++                self.roam = goal
++                return action
++        # Confined space: open a confirmed face or walk out in a checked direction.
++        ray = priv.get("ray") or {}
++        if ray.get("type") in ("leaves", "dirt", "log", "sand") and ray.get("distance",9) < 2:
++            self.note["replan"] = "clear_exit"
++            return "chop"
++        for v, _ in t.neighbors(t.start):
++            action = self.plan(s, "exit", (v[0]+.5,v[1],v[2]+.5), .1)
++            if action and action != "arrived":
++                return action
++        self.note["replan"] = "no_walkable_exit"
++        return "look_level" if abs(s["pitch"]) > 20 else "turn_right_big"
+diff --git a/scripts/collect_route3.py b/scripts/collect_route3.py
+--- a/scripts/collect_route3.py
++++ b/scripts/collect_route3.py
+@@ -119,10 +119,12 @@
+                                 mask=mask, env_mask=obs['mask'], labels=idx if legal else -1,
+                                 groups=job['seed'])
+             audit = dict(day_stage=env.expert.day_stage, day_reason=env.expert.day_reason,
++                         navigation=env.expert.nav.note.copy(), search_focus=env.expert.focus,
+                          pickup_active=env.expert.pickup_active,
+                          nearby_dropped_logs=sum(e["name"] in ("log", "log2")
+                                                  for e in priv.get("entities", [])),
+-                         flood_risk=env.expert._flood_risk(priv), nearby_logs=logs, ray=priv.get('ray'), target=env.expert.target,
++                         flood_risk=env.expert._flood_risk(priv), nearby_logs=logs, ray=priv.get('ray'),
++                         target=env.expert.nav.note.get("goal") if env.expert.nav.terrain else env.expert.target,
+                          water_escape=env.expert.water_escape, dry_steps=env.expert.dry_steps,
+                          bank=env.expert.bank, bank_stall=env.expert.bank_stall)
+             obs, reward, done, info = env.step(action)
+diff --git a/tests/test_route3_capture.py b/tests/test_route3_capture.py
+--- a/tests/test_route3_capture.py
++++ b/tests/test_route3_capture.py
+@@ -381,7 +381,7 @@
+             e.day_coal_since = 3000
+             mem.ticks = 7704
+             e.act(dict(s, coal=0), {}, mem, tracker)
+-            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'coal_search_exhausted'))
++            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'resume_exploration'))
+             self.assertIsNone(e.shaft_anchor)
+             mem.ticks = 9000
+             self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), 'sneak')
+diff --git a/tests/test_teacher_navigation.py b/tests/test_teacher_navigation.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_teacher_navigation.py
+@@ -0,0 +1,191 @@
++"""Synthetic terrain fixtures, no map-specific rules in the teacher."""
++import unittest
++
++import numpy as np
++
++from mc_rl.expert import Expert
++from mc_rl.features import EpisodeMemory, snapshot
++from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MAX, GRID_MIN, grid_index, extract
++from mc_rl.tasks import TaskTracker, get_task
++from mc_rl.teacher_navigation import Terrain
++
++
++class DayNavTests(unittest.TestCase):
++    def setUp(self):
++        self.grid = np.ones(GRID_CELLS, dtype=np.int8)
++        for x in range(GRID_MIN[0], GRID_MAX[0]+1):
++            for z in range(GRID_MIN[2], GRID_MAX[2]+1):
++                self.put(x,-1,z,"dirt")
++        self.s = dict(snapshot({}), x=.5, y=64., z=.5, yaw=0., pitch=0., wooden_pickaxe=1, wooden_sword=1)
++        self.priv = dict(grid=self.grid, entities=[], logs=[], grid_offset=(-.5,0,-.5))
++        self.mem = EpisodeMemory()
++        self.mem.observe(self.s)
++        task = get_task("survive_day")
++        self.t = TaskTracker(task)
++        self.t.start(self.s, self.mem)
++        self.e = Expert()
++        self.e.reset(task)
++
++    def put(self,x,y,z,kind):
++        self.grid[grid_index(x,y,z)] = BLOCK_CODES[kind]
++
++    def act(self, ticks=1100):
++        self.s["ticks"] = self.mem.ticks = ticks
++        return self.e.act(self.s, self.priv, self.mem, self.t)
++
++    def test_walk_jump_drop_and_ceiling(self):
++        self.put(0,0,1,"dirt")
++        t = Terrain(self.s,self.grid)
++        self.assertEqual(t.route((.5,65,1.5),.1,{}),[(0,65,1)])
++        self.put(0,2,0,"stone")
++        self.assertNotIn((0,65,1),dict(t.neighbors(t.start)))
++        self.put(0,2,0,"air")
++        for y in (-1,-2,-3):
++            self.put(1,y,0,"air")
++        self.assertFalse(any(v[0]==1 for v,_ in t.neighbors(t.start)))
++        self.put(1,-3,0,"stone")
++        self.assertIn((1,62,0),dict(t.neighbors(t.start)))
++        self.put(1,0,0,"water")
++        self.assertFalse(any(v[0]==1 for v,_ in t.neighbors(t.start)))
++
++    def test_tree_with_pig_behind_and_persistent_detour(self):
++        for y in range(4):
++            self.put(0,y,1,"log")
++        self.priv.update(ray=dict(hit="block",type="log",distance=.3),
++                         entities=[dict(name="Pig",dx=0,dy=0,dz=6)])
++        self.assertIn(self.act(),("turn_left_big","turn_right_big"))
++        route = self.e.nav.note["path"]
++        self.assertFalse(any(a==0 and b==1 for a,_,b in route))
++        self.assertGreaterEqual(len(route), 6)
++        self.s["yaw"] = 90 if route[0][0] < 0 else -90
++        self.assertEqual(self.act(1108), "forward")
++        self.assertEqual(self.e.nav.note["entity"], "Pig")
++        self.priv["entities"].append(dict(name="Cow",dx=-3,dy=0,dz=0))
++        self.act(1116)
++        self.assertEqual(self.e.nav.note["entity"],"Pig")
++
++    def test_tree_lock_lasts_until_target_disappears(self):
++        self.s.update(wooden_pickaxe=0, wooden_sword=0)
++        self.priv["logs"] = [(0,1.5,4),(5,1.5,0)]
++        self.act()
++        key = self.e.nav.lock
++        self.assertEqual(key, ("log",0,65,4))
++        self.priv["logs"].append((-1,1.5,0))
++        self.act(1108)
++        self.assertEqual(self.e.nav.lock,key)
++        self.priv["logs"].pop(0)
++        self.act(1116)
++        self.assertNotEqual(self.e.nav.lock,key)
++        self.e.reset(get_task("survive_day"))
++        self.assertIsNone(self.e.nav.lock)
++        self.assertFalse(self.e.nav.visited)
++
++    def test_failed_edge_survives_camera_rotation(self):
++        self.priv["entities"] = [dict(name="Cow",dx=0,dy=0,dz=7)]
++        self.assertEqual(self.act(),"forward")
++        edge = self.e.nav.edge
++        self.mem.last_macro = "forward"
++        self.s["stuck"] = 1
++        self.assertIn(self.act(1108), ("turn_left_big","turn_right_big"))
++        self.assertIn(edge,self.e.nav.failed)
++        self.mem.last_macro = "turn_left_big"
++        self.s["stuck"] = 0
++        self.act(1116)
++        self.assertIn(edge,self.e.nav.failed)
++        self.assertNotEqual(edge,self.e.nav.edge)
++
++    def test_unmet_needs_after_timeout_and_opportunistic_loot(self):
++        self.s.update(food=16, torch=0, meat=0, stick=1)
++        self.e.day_coal_since = 3040
++        self.e.day_food_since = 840
++        self.e.day_site_checks = 4
++        self.assertNotEqual(self.act(7072), "sneak")
++        self.assertGreater(self.e.nav.note["length"],0)
++        self.priv["entities"] = [dict(name="beef",dx=0,dy=0,dz=2)]
++        self.assertEqual(self.act(7800),"forward")
++        self.assertEqual(self.e.nav.note["kind"],"pickup")
++        self.s.update(beef=1,meat=1)
++        self.assertEqual(self.act(7816),"equip_meat")
++        self.s.update(hand="beef")
++        self.assertEqual(self.act(7824),"eat")
++        self.s.update(beef=0,meat=0,hand="air",food=19,coal=1)
++        self.assertEqual(self.act(7900),"craft_torch")
++        self.assertIn(self.act(10504),("dig_down","equip_pickaxe"))
++        self.assertEqual(self.e.day_stage,"shelter")
++
++    def test_grid_avoids_lava_and_drop_on_shortest_route(self):
++        self.put(0,0,1,"lava")
++        self.put(-1,-1,0,"water")
++        self.put(1,1,0,"log")
++        t = Terrain(self.s,self.grid)
++        self.assertEqual(list(dict(t.neighbors(t.start))),[(0,64,-1)])
++        path = t.route((.5,64,4.5),.3,{})
++        self.assertEqual(path[0],(0,64,-1))
++        self.assertEqual(path[-1],(0,64,4))
++
++    def test_full_supplies_do_not_idle_or_start_shaft_before_dusk(self):
++        self.s.update(food=20, meat=2, torch=4, log=0)
++        self.priv["logs"] = [(0,1.5,4)]
++        self.act(2700)
++        self.assertEqual(self.e.day_reason,"nearby_reserve")
++        self.s.update(log=4, meat=4)
++        self.assertIn(self.act(4500),("forward","sprint_jump"))
++        self.assertEqual(self.e.day_reason,"survey_terrain")
++        self.assertIsNone(self.e.shaft_anchor)
++        self.assertEqual(self.act(10000), "dig_down")
++        self.assertEqual(self.e.day_stage,"shelter")
++
++    def test_no_false_stall_from_crafting_or_shelter_wait(self):
++        self.act()
++        n = self.e.nav
++        self.assertIsNotNone(n.goal)
++        for a in ["craft_table"] + ["sneak"] * 30:
++            n.observe(self.s, self.priv, a)
++            self.assertNotIn("replan", n.note)
++        self.assertFalse(n.avoid)
++
++    def test_failed_placement_only_clears_confirmed_leaves(self):
++        self.s.update(wooden_pickaxe=0,wooden_sword=0,crafting_table=1,planks=5,stick=4,hand="air")
++        self.mem.last_macro = "place_table"
++        self.priv["ray"] = dict(hit="block",type="leaves",distance=1.3)
++        self.assertEqual(self.act(),"chop")
++        self.priv["ray"]["type"] = "crafting_table"
++        self.assertNotEqual(self.act(),"chop")
++
++    def test_food_corner_does_not_overshoot_one_cell_turn(self):
++        # A two-cell approach to a drop blocked on one side by a tree.
++        self.put(0,0,1,"log")
++        self.put(0,1,1,"log")
++        self.s.update(yaw=90.)
++        self.priv["entities"] = [dict(name="beef",dx=-1,dy=0,dz=1.7)]
++        self.assertEqual(self.act(),"forward_left")
++        self.assertTrue(self.e.nav.note["corner"])
++        self.put(0,0,1,"water")
++        self.assertEqual(self.act(1116),"forward")
++        self.put(0,0,1,"log")
++        self.s.update(yaw=-90.)
++        self.priv["entities"][0]["dx"] = 1
++        self.assertEqual(self.act(1124),"forward_right")
++
++    def test_oscillating_approach_despite_nonzero_displacement(self):
++        from mc_rl.teacher_navigation import Navigator
++        n = Navigator()
++        for i in range(5):
++            sign = 1 if i % 2 else -1
++            self.s.update(x=.5+sign, yaw=90*sign, ticks=200+i*32, stuck=0)
++            n.observe(self.s,self.priv,None if i==0 else "forward")
++            n.plan(self.s,"pickup",(.5,64,1.5),.8)
++        self.s.update(x=1.5, ticks=360)
++        n.observe(self.s,self.priv,"forward")
++        self.assertEqual(n.note["replan"],"route_cycle")
++        self.assertIsNone(n.plan(self.s,"pickup",(.5,64,1.5),.8))
++        self.assertIsNotNone(n.plan(self.s,"scout",(4.5,64,.5),.8))
++        self.s["ticks"] = 688
++        n.observe(self.s,self.priv,None)
++        self.assertIsNotNone(n.plan(self.s,"pickup",(.5,64,1.5),.8))
++
++    def test_coal_drop_is_privileged_and_overrides_search(self):
++        from mc_rl.privileged import ENTITY_CODES
++        self.priv = extract(dict(priv_grid=self.grid,priv_entities=[[ENTITY_CODES["coal"],0,0,2,1]]))
++        self.assertEqual(self.act(),"forward")
++        self.assertEqual(self.e.day_reason,"collect_coal")

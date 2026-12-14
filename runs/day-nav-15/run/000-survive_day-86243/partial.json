@@ -1,0 +1,24 @@
+{
+  "job": {
+    "task": "survive_day",
+    "seed": 86243,
+    "steps": 3100,
+    "split": "dev"
+  },
+  "stop": "interrupted",
+  "completed": false,
+  "rows": 2142,
+  "trace_sha": "75a7881ef8b0e048a2789fbadcfe7ccf38b7f079b391a7b82646ab5f5aa2a882",
+  "episode": {
+    "survival_steps": 18784,
+    "milestones": {
+      "log1": 552,
+      "table": 3160,
+      "t6000": 6000,
+      "shelter": 10112,
+      "t12000": 12000,
+      "t18000": 18000
+    }
+  },
+  "note": "记录因进程中断而停止。最后一张图来自下一次决策前保存的真实观测，未记录的动作不计入。没有实际终局或评分。"
+}

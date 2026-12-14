@@ -1,0 +1,7 @@
+23987.0 2666 {'food': 20.0, 'life': 20.0, 'meat': 1.0, 'log': 17.0, 'planks': 1.0, 'crafting_table': 1.0, 'torch': 0.0, 'coal': 0.0, 'sealed': 1.0, 'alive': 1.0} 0
+longest {'begin': 10152, 'end': 10392, 'decisions': 30, 'x0': -235.21, 'y0': 71.0, 'z0': 148.58, 'x1': -235.21, 'y1': 71.0, 'z1': 148.58, 'horizontal': 0.0}
+Counter({'sealed_without_torch': 1498, 'scout_surface': 564, 'morning_reserve': 307, 'relocate_shaft': 177, 'tool_materials': 52, 'pursue_prey': 15, 'clear_view': 10, 'settle_shaft': 8, 'water': 7, 'continue_shaft': 7, 'check_last_sighting': 5, 'materials_ready': 4, 'use_local_table': 2, 'pack_table': 2, 'short_dig': 2, 'seal_checked_shaft': 2, 'first_table': 1, 'place_carried_table': 1, 'pack_prepare': 1, 'dry_site_before_dusk': 1})
+water 1 [{'begin': 8032, 'end': 8088, 'decisions': 7, 'x0': -37.45, 'y0': 62.0, 'z0': 240.29, 'x1': -37.49, 'y1': 63.0, 'z1': 241.43, 'horizontal': 1.14, 'actions': Counter({'turn_left': 2, 'forward_jump': 2, 'turn_left_big': 1, 'turn_right_big': 1, 'sneak': 1}), 'events': Counter({'reach_bank': 6, 'other': 1}), 'min_air': 300.0, 'confirmed': True}]
+bank 0 []
+hunts 1
+events [(4968, 4984, 'craft_sword', {'wooden_sword': [0.0, 1.0]}), (4984, 5000, 'craft_pickaxe', {'wooden_pickaxe': [0.0, 1.0]}), (5056, 5104, 'chop', {'crafting_table': [0.0, 1.0]}), (6016, 6032, 'attack', {'mutton': [0.0, 1.0]}), (11976, 12008, 'seal_above', {'sealed': [0.0, 1.0]})]

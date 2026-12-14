@@ -1,0 +1,15 @@
+test_airborne_and_second_dig (test_teacher_day_safety.DaySafety) ... ok
+test_blocked_visible_prey_does_not_lock_forever (test_teacher_day_safety.DaySafety) ... ok
+test_brief_occlusion_and_meat_remain_distinct (test_teacher_day_safety.DaySafety) ... ok
+test_cannot_mine_an_unchecked_floor (test_teacher_day_safety.DaySafety) ... ok
+test_fall_to_tunnel_never_seals (test_teacher_day_safety.DaySafety) ... ok
+test_intact_walls_real_roof_then_wait (test_teacher_day_safety.DaySafety) ... ok
+test_lost_prey_does_not_loop_or_fake_a_pickup (test_teacher_day_safety.DaySafety) ... ok
+test_old_seal_count_does_not_prove_this_roof (test_teacher_day_safety.DaySafety) ... ok
+test_relocate_on_flat_tunnel_floor_preserves_course_anchor (test_teacher_day_safety.DaySafety) ... ok
+test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.186s
+
+OK

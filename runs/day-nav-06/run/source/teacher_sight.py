@@ -1,0 +1,129 @@
+"""Bound the teacher's sensors. Never pass this memory to the student or to scoring."""
+import math
+import numpy as np
+
+from mc_rl.privileged import (ANIMALS, BLOCK_CODES, GRID_CELLS, GRID_MAX, GRID_MIN,
+                              GRID_SHAPE, grid_index, summarize_privileged)
+
+EYE = 1.62
+LIMIT = 7.
+HALF_ANGLE = 40.
+SLOPE = math.tan(math.radians(HALF_ANGLE))
+HISTORY = 240
+SUPPORT = 11  # remembered occupied cell, not a mineable resource
+AIR = BLOCK_CODES["air"]
+LO, HI = np.array(GRID_MIN), np.array(GRID_MAX)
+STRIDE = np.array([1, GRID_SHAPE[0]*GRID_SHAPE[2], GRID_SHAPE[0]])
+U, V = np.meshgrid(*[np.linspace(-SLOPE, SLOPE, 31)]*2)
+RAYS = np.stack((U.ravel(), V.ravel(), np.ones(U.size)), axis=1)
+RAYS /= np.linalg.norm(RAYS, axis=1, keepdims=True)
+
+
+def camera(s):
+    yaw, pitch = map(math.radians, (s["yaw"], s["pitch"]))
+    a, b, c, d = math.sin(yaw), math.cos(yaw), math.sin(pitch), math.cos(pitch)
+    return np.array([(b, 0, a), (-a*c, d, b*c), (-a*d, -c, b*d)])
+
+
+def cast(grid, eye, directions, limits, visible=None):
+    """Voxel DDA. Stop at first non-air cell, including unknown, leaves and water."""
+    start = np.floor(eye).astype(int)
+    cells = np.tile(start, (len(directions), 1))
+    sign = np.sign(directions).astype(int)
+    step = 1 / np.maximum(np.abs(directions), 1e-12)
+    boundary = (np.where(sign > 0, start+1-eye, eye-start))*step
+    active = np.arange(len(directions))
+    clear = np.zeros(len(active), dtype=bool)
+    while active.size:
+        axis = boundary[active].argmin(axis=1)
+        t = boundary[active,axis]
+        inside = t < limits[active]
+        clear[active[~inside]] = True
+        active, axis = active[inside], axis[inside]
+        cells[active,axis] += sign[active,axis]
+        boundary[active,axis] += step[active,axis]
+        pos = cells[active]
+        active = active[((pos>=LO) & (pos<=HI)).all(axis=1)]
+        index = (cells[active]-LO) @ STRIDE
+        if visible is not None:
+            visible[index] = True
+        active = active[grid[index] == AIR]
+    return clear
+
+
+class TeacherSight:
+    """Keep seen terrain briefly in world coordinates. Never refresh it through walls."""
+    def __init__(self):
+        self.memory = {}
+        self.audit = {}
+
+    def observe(self, s, raw):
+        self.audit = {}
+        if not raw:
+            return raw
+        # The symbolic mock does not supply occluders. Still apply range
+        # and camera orientation there, without enabling 3-D routing.
+        symbolic = raw.get("grid") is None
+        grid = np.ones(GRID_CELLS,dtype=np.int8) if symbolic else np.asarray(raw["grid"]).reshape(-1)
+        if len(grid) != GRID_CELLS:
+            return {}
+        xyz = np.array([s[k] for k in "xyz"])
+        origin = np.floor(xyz).astype(int)
+        eye = xyz-origin + [0,EYE,0]
+        basis = camera(s)
+        seen = np.zeros(GRID_CELLS, dtype=bool)
+        if not symbolic:
+            cast(grid, eye, RAYS @ basis, np.full(len(RAYS), LIMIT), seen)
+        now = s.get("ticks", 0)
+        view = np.zeros(GRID_CELLS, dtype=np.int8)
+        for key, (block, tick) in list(self.memory.items()):
+            x, y, z = (key[j]-int(origin[j]) for j in range(3))
+            if now-tick>HISTORY or max(abs(x),abs(z))>8 or not GRID_MIN[1]<=y<=GRID_MAX[1]:
+                del self.memory[key]
+                continue
+            idx = grid_index(x,y,z)
+            if not seen[idx]:
+                view[idx] = block
+        remembered = np.count_nonzero(view)
+        view[seen] = grid[seen]
+        # The two occupied cells are contact information, not a scan below the feet.
+        for dy in (0,1):
+            idx = grid_index(0,dy,0)
+            if not seen[idx]:
+                view[idx] = grid[idx] if grid[idx] in (7,8) else AIR
+        # Forget stale resources as targets even when the solidity is remembered.
+        logs = []
+        for idx in np.flatnonzero(seen):
+            key = (int(origin[0]+idx%GRID_SHAPE[0]+LO[0]),
+                   int(origin[1]+idx//STRIDE[1]+LO[1]),
+                   int(origin[2]+idx//STRIDE[2]%GRID_SHAPE[2]+LO[2]))
+            code = int(grid[idx])
+            if code == BLOCK_CODES["log"]:
+                logs.append(tuple(np.asarray(key)+.5-xyz))
+            self.memory[key] = (SUPPORT if code in (2,6,10) else code, now)
+        if symbolic:
+            for point in raw.get("logs", ()):
+                rel = np.asarray(point)-[0,EYE,0]
+                u,v,w = basis @ rel
+                if w>0 and max(abs(u),abs(v))<=SLOPE*w and np.linalg.norm(rel)<=LIMIT:
+                    logs.append(tuple(point))
+        entities = []
+        for obj in raw.get("entities", ()):
+            # Test a point on the body, not the ground below it.
+            h = .2 if obj["name"] not in ANIMALS else (.35 if obj["name"] in ("Rabbit","Chicken") else .78)
+            rel = np.array([obj["dx"], obj["dy"]+h-EYE, obj["dz"]])
+            dist = np.linalg.norm(rel)
+            if not .001 < dist <= LIMIT:
+                continue
+            u,v,w = basis @ rel
+            if w<=0 or max(abs(u),abs(v)) > SLOPE*w:
+                continue
+            if cast(grid,eye,(rel/dist)[None,:],np.array([dist]))[0]:
+                entities.append(dict(obj))
+        ray = raw.get("ray")
+        if ray and not 0 <= ray.get("distance",math.inf) <= LIMIT:
+            ray = None
+        self.audit = dict(visible_cells=int(seen.sum()), remembered_cells=int(remembered),
+                          logs=len(logs), entities=entities, coal=int((view==6).sum()))
+        return summarize_privileged(dict(grid=None if symbolic else view, grid_offset=tuple(origin-xyz),
+                                         logs=logs, entities=entities, ray=ray))

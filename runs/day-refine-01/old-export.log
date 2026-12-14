@@ -1,0 +1,4 @@
+000-survive_day-85236 701 Counter({'repeated_wait': 1839, 'unconfirmed': 532, 'context_review': 84, 'outcome': 32, 'check_delay_or_failure': 2}) Counter({'log': 5, 'planks': 5, 'crafting_table': 4, 'table_consumed': 3, 'stick': 2, 'wooden_sword': 2, 'wooden_pickaxe': 2, 'coal': 2, 'torch': 2, 'torch_inventory_drop': 2, 'meat': 1, 'descended': 1, 'seal_material_used': 1})
+runs/day-refine-01/old-compact/000-survive_day-85236 701
+runs/teacher-table-01/run/paired/000-survive_day-85236 2489
+Paired rows by split (including repeated runs): {'dev': 3190}

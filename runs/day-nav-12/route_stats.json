@@ -1,0 +1,78 @@
+{
+  "day-nav-11": {
+    "full": {
+      "first": 4024,
+      "last": 9944,
+      "decisions": 734,
+      "walk": 514.8,
+      "net": 54.3,
+      "areas": 36,
+      "entries": 73,
+      "revisits": 37,
+      "loop_windows": 179,
+      "moving_windows": 655,
+      "redirects": 0,
+      "stone_hits": 0
+    },
+    "matched": {
+      "first": 4024,
+      "last": 9152,
+      "decisions": 636,
+      "walk": 401.4,
+      "net": 10.1,
+      "areas": 22,
+      "entries": 58,
+      "revisits": 36,
+      "loop_windows": 179,
+      "moving_windows": 557,
+      "redirects": 0,
+      "stone_hits": 0
+    },
+    "spawn": [
+      -159.5,
+      91.0,
+      248.5
+    ],
+    "coal": 0,
+    "meat": 2.0,
+    "ticks": 23999
+  },
+  "day-nav-12": {
+    "full": {
+      "first": 4968,
+      "last": 10096,
+      "decisions": 641,
+      "walk": 553.2,
+      "net": 73.2,
+      "areas": 62,
+      "entries": 82,
+      "revisits": 20,
+      "loop_windows": 71,
+      "moving_windows": 562,
+      "redirects": 4,
+      "stone_hits": 0
+    },
+    "matched": {
+      "first": 4968,
+      "last": 10096,
+      "decisions": 641,
+      "walk": 553.2,
+      "net": 73.2,
+      "areas": 62,
+      "entries": 82,
+      "revisits": 20,
+      "loop_windows": 71,
+      "moving_windows": 562,
+      "redirects": 4,
+      "stone_hits": 0
+    },
+    "spawn": [
+      -159.5,
+      91.0,
+      247.5
+    ],
+    "coal": 0,
+    "meat": 2.0,
+    "ticks": 23982
+  }
+}

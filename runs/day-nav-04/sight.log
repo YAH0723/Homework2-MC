@@ -1,0 +1,11 @@
+test_cannot_target_animal_behind_beside_or_beyond_range (test_teacher_sight.SightTests) ... ok
+test_memory_never_tracks_unseen_motion_or_harvestable_blocks (test_teacher_sight.SightTests) ... ok
+test_reserve_is_bounded_and_left_as_logs (test_teacher_sight.SightTests) ... ok
+test_scout_changes_heading_without_entities (test_teacher_sight.SightTests) ... ok
+test_trunk_blocks_pig_and_coal_until_seen (test_teacher_sight.SightTests) ... ok
+test_underground_ore_and_obscured_drops_do_not_affect_action (test_teacher_sight.SightTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.073s
+
+OK

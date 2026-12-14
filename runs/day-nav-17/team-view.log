@@ -1,0 +1,44 @@
+Decisions 2666
+Verified 128 42 sheets 2667 frames
+Verified 64 42 sheets 2667 frames
+start 0 0.0 turn_right
+near 15 120.0 chop
+gap 186 2648.0 mine_hold
+aim 23 344.0 fine_right
+prey 465 5864.0 turn_right
+search 370 5104.0 forward_jump
+loop 653 7400.0 turn_right_big
+wet 732 8032.0 turn_left_big
+dry 739 8088.0 turn_right_big
+recover 472 5936.0 turn_right
+clear 12 96.0 mine_hold
+stock 358 4904.0 forward_jump
+packed 369 5056.0 chop
+placed 364 4952.0 place_table
+craft 359 4912.0 craft_planks
+shelterstart 971 9944.0 equip_air
+hunt 462 5840.0 turn_left
+resume 482 6032.0 turn_right_big
+strike 467 5888.0 attack
+loot 481 6016.0 attack
+drop 975 10016.0 sneak
+dignext 1163 11920.0 mine_hold
+reject 972 9952.0 forward
+recheck 1166 11944.0 seal_above
+roof 1168 12008.0 sneak
+seal 1167 11976.0 seal_above
+leaf 0 0.0 turn_right
+lock 13 104.0 forward
+memory 10 80.0 forward
+jump 307 4336.0 forward_jump
+route 3 24.0 turn_left
+curve 380 5184.0 walk_turn_right
+chop 15 120.0 chop
+wood 16 168.0 chop
+end 2665 23984.0 sneak
+afterhunt 482 6032.0 turn_right_big
+turns 985 10152.0 turn_right_big
+leave 1015 10392.0 forward
+turns2 1074 11016.0 turn_right_big
+leave2 1104 11256.0 forward
+PASS

@@ -1,0 +1,6 @@
+0 leaves turn_right mine_hold
+8 leaves turn_right mine_hold
+32 leaves forward_jump mine_hold
+40 leaves turn_right mine_hold
+48 leaves chop mine_hold
+96 log chop None

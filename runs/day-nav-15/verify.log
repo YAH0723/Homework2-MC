@@ -1,0 +1,15 @@
+Decisions 2142
+Verified 128 34 sheets 2143 frames
+Verified 64 34 sheets 2143 frames
+stock 229 3112.0 turn_left_big
+placed 241 3240.0 place_table
+packed 252 3432.0 turn_right
+hunt 355 4256.0 forward_right
+loot 376 4464.0 walk_turn_left
+wet 862 8416.0 turn_left
+wet2 943 9064.0 turn_right_big
+wet3 966 9248.0 turn_left_big
+dry 867 8456.0 turn_right
+seal 1057 10080.0 seal_above
+end 2141 18776.0 sneak
+PASS

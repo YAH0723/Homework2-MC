@@ -1,0 +1,71 @@
+..F.F..........FF..F...
+======================================================================
+FAIL: test_chase_is_bounded_and_cannot_delay_shelter (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 285, in test_chase_is_bounded_and_cannot_delay_shelter
+    self.assertEqual(self.e.day_reason,"scout_surface")
+AssertionError: 'stock_food' != 'scout_surface'
+- stock_food
++ scout_surface
+
+
+======================================================================
+FAIL: test_coal_is_always_the_search_goal_even_with_no_food (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 231, in test_coal_is_always_the_search_goal_even_with_no_food
+    self.assertEqual(self.e.focus,"coal")
+AssertionError: 'food' != 'coal'
+- food
++ coal
+
+
+======================================================================
+FAIL: test_prey_loss_does_not_start_a_food_patrol (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 274, in test_prey_loss_does_not_start_a_food_patrol
+    self.assertEqual(self.e.day_reason,"scout_surface")
+AssertionError: 'scout_food' != 'scout_surface'
+- scout_food
++ scout_surface
+
+
+======================================================================
+FAIL: test_roadside_encounter_resumes_bearing_after_pickup (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 245, in test_roadside_encounter_resumes_bearing_after_pickup
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_symbolic_day_never_calls_empty_hunt (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 300, in test_symbolic_day_never_calls_empty_hunt
+    self.act(1000)
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 34, in act
+    return self.e.act(self.s, self.priv, self.mem, self.t)
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/expert.py", line 847, in act
+    return self.survival_strategy(state, priv, mem, tracker, hungry)
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/expert.py", line 1669, in survival_strategy
+    action = self._full_day(state, priv, mem, tracker, hungry)
+  File "/home/lenovo/projects/Homework2-MC/mc_rl/expert.py", line 1390, in _full_day
+    return self._day_action("food", "stock_food", self.hunt(state, priv))
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/unittest/mock.py", line 1081, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/unittest/mock.py", line 1085, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/home/lenovo/miniconda3/envs/mc/lib/python3.8/unittest/mock.py", line 1140, in _execute_mock_call
+    raise effect
+AssertionError: empty patrol
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.096s
+
+FAILED (failures=5)

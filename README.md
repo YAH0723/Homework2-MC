@@ -1,6 +1,10 @@
 # Minecraft 生存课程小组项目
 
-**2026-12-11 组员请先读 [交接说明](TEAM_HANDOFF.md)。** 已同步最新规则教师、自动采集和配对导出工具。先处理重复回访，再补采进食和稳定照明。正式 P4 与三项公共基线见交接说明。
+**2026-12-14 请先读[组员交接](TEAM_HANDOFF.md)。** 当前为第 17 版全天教师，已完成离线测试，实机结果截至第 16 版。先复测河岸和坑沿，再考虑扩大示范。
+
+[第 16 版实际路线](runs/day-nav-17/ROUTE_16.html) · [完整中文解说](runs/day-nav-16/NARRATED.html) · [下载各版原始数据](TEACHER_ARCHIVES.md) · [全部进度](PROJECT_STATUS.md)
+
+在已经配置好课程环境的 Linux 或 WSL 中，运行 `bash scripts/run_day_teacher.sh 86243` 可新开一局开发图，自动保留回放。只看旧回放请直接打开本地 HTML。
 
 [44 局教师回放](TEACHER_EPISODES.md) · [路线 3 训练方案](ROUTE3_TRAINING_PLAN.md) · [采集与实测](ROUTE3_CAPTURE.md) · [正式结果](P4_EVALUATION.md) · [组员基线](results/public_baselines_ar1_4483053/BASELINE_REPORT.md)
 
@@ -37,7 +41,7 @@ PY
 | 默认提交入口及其权重 | [submission.py](submission.py)、[weights/policy.pt](weights/policy.pt) |
 | P3.3 综合 DAgger 候选 | [候选权重](runs/p3-3-1796575603611/dagger/bc.pt)、[聚合示范](runs/p3-3-1796575603611/dagger/aggregated.npz) |
 | 训练、评估和候选选择依据 | [实验目录](runs/p3-3-1796575603611/)、[实验分析](P3_3_ANALYSIS.md) |
-| 自动教师与样本审核 | [采集](scripts/collect_route3.py)、[配对导出](scripts/export_route3.py)、[验收](scripts/check_route3.py)、[最新回放](runs/route3-daylight-01/QUALITY.html) |
+| 自动教师与样本审核 | [采集](scripts/collect_route3.py)、[配对导出](scripts/export_route3.py)、[验收](scripts/check_route3.py)、[最新回放](runs/day-nav-16/NARRATED.html) |
 | 小组人工示范采集 | [人工采集指南](HUMAN_DEMO_GUIDE.md)、[启动器](scripts/start_human_capture.sh)、[采集窗口](scripts/collect_human.py)、[数据验收](scripts/check_human_demo.py) |
 
 `runs/` 保留研究代码、训练数据、评估记录和代表性回放。部分历史脚本记录原开发机的绝对路径，复跑时需使用自己的环境路径与新实验目录。P3.3 独立实机记录截至 22,643 刻，结果的计时限制和回放情况见分析文档。[P3.3 分析](P3_3_ANALYSIS.md)

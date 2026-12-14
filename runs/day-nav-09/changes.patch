@@ -1,0 +1,280 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -349,3 +349,12 @@
+ - 导航先检查前方的一步。平地直走，一格台阶且上方有空间时跳。看不清落脚点或头顶时先观察。直行受阻或仍无法确认安全时再尝试局部 A*。回放标注当前可见或记忆坐标、直行或局部寻路与实际位移。
+ - 本次仅跑真实规则教师 survive_day，开发图 86243，MC_RL_WALK_TURNS=1，48 动作，128×128，action_repeat=8。共 2849 次决策，23998 刻，自然结束，存活。未训练、未覆盖历史权重和回放。完整原始记录在 WSL runs/day-nav-08/run/，代码快照在 run/source/。
+ - 46 和 48 动作两种配置均 123 项通过，跳过 1 项可选自创任务。已校验逐步图像与动作对齐、64/128 配对导出、受保护文件和权重哈希。
++
++## 2026-12-13 · 86243 清叶与一次备木
++
++- [开局前 63 步](runs/day-nav-09/OPENING.html) · [全天逐步回放](runs/day-nav-09/QUALITY.html) · [原始回放](runs/day-nav-09/run/000-survive_day-86243/replays/teacher.html) · [本次修改](runs/day-nav-09/changes.patch)
++- 真实环境的规则教师在采木时以准星确认可触及的树叶，每次用 mine_hold 清一拍后重新观察。同一处连续短按最多两次。若近处仅有一条缝，允许先对准眼前的叶片。保留已锁定的原木，避免对脚下支撑叶主动长按。白天寻找资源时也可清理近处挡视线的树叶。
++- 全天模式开局目标为背包里 15 根原木，取消原 6 根或超时放行。做工具时按需取用，消耗后不重新补到 15 根。水域脱险、低生命和入夜庇护仍可打断采集。未修改跳跃规则。
++- 本次仅跑真实规则教师 survive_day，开发图 86243，MC_RL_WALK_TURNS=1，48 动作，128×128，action_repeat=8。共 2824 次决策，23998 刻，自然结束，存活。未训练、未覆盖历史权重和回放。完整原始记录在 WSL runs/day-nav-09/run/，代码快照在 run/source/。
++- 对应日志 day-nav-09，第 24、32、40 刻短按清叶，第 48 刻切换砍木。第 2672 刻收齐 15 根再开始制作木板，2864 刻进入找食物阶段，3504 刻进入找煤阶段。自 9784 刻起至结束教师持续选择水域脱险分支，未封顶。与 day-nav-08 同种子，出生位置不同。旧回放第 1800、1808 刻已有连续前跳，第 1816 刻对准牛执行攻击。
++- 46 和 48 动作两种配置均 126 项通过，跳过 1 项可选自创任务。已校验逐步图像与动作对齐、64/128 配对导出、受保护文件和权重哈希。
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -17,6 +17,7 @@
+ EYE = 1.62
+ REACH = 4.0
+ NIGHT_START = 13000
++MORNING_LOG_TARGET = 15
+ 
+ 
+ def wrap(angle):
+@@ -42,7 +43,9 @@
+     def reset(self, task):
+         self.nav = Navigator()
+         self.sight = TeacherSight()
+-        self.extra_wood_until = None
++        self.leaf_face = None
++        self.leaf_tries = 0
++        self.leaf_aims = 0
+         self.tree_progress = None
+         self.canopy_checks = 0
+         self.tree_search = 0
+@@ -878,6 +881,52 @@
+         self.target = key[1:]
+         return key,goal
+ 
++    def _clear_leaves(self, s, priv, *, gathering=False):
++        """Open the view one layer at a time. Never dig out the floor."""
++        ray = priv.get("ray") or {}
++        n = self.nav
++        dist = ray.get("distance", math.inf)
++        if ray.get("hit") == "block" and ray.get("type") in ("leaves", "leaves2"):
++            if dist > (REACH if gathering else 2.0):
++                return None
++            yaw, pitch = math.radians(s["yaw"]), math.radians(s["pitch"])
++            along = (dist + .02) * math.cos(pitch)
++            face = (math.floor(s["x"] - math.sin(yaw)*along),
++                    math.floor(s["y"] + EYE - math.sin(pitch)*(dist+.02)),
++                    math.floor(s["z"] + math.cos(yaw)*along))
++            if face[1] < math.floor(s["y"]) or s["pitch"] > 50:
++                return None
++            if face != self.leaf_face or self.mem.last_macro != "mine_hold":
++                self.leaf_face, self.leaf_tries = face, 0
++            self.leaf_aims = 0
++            if self.leaf_tries >= 2:
++                return None
++            self.leaf_tries += 1
++            n.note.update(clear_leaf=face, leaf_attempt=self.leaf_tries)
++            return "mine_hold"
++
++        # A slit between leaves can give an empty ray even inside a canopy.
++        # Aim only at nearby visible foliage at eye level, never scan blindly.
++        if (not gathering or self.leaf_aims >= 2 or ray.get("type") in ("log","log2")
++                or (n.note.get("tree_kind") == "log" and n.note.get("tree_source") == "visible")):
++            return None
++        close = []
++        for dx,dy,dz in priv.get("leaves", ()):
++            yaw,pitch,h = target_angles(dx,dy,dz)
++            angle = abs(wrap(yaw-s["yaw"]))
++            if .3 < h <= 1.85 and abs(dy-EYE) <= .8 and angle <= 35:
++                close.append((angle+abs(pitch-s["pitch"]),yaw,pitch))
++        if len(close) >= 2 or (close and s["stuck"]):
++            _,yaw,pitch = min(close)
++            aim = self._turn_towards(s,yaw) or self._pitch_towards(s,pitch)
++            if aim:
++                self.leaf_aims += 1
++                n.note["replan"] = "aim_leaves"
++                return aim
++        else:
++            self.leaf_aims = 0
++        return None
++
+     def _inspect_canopy(self, s, priv, key, goal):
+         """At the leaf clue, look for a trunk. Never count leaves as wood."""
+         n = self.nav
+@@ -888,7 +937,6 @@
+             action = n.plan(s,"leaves",(goal[0],n.terrain.start[1],goal[2]),1.25,partial=True)
+             if action and action!="arrived":
+                 return action
+-        ray = priv.get("ray") or {}
+         self.canopy_checks += 1
+         if self.canopy_checks <= 2:
+             turn = self._turn_towards(s,target_angles(dx,dy,dz)[0])
+@@ -896,8 +944,6 @@
+                 return turn
+             if abs(s["pitch"])>18:
+                 return "look_level"
+-            if ray.get("type") in ("leaves","leaves2") and ray.get("distance",9)<2.4:
+-                return "chop"
+         if self.canopy_checks <= 7:
+             return "turn_right_big"
+         n.note["release"] = "canopy_checked"
+@@ -917,6 +963,9 @@
+         tree = None
+         if kind == "log":
+             tree = self._wood_goal(state,priv,points)
++            clear = self._clear_leaves(state,priv,gathering=True)
++            if clear:
++                return clear
+             if tree and tree[0][0] == "leaves":
+                 return self._inspect_canopy(state,priv,*tree)
+             points = [delta(state,tree[1])] if tree else []
+@@ -969,7 +1018,7 @@
+             look = self._pitch_towards(state, pitch, tolerance=8.)
+             if turn or look:
+                 return turn or look
+-            if ray.get("type") in ("leaves","dirt","sand") and ray["distance"] <= REACH:
++            if ray.get("type") in ("dirt","sand") and ray["distance"] <= REACH:
+                 return "chop"
+             # Walk closer if the coarse camera missed. Never hit an unseen target.
+             action = nav.plan(state, kind, goal, 1.2)
+@@ -1035,7 +1084,7 @@
+             look = self._pitch_towards(state, pitch, tolerance=10.)
+             if look:
+                 return look
+-            if ray.get("type") in ("log","leaves","dirt") and ray["distance"] < dist:
++            if ray.get("type") in ("log","dirt") and ray["distance"] < dist:
+                 return "chop"
+             if state["stuck"] >= 2:
+                 nav.avoid[nav.goal] = nav.now+80
+@@ -1107,14 +1156,11 @@
+         planks = 2 * sword + 3 * pick + 2 * sticks + 4 * build
+         if state["planks"] + 4 * state["log"] < planks:
+             return self._day_action("wood", "tool_materials", self.chop_toward(state, priv))
+-        # Try a second trunk while the morning is young. Never wait for
+-        # optional spares if there is little daylight or crafting has begun.
++        # Count real inventory before crafting. Do not chase the quota again
++        # after spending wood on the first set of tools.
+         if (self.nav.terrain and not carrying and not self.table_placements
+-                and sword and pick and state["planks"] == 0):
+-            if self.extra_wood_until is None:
+-                self.extra_wood_until = min(3200, self.mem.ticks+960)
+-            if state["log"] < 6 and self.mem.ticks < self.extra_wood_until:
+-                return self._day_action("wood", "morning_reserve", self.chop_toward(state, priv))
++                and sword and pick and state["planks"] == 0 and state["log"] < MORNING_LOG_TARGET):
++            return self._day_action("wood", "morning_reserve", self.chop_toward(state, priv))
+         if state["planks"] < planks:
+             return self._day_action("tools", "materials_ready", "craft_planks")
+         if sticks:
+@@ -1236,6 +1282,10 @@
+                 return self._day_action("torch", "replace_planks", "craft_planks")
+             return self._day_action("torch", "replace_wood", self.chop_toward(s,priv))
+ 
++        if now < self.hunt_until-560:
++            clear = self._clear_leaves(s,priv)
++            if clear:
++                return self._day_action("daylight", "clear_view", clear)
+         if not (need_coal or need_food):
+             # A torch and a meal are the minimum, not a reason to crouch until
+             # night. Gather spares on the way, then survey dry, unvisited ground.
+@@ -1324,7 +1374,7 @@
+         if action == "dig_down":
+             from mc_rl.privileged import CODE_NAMES
+             block = CODE_NAMES.get(self._ground(priv))
+-        elif action == "chop":
++        elif action in ("chop", "mine_hold"):
+             ray = (priv or {}).get("ray") or {}
+             block = ray.get("type") if ray.get("hit") == "block" else None
+         else:
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -531,7 +531,7 @@
+         # A two-high lip can be cut back at eye level. Require a confirmed
+         # visible face, not an inferred block in the unobserved hillside.
+         if (dist < 3.5 and abs(diff)<15 and ray.get("hit")=="block"
+-                and ray.get("type") in ("dirt","leaves","stone","log")
++                and ray.get("type") in ("dirt","stone","log")
+                 and ray.get("distance",9)<1.65 and self.exit_moves <= 12):
+             self.note["replan"] = "clear_lip"
+             return "chop"
+@@ -633,7 +633,8 @@
+             return "look_down"
+         # Confined space: open a confirmed face or walk out in a checked direction.
+         ray = priv.get("ray") or {}
+-        if ray.get("type") in ("leaves", "log") and ray.get("distance",9) < 2.4:
++        # Foliage is handled by Expert before scouting, including floor safety.
++        if ray.get("type") == "log" and ray.get("distance",9) < 2.4:
+             self.note["replan"] = "clear_exit"
+             return "chop"
+         for v, _ in t.neighbors(t.start):
+diff --git a/tests/test_teacher_sight.py b/tests/test_teacher_sight.py
+--- a/tests/test_teacher_sight.py
++++ b/tests/test_teacher_sight.py
+@@ -94,16 +94,23 @@
+         self.g[grid_index(0,-2,3)] = 5
+         self.assertEqual(a,self.act(0))
+ 
+-    def test_reserve_is_bounded_and_left_as_logs(self):
++    def test_first_batch_is_fifteen_before_crafting(self):
+         self.s.update(wooden_sword=0,wooden_pickaxe=0,log=3)
+         self.act(500)
+         self.assertEqual(self.e.day_reason,"morning_reserve")
+-        self.s["log"]=6
+-        self.assertEqual(self.act(510),"craft_planks")
+-        self.s.update(log=3,planks=12)
+-        self.assertEqual(self.act(534),"craft_stick")
+-        self.s.update(log=3,planks=0)
+-        self.assertEqual(self.act(1461),"craft_planks")
++        for tick,logs in ((510,6),(1461,10),(3300,14)):
++            self.s["log"]=logs
++            self.act(tick,dict(name="Cow",dx=0,dy=0,dz=2))
++            self.assertEqual(self.e.day_reason,"morning_reserve")
++        self.s["log"]=15
++        self.assertEqual(self.act(3310),"craft_planks")
++        self.s.update(log=14,planks=4)
++        self.assertEqual(self.act(3318),"craft_planks")
++        self.s.update(log=12,planks=12)
++        self.assertEqual(self.act(3334),"craft_stick")
++        self.s.update(log=5,planks=0)
++        self.act(10800)
++        self.assertNotEqual(self.e.day_stage,"wood")
+ 
+     def test_scout_changes_heading_without_entities(self):
+         moves=[]
+diff --git a/tests/test_teacher_tree.py b/tests/test_teacher_tree.py
+--- a/tests/test_teacher_tree.py
++++ b/tests/test_teacher_tree.py
+@@ -80,6 +80,45 @@
+         self.assertEqual(self.e.nav.note["tree_source"],"memory")
+         self.assertEqual(self.e.nav.note["tree"],(.5,67.5,5.5))
+ 
++    def test_clear_leaves_before_turning_without_losing_trunk(self):
++        self.s.update(pitch=0.)
++        self.put(0,1,3,"leaves")
++        self.put(-2,1,4,"log")
++        self.p["ray"]=dict(hit="block",type="leaves",distance=2.5)
++        self.assertEqual(self.act(),"mine_hold")
++        self.assertEqual(self.e.nav.note["clear_leaf"],(0,65,3))
++        self.assertEqual(self.e.nav.lock,("log",-2,65,4))
++        self.put(0,1,3,"air")
++        self.put(0,1,4,"leaves")
++        self.p["ray"]["distance"]=3.5
++        self.assertEqual(self.act(),"mine_hold")
++        self.assertEqual(self.e.nav.note["leaf_attempt"],1)
++        self.s["yaw"]=30.
++        self.p["ray"]=dict(hit="block",type="log",distance=4.)
++        self.assertEqual(self.act(),"chop")
++        self.assertEqual(self.e.nav.lock,("log",-2,65,4))
++
++    def test_clear_close_leaves_and_avoid_endless_holds(self):
++        self.p["ray"]=dict(hit="block",type="leaves",distance=.44)
++        self.assertEqual(self.act(),"mine_hold")
++        self.assertEqual(self.act(),"mine_hold")
++        self.assertNotEqual(self.act(),"mine_hold")
++        self.e.reset(self.task)
++        self.assertIsNone(self.e.leaf_face)
++        self.s.update(pitch=60.)
++        self.p["ray"]["distance"]=1.9
++        self.assertNotIn(self.act(),("mine_hold","chop"))
++        self.s.update(pitch=0.,wooden_pickaxe=1,wooden_sword=1)
++        self.assertEqual(self.act(),"mine_hold")
++        self.assertEqual(self.e.day_reason,"clear_view")
++
++    def test_turn_to_nearby_foliage_in_a_narrow_gap(self):
++        self.s.update(pitch=0., yaw=25.)
++        self.put(0,1,1,"leaves")
++        self.put(-1,1,1,"leaves")
++        self.assertIn(self.act(),("turn_right","turn_left"))
++        self.assertEqual(self.e.nav.note["replan"],"aim_leaves")
++
+     def test_no_astar_on_open_land_or_one_high_step(self):
+         with patch.object(Terrain,"route",side_effect=AssertionError("unneeded A*")):
+             for kind in ("log","scout","animal","leaves"):

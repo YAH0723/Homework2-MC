@@ -1,0 +1,548 @@
+"""Short, feedback-controlled routes for the privileged full-day teacher only."""
+from collections import Counter, deque
+from heapq import heappop, heappush
+import math
+
+from mc_rl.features import HORIZONTAL_MOVES
+from mc_rl.macros import WALK_TURNS
+from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_MAX, grid_index
+
+from mc_rl.teacher_sight import SUPPORT
+
+AIR = BLOCK_CODES["air"]
+SOLID = frozenset(BLOCK_CODES[k] for k in (
+    "log", "leaves", "dirt", "stone", "coal_ore", "sand", "crafting_table")) | {SUPPORT}
+DIRECTIONS = ((1, 0), (0, 1), (-1, 0), (0, -1))
+
+
+def world(state, point):
+    return tuple(state[k] + v for k, v in zip("xyz", point))
+
+
+def delta(state, point):
+    return tuple(v - state[k] for k, v in zip("xyz", point))
+
+
+class Terrain:
+    """World cells (x, feet y, z). Unsupported or unobserved cells are not ground."""
+
+    def __init__(self, state, grid):
+        self.grid = grid
+        self.origin = tuple(math.floor(state[k]) for k in "xyz")
+        x, y, z = self.origin
+        self.start = next(((x, h, z) for h in (y, y-1, y-2) if self.stand(x, h, z)), self.origin)
+
+    def block(self, x, y, z):
+        ox, oy, oz = self.origin
+        x, y, z = x-ox, y-oy, z-oz
+        if not (GRID_MIN[0] <= x <= GRID_MAX[0] and GRID_MIN[1] <= y <= GRID_MAX[1]
+                and GRID_MIN[2] <= z <= GRID_MAX[2]):
+            return 0
+        return int(self.grid[grid_index(x, y, z)])
+
+    def stand(self, x, y, z):
+        return (self.block(x, y-1, z) in SOLID and self.block(x, y, z) == AIR
+                and self.block(x, y+1, z) == AIR)
+
+    def neighbors(self, pos):
+        x, y, z = pos
+        for dx, dz in DIRECTIONS:
+            a, b = x+dx, z+dz
+            for step in (0, 1, -1, -2):
+                h = y + step
+                if not self.stand(a, h, b):
+                    continue
+                if step > 0 and self.block(x, y+2, z) != AIR:
+                    continue
+                if step < 0 and any(self.block(a, j, b) != AIR for j in range(h+2, y+2)):
+                    continue
+                yield (a, h, b), 1 + .45*abs(step) + (.65 if step == -2 else 0)
+                break
+
+    def route(self, goal, radius, forbidden, *, partial=False):
+        """A* to a standing spot in range, or an improving frontier for distant entities."""
+        gx, gy, gz = goal
+        def remaining(p):
+            return max(0., math.hypot(p[0]+.5-gx, p[2]+.5-gz)-radius)
+        def rank(p):
+            return remaining(p) + max(0., abs(p[1]-gy)-1.6)
+        start = self.start
+        best = start
+        parent = {start: None}
+        cost = {start: 0.}
+        heap = [(remaining(start), 0., start)]
+        while heap:
+            _, g, u = heappop(heap)
+            if g > cost[u]:
+                continue
+            if rank(u) < rank(best):
+                best = u
+            if remaining(u) < 1e-5 and abs(u[1]-gy) <= 1.6:
+                best = u
+                break
+            for v, step in self.neighbors(u):
+                if (u, v) in forbidden or g+step >= cost.get(v, math.inf):
+                    continue
+                cost[v], parent[v] = g+step, u
+                heappush(heap, (g+step+remaining(v), g+step, v))
+        else:
+            if not partial or best == start:
+                return None
+        path = []
+        while best != start:
+            path.append(best)
+            best = parent[best]
+        return path[::-1]
+
+
+class Navigator:
+    """Keep steering across decisions. Only observed, executed moves penalize edges."""
+
+    def __init__(self):
+        self.recent = deque(maxlen=12)
+        self.failed = {}
+        self.avoid = {}
+        self.visited = Counter()
+        self.trail = deque(maxlen=90)
+        self.relocate = None
+        self.relocate_until = 0
+        self.walked = 0
+        self.next_glance = 10
+        self.glance_right = True
+        self.looks = deque(maxlen=4)
+        self.outside = None
+        self.outside_tick = self.sky_run = self.exit_moves = self.exit_retry = 0
+        self.goal = self.edge = self.roam = self.lock = None
+        self.animal = None
+        self.anchor = None
+        self.still = self.failures = 0
+        self.terrain = None
+        self.note = {}
+
+    def observe(self, s, priv, last):
+        self.note = {}
+        self.terrain = None
+        grid = (priv or {}).get("grid")
+        if grid is None or len(grid) != GRID_CELLS:
+            return
+        self.terrain = Terrain(s, grid)
+        self.now = s["ticks"]
+        self.failed = {k:t for k,t in self.failed.items() if t > self.now}
+        self.avoid = {k:t for k,t in self.avoid.items() if t > self.now}
+        x, z = s["x"], s["z"]
+        self.looks.append(last)
+        # A repeated reversal with no intervening step is a contested target,
+        # not a movement collision. Release it rather than spinning to face it.
+        yaw_loop = (len(self.looks) == 4 and all((m or "").startswith("turn_") for m in self.looks)
+                    and all(("left" in a) != ("left" in b)
+                            for a,b in zip(self.looks,list(self.looks)[1:])))
+        if yaw_loop or tuple(self.looks) in (("look_down","look_up")*2, ("look_up","look_down")*2):
+            if yaw_loop and self.goal:
+                self.avoid[self.goal] = self.now+120
+            if self.lock:
+                self.avoid[self.lock] = self.now + 120
+            self.goal = self.lock = self.roam = None
+            self.looks.clear()
+            self.note["replan"] = "yaw_conflict" if yaw_loop else "lost_lock"
+        # Preserve the last surface approach, not the map behind it. Brief
+        # flashes of sky through a shaft do not overwrite the higher waypoint.
+        self.sky_run = self.sky_run + 1 if s["sky"] else 0
+        if self.outside and (self.now-self.outside_tick > 2400 or
+                math.hypot(x-self.outside[0],z-self.outside[2]) > 20):
+            self.outside = None
+        if (s["sky"] and abs(s["y"]-round(s["y"])) < .06 and
+                (not self.outside or s["y"] >= self.outside[1] or self.sky_run >= 6)):
+            self.outside = (x,round(s["y"]),z)
+            self.outside_tick = self.now
+            self.exit_moves = 0
+        cell = (math.floor(x), math.floor(z))
+        if not self.trail or cell != self.trail[-1][:2]:
+            self.visited[cell] += 1
+            self.trail.append((*cell, self.terrain.start[1], s["sky"]))
+            self.walked += 1
+        if self.walked >= 28 and len(self.trail) >= 28:
+            past = list(self.trail)
+            recent = past[-28:]
+            # Distinct paths can still circle the same patch. Prefer a previous
+            # exit, never a point on an unseen map.
+            if len({a[:2] for a in recent}) <= 15:
+                outside = [q for q in past[:-28] if 4 <= math.hypot(q[0]-x,q[1]-z) <= 8]
+                if outside:
+                    a,b,h,_ = max(outside,key=lambda q:(q[3],-self.visited[q[:2]]))
+                    self.relocate = (a+.5,h,b+.5)
+                    self.relocate_until = self.now+224
+                    self.roam = None
+                self.walked = 0
+                self.next_glance = 10
+        # Crafting, shelter and deliberate waits do not constitute a stalled route.
+        if last not in HORIZONTAL_MOVES and not (last or "").startswith(("turn_", "fine_", "look_")):
+            self.goal = None
+        if (self.anchor is None or self.goal is None or
+                math.hypot(x-self.anchor[0], z-self.anchor[1]) >= .85):
+            self.anchor, self.still, self.failures = (x,z), 0, 0
+        else:
+            self.still += 1
+        if last in HORIZONTAL_MOVES and s["stuck"] >= 1:
+            self.failures += 1
+            if self.edge is not None and self.terrain.start == self.edge[0]:
+                self.failed[self.edge] = self.now + 88
+                self.note["replan"] = "blocked_edge"
+        if last in HORIZONTAL_MOVES and self.edge and self.goal:
+            # The eight-tick macro can overshoot a corner by a whole cell.
+            # Repeated real motion along the same approach can be a loop even
+            # when the displacement-based "stuck" flag is always zero.
+            step = (self.goal, self.edge)
+            self.recent.append((self.now, step))
+            if sum(k == step and self.now-t <= 240 for t,k in self.recent) >= 3:
+                self.note.update(replan="route_cycle", skipped=self.goal)
+                self.avoid[self.goal] = self.now + 320
+                self.failed[self.edge] = self.now + 88
+                self.roam = self.lock = self.animal = self.goal = None
+                self.recent.clear()
+        self.edge = None
+        if self.failures >= 4 or (self.goal is not None and self.still >= 14):
+            self.note["replan"] = "no_progress"
+            if self.goal is not None:
+                self.avoid[self.goal] = self.now+240
+            self.roam = self.lock = self.animal = self.goal = None
+            self.still = self.failures = 0
+
+    def _lane(self, s, offset, sweep=0., distance=1.85):
+        """Check a short flat footprint, including the insides of diagonal corners."""
+        t = self.terrain
+        x, y, z = t.start
+        if abs(s["y"]-y) > .1 or s["stuck"]:
+            return None
+        a, b = s["x"], s["z"]
+        n = max(8, math.ceil(distance/.2))
+        checked = {t.start}
+        last = t.start
+        edge = None
+        for j in range(1,n+1):
+            theta = math.radians(s["yaw"] + offset + sweep*j/n)
+            a -= distance/n*math.sin(theta)
+            b += distance/n*math.cos(theta)
+            pos = (math.floor(a),y,math.floor(b))
+            if pos != last:
+                if (last,pos) in self.failed:
+                    return None
+                edge = edge or (last,pos)
+                last = pos
+            for u in (math.floor(a-.29),math.floor(a+.29)):
+                for v in (math.floor(b-.29),math.floor(b+.29)):
+                    cell = (u,y,v)
+                    if cell not in checked:
+                        if not t.stand(*cell) or (t.start,cell) in self.failed:
+                            return None
+                        checked.add(cell)
+        return edge
+
+    def _stride(self, s, kind, path, straight):
+        """Look beyond grid elbows. Keep the camera near a target while sidestepping."""
+        x, y, z = self.terrain.start
+        if path[0][1] != y or abs(s["pitch"]) > 40 or s["stuck"]:
+            return None
+        # Do not turn a clear long sprint or a precise short pickup into a curve.
+        if (kind == "scout" and straight >= 5 and self.walked < self.next_glance
+                and abs((math.degrees(math.atan2(x-path[0][0],path[0][2]-z))-s["yaw"]+180)%360-180) < 12):
+            return None
+        for a,h,b in reversed(path[:5]):
+            if h != y:
+                continue
+            dx, dz = a+.5-s["x"], b+.5-s["z"]
+            d = math.hypot(dx,dz)
+            if d < 1.3:
+                continue
+            heading = math.degrees(math.atan2(-dx,dz))
+            diff = (heading-s["yaw"]+180)%360-180
+            if not self._lane(s,diff,distance=d):
+                continue
+            # Commit to the first clear line, never shortcut a cliff to keep speed.
+            moves = []
+            opposite = "walk_turn_left" if diff > 0 else "walk_turn_right"
+            reverse = self.looks and self.looks[-1] == opposite
+            # Don't steer 30 degrees to correct half that error. After a
+            # curve, keep the bearing if the next stride is safe and useful.
+            tolerance = (27 if reverse else 19) if kind == "scout" else 13
+            if abs(diff) <= tolerance:
+                moves.append(("forward",0,0))
+            if WALK_TURNS and 12 <= abs(diff) <= 41 and not (reverse and kind == "scout"):
+                sweep = 30 if diff > 0 else -30
+                moves.append(("walk_turn_right" if diff>0 else "walk_turn_left",0,sweep))
+            if 29 <= abs(diff) <= 61:
+                moves.append(("forward_right" if diff>0 else "forward_left",45 if diff>0 else -45,0))
+            if 72 <= abs(diff) <= 108 and (kind in ("animal","pickup") or d < 2.65):
+                moves.append(("strafe_right" if diff>0 else "strafe_left",90 if diff>0 else -90,0))
+            for action,offset,turn in moves:
+                edge = self._lane(s,offset,turn)
+                if edge:
+                    self.edge = edge
+                    self.note.update(aim=(a,h,b), steer=action)
+                    return action
+            break
+        return None
+
+    def _bend(self, s, path):
+        """Follow a tight elbow into the next tile instead of overshooting it."""
+        t = self.terrain
+        x,y,z = t.start
+        a,h,b = path[0]
+        u,k,v = path[1]
+        if (h != y or k != y or abs(x-u) != 1 or abs(z-v) != 1
+                or abs(s["y"]-y) > .1 or s["stuck"]):
+            return None
+        side = (x+u-a, y, z+v-b)
+        if (t.start,side) in self.failed or not (t.stand(*side) or t.block(*side) in SOLID):
+            return None
+        # The inside corner must be walkable or a wall to slide along.
+        # Both landing cells must be level. Reject liquid and unseen ground.
+        bearing = math.degrees(math.atan2(x-u, v-z))
+        diff = (bearing-s["yaw"]+180)%360-180
+        for angle,move in ((0,"forward"),(45,"forward_right"),(-45,"forward_left"),
+                           (90,"strafe_right"),(-90,"strafe_left")):
+            if abs(diff-angle) > 12:
+                continue
+            theta = math.radians(s["yaw"]+angle)
+            end = (math.floor(s["x"]-1.75*math.sin(theta)),y,
+                   math.floor(s["z"]+1.75*math.cos(theta)))
+            if end != path[1] and not (t.stand(*end) or t.block(*end) in SOLID):
+                continue
+            self.note.update(corner=True,steer="bend",aim=path[1])
+            return move
+        return None
+
+    def plan(self, s, kind, goal, radius, partial=False):
+        """Return a macro, 'arrived', or None. No plan crosses unobserved terrain."""
+        key = (kind, *map(math.floor, goal))
+        if key in self.avoid:
+            return None
+        t = self.terrain
+        path = t.route(goal, radius, self.failed, partial=partial)
+        if path is None:
+            if s["pitch"] < 20 and not any(t.neighbors(t.start)):
+                self.note.update(kind=kind, goal=goal, replan="inspect_ground")
+                return "look_down"
+            self.avoid[key] = self.now+96
+            return None
+        self.goal = key
+        self.note.update(kind=kind, goal=goal, path=path[:10], length=len(path))
+        if not path:
+            return "arrived"
+        self.edge = (t.start, path[0])
+        x, y, z = t.start
+        a, h, b = path[0]
+        dx, dz = a-x, b-z
+        straight = 1
+        for j, v in enumerate(path[1:5], 2):
+            if v != (x+j*dx, h, z+j*dz):
+                break
+            straight += 1
+        # The 8-tick forward macro moves more than one cell. Follow a straight
+        # stretch and avoid changing heading solely to recenter by a fraction.
+        yaw = math.degrees(math.atan2(-dx, dz))
+        angle = (yaw-s["yaw"]+180) % 360 - 180
+        # Already aimed at a visible trunk but the ray missed: approach on
+        # that bearing rather than turning away to face the centre of a tile.
+        if kind in ("log","coal_ore") and len(path) == 1 and h == y and abs(angle) <= 23:
+            edge = self._lane(s,0,distance=1.15)
+            if edge and edge[1] == path[0]:
+                self.note["steer"] = "close_in"
+                return "forward"
+        if len(path) >= 2 and (kind in ("scout","return_surface","return_trail") or len(path) > 2):
+            move = self._stride(s,kind,path,straight)
+            if move:
+                return move
+        if len(path) >= 2 and kind in ("scout","return_surface","return_trail"):
+            bend = self._bend(s,path)
+            if bend:
+                return bend
+        # Side-step one known edge to keep sight of a moving target. Do not
+        # blindly move a second cell if the route steps down or ends at water.
+        if kind in ("animal","pickup") and 74 <= abs(angle) <= 106 and h == y:
+            edge = self._lane(s,90 if angle>0 else -90)
+            if edge and edge[1] == path[0]:
+                self.note["steer"] = "strafe"
+                return "strafe_right" if angle>0 else "strafe_left"
+        if abs(angle) > 100 and len(path) <= 2 and h == y and abs(angle) >= 165:
+            return "back"
+        if 12 <= abs(angle) <= 21 and h > y and not s["stuck"]:
+            theta = math.radians(s["yaw"])
+            if (math.floor(s["x"]-math.sin(theta)), math.floor(s["z"]+math.cos(theta))) == (a,b):
+                self.note["steer"] = "rise"
+                return "forward_jump"
+        if abs(angle) >= 40:
+            return "turn_right_big" if angle > 0 else "turn_left_big"
+        if abs(angle) >= 12:
+            return "turn_right" if angle > 0 else "turn_left"
+        if abs(s["pitch"]) > 40:
+            return "look_level"
+        if h > y:
+            return "forward_jump"
+        if len(path) == 2 and h == y and path[1][1] == y:
+            # Aim for the last two flat cells in one shorter diagonal stride.
+            # Only cut an open corner or slide along a confirmed solid wall.
+            ex, _, ez = path[1]
+            if abs(ex-x) == abs(ez-z) == 1:
+                side = (ex-dx, y, ez-dz)
+                clear = t.stand(*side) or t.block(*side) in SOLID
+                if clear and (t.start, side) not in self.failed:
+                    self.note["corner"] = True
+                    return "forward_right" if dx*(ez-z)-dz*(ex-x) > 0 else "forward_left"
+        if (kind == "scout" and straight >= 5 and h == y and s["food"] >= 12
+                and not s["stuck"] and all(t.block(x+j*dx,y+2,z+j*dz) == AIR for j in range(6))):
+            return "sprint_jump"
+        return "forward"
+
+    def _toward_surface(self, s, priv):
+        # Try to retrace a descent after local work, only while scouting.
+        if (not s.get("wooden_pickaxe") or self.outside is None or self.now < self.exit_retry or
+                self.now-self.outside_tick < 96 or s["y"] > self.outside[1]-1.5):
+            return None
+        if self.exit_moves >= 30:
+            self.exit_retry = self.now + 160
+            self.exit_moves = 0
+            return None
+        self.exit_moves += 1
+        dx,dy,dz = delta(s,self.outside)
+        dist = math.hypot(dx,dz)
+        yaw = math.degrees(math.atan2(-dx,dz))
+        diff = (yaw-s["yaw"]+180)%360-180
+        self.note.update(source="surface_memory",entry=self.outside,age=self.now-self.outside_tick)
+        # Look toward the remembered way out before asking for a path.
+        if abs(diff) >= 42 and dist > 1.0 and self.exit_moves == 1:
+            return "turn_right_big" if diff>0 else "turn_left_big"
+        action = self.plan(s,"return_surface",self.outside,.85,partial=True)
+        if action and action != "arrived":
+            return action
+        if abs(diff) >= 12 and dist > .5:
+            return ("turn_right_big" if diff>0 else "turn_left_big") if abs(diff)>40 else (
+                "turn_right" if diff>0 else "turn_left")
+        if abs(s["pitch"]) > 10:
+            return "look_level"
+        ray = priv.get("ray") or {}
+        # A two-high lip can be cut back at eye level. Require a confirmed
+        # visible face, not an inferred block in the unobserved hillside.
+        if (dist < 3.5 and abs(diff)<15 and ray.get("hit")=="block"
+                and ray.get("type") in ("dirt","leaves","stone","log")
+                and ray.get("distance",9)<1.65 and self.exit_moves <= 12):
+            self.note["replan"] = "clear_lip"
+            return "chop"
+        self.exit_retry = self.now+80
+        self.exit_moves = 0
+        return None
+
+    def _scout_goal(self, s, candidates):
+        """Prefer a walkable line over a nominally close goal across a cliff."""
+        best, score = None, math.inf
+        t = self.terrain
+        for base, goal in sorted(candidates)[:10]:
+            if base >= score:
+                break
+            if ("scout", *map(math.floor,goal)) in self.avoid:
+                continue
+            path = t.route(goal, .6, self.failed)
+            if not path:
+                continue
+            legs = [(b[0]-a[0],b[2]-a[2]) for a,b in zip([t.start]+path,path)]
+            heading = math.degrees(math.atan2(-legs[0][0],legs[0][1]))
+            turn = abs((heading-s["yaw"]+180)%360-180)
+            corners = sum(a != b for a,b in zip(legs, legs[1:]))
+            climbs = sum(abs(b[1]-a[1]) for a,b in zip([t.start]+path,path))
+            direct = math.hypot(goal[0]-s["x"],goal[2]-s["z"])
+            cost = base + turn/80 + .4*corners + .25*climbs + .45*max(0,len(path)-direct)
+            if cost < score:
+                best, score = goal,cost
+        return best
+
+    def scout(self, s, priv):
+        """Commit to a reachable local destination, favor new ground and daylight."""
+        t = self.terrain
+        if self.note.get("replan") == "lost_lock":
+            return "turn_right_big"
+        surface = self._toward_surface(s,priv)
+        if surface:
+            self.roam = None
+            return surface
+        self.note.pop("source",None)
+        self.note.pop("entry",None)
+        self.note.pop("age",None)
+        if self.relocate and self.now < self.relocate_until:
+            action = self.plan(s, "return_trail", self.relocate, 1.4, partial=True)
+            if action and action != "arrived":
+                self.note["source"] = "footprints"
+                return action
+            self.relocate = None
+        # After recovering a workbench the camera can stay on the feet for
+        # an entire expedition. Keep the horizon in view on clear ground.
+        if s["pitch"] < 5 and self.walked >= 3:
+            self.note["replan"] = "inspect_ground"
+            return "look_down"
+        if 32 < s["pitch"] <= 55 and self._lane(s,0):
+            self.note["replan"] = "lift_gaze"
+            return "look_up"
+        if self.walked >= self.next_glance and abs(s["pitch"]) < 40:
+            self.next_glance = self.walked+12
+            self.glance_right = not self.glance_right
+            # A glance is part of the next leg. Do not immediately turn back
+            # to a stale waypoint, and skip the glance if there is no safe arc.
+            if WALK_TURNS:
+                sign = 1 if self.glance_right else -1
+                edge = self._lane(s,0,30*sign)
+                opposite = "walk_turn_left" if sign > 0 else "walk_turn_right"
+                if edge and (not self.looks or self.looks[-1] != opposite):
+                    self.edge = edge
+                    self.roam = self.goal = None
+                    self.note.update(replan="scan_horizon",kind="scout",steer="glance")
+                    return "walk_turn_right" if sign>0 else "walk_turn_left"
+            else:
+                self.roam = None
+                self.note["replan"] = "scan_horizon"
+                return "turn_right_big" if self.glance_right else "turn_left_big"
+        if self.roam and math.hypot(self.roam[0]-s["x"], self.roam[2]-s["z"]) > 1.4:
+            action = self.plan(s, "scout", self.roam, .6)
+            if action and action != "arrived":
+                return action
+        self.roam = None
+        x, y, z = t.start
+        candidates = []
+        for radius in (6, 4, 3):
+            # Sample relative to the actual heading, not world-aligned 30°
+            # bins that can force a correction on every new waypoint.
+            for offset in range(0, 360, 30):
+                angle = s["yaw"] + offset
+                r = math.radians(angle)
+                a, b = x-round(radius*math.sin(r)), z+round(radius*math.cos(r))
+                for dy in (0, -1, 1, -2, 2):
+                    if not t.stand(a,y+dy,b):
+                        continue
+                    goal = (a+.5,y+dy,b+.5)
+                    turn = abs((angle-s["yaw"]+180)%360-180)
+                    seen = sum(self.visited[(a+i,b+j)] for i,j in DIRECTIONS+((0,0),))
+                    # Keep a broad bearing instead of zigzagging to the least
+                    # visited individual cell. Prefer unbroken ground ahead.
+                    cost = min(10,seen)*1.25 + turn/28 - radius*.40 + abs(dy)*.55
+                    if t.block(a,y+dy-1,b) == BLOCK_CODES["leaves"]:
+                        cost += 1.5
+                    candidates.append((cost,goal))
+                    break
+        goal = self._scout_goal(s, candidates)
+        if goal is not None:
+            action = self.plan(s, "scout", goal, .6)
+            if action and action != "arrived":
+                self.roam = goal
+                return action
+        # Inspect the near ground when the current view only shows the horizon.
+        if s["pitch"] < 20:
+            self.note["replan"] = "inspect_ground"
+            return "look_down"
+        # Confined space: open a confirmed face or walk out in a checked direction.
+        ray = priv.get("ray") or {}
+        if ray.get("type") in ("leaves", "log") and ray.get("distance",9) < 2.4:
+            self.note["replan"] = "clear_exit"
+            return "chop"
+        for v, _ in t.neighbors(t.start):
+            action = self.plan(s, "exit", (v[0]+.5,v[1],v[2]+.5), .1)
+            if action and action != "arrived":
+                return action
+        self.note["replan"] = "no_walkable_exit"
+        return "look_level" if abs(s["pitch"]) > 45 else "turn_right_big"

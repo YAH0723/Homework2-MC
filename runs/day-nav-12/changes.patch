@@ -1,0 +1,429 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -372,3 +372,16 @@
+ - day-nav-10 的第 3488 至 3808 刻出现一次连续 41 步树干微调。day-nav-11 增加了对已尝试角度的检查。旧记录按分支离线复测时，第 3512 刻改为短按清叶。day-nav-09 没保存完整网格，旧记录复测只使用已有目标、准星、视角和受阻数据，不推断实际地图中的后续行为。分支复测脚本在 runs/day-nav-11/branch_checks.py 和 check_gap.py。
+ - 两局没有触发真实试挖或水域受阻环视。石壁、掉头和出口选择由 tests/test_teacher_recovery.py 中构造的受限视野与状态进行验证。尚未通过实机确认探矿产出或脱困成功。两局出生点不同，不能把连续微调减少全部归因于代码。
+ - day-nav-11 在 46 和 48 动作两种配置下各 134 项通过，跳过 1 项可选自创任务。受保护文件、部署权重和采集时源码已校验，逐步回放与 64/128 配对数据已核对。
++
++## 2026-12-13 · 找煤路线分区与绕圈恢复
++
++[对比两次真实走位](runs/day-nav-12/ROUTES.html) · [第 12 版全天解说](runs/day-nav-12/NARRATED.html) · [原始回放](runs/day-nav-12/run/000-survive_day-86243/replays/teacher.html) · [补丁](runs/day-nav-12/changes.patch)
++- 未修改狩猎。课程 hunt 以累计捡到一块肉为成功，三块肉有额外里程碑。全天教师优先备两块，吃过后留一块。survive_day 没有击杀数量要求。
++- 旧教师局部选点只看附近几格，走大圈时可能反复进入同一区域。第 11 版 7264 至 7904 刻走约 66 格，净位移 3.6 格。用原始坐标离线复测可识别回环，见 check_old_loop.py 与 old-loop.log。
++- 本次只对找煤增加跨落脚点的大方向、8×8 区域重访代价和按实际水平路程判断的回环检测。单次绕障仍需检查可见地形，遇到可见煤矿优先采集，成片石壁略远时允许先接近。依据个人脚印和受限视野搜索，不读取远处或石壁内部的煤矿信息。
++- 比较窗口从备有两块肉后的首次地表搜索开始，以取煤或转入庇护为止，两局按较短时长截齐。每连续 80 步累计走至少 24 格且净位移至多为路程四分之一，标为走回附近。窗口重叠，正常绕障也可能满足。区域数是实际进入的区域，并不保证看过区域内全部地形。
++- day-nav-11 第 4024–9152 刻，累计水平路程 401.4 格，净位移 10.1 格，经过 22 个 8×8 区域，其中重新进入旧区域 36 次。走回附近的窗口为 179/557。
++- day-nav-12 第 4968–10096 刻，累计水平路程 553.2 格，净位移 73.2 格，经过 62 个 8×8 区域，其中重新进入旧区域 20 次。走回附近的窗口为 71/562。
++- 第 12 版完整搜索段触发 4 次重新选向。全天存活 23982 刻，共 2748 个宏动作。实际拾取 2 块肉、0 块煤，已封顶。两次运行的开发种子都是 86243，出生位置和搜索起点不同，单次结果不能证明跨地图收益。
++- 第 12 版在第 4968 刻取得 2 块生羊肉。之后 641 步中，620 步地表搜索，21 步水域脱困。第 6392、7184、7912、9536 刻触发重新选向。搜索段 641 步的 audit.sight.coal 都为 0，没有触发石壁接近或试挖。第 10232 刻装备木镐发生在挖掘庇护时。第 10328 刻封顶，结束时生命与饥饿均为 20，未点火把。这一局绕回附近的窗口占比从 32.1% 降到 12.6%，还存在折返，未证实采煤成功率改善。路线图展示完整搜索时段，包含脱困时经过的区域，教师内部计数只在调用地表搜索时更新。
++- 单环境 128×128，repeat=8，48 动作。两套动作配置各 142 项通过，跳过 1 项可选自创任务。未训练，未改任务、评测、部署权重。历史版本保留。开发回放已校验双分辨率配对、时间连续性和 29 个解说节点，详见 route_stats.json、paired.log。
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -62,6 +62,9 @@
+         self.day_food_since = None
+         self.day_coal_since = None
+         self.stone_trials = set()
++        self.wall_approach = None
++        self.wall_deadline = 0
++        self.wall_avoid = {}
+         self.stone_target = None
+         self.stone_until = self.stone_swings = 0
+         self.aim_retry_after = 0
+@@ -1427,10 +1430,10 @@
+         eye = (s["x"],s["y"]+EYE,s["z"])
+         def centre(k):
+             return tuple(v+.5 for v in k)
+-        def safe(k):
++        def safe(k,limit=REACH):
+             x,y,z = k
+             return (feet<=y<=feet+2 and (x,z)!=(math.floor(s["x"]),math.floor(s["z"]))
+-                    and math.dist(eye,centre(k))<=REACH
++                    and math.dist(eye,centre(k))<=limit
+                     and all(exposed.get((x+dx,y+dy,z+dz)) not in (7,8)
+                             for dx,dy,dz in faces))
+         faces = ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))
+@@ -1441,7 +1444,7 @@
+             if len(stone)<6 or len(self.stone_trials)>=12:
+                 return None
+             # Only a contiguous patch in the current view counts as a rock face.
+-            choices = []
++            choices,approaches = [],[]
+             while stone:
+                 stack = [stone.pop()]
+                 patch = set(stack)
+@@ -1456,14 +1459,37 @@
+                 if len(patch)<6:
+                     continue
+                 for k in patch:
+-                    if (not safe(k) or k in self.stone_trials
++                    if (not safe(k,7.) or k in self.stone_trials
+                             or sum(math.dist(k,q)<=4 for q in self.stone_trials)>=3):
+                         continue
+                     yaw,pitch,_ = target_angles(*delta(s,centre(k)))
+                     cost = abs(wrap(yaw-s["yaw"])) + abs(pitch-s["pitch"])
+-                    choices.append((cost+4*math.dist(eye,centre(k)),k))
++                    d = math.dist(eye,centre(k))
++                    if d<=REACH:
++                        choices.append((cost+4*d,k))
++                    elif self.wall_avoid.get(k,0)<=now:
++                        approaches.append((k!=self.wall_approach,cost+4*d,k))
+             if not choices:
++                # A visible stone face can be outside mining reach. Only
++                # approach across known terrain, without spending a probe.
++                if not approaches:
++                    return None
++                _,_,key = min(approaches)
++                if self.wall_approach is None:
++                    self.wall_deadline = now+112
++                self.wall_approach = key
++                if now<self.wall_deadline:
++                    action = self.nav.plan(s,"stone",centre(key),3.0,partial=True)
++                    if action and action!="arrived":
++                        self.nav.note["replan"] = "approach_stone"
++                        return action
++                # Skip the patch, not just this one face of the wall.
++                for _,_,other in approaches:
++                    if math.dist(key,other)<=4:
++                        self.wall_avoid[other] = now+320
++                self.wall_approach = None
+                 return None
++            self.wall_approach = None
+             _, self.stone_target = min(choices)
+             self.stone_trials.add(self.stone_target)
+             self.stone_until,self.stone_swings = now+112,0
+@@ -1505,7 +1531,10 @@
+                 return self._day_action("torch", "replace_planks", "craft_planks")
+             return self._day_action("torch", "replace_wood", self.chop_toward(s,priv))
+ 
+-        if now < self.hunt_until-560:
++        # When looking for coal, inspect visible ore and stone before
++        # clearing foliage that may be off the intended route.
++        coal_search = need_coal and (not need_food or self.focus=="coal")
++        if not coal_search and now < self.hunt_until-560:
+             clear = self._clear_leaves(s,priv)
+             if clear:
+                 return self._day_action("daylight", "clear_view", clear)
+@@ -1556,9 +1585,11 @@
+         urgent_food = need_food and (ray.get("type") in ANIMALS or
+                                     any(obj["name"] in MEAT_DROPS for obj in entities))
+         if self.focus is None or now >= self.focus_until or self.focus == "food" and not need_food or self.focus == "coal" and not need_coal:
++            prev_focus = self.focus
+             self.focus = "food" if need_food and (not need_coal or self.focus != "food") else "coal"
+             self.focus_until = now + 640
+-            nav.roam = None
++            if self.focus != prev_focus:
++                nav.roam = None
+         if ore and not urgent_food and (not food or self.focus == "coal" or
+                 ray.get("type") == "coal_ore" or min((math.hypot(*p) for p in points), default=99) <= 4):
+             return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
+@@ -1574,7 +1605,8 @@
+             if now-self.day_coal_since>=200:
+                 action = self._probe_stone(s,priv)
+                 if action:
+-                    return self._day_action("coal","probe_stone",action)
++                    reason = "approach_stone" if nav.note.get("replan")=="approach_stone" else "probe_stone"
++                    return self._day_action("coal",reason,action)
+         if need_food and not food and self.last_prey:
+             seen, name, point = self.last_prey
+             if self.prey_step and now-seen <= 32 and not s["stuck"]:
+@@ -1596,8 +1628,15 @@
+             self.last_prey = None
+         if now >= self.hunt_until-560 and self._ground(priv) in (4,5) and not self._flood_risk(priv):
+             return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
++        if self.focus=="coal" and now < self.hunt_until-560:
++            # Clear a leaf touching the player or blocking a failed stride,
++            # rather than pruning the forest during each glance.
++            if (s["stuck"] or ray.get("distance",9)<1.15) and now>=nav.coal.turn_until:
++                clear = self._clear_leaves(s,priv)
++                if clear:
++                    return self._day_action("daylight","clear_view",clear)
+         return self._day_action(self.focus, "scout_food" if self.focus == "food" else "scout_surface",
+-                                nav.scout(s,priv))
++                                nav.scout(s,priv,coal=self.focus=="coal"))
+ 
+     def _day_tool(self, action, state, priv):
+         """Switch on the actual block, not on the objective of the current phase."""
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -134,6 +134,91 @@
+         return path[::-1]
+ 
+ 
++class CoalSearch:
++    """Carry a search bearing across short, terrain-checked waypoints."""
++
++    def __init__(self):
++        self.areas = Counter()
++        self.area = None
++        self.heading = None
++        self.track = deque(maxlen=80)
++        self.last_tick = -math.inf
++        self.turn_until = 0
++        self.last_progress = 0
++
++    @staticmethod
++    def tile(x, z):
++        return math.floor(x/8),math.floor(z/8)
++
++    def _revisit(self, x, z, yaw, distance):
++        # Project a bearing onto our own footprints only. Unknown terrain
++        # is never assumed walkable and no extra world data is requested.
++        a = math.radians(yaw)
++        cell = self.tile(x-distance*math.sin(a),z+distance*math.cos(a))
++        return min(3,self.areas[cell]) if cell != self.area else 0
++
++    def _redirect(self, s):
++        x,z = s["x"],s["z"]
++        def cost(yaw):
++            repeats = sum(self._revisit(x,z,yaw,d) for d in (6,12,18,24))
++            turn = abs((yaw-s["yaw"]+180)%360-180)
++            old = abs((yaw-self.heading+180)%360-180)
++            return 5*repeats + turn/90 + (5 if old<55 else 0)
++        self.heading = min((s["yaw"]+a for a in range(0,360,30)),key=cost)%360
++        self.turn_until = s["ticks"]+32
++
++    def update(self,s):
++        now = s["ticks"]
++        x,z = s["x"],s["z"]
++        cell = self.tile(x,z)
++        if cell!=self.area:
++            self.areas[cell]+=1
++            self.area=cell
++        if now-self.last_tick>96:
++            # Recovering from water or hunting is not a failed scouting leg.
++            self.track.clear()
++            self.last_progress = now
++            self.heading = s["yaw"]%360
++            self.turn_until = 0
++        self.last_tick = now
++        if not self.track:
++            self.track.append((0.,x,z))
++            return None
++        length,a,b = self.track[-1]
++        step = math.hypot(x-a,z-b)
++        if step>=.35:
++            self.last_progress = now
++            length += step
++            self.track.append((length,x,z))
++        reason = None
++        if any(length-prev>=22 and math.hypot(x-u,z-v)<=4.5
++               for prev,u,v in self.track):
++            reason = "coal_loop"
++        elif now-self.last_progress>=192:
++            reason = "coal_blocked"
++        elif length-self.track[0][0]>=36:
++            start,u,v=self.track[0]
++            # A wide arc can miss the origin by several blocks.
++            if math.hypot(x-u,z-v)<.45*(length-start):
++                reason = "coal_loop"
++            else:
++                # Keep enough history to detect a large return arc.
++                while len(self.track)>1 and length-self.track[0][0]>64:
++                    self.track.popleft()
++        if reason:
++            self._redirect(s)
++            self.track.clear()
++            self.track.append((0.,x,z))
++            self.last_progress = now
++        return reason
++
++    def cost(self,s,goal):
++        x,z = s["x"],s["z"]
++        yaw = math.degrees(math.atan2(x-goal[0],goal[2]-z))
++        error = abs((yaw-self.heading+180)%360-180)
++        return error/16 + 2*self._revisit(x,z,yaw,8) + self._revisit(x,z,yaw,16)
++
++
+ class Navigator:
+     """Keep steering across decisions. Only observed, executed moves penalize edges."""
+ 
+@@ -142,6 +227,7 @@
+         self.failed = {}
+         self.avoid = {}
+         self.visited = Counter()
++        self.coal = CoalSearch()
+         self.trail = deque(maxlen=90)
+         self.relocate = None
+         self.relocate_until = 0
+@@ -553,19 +639,34 @@
+                 best,score = goal,cost
+         return best
+ 
+-    def scout(self, s, priv):
++    def scout(self, s, priv, *, coal=False):
+         """Commit to a reachable local destination, favor new ground and daylight."""
+         t = self.terrain
+         if self.note.get("replan") == "lost_lock":
+             return "turn_right_big"
+-        surface = self._toward_surface(s,priv)
++        if coal:
++            reason = self.coal.update(s)
++            self.note.update(coal_heading=self.coal.heading, coal_area=self.coal.area,
++                             coal_areas=len(self.coal.areas))
++            if reason:
++                self.note["coal_redirect"] = reason
++                self.roam = self.relocate = self.detour = None
++            if self.now < self.coal.turn_until:
++                diff = (self.coal.heading-s["yaw"]+180)%360-180
++                if abs(diff)>=40:
++                    self.note["replan"] = "coal_reorient"
++                    return "turn_right_big" if diff>0 else "turn_left_big"
++                self.coal.turn_until = 0
++        # Do not retrace an entire hillside just because a low canopy hid the sky.
++        surface = (self._toward_surface(s,priv) if not coal or
++                   (self.outside and self.outside[1]-s["y"]>=3 and not s["sky"]) else None)
+         if surface:
+             self.roam = None
+             return surface
+         self.note.pop("source",None)
+         self.note.pop("entry",None)
+         self.note.pop("age",None)
+-        if self.relocate and self.now < self.relocate_until:
++        if not coal and self.relocate and self.now < self.relocate_until:
+             action = self.plan(s, "return_trail", self.relocate, 1.4, partial=True)
+             if action and action != "arrived":
+                 self.note["source"] = "footprints"
+@@ -583,6 +684,10 @@
+             # to a stale waypoint, and skip the glance if there is no safe arc.
+             if WALK_TURNS:
+                 sign = 1 if self.glance_right else -1
++                if coal:
++                    error = (self.coal.heading-s["yaw"]+180)%360-180
++                    if abs(error)>25:
++                        sign = 1 if error>0 else -1
+                 edge = self._lane(s,0,30*sign)
+                 opposite = "walk_turn_left" if sign > 0 else "walk_turn_right"
+                 if edge and (not self.looks or self.looks[-1] != opposite):
+@@ -617,6 +722,8 @@
+                     # Keep a broad bearing instead of zigzagging to the least
+                     # visited individual cell. Prefer unbroken ground ahead.
+                     cost = min(10,seen)*1.25 + turn/28 - radius*.40 + abs(dy)*.55
++                    if coal:
++                        cost += self.coal.cost(s,goal)
+                     if t.block(a,y+dy-1,b) == BLOCK_CODES["leaves"]:
+                         cost += 1.5
+                     candidates.append((cost,goal))
+diff --git a/tests/test_teacher_coal.py b/tests/test_teacher_coal.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_teacher_coal.py
+@@ -0,0 +1,116 @@
++"""Coal scouting must leave a loop while respecting local visibility and safety."""
++import math
++import unittest
++
++import numpy as np
++
++from mc_rl.expert import Expert
++from mc_rl.features import EpisodeMemory, snapshot
++from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, grid_index
++from mc_rl.tasks import TaskTracker, get_task
++from mc_rl.teacher_navigation import CoalSearch, Navigator
++
++
++class CoalSearchTests(unittest.TestCase):
++    def test_wide_loop_across_different_cells(self):
++        search = CoalSearch()
++        points = [(x,0) for x in range(13)]+[(12,z) for z in range(1,9)]
++        points += [(x,8) for x in range(11,-1,-1)]+[(0,z) for z in range(7,0,-1)]
++        self.assertEqual(len(points),len(set(points)))
++        for i,(x,z) in enumerate(points):
++            why=search.update(dict(x=x,z=z,ticks=i*8,yaw=-90.))
++            if why:
++                break
++        self.assertEqual(why,"coal_loop")
++        self.assertNotEqual(search.heading,270.)
++        self.assertGreater(search.turn_until,i*8)
++
++    def test_straight_road_and_detour_keep_the_bearing(self):
++        search=CoalSearch()
++        for i in range(220):
++            x=3 if 14<=i<=20 else 0
++            s=dict(x=x,z=i,yaw=0 if not x else 90,ticks=i*8)
++            self.assertIsNone(search.update(s))
++        self.assertEqual(search.heading,0)
++        self.assertGreater(search.cost(s,(.5,0,214)),search.cost(s,(.5,0,225)))
++        self.assertGreater(len(search.areas),20)
++
++    def test_stationary_and_resumed_exploration(self):
++        search=CoalSearch()
++        for j in range(25):
++            why=search.update(dict(x=0,z=0,yaw=0,ticks=j*8))
++        self.assertEqual(why,"coal_blocked")
++        self.assertIsNone(search.update(dict(x=2,z=4,yaw=95,ticks=900)))
++        self.assertEqual(search.heading,95)
++        self.assertEqual(search.track[0][0],0)
++
++    def setUp(self):
++        self.grid=np.ones(GRID_CELLS,dtype=np.int8)
++        for x in range(-10,11):
++            for z in range(-10,11):
++                self.grid[grid_index(x,-1,z)]=BLOCK_CODES["dirt"]
++        self.raw=dict(grid=self.grid,entities=[],ray=None)
++        self.s=dict(snapshot({}),x=.5,y=64.,z=.5,yaw=0.,pitch=15.,ticks=0.,
++                    wooden_sword=1,wooden_pickaxe=1,food=20,meat=2,stick=1)
++        self.e=Expert()
++        self.task=get_task("survive_day")
++        self.e.reset(self.task)
++        self.m=EpisodeMemory()
++        self.m.observe(self.s)
++        self.t=TaskTracker(self.task)
++        self.t.start(self.s,self.m)
++        self.e.day_coal_since=300
++
++    def act(self,tick):
++        self.m.ticks=self.s["ticks"]=tick
++        move=self.e.act(self.s,self.raw,self.m,self.t)
++        self.m.last_macro=move
++        return move
++
++    def wall(self,distance):
++        for x in range(-2,3):
++            for y in range(3):
++                self.grid[grid_index(x,y,distance)]=BLOCK_CODES["stone"]
++
++    def test_approach_then_probe_visible_wall(self):
++        self.wall(5)
++        self.assertEqual(self.act(600),"forward")
++        self.assertEqual(self.e.day_reason,"approach_stone")
++        self.assertEqual(len(self.e.stone_trials),0)
++        self.wall(3)
++        self.s.update(z=2.5,pitch=0.)
++        self.raw["ray"]=dict(hit="block",type="stone",distance=2.5)
++        self.assertEqual(self.act(608),"equip_pickaxe")
++        self.assertEqual(self.e.day_reason,"probe_stone")
++        self.s["hand"]="wooden_pickaxe"
++        self.assertEqual(self.act(616),"mine_hold")
++
++    def test_prompt_coal_takes_priority_over_leaf_and_search_bearing(self):
++        self.grid[grid_index(1,1,3)]=BLOCK_CODES["coal_ore"]
++        self.raw["ray"]=dict(hit="block",type="leaves",distance=1.)
++        self.act(1000)
++        self.assertEqual(self.e.day_reason,"exposed_ore")
++
++    def test_unseen_wall_never_changes_focus(self):
++        self.wall(-5)
++        self.act(1000)
++        self.assertEqual(self.e.day_reason,"scout_surface")
++        self.assertIsNone(self.e.wall_approach)
++        self.assertIn("coal_heading",self.e.nav.note)
++        self.e.reset(self.task)
++        self.assertFalse(self.e.nav.coal.areas)
++
++    def test_water_barrier_not_overridden_by_rock_or_bearing(self):
++        self.wall(5)
++        for x in range(-10,11):
++            self.grid[grid_index(x,-1,1)]=BLOCK_CODES["water"]
++        self.s["pitch"]=30.
++        self.assertNotIn(self.act(1200),("forward","forward_jump","sprint_jump"))
++        self.assertNotEqual(self.e.day_reason,"probe_stone")
++
++    def test_non_coal_scout_does_not_record_search_area(self):
++        n=Navigator()
++        n.observe(self.s,self.raw,None)
++        n.scout(self.s,self.raw)
++        self.assertFalse(n.coal.areas)
++        self.assertNotIn("coal_heading",n.note)

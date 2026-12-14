@@ -1,0 +1,27 @@
+FF...
+======================================================================
+FAIL: test_day_uses_observed_block_and_does_not_equip_between_recipes (test_route3_capture.TestRoute3Capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 442, in test_day_uses_observed_block_and_does_not_equip_between_recipes
+    self.assertEqual(e.act(s, {}, env.mem, env.tracker), "craft_pickaxe")
+AssertionError: 'equip_sword' != 'craft_pickaxe'
+- equip_sword
++ craft_pickaxe
+
+
+======================================================================
+FAIL: test_hunt_blocked_by_trunk_then_solid_wall (test_route3_capture.TestRoute3Capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 462, in test_hunt_blocked_by_trunk_then_solid_wall
+    self.assertEqual(e.hunt(s, priv), "chop")
+AssertionError: 'forward_jump' != 'chop'
+- forward_jump
++ chop
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.027s
+
+FAILED (failures=2)

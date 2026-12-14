@@ -1,0 +1,33 @@
+day-nav-15-full
+4624 7000 n= 297 turn= 192 Counter({'scan_last_sighting': 105, 'check_nearby': 96, 'reach_last_sighting': 91, 'check_last_sighting': 5}) xz [(-151.3803468139446, -145.67150359055705), (244.16065211029445, 252.21666048280665)]
+5000 7000 n= 250 turn= 163 Counter({'scan_last_sighting': 95, 'check_nearby': 81, 'reach_last_sighting': 74}) xz [(-149.69999998807907, -145.67150359055705), (244.16065211029445, 249.29717285055665)]
+9944.0 87.0 0.0 20.0 0.0 1.0 2.0 equip_air 87.0 {'hit': 'block', 'type': 'leaves', 'distance': 1.2531617879867554} dry_site_before_dusk 138
+9952.0 87.0 0.0 20.0 0.0 1.0 2.0 dig_down 85.23152379758702 {'hit': 'block', 'type': 'leaves', 'distance': 1.119246006011963} continue_shaft 136
+10000.0 85.23152379758702 85.0 20.0 0.0 0.0 3.0 dig_down 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.8585929870605469} continue_shaft 13
+10048.0 80.0 85.0 19.0 0.0 0.0 5.0 seal_above 80.0 {'hit': 'block', 'type': 'stone', 'distance': 1.6261851787567139} continue_shaft 23
+10080.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10088.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10096.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10104.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10112.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10120.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10128.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+10440.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+14864.0 80.0 -70.0 20.0 1.0 0.0 5.0 sneak 80.58230961125521 {'hit': 'block', 'type': 'dirt', 'distance': 1.5537055730819702} sealed_without_torch 34
+14936.0 80.63588500535488 -70.0 7.333333 1.0 0.0 5.0 look_down 80.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.877008318901062} continue_shaft 13
+15000.0 79.0 35.0 0.0 1.0 0.0 0.0 turn_right_big 79.0 {'hit': 'block', 'type': 'stone', 'distance': 2.3428962230682373} continue_shaft 82
+day-nav-15
+4624 7000 n= 290 turn= 102 Counter({'scout_surface': 261, 'pursue_prey': 20, 'check_last_sighting': 3, 'scan_last_sighting': 3, 'clear_view': 2, 'reach_last_sighting': 1}) xz [(-203.56797609459278, -82.33252441155354), (171.8403735184909, 263.31788774207234)]
+5000 7000 n= 249 turn= 84 Counter({'scout_surface': 249}) xz [(-203.56797609459278, -82.33252441155354), (171.8403735184909, 252.02382476928054)]
+9944.0 63.0 24.840698 20.0 0.0 1.0 3.0 equip_air 63.0 {'hit': 'block', 'type': 'dirt', 'distance': 2.4550015926361084} dry_site_before_dusk 139
+9952.0 63.0 24.840698 20.0 0.0 1.0 3.0 dig_down 61.0 {'hit': 'block', 'type': 'dirt', 'distance': 1.9189358949661255} continue_shaft 132
+10016.0 61.0 85.0 20.0 0.0 0.0 4.0 equip_pickaxe 61.0 None continue_shaft 9
+10032.0 61.0 85.0 20.0 0.0 0.0 5.0 dig_down 60.0 {'hit': 'block', 'type': 'stone', 'distance': 1.6261851787567139} continue_shaft 9
+10080.0 60.0 85.0 20.0 0.0 0.0 5.0 seal_above 60.0 {'hit': 'block', 'type': 'stone', 'distance': 1.6261851787567139} continue_shaft 9
+10112.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3
+10120.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3
+10128.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3
+10440.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3
+14864.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3
+14936.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3
+15000.0 60.0 -70.0 20.0 1.0 0.0 4.0 sneak 60.0 {'hit': 'block', 'type': 'dirt', 'distance': 0.489523708820343} sealed_without_torch 3

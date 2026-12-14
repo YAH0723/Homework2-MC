@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from mc_rl.features import INVENTORY_ITEMS
-from mc_rl.macros import MACROS, MACRO_INDEX
+from mc_rl.macros import ACTION_SCHEMA, MACROS, MACRO_INDEX
 from mc_rl.render import render_replay, save_replay
 from mc_rl.task_env import TaskEnv, make_base_factory
 from mc_rl.tasks import TASK_NAMES
@@ -72,7 +72,7 @@ class Session:
             return
         pending = self.folder/"demo.tmp"
         with pending.open("wb") as file:
-            np.savez_compressed(file, **{key:np.stack(rows) for key,rows in self.rows.items()})
+            np.savez_compressed(file, action_schema=ACTION_SCHEMA, **{key:np.stack(rows) for key,rows in self.rows.items()})
         pending.replace(self.folder/"demo.npz")
 
     def step(self, req, log):

@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>86243 · 全天教师实况</title>
+<style>
+*{box-sizing:border-box}body{max-width:1040px;margin:26px auto;padding:0 18px;background:#101b25;color:#eaf1f7;font:16px/1.6 "Microsoft YaHei",sans-serif}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:20px;margin:6px 0}span,a{color:#8fe7c9}a{display:block;padding:12px}p{color:#b6cbd7;margin:.5em 0}
+main{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(285px,1fr);gap:16px;margin-top:15px}section,aside{border-radius:12px;background:#192b3a;padding:16px}
+img{width:100%;display:block;aspect-ratio:1;image-rendering:pixelated}#state{font-variant-numeric:tabular-nums;white-space:pre-line;color:#e8f4ff;line-height:2.05}
+pre{color:#a9c9dd;line-height:1.65;text-align:left;font-size:14px;white-space:pre-wrap}progress{width:100%;height:13px;accent-color:#70e3c0}
+#next{color:#ffd695}#done[hidden]{display:none}@media(max-width:750px){main{grid-template-columns:1fr}}
+</style>
+<h1>第 16 版 · 全天教师　<span id="mode">载入中</span></h1>
+<p>开发地图 86243 · 原生 128 × 128 · 每秒更新最近一次完成的决策，画面和背包均取自动作前。</p>
+<progress id="progress" value="0" max="24000"></progress>
+<main><section><img id="pov" alt="教师第一人称画面"><h2 id="next"></h2><p id="effect"></p></section>
+<aside><h2 id="clock"></h2><div id="state"></div><h2>最近动作</h2><pre id="past"></pre><p id="time"></p><a id="done" href="NARRATED.html" hidden>打开完整解说回放 ↗</a></aside></main>
+<script>
+const $=id=>document.getElementById(id);
+let timer;
+function frame(v){
+$('mode').textContent=v.done?'本局已结束':'实况预览';
+$('clock').textContent=v.tick+' 刻　·　第 '+v.row+' 步';
+$('progress').value=v.tick;
+$('pov').src='data:image/png;base64,'+v.pov;
+for(const k of ['state','next','past','time','effect'])$(k).textContent=v[k];
+if(v.ready){clearInterval(timer);$('done').hidden=false}
+}
+function poll(){const s=document.createElement('script');s.src='latest.js?t='+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
+timer=setInterval(poll,1100);poll();
+</script></html>

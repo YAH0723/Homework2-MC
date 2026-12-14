@@ -8,6 +8,8 @@ import numpy as np
 import torch
 
 from mc_rl.imitation import load_demos
+from mc_rl.features import vector_size
+from mc_rl.macros import ACTION_SCHEMA, NUM_MACROS
 from mc_rl.models import ActorCritic, to_tensors
 from scripts.collect_route3 import sha, validate
 from scripts.export_route3 import downsample
@@ -22,6 +24,11 @@ def check(folder, models):
         if meta['files'] or meta['row_ids']:
             raise ValueError('Inconsistent empty export')
         return job, 0
+    width = meta.get('action_count', 33)
+    dim = meta.get('vector_size', 67)
+    if ((width, dim) not in ((33, 67), (33, vector_size()), (NUM_MACROS, vector_size()))
+            or (width == NUM_MACROS and meta.get("action_schema") != ACTION_SCHEMA)):
+        raise ValueError("Invalid export schema")
     data = {}
     for size in (64, 128):
         p = folder / f'demo-{size}.npz'
@@ -29,17 +36,20 @@ def check(folder, models):
             raise ValueError(f'Hash mismatch {p}')
         with np.load(p) as f:
             np.testing.assert_array_equal(f['row_ids'], meta['row_ids'])
-        x = data[size] = load_demos([p], action_count=33)
+            if (f['mask'].shape != (meta['rows'], width) or f['vec'].shape != (meta['rows'], dim)
+                    or (width == NUM_MACROS and str(f['action_schema']) != ACTION_SCHEMA)):
+                raise ValueError("Raw data does not match declared schema")
+        x = data[size] = load_demos([p], action_count=width)
         n = meta['rows']
         if (x['pov'].shape != (n,size,size,3) or x['pov'].dtype != np.uint8
-                or x['vec'].shape != (n,67) or x['mask'].shape != (n,33)
+                or x['vec'].shape != (n,vector_size()) or x['mask'].shape != (n,width)
                 or not np.all(x['groups'] == job['seed'])
-                or not np.all((x['labels'] >= 0) & (x['labels'] < 33))
+                or not np.all((x['labels'] >= 0) & (x['labels'] < width))
                 or not x['mask'][np.arange(n), x['labels']].all()):
             raise ValueError(f'Invalid samples in {p}')
         for i in range(0, n, 64):
             batch = to_tensors({k:v[i:i+64] for k,v in x.items()}, 'cpu')
-            model = models[size]
+            model = models[width, size]
             logits, value = model(batch)
             valid = model.policy_mask(batch)
             labels = torch.as_tensor(x['labels'][i:i+64],dtype=torch.long)
@@ -60,8 +70,10 @@ def main():
     p.add_argument('exports', nargs='+', type=Path, help='One or more paired/ or reviewed/ directories')
     args = p.parse_args()
     torch.manual_seed(0)
-    models = {n:ActorCritic(67,33,pov_size=n,zero_level_mask=True).eval() for n in (64,128)}
-    models[128].load_state_dict(models[64].state_dict())
+    models = {(w,n):ActorCritic(vector_size(),w,pov_size=n,zero_level_mask=True).eval()
+              for w in (33,NUM_MACROS) for n in (64,128)}
+    for w in (33,NUM_MACROS):
+        models[w,128].load_state_dict(models[w,64].state_dict())
     jobs, counts = [], Counter()
     for root in args.exports:
         paths = sorted(root.glob('*/index.json'))

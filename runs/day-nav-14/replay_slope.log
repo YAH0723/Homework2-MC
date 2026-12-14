@@ -1,0 +1,19 @@
+Old teacher / synthetic slope on recorded states
+3976 turn_right_big food daylight_food_opportunity animal aim_animal
+3984 look_down food daylight_food_opportunity animal aim_animal
+3992 equip_sword food daylight_food_opportunity animal None
+4008 attack food daylight_food_opportunity animal None
+4024 look_level food daylight_food_opportunity animal None
+4032 turn_left food check_last_sighting last_seen None
+4040 turn_left_big coal scout_surface None coal_reorient
+Current teacher / same inputs
+3976 turn_right_big food pursue_prey animal aim_animal
+3984 look_down food pursue_prey animal aim_animal
+3992 equip_sword food pursue_prey animal None
+4008 attack food pursue_prey animal None
+4024 forward food pursue_prey animal None
+4032 turn_left food check_last_sighting last_seen None
+4040 look_down food check_last_sighting last_seen None
+Recorded actual sequence [(3976, 'turn_right_big'), (3984, 'look_down'), (3992, 'equip_sword'), (4008, 'attack'), (4024, 'look_level'), (4032, 'turn_left'), (4040, 'turn_left')]
+Island 360 Counter({'no_walkable_exit': 341, 'coal_reorient': 15, None: 4})
+First bank (10552.0, [-161.5, 65.0, 358.5])

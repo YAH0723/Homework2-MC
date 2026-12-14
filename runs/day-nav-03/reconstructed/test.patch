@@ -1,0 +1,259 @@
+--- a/tests/test_route3_capture.py
++++ b/tests/test_route3_capture.py
+@@ -7,6 +7,7 @@
+ import numpy as np
+ 
+ from mc_rl.expert import Expert
++from mc_rl.macros import ACTION_SCHEMA, MACRO_INDEX, MACROS
+ from mc_rl.imitation import load_demos
+ from mc_rl.mock_env import MockSurviveEnv
+ from mc_rl.privileged import GRID_CELLS, grid_index
+@@ -52,7 +53,7 @@
+     def test_archive_and_alignment(self):
+         with tempfile.TemporaryDirectory() as d:
+             root = Path(d)
+-            save(root/'manifest.json', dict(jobs=[self.job], macros=NAMES, native=128))
++            save(root/'manifest.json', dict(jobs=[self.job], macros=NAMES, native=128, repeat=8, action_schema=ACTION_SCHEMA, vector_size=71))
+             env = NativeEnv(lambda seed: Synthetic128(seed=seed), record=True, pov_size=128)
+             try:
+                 archive(self.job, env, root/'ep')
+@@ -83,7 +84,8 @@
+                      vec=np.zeros((1,67)), pov=np.zeros((1,128,128,3),np.uint8))
+             with self.assertRaisesRegex(ValueError, 'exceed'):
+                 load_demos([p], action_count=33)
+-            self.assertEqual(load_demos([p])['mask'].shape[1],45)
++            self.assertEqual(load_demos([p], action_count=45)['mask'].shape[1], 45)
++            self.assertFalse(load_demos([p])['mask'][0, 45])
+ 
+     def test_near_bank_lock_stall_and_reset(self):
+         e = Expert()
+@@ -326,8 +328,8 @@
+         teacher.reset(get_task("survive_day"))
+         env.mem.last_macro = "noop"
+         self.assertEqual(act(), "craft_sword")
+-        env.mem.ticks = 9000
+-        self.assertEqual(act(), "equip_pickaxe")
++        env.mem.ticks = 10500
++        self.assertEqual(act(), "dig_down")
+         self.assertEqual(teacher.day_stage, "shelter")
+ 
+     def test_day_pack_requires_real_table_and_bounded_pickup(self):
+@@ -340,19 +342,21 @@
+         def act():
+             return teacher.act(state, extract(raw), env.mem, env.tracker)
+ 
+-        self.assertEqual(act(), "equip_pickaxe")
+-        state["hand"] = "wooden_pickaxe"
++        self.assertEqual(act(), "equip_air")
++        state["hand"] = "air"
+         self.assertEqual([act(), act()], ["chop", "chop"])
+-        self.assertEqual(act(), "equip_sword")
++        self.assertNotEqual(act(), "chop")
+         raw.update(priv_ray=[1, encode_block("dirt"), 1.2],
+                    priv_entities=[[ENTITY_CODES["crafting_table"], 0, 0, 1, 1]])
+         for _ in range(5):
+             self.assertEqual(act(), "forward")
+-        self.assertEqual(act(), "equip_sword")
++        act()
++        self.assertNotEqual(teacher.day_reason, "pickup_table")
+         teacher.reset(get_task("survive_day"))
+         self.assertEqual(act(), "forward")
+         state["crafting_table"] = 1
+-        self.assertEqual(act(), "equip_sword")
++        act()
++        self.assertNotEqual(teacher.day_reason, "pickup_table")
+ 
+     def test_day_uses_resource_feedback_and_deadlines(self):
+         from mc_rl.task_env import TaskEnv
+@@ -368,17 +372,25 @@
+             self.assertEqual(e.day_reason, 'first_meal_with_reserve')
+             mem.ticks = 2784
+             e.act(dict(s, coal=0, torch=4), {}, mem, tracker)
+-            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'supplies_ready'))
++            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'survey_site'))
++            for _ in range(3):
++                self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), "turn_right_big")
++            self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), "sneak")
++            self.assertEqual(e.day_reason, "supplies_ready")
+             self.assertIsNone(e.shaft_anchor)
+             e.day_coal_since = 3000
+             mem.ticks = 7704
+             e.act(dict(s, coal=0), {}, mem, tracker)
+             self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'coal_search_exhausted'))
+             self.assertIsNone(e.shaft_anchor)
+-            self.assertEqual(e.act(dict(s, life=8, coal=0), {}, mem, tracker), 'equip_pickaxe')
++            mem.ticks = 9000
++            self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), 'sneak')
++            self.assertIsNone(e.shaft_anchor)
++            self.assertEqual(e.act(dict(s, life=8, coal=0), {}, mem, tracker), 'dig_down')
+             self.assertEqual(e.day_reason, 'urgent_shelter')
+-            mem.ticks = 9000
+-            self.assertEqual(e.act(dict(s, coal=0), {}, mem, tracker), 'equip_pickaxe')
++            e.reset(get_task("survive_day"))
++            mem.ticks = 10500
++            self.assertEqual(e.act(dict(s, coal=0), {}, mem, tracker), 'dig_down')
+             self.assertEqual(e.day_reason, 'daylight_budget')
+         finally:
+             env.close()
+@@ -395,6 +407,7 @@
+             priv = {"grid": grid}
+             self.assertFalse(e._exposed_coal(s, priv))
+             grid[grid_index(1,0,0)] = 1
++            priv["ray"] = dict(hit="block", type="coal_ore", distance=2.)
+             self.assertEqual(e.act(s, priv, mem, tracker), 'equip_pickaxe')
+             self.assertEqual(e.day_reason, 'exposed_ore')
+             anchor = (s['x'], s['y'], s['z'])
+@@ -411,6 +424,8 @@
+             self.assertEqual(e.act(dict(s, torch=3), {}, mem, tracker), 'sneak')
+             self.assertEqual(e.day_reason, 'check_light')
+             mem.last_macro = 'sneak'
++            self.assertEqual(e.act(dict(s, torch=3), {}, mem, tracker), 'sneak')
++            self.assertEqual(e.day_reason, 'torch_placed_stable')
+             self.assertEqual(e.act(dict(s, torch=3, light=s['light'] + 1), {}, mem, tracker), 'sneak')
+             self.assertEqual(e.day_reason, 'shelter_lit')
+             self.assertEqual(e.act(s, {}, mem, tracker), 'turn_right_big')
+@@ -419,6 +434,144 @@
+             self.assertEqual(e.day_light_tries, 0)
+         finally:
+             env.close()
++
++    def test_day_uses_observed_block_and_does_not_equip_between_recipes(self):
++        env = self._workbench_scene()
++        e, s = env.expert, env.state
++        s.update(table_near=1, table_offset=(0,0,1), wooden_sword=1, wooden_pickaxe=0, hand="air")
++        self.assertEqual(e.act(s, {}, env.mem, env.tracker), "craft_pickaxe")
++        s.update(wooden_pickaxe=1, hand="wooden_pickaxe")
++        for block in ("log", "leaves", "crafting_table", "dirt"):
++            self.assertEqual(e._day_tool("chop", s, {"ray": dict(hit="block", type=block)}), "equip_air")
++        env.mem.last_macro = "equip_air"
++        self.assertEqual(e._day_tool("chop", s, {"ray": dict(hit="block", type="log")}), "chop")
++        s.update(hand="air")
++        grid = np.ones(GRID_CELLS, dtype=int)
++        grid[grid_index(0,-1,0)] = 5
++        self.assertEqual(e._day_tool("dig_down", s, dict(grid=grid)), "equip_pickaxe")
++        grid[grid_index(0,-1,0)] = 4
++        self.assertEqual(e._day_tool("dig_down", s, dict(grid=grid)), "dig_down")
++        self.assertEqual(e.hunt(s, dict(ray=dict(hit="entity", type="Pig", distance=1))), "equip_sword")
++
++    def test_hunt_blocked_by_trunk_then_solid_wall(self):
++        env = self._workbench_scene()
++        e, s = env.expert, env.state
++        s.update(wooden_sword=1, hand="air", yaw=90, pitch=0, stuck=2)
++        priv = dict(entities=[dict(name="Pig", dx=-6, dy=0, dz=0)],
++                    ray=dict(hit="block", type="log", distance=.3))
++        self.assertEqual(e.hunt(s, priv), "chop")
++        priv["ray"]["type"] = "stone"
++        s.update(stuck=4)
++        self.assertEqual(e.hunt(s, priv), "turn_right_big")
++        s.update(stuck=0, yaw=150)
++        self.assertEqual(e.hunt(s, priv), "forward")
++
++    def test_table_features_come_only_from_standard_memory(self):
++        from mc_rl.features import EpisodeMemory, snapshot, vectorize
++        m = EpisodeMemory()
++        raw = {"location_stats": dict(xpos=10, zpos=12, yaw=0)}
++        s = snapshot(raw)
++        m.observe(s)
++        private = dict(raw, priv_grid=np.full(GRID_CELLS, 10), priv_ray=[1,10,1],
++                       priv_entities=[[19,1,2,3,1]], table_offset=[2,3,4])
++        vec = lambda obs: vectorize(snapshot(obs, m), 0)
++        self.assertEqual(len(vec(raw)), 71)
++        np.testing.assert_array_equal(vec(private), vec(raw))
++        np.testing.assert_array_equal(vec(private)[-4:], 0)
++        m.place_table(s)
++        np.testing.assert_allclose(vec(private)[-4:], [1,1.4/32,0,1], atol=1e-6)
++        raw["location_stats"]["yaw"] = 90
++        np.testing.assert_allclose(vec(raw)[-4:], [1,1.4/32,-1,0], atol=1e-6)
++        m.reset()
++        np.testing.assert_array_equal(vec(private)[-4:], 0)
++
++    def test_table_estimate_matches_training_and_inference_without_privilege(self):
++        from mc_rl.agents import MacroAgent
++        from mc_rl.features import vectorize
++        from mc_rl.task_env import TaskEnv
++        class Scripted(MacroAgent):
++            def choose(self, observation, state):
++                self.vec = vectorize(state, self.task_index)
++                return "place_table" if not self.macros else "noop"
++        env = TaskEnv(lambda seed: MockSurviveEnv(seed=seed, privileged=False))
++        self.addCleanup(env.close)
++        env.reset("survive_day", 8002)
++        env.base.inv["crafting_table"] = env.state["crafting_table"] = 1
++        obs, _, _, _ = env.step(MACRO_INDEX["place_table"])
++        self.assertEqual(obs["vec"][-4], 1)
++        for repeat in (1, 8):
++            base = MockSurviveEnv(seed=8002, action_repeat=repeat, privileged=False)
++            self.addCleanup(base.close)
++            agent = Scripted("survive_day")
++            raw = base.reset()
++            base.inv["crafting_table"] = raw["inventory"]["crafting_table"] = 1
++            for _ in range(16 // repeat):
++                raw, *_ = base.step(agent(raw, base))
++            agent(raw, base)
++            np.testing.assert_allclose(agent.vec[-4:], obs["vec"][-4:], atol=1e-6)
++            other = MockSurviveEnv(seed=8003, action_repeat=repeat, privileged=False)
++            self.addCleanup(other.close)
++            agent(other.reset(), other)
++            np.testing.assert_array_equal(agent.vec[-4:], 0)
++
++    def test_wait_compaction_preserves_events_and_rejects_other_protocols(self):
++        from scripts.export_route3 import compact_wait_rows
++        from mc_rl.features import snapshot
++        s = snapshot({})
++        rows = [dict(before=s, after=s, executed="sneak", legal=True, milestones=[],
++                     audit=dict(day_stage="wait", day_reason="torch_placed_stable")) for _ in range(200)]
++        rows[47]["after"] = dict(s, food=17)
++        rows[93]["milestones"] = ["night"]
++        rows[122]["executed"] = "eat"
++        rows[153]["audit"] = dict(day_stage="escape")
++        keep = compact_wait_rows(rows, set(range(len(rows))))
++        self.assertTrue({0,47,93,122,153,199} <= keep)
++        self.assertLess(len(keep), 70)
++        with tempfile.TemporaryDirectory() as d:
++            for w, schema in ((47, ""), (46, "visual47-scan3-v2"), (46, "")):
++                p = Path(d)/"other.npz"
++                np.savez(p, mask=np.ones((1,w), bool), labels=[45], action_schema=schema)
++                with self.assertRaisesRegex(ValueError, "protocol"):
++                    load_demos([p], action_count=33)
++
++    def test_placement_audit_distinguishes_returned_torch_and_light(self):
++        from scripts.export_route3 import annotate
++        from mc_rl.features import snapshot
++        a = dict(snapshot({}), torch=4, light=0, sky=0, sealed=1)
++        b = dict(a, torch=3)
++        place = dict(executed="place_torch", legal=True, before=a, after=b, milestones=["★lit"])
++        wait = dict(executed="sneak", legal=True, before=b, after=b, milestones=[])
++        evidence = lambda end: list(annotate([place, dict(wait, after=end)]))[0]["evidence"]
++        self.assertIn("torch_placed_stable", evidence(b))
++        self.assertNotIn("shelter_lit", evidence(b))
++        self.assertNotIn("torch_placed_stable", evidence(a))
++        place.update(milestones=[])
++        self.assertNotIn("torch_placed_stable", evidence(b))
++        place.update(audit={"torch_sealed_total":1}, after=dict(b, light=12))
++        self.assertIn("shelter_lit", evidence(dict(b, light=12)))
++
++    def test_legacy_policy_and_new_policy_protocol(self):
++        import torch
++        from mc_rl.models import ActorCritic, save_checkpoint, load_checkpoint
++        with tempfile.TemporaryDirectory() as d:
++            p = Path(d) / "model.pt"
++            for width in (33,45,46,47):
++                model = ActorCritic(67 if width < 46 else 71, width, arch="mlp")
++                save_checkpoint(p, model)
++                if width == 47:
++                    with self.assertRaisesRegex(ValueError, "protocol"):
++                        load_checkpoint(p, upgrade=True)
++                    continue
++                obs = dict(vec=torch.randn(2,71), mask=torch.ones(2,46,dtype=torch.bool))
++                smaller = dict(obs, vec=obs["vec"][:, :model.vec_dim], mask=obs["mask"][:, :width])
++                with torch.no_grad():
++                    old_logits, old_value = model(smaller)
++                    original, _ = load_checkpoint(p)
++                    upgraded, _ = load_checkpoint(p, upgrade=True)
++                    for m in (original, upgraded):
++                        logits, value = m(obs)
++                        torch.testing.assert_close(old_logits, logits[:, :width])
++                        torch.testing.assert_close(old_value, value)
+ 
+     def test_hunt_recovers_from_stationary_attack_without_animal_ray(self):
+         from mc_rl.privileged import ANIMALS

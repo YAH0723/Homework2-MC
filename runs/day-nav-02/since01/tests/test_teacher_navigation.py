@@ -1,0 +1,130 @@
+"""Synthetic terrain fixtures, no map-specific rules in the teacher."""
+import unittest
+
+import numpy as np
+
+from mc_rl.expert import Expert
+from mc_rl.features import EpisodeMemory, snapshot
+from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MAX, GRID_MIN, grid_index, extract
+from mc_rl.tasks import TaskTracker, get_task
+from mc_rl.teacher_navigation import Terrain
+
+
+class DayNavTests(unittest.TestCase):
+    def setUp(self):
+        self.grid = np.ones(GRID_CELLS, dtype=np.int8)
+        for x in range(GRID_MIN[0], GRID_MAX[0]+1):
+            for z in range(GRID_MIN[2], GRID_MAX[2]+1):
+                self.put(x,-1,z,"dirt")
+        self.s = dict(snapshot({}), x=.5, y=64., z=.5, yaw=0., pitch=0., wooden_pickaxe=1, wooden_sword=1)
+        self.priv = dict(grid=self.grid, entities=[], logs=[], grid_offset=(-.5,0,-.5))
+        self.mem = EpisodeMemory()
+        self.mem.observe(self.s)
+        task = get_task("survive_day")
+        self.t = TaskTracker(task)
+        self.t.start(self.s, self.mem)
+        self.e = Expert()
+        self.e.reset(task)
+
+    def put(self,x,y,z,kind):
+        self.grid[grid_index(x,y,z)] = BLOCK_CODES[kind]
+
+    def act(self, ticks=1100):
+        self.s["ticks"] = self.mem.ticks = ticks
+        return self.e.act(self.s, self.priv, self.mem, self.t)
+
+    def test_walk_jump_drop_and_ceiling(self):
+        self.put(0,0,1,"dirt")
+        t = Terrain(self.s,self.grid)
+        self.assertEqual(t.route((.5,65,1.5),.1,{}),[(0,65,1)])
+        self.put(0,2,0,"stone")
+        self.assertNotIn((0,65,1),dict(t.neighbors(t.start)))
+        self.put(0,2,0,"air")
+        for y in (-1,-2,-3):
+            self.put(1,y,0,"air")
+        self.assertFalse(any(v[0]==1 for v,_ in t.neighbors(t.start)))
+        self.put(1,-3,0,"stone")
+        self.assertIn((1,62,0),dict(t.neighbors(t.start)))
+        self.put(1,0,0,"water")
+        self.assertFalse(any(v[0]==1 for v,_ in t.neighbors(t.start)))
+
+    def test_tree_with_pig_behind_and_persistent_detour(self):
+        for y in range(4):
+            self.put(0,y,1,"log")
+        self.priv.update(ray=dict(hit="block",type="log",distance=.3),
+                         entities=[dict(name="Pig",dx=0,dy=0,dz=6)])
+        self.assertIn(self.act(),("turn_left_big","turn_right_big"))
+        route = self.e.nav.note["path"]
+        self.assertFalse(any(a==0 and b==1 for a,_,b in route))
+        self.assertGreaterEqual(len(route), 6)
+        self.s["yaw"] = 90 if route[0][0] < 0 else -90
+        self.assertEqual(self.act(1108), "forward")
+        self.assertEqual(self.e.nav.note["entity"], "Pig")
+        self.priv["entities"].append(dict(name="Cow",dx=-3,dy=0,dz=0))
+        self.act(1116)
+        self.assertEqual(self.e.nav.note["entity"],"Pig")
+
+    def test_tree_lock_lasts_until_target_disappears(self):
+        self.s.update(wooden_pickaxe=0, wooden_sword=0)
+        self.priv["logs"] = [(0,1.5,4),(5,1.5,0)]
+        self.act()
+        key = self.e.nav.lock
+        self.assertEqual(key, ("log",0,65,4))
+        self.priv["logs"].append((-1,1.5,0))
+        self.act(1108)
+        self.assertEqual(self.e.nav.lock,key)
+        self.priv["logs"].pop(0)
+        self.act(1116)
+        self.assertNotEqual(self.e.nav.lock,key)
+        self.e.reset(get_task("survive_day"))
+        self.assertIsNone(self.e.nav.lock)
+        self.assertFalse(self.e.nav.visited)
+
+    def test_failed_edge_survives_camera_rotation(self):
+        self.priv["entities"] = [dict(name="Cow",dx=0,dy=0,dz=7)]
+        self.assertEqual(self.act(),"forward")
+        edge = self.e.nav.edge
+        self.mem.last_macro = "forward"
+        self.s["stuck"] = 1
+        self.assertIn(self.act(1108), ("turn_left_big","turn_right_big"))
+        self.assertIn(edge,self.e.nav.failed)
+        self.mem.last_macro = "turn_left_big"
+        self.s["stuck"] = 0
+        self.act(1116)
+        self.assertIn(edge,self.e.nav.failed)
+        self.assertNotEqual(edge,self.e.nav.edge)
+
+    def test_unmet_needs_after_timeout_and_opportunistic_loot(self):
+        self.s.update(food=16, torch=0, meat=0, stick=1)
+        self.e.day_coal_since = 3040
+        self.e.day_food_since = 840
+        self.e.day_site_checks = 4
+        self.assertNotEqual(self.act(7072), "sneak")
+        self.assertGreater(self.e.nav.note["length"],0)
+        self.priv["entities"] = [dict(name="beef",dx=0,dy=0,dz=2)]
+        self.assertEqual(self.act(7800),"forward")
+        self.assertEqual(self.e.nav.note["kind"],"pickup")
+        self.s.update(beef=1,meat=1)
+        self.assertEqual(self.act(7816),"equip_meat")
+        self.s.update(hand="beef")
+        self.assertEqual(self.act(7824),"eat")
+        self.s.update(beef=0,meat=0,hand="air",food=19,coal=1)
+        self.assertEqual(self.act(7900),"craft_torch")
+        self.assertIn(self.act(10504),("dig_down","equip_pickaxe"))
+        self.assertEqual(self.e.day_stage,"shelter")
+
+    def test_grid_avoids_lava_and_drop_on_shortest_route(self):
+        self.put(0,0,1,"lava")
+        self.put(-1,-1,0,"water")
+        self.put(1,1,0,"log")
+        t = Terrain(self.s,self.grid)
+        self.assertEqual(list(dict(t.neighbors(t.start))),[(0,64,-1)])
+        path = t.route((.5,64,4.5),.3,{})
+        self.assertEqual(path[0],(0,64,-1))
+        self.assertEqual(path[-1],(0,64,4))
+
+    def test_coal_drop_is_privileged_and_overrides_search(self):
+        from mc_rl.privileged import ENTITY_CODES
+        self.priv = extract(dict(priv_grid=self.grid,priv_entities=[[ENTITY_CODES["coal"],0,0,2,1]]))
+        self.assertEqual(self.act(),"forward")
+        self.assertEqual(self.e.day_reason,"collect_coal")

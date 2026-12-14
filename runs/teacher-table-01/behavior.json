@@ -1,0 +1,433 @@
+{
+  "previous": {
+    "rows": 1260,
+    "spawn": [
+      222.5,
+      65.0,
+      248.5
+    ],
+    "end": {
+      "ticks": 11824.0,
+      "life": 20.0,
+      "food": 20.0,
+      "meat": 3.0,
+      "sealed": 1.0,
+      "torch": 0.0,
+      "light": 0.0,
+      "sky": 0.0,
+      "crafting_table": 0.0
+    },
+    "phase_counts": {
+      "tool_materials": 36,
+      "materials_ready": 13,
+      "stock_food": 118,
+      "scout_surface": 99,
+      "water": 19,
+      "return_to_table": 640,
+      "daylight_budget": 2,
+      "continue_shaft": 2,
+      "sealed_without_torch": 331
+    },
+    "transitions": [
+      [
+        0,
+        0.0,
+        "wood",
+        "tool_materials"
+      ],
+      [
+        13,
+        344.0,
+        "tools",
+        "materials_ready"
+      ],
+      [
+        22,
+        448.0,
+        "food",
+        "stock_food"
+      ],
+      [
+        140,
+        1616.0,
+        "coal",
+        "scout_surface"
+      ],
+      [
+        185,
+        2296.0,
+        "escape",
+        "water"
+      ],
+      [
+        204,
+        2448.0,
+        "coal",
+        "scout_surface"
+      ],
+      [
+        258,
+        3304.0,
+        "wood",
+        "tool_materials"
+      ],
+      [
+        281,
+        3728.0,
+        "tools",
+        "materials_ready"
+      ],
+      [
+        925,
+        9000.0,
+        "shelter",
+        "daylight_budget"
+      ],
+      [
+        929,
+        9176.0,
+        "wait",
+        "sealed_without_torch"
+      ]
+    ],
+    "events": {
+      "log": 5,
+      "planks": 6,
+      "stick": 2,
+      "crafting_table": 1,
+      "table_consumed": 1,
+      "wooden_sword": 1,
+      "wooden_pickaxe": 1,
+      "meat": 1,
+      "descended": 1,
+      "seal_material_used": 1
+    },
+    "post_place": [
+      18
+    ],
+    "recovered": [],
+    "raw_near_and_carried_after_pickup": [],
+    "chopped_with_sword": {
+      "dirt": 3,
+      "leaves": 7
+    },
+    "sword_lost": [
+      257
+    ],
+    "adjacent_opposite_turns": 153,
+    "opposites_returning": 147,
+    "meal_before_shelter": 0,
+    "meal_any": 0,
+    "hunger_min": 20.0,
+    "sneaking": 332,
+    "raw_128_except_ticks": {
+      "rows": 1260,
+      "unique_except_ticks": 748,
+      "ambiguous_groups": 4,
+      "ambiguous_rows": 217,
+      "examples": [
+        [
+          [
+            637,
+            "forward_jump"
+          ],
+          [
+            638,
+            "look_level"
+          ]
+        ],
+        [
+          [
+            639,
+            "turn_right_big"
+          ],
+          [
+            641,
+            "forward_jump"
+          ]
+        ],
+        [
+          [
+            642,
+            "look_up"
+          ],
+          [
+            647,
+            "turn_right_big"
+          ],
+          [
+            649,
+            "forward_jump"
+          ],
+          [
+            650,
+            "look_up"
+          ],
+          [
+            655,
+            "turn_right_big"
+          ],
+          [
+            657,
+            "forward_jump"
+          ]
+        ]
+      ]
+    }
+  },
+  "workbench": {
+    "rows": 2489,
+    "spawn": [
+      226.5,
+      69.0,
+      246.5
+    ],
+    "end": {
+      "ticks": 23998.0,
+      "life": 20.0,
+      "food": 20.0,
+      "meat": 3.0,
+      "sealed": 1.0,
+      "torch": 3.0,
+      "light": 0.0,
+      "sky": 0.0,
+      "crafting_table": 1.0
+    },
+    "phase_counts": {
+      "tool_materials": 89,
+      "materials_ready": 6,
+      "first_table": 1,
+      "place_carried_table": 3,
+      "use_local_table": 6,
+      "pack_prepare": 3,
+      "pack_table": 6,
+      "stock_food": 98,
+      "scout_surface": 87,
+      "exposed_ore": 15,
+      "replace_sticks": 1,
+      "coal_and_stick": 1,
+      "supplies_ready": 317,
+      "pickup_table": 2,
+      "daylight_budget": 1,
+      "continue_shaft": 2,
+      "sealed_with_torch": 7,
+      "check_light": 4,
+      "torch_placement_exhausted": 1840
+    },
+    "transitions": [
+      [
+        0,
+        0.0,
+        "wood",
+        "tool_materials"
+      ],
+      [
+        71,
+        1168.0,
+        "tools",
+        "materials_ready"
+      ],
+      [
+        83,
+        1384.0,
+        "food",
+        "stock_food"
+      ],
+      [
+        181,
+        2448.0,
+        "coal",
+        "scout_surface"
+      ],
+      [
+        250,
+        3656.0,
+        "wood",
+        "tool_materials"
+      ],
+      [
+        257,
+        3792.0,
+        "tools",
+        "materials_ready"
+      ],
+      [
+        263,
+        3944.0,
+        "coal",
+        "scout_surface"
+      ],
+      [
+        296,
+        4616.0,
+        "torch",
+        "replace_sticks"
+      ],
+      [
+        298,
+        4632.0,
+        "daylight",
+        "supplies_ready"
+      ],
+      [
+        475,
+        6928.0,
+        "wood",
+        "tool_materials"
+      ],
+      [
+        486,
+        7136.0,
+        "tools",
+        "materials_ready"
+      ],
+      [
+        495,
+        7320.0,
+        "daylight",
+        "supplies_ready"
+      ],
+      [
+        635,
+        9000.0,
+        "shelter",
+        "daylight_budget"
+      ],
+      [
+        638,
+        9160.0,
+        "lighting",
+        "sealed_with_torch"
+      ],
+      [
+        649,
+        9280.0,
+        "wait",
+        "torch_placement_exhausted"
+      ]
+    ],
+    "events": {
+      "log": 5,
+      "planks": 5,
+      "stick": 2,
+      "crafting_table": 4,
+      "table_consumed": 3,
+      "wooden_sword": 2,
+      "wooden_pickaxe": 2,
+      "meat": 1,
+      "coal": 2,
+      "torch": 2,
+      "descended": 1,
+      "seal_material_used": 1,
+      "torch_inventory_drop": 2
+    },
+    "post_place": [
+      76,
+      258,
+      487
+    ],
+    "recovered": [
+      82,
+      262,
+      494
+    ],
+    "raw_near_and_carried_after_pickup": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613
+    ],
+    "chopped_with_sword": {
+      "leaves": 7,
+      "dirt": 8
+    },
+    "sword_lost": [
+      249
+    ],
+    "adjacent_opposite_turns": 11,
+    "opposites_returning": 0,
+    "meal_before_shelter": 0,
+    "meal_any": 0,
+    "hunger_min": 20.0,
+    "sneaking": 1844,
+    "raw_128_except_ticks": {
+      "rows": 2489,
+      "unique_except_ticks": 1249,
+      "ambiguous_groups": 0,
+      "ambiguous_rows": 0,
+      "examples": []
+    }
+  }
+}

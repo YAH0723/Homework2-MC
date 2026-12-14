@@ -1,1 +1,5 @@
 runs/route3-*/** -text
+runs/day-*/** -text
+runs/movement-review-*/** -text
+runs/teacher-table-*/** -text
+scripts/run_day_teacher.sh text eol=lf

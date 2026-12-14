@@ -76,7 +76,8 @@ class MacroAgent:
             consumed = after.get(item, 0) < before.get(item, 0)
             if consumed:
                 if item == "crafting_table":
-                    self.mem.place_table(before)
+                    # Match TaskEnv: estimate from the pose at macro start.
+                    self.mem.place_table(self.prev_state if self.prev_state is not None else before)
                 elif item == "furnace":
                     self.mem.place_furnace(before)
                 elif item in ("dirt", "cobblestone") and self.pending == "seal_above":
@@ -88,8 +89,7 @@ class MacroAgent:
             return self._action(self.queue.pop(0), observation, env)
         state = snapshot(observation, self.mem)
         if self.pending is not None and self.prev_state is not None:
-            macro = self.pending
-            self.mem.observe(state)
+            self.mem.observe(state, previous=self.prev_state, macro=self.pending)
             state = snapshot(observation, self.mem)
         name = self.choose(observation, state)
         self.macros.append(name)

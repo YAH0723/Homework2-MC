@@ -1,0 +1,158 @@
+{
+  "rows": 2869,
+  "ticks": 23999.0,
+  "current_targets": {
+    "count": 15,
+    "first": [
+      [
+        158,
+        6.254,
+        14.15
+      ]
+    ],
+    "max_horizontal": 6.254,
+    "beyond_seven": 0,
+    "yaw_beyond_40": 0
+  },
+  "prior_targets": {
+    "count": 116,
+    "first": [
+      [
+        36,
+        21.333,
+        160.16
+      ]
+    ],
+    "max_horizontal": 21.333,
+    "beyond_seven": 95,
+    "yaw_beyond_40": 61
+  },
+  "visible_entity_checks": 152,
+  "first_seen": [
+    [
+      158,
+      2048,
+      "Cow"
+    ]
+  ],
+  "visible_animal_steps": 24,
+  "matched_animal_steps": 15,
+  "first_attack": [
+    180
+  ],
+  "attacks": 3,
+  "memory_checks": 4,
+  "signs_of_life": 1026,
+  "camera_streak": [
+    16,
+    [
+      8,
+      23
+    ]
+  ],
+  "scan": 28,
+  "trail": 29,
+  "wait_before_seal": 0,
+  "pickups": {
+    "log": [
+      [
+        33,
+        432,
+        1
+      ],
+      [
+        39,
+        560,
+        2
+      ],
+      [
+        57,
+        744,
+        3
+      ],
+      [
+        60,
+        848,
+        4
+      ],
+      [
+        64,
+        960,
+        5
+      ],
+      [
+        97,
+        1464,
+        7
+      ]
+    ],
+    "planks": [
+      [
+        98,
+        1472,
+        4
+      ],
+      [
+        99,
+        1480,
+        8
+      ],
+      [
+        100,
+        1488,
+        12
+      ]
+    ],
+    "meat": [
+      [
+        188,
+        2376,
+        1
+      ]
+    ],
+    "coal": [
+      [
+        171,
+        2208,
+        1
+      ]
+    ],
+    "torch": [
+      [
+        172,
+        2216,
+        4
+      ]
+    ],
+    "wooden_pickaxe": [
+      [
+        105,
+        1552,
+        1
+      ]
+    ],
+    "wooden_sword": [
+      [
+        104,
+        1536,
+        1
+      ]
+    ],
+    "sealed": [
+      [
+        1140,
+        10168,
+        1
+      ]
+    ]
+  },
+  "end": {
+    "log": 4.0,
+    "food": 20.0,
+    "life": 20.0,
+    "meat": 1.0,
+    "torch": 3.0,
+    "sealed": 1.0,
+    "light": 0.0
+  }
+}

@@ -1,0 +1,8 @@
+historical row 638 actual place_torch recomputed place_torch sealed_with_torch inventory 4.0 light 0.0
+historical row 639 actual sneak recomputed sneak check_light inventory 3.0 light 0.0
+historical row 640 actual turn_right_big recomputed sneak torch_placed_stable inventory 3.0 light 0.0
+mean RGB before/after/settled [ 6.48651123 45.05505371 46.30607096]
+stable event rows only [638]
+P4 checkpoint 0a50dd42398f7e3c3c42f5e5c878729a6595eb32d9f12cc9a6bf9d12d015fd34 {'vec_dim': 67, 'num_actions': 33, 'arch': 'cnn', 'hidden': 256, 'vec_hidden': 128, 'pov_size': 64, 'zero_level_mask': True}
+fixed saved inputs 139 old policy max abs logit/value deviation 0.0 0.0
+argmax disagreements 0

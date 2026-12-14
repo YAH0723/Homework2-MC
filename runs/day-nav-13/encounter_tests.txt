@@ -1,0 +1,84 @@
+    def test_coal_is_always_the_search_goal_even_with_no_food(self):
+        self.s.update(meat=0,food=12,pitch=25)
+        for tick in (600,1240,1880,2520,3900,6900):
+            self.act(tick)
+            self.assertEqual(self.e.focus,"coal")
+            self.assertEqual(self.e.day_reason,"scout_surface")
+            self.assertIn("coal_heading",self.e.nav.note)
+        self.s.update(torch=4,log=5)
+        self.act(7200)
+        self.assertEqual(self.e.day_reason,"survey_terrain")
+        self.assertIsNone(self.e.focus)
+
+    def test_roadside_encounter_resumes_bearing_after_pickup(self):
+        self.s.update(meat=2,food=20,pitch=25)
+        self.act(1000)
+        bearing=self.e.nav.coal.heading
+        self.priv["entities"]=[dict(name="Sheep",dx=0,dy=0,dz=3)]
+        self.act(1008)
+        self.assertEqual(self.e.day_stage,"food")
+        self.assertEqual(self.e.focus,"coal")
+        self.priv.update(ray=dict(hit="entity",type="Sheep",distance=2.))
+        self.assertEqual(self.act(1016),"equip_sword")
+        self.s.update(hand="wooden_sword")
+        self.assertEqual(self.act(1024),"attack")
+        self.s.update(yaw=90,pitch=30)
+        self.priv.update(ray=None,entities=[dict(name="mutton",dx=-1,dy=0,dz=0)])
+        self.assertEqual(self.act(1176),"forward")
+        self.assertEqual(self.e.nav.note["kind"],"pickup")
+        self.priv["entities"]=[]
+        self.s.update(meat=4,mutton=2)
+        self.act(1184)
+        self.assertEqual(self.e.day_reason,"scout_surface")
+        self.assertEqual(self.e.nav.note["coal_heading"],bearing)
+        self.assertIsNone(self.e.nav.roam)
+        self.assertNotIn("coal_redirect",self.e.nav.note)
+        self.assertIsNone(self.e.last_prey)
+
+    def test_prey_loss_does_not_start_a_food_patrol(self):
+        self.s.update(food=20,meat=0,pitch=25)
+        self.priv["entities"]=[dict(name="Cow",dx=0,dy=0,dz=4)]
+        self.act(900)
+        self.assertEqual(self.e.day_stage,"food")
+        self.s["yaw"]=120
+        self.priv["entities"]=[]
+        self.act(908)
+        self.assertEqual(self.e.day_reason,"check_last_sighting")
+        self.act(916)
+        self.assertEqual(self.e.day_reason,"scout_surface")
+        self.assertEqual(self.e.nav.note["coal_heading"],0)
+        self.assertIsNone(self.e.last_prey)
+
+    def test_chase_is_bounded_and_cannot_delay_shelter(self):
+        self.s.update(meat=0,pitch=20)
+        self.priv["entities"]=[dict(name="Pig",dx=0,dy=0,dz=2)]
+        self.act(1000)
+        self.assertEqual(self.e.day_stage,"food")
+        for tick in (1640,1648):
+            self.act(tick)
+            self.assertEqual(self.e.day_reason,"scout_surface")
+        self.act(1800)
+        self.assertEqual(self.e.day_stage,"food")
+        self.s["pitch"]=85
+        self.act(10000)
+        self.assertEqual(self.e.day_stage,"shelter")
+        self.e.reset(get_task("survive_day"))
+        self.assertIsNone(self.e.encounter_until)
+        self.assertIsNone(self.e.nav.coal.heading)
+
+    def test_symbolic_day_never_calls_empty_hunt(self):
+        from unittest.mock import patch
+        self.s.update(food=20,meat=0,pitch=15)
+        self.priv={}
+        with patch.object(self.e,"hunt",side_effect=AssertionError("empty patrol")):
+            self.act(1000)
+            self.assertEqual(self.e.day_reason,"scout_surface")
+            self.priv["entities"]=[dict(name="Pig",dx=0,dy=0,dz=-2)]
+            self.act(1008)
+            self.assertEqual(self.e.day_stage,"coal")
+        self.priv.update(ray=dict(hit="entity",type="Cow",distance=2.))
+        self.assertEqual(self.act(1016),"equip_sword")
+        self.priv={}
+        self.act(1024)
+        self.assertEqual(self.e.day_reason,"scout_surface")
+

@@ -1,0 +1,23 @@
+Observation-conditioned comparison only. Original grid not archived. No new trajectory, kill, seal or survival result.
+V15
+Steps committed to stale hunt on old poses: 297 Counter({'turn_right_big': 98, 'turn_left_big': 51, 'look_down': 45, 'forward': 34, 'turn_right': 22, 'turn_left': 14, 'look_level': 11, 'forward_left': 8, 'walk_turn_left': 5, 'forward_jump': 3, 'forward_right': 2, 'walk_turn_right': 2, 'look_up': 2})
+Association 5896 gap from old point 7.799 accepted -
+Association 6016 gap from old point 7.799 accepted -
+Association 6072 gap from old point 7.799 accepted -
+Association 6080 gap from old point 7.799 accepted -
+Forced observation 10000 actual dig_down proposal dig_down continue_shaft rejection None committed False
+Forced observation 10048 actual seal_above proposal seal_above continue_shaft rejection None committed True
+Forced observation 10080 actual sneak proposal sneak sealed_without_torch rejection None committed True
+Forced observation 10440 actual sneak proposal sneak sealed_without_torch rejection None committed True
+V16
+Released 4776 turn_right_big coal {'reason': 'lost_sight', 'target': 'Sheep', 'goal': (-147.97680667951468, 79.0, 247.1237792801089), 'age': 160} 25.0
+Steps committed to stale hunt on old poses: 19 Counter({'look_up': 6, 'look_down': 3, 'forward': 3, 'turn_right': 3, 'turn_right_big': 2, 'turn_left': 1, 'forward_left': 1})
+Association 5896 gap from old point 7.799 accepted Sheep
+Association 6016 gap from old point 7.799 accepted Sheep
+Association 6072 gap from old point 7.799 accepted Sheep
+Association 6080 gap from old point 7.799 accepted Sheep
+Forced observation 10000 actual dig_down proposal sneak settle_shaft rejection None committed False
+Forced observation 10048 actual seal_above proposal look_level relocate_shaft rejection unexpected_drop committed False
+Forced observation 10080 actual sneak proposal look_level relocate_shaft rejection None committed False
+Forced observation 10440 actual sneak proposal look_level relocate_shaft rejection None committed False
+PASS

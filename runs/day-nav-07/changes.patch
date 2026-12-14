@@ -1,0 +1,744 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -335,3 +335,9 @@
+ - 首轮合成前争取 6 根原木，额外探索最多 960 刻。目标需在前方约 80° 方形视场、7 格内并通过遮挡判断。追丢后最多回看 48 刻。局部导航使用可见地形和曾走过的位置。教师仍使用可见目标的传感器类别与坐标，学生协议不变。
+ - 85236 开发图两次真实全天教师各 23999 刻，生命和饥饿均 20。新增开发交互 5766 决策、47998 刻，含重置 2657.9 秒。没有增加策略训练或正式评测用量。第一局采木 7 留 4，第二局采木 6 留 3，都制作两件工具、回收工作台、拾肉 1、封顶。均未实际进食，第一局放火把未测得光照上升，第二局没发现煤。
+ - 最终版 85 步动物定位均对应当前可见动物，最远水平距离 6.89 格。封顶前覆盖 360 个水平格，仍有 699/1157 步左右转向。两局出生点不同，未验证跨地图收益。111 项测试通过，1 项可选扩展跳过，原始与压缩配对检查通过。保留原始数据，暂不将整局直接加入训练集。
++
++## 2026-12-13 · 全天教师走位和视角
++
++- [三图进度及原始回放](runs/day-nav-progress/index.html) 对应 day-nav-06 实跑版。非正式开发图 86241、86242、86243。三局自然结束，共 8768 次教师决策。[逐步回放](runs/day-nav-06/QUALITY.html) 及对应 128/64 配对校验完成。无学生训练或正式评测。
++- [当前程序说明与源码](runs/day-nav-progress/TEACHER_WALKTHROUGH.md) 对应 day-nav-07 修订版。默认 46 动作，设置 MC_RL_WALK_TURNS=1 后启用 48 动作。修订版增加路线成本、窄弯落点和镜头反向处理，默认与可选协议各 118 项测试通过、1 项可选扩展跳过。额外复测已在启动前取消，不能用 06 的回放表示 07 的实际效果。
++- 由用户查看回放、判断问题并指定改动。后续只执行指定的修改和验证，说明具体决策逻辑。
+diff --git a/ROUTE3_CAPTURE.md b/ROUTE3_CAPTURE.md
+--- a/ROUTE3_CAPTURE.md
++++ b/ROUTE3_CAPTURE.md
+@@ -137,3 +137,16 @@
+ - 进入视野的地形记忆上限 240 刻，水平每轴至多 8 格，过期或超出局部高度范围就清除。另记最近 90 个换格位置与本局访问次数，决定探索方向。高处入口来自走过且可见天空的站立点，仅在水平距离不超过 20 格且记忆不超过 2400 刻时尝试回到入口。只在手里已有木镐、探索且高度明显低于入口时触发，有尝试上限。
+ - 目标和方块类型仍由训练端游戏传感器识别，不能据此宣称 RGB 识别或与学生严格等信息。动态 FOV、屏幕亮度、体型差异和相机运动可能导致几何视野与画面不完全一致。继续保留失败片段，筛选时复核首次目击的真实画面。
+ - [两局审计](runs/day-nav-05/NOTES.md) · [首次有限视野版](runs/day-nav-04/QUALITY.html) · [入口记忆版](runs/day-nav-05/QUALITY.html)
++
++## 2026-12-13 · 边走边转的开发协议
++
++历史采集入口默认仍为 day46。要复现 [导航修订版](runs/day-nav-progress/TEACHER_WALKTHROUGH.md) 的行走方式，在独立进程启动时设置 `MC_RL_WALK_TURNS=1`。只改启动命令，无须改环境安装或权重。例如沿用上方准备好的 WSL 环境、另行分配未占用的输出目录及开发任务表。
++
++```bash
++MC_RL_WALK_TURNS=1 xvfb-run -a python -u -m scripts.collect_route3 --jobs "$jobs" --out "$out" --limit "$limit"
++MC_RL_WALK_TURNS=1 python -m scripts.check_route3 "$out/paired"
++```
++
++- 48 动作版名为 `day48-walk30-repeat8-v1`。保留编号 0–45 的全部含义，46 和 47 分别为 walk_turn_left / walk_turn_right。一拍持续前进同时每刻转 3.75°，8 刻共 30°。仅当路径支撑与净空检查通过才按弧线走。转弯遇水、陡坡、净空不足时允许停步观察。回放未采集 8 刻间的中间画面，不能直接当作游戏每刻帧率。
++- 配套导出、读取及后续训练、推理必须选对进程协议。46 动作旧进程拒绝 48 数据，不转换标签。48 模式加载带版本的 46 数据时新增位为 False；旧 33、45 动作按公共前缀处理。无版本的补齐数据仅接受公共 45 项以内的标签，额外控制列置 False。不兼容另一个分支的 47 动作。带版本的 46 权重可在 48 模式显式升级，原有头参数保留，新增动作未训练。冻结提交仍按历史环境与模型执行。
++- 仅教师导航调整，不向学生输入路径。记录中的 `audit.navigation.aim` 是短程落脚点，`steer` 记录选用的移动方式或弯道处理，`source=seen_path` 表示猎物离开视野后沿先前地形绕障。开发数据不自动纳入训练。将原地调头、原地左右抵消、移动时相邻反转和受阻分开看。
+diff --git a/ROUTE3_TRAINING_PLAN.md b/ROUTE3_TRAINING_PLAN.md
+--- a/ROUTE3_TRAINING_PLAN.md
++++ b/ROUTE3_TRAINING_PLAN.md
+@@ -183,3 +183,7 @@
+ 3. 数据负责人建立自动队列、轨迹旁表、分段报告和抽检。先 200 步，确认对齐再扩至 T1。每批交付原始记录、来源清单、删行原因、覆盖表和代表回放。
+ 4. 训练负责人先做 B0/B1，同图同更新，待补样再做 B2。首份决策报告只回答新图能否更稳定地取得原木、进入合成、主动封顶，以及每小时产出多少可学片段。
+ 5. 上述证据出来后再释放 D 和 P。短期最小可行实验为 T0/T1、匹配 BC、512 步 DAgger、两组各 2048 步 PPO，最后两项仍需通过各自放行条件并核账。若示范产出低，先停采解决具体缺口，不自动耗尽预算。
++
++### 全天教师导航开发对照 · 2026-12-13
++
++开发地图为 86241、86242、86243。实跑版为 day-nav-06，修订版为 day-nav-07。额外复测已在启动前取消。由组员查看回放并决定后续改动。指标采用首次封顶、10800 刻或自然结束中最早的边界，夜间安全等待不稀释白天比例。不同出生点不作严格同状态消融。新增的 48 动作协议仅为显式启用的开发方案，详见 [采集说明](ROUTE3_CAPTURE.md)。不将本批地图转作训练或独立测试。学生采用何种动作头仍需单独验证。
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -44,6 +44,7 @@
+         self.sight = TeacherSight()
+         self.extra_wood_until = None
+         self.last_prey = None
++        self.prey_step = None
+         self.survey_yaw = None
+         self.survey_leg = 0
+         self.survey_origin = None
+@@ -673,6 +674,8 @@
+         priv = self.sight.observe(state, priv)
+         if name == "survive_day":
+             self.nav.observe(state, priv, getattr(mem, "last_macro", None))
++            if self.nav.note.get("replan") == "yaw_conflict":
++                self.last_prey = self.prey_step = None
+         was_escaping = self.water_escape
+         if self._escaping_water(state, priv):
+             if name == "survive_day":
+@@ -900,6 +903,12 @@
+             nav.note["entity"] = name
+             nav.note["source"] = "visible"
+             self.last_prey = (nav.now, name, goal) if living else None
++            self.prey_step = None
++            if living and action.startswith("turn_") and nav.edge:
++                # Turning to negotiate an obstacle can put the animal off
++                # screen. Finish that visible terrain step before looking back.
++                a,h,b = nav.edge[1]
++                self.prey_step = (a+.5,h,b+.5)
+             if action != "arrived":
+                 return action
+             turn = self._turn_towards(state, yaw) if dist > .35 else None
+@@ -1171,12 +1180,21 @@
+             return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
+         if need_food and not food and self.last_prey:
+             seen, name, point = self.last_prey
++            if self.prey_step and now-seen <= 32 and not s["stuck"]:
++                action = nav.plan(s,"detour",self.prey_step,.2)
++                if action and action != "arrived":
++                    if not action.startswith("turn_"):
++                        self.prey_step = None
++                    nav.note["source"] = "seen_path"
++                    return self._day_action("food","finish_detour",action)
++            self.prey_step = None
+             dx,dy,dz = delta(s, point)
+             yaw, _, dist = target_angles(dx,dy+.6,dz)
+             turn = self._turn_towards(s, yaw)
+             if now-seen <= 48 and dist > .8 and (turn or abs(s["pitch"]) > 20):
+                 nav.note.update(kind="last_seen",goal=point,source="memory",
+                                 entity=name,age=now-seen)
++                self.last_prey = None
+                 return self._day_action("food","check_last_sighting",turn or "look_level")
+             self.last_prey = None
+         if now >= self.hunt_until-560 and self._ground(priv) in (4,5) and not self._flood_risk(priv):
+diff --git a/mc_rl/features.py b/mc_rl/features.py
+--- a/mc_rl/features.py
++++ b/mc_rl/features.py
+@@ -67,7 +67,7 @@
+ 
+ # 移动受阻按宏动作结算。原地跳跃、原地作业和挖井前的自动居中不算赶路。
+ HORIZONTAL_MOVES = frozenset((
+-    "forward", "back", "forward_jump", "sprint_jump",
++    "forward", "back", "forward_jump", "sprint_jump", "walk_turn_left", "walk_turn_right",
+     "strafe_left", "strafe_right", "forward_left", "forward_right", "back_left", "back_right",
+ ))
+ 
+diff --git a/mc_rl/imitation.py b/mc_rl/imitation.py
+--- a/mc_rl/imitation.py
++++ b/mc_rl/imitation.py
+@@ -13,7 +13,7 @@
+ import torch
+ import torch.nn.functional as F
+ 
+-from mc_rl.macros import ACTION_SCHEMA, HUMAN_COUNT, MACROS, NUM_MACROS
++from mc_rl.macros import ACTION_SCHEMA, HUMAN_COUNT, MACROS, NUM_MACROS, compatible, schema_for
+ from mc_rl.models import ActorCritic, LOOK_LEVEL_INDEX, PITCH_INDEX, to_tensors
+ from mc_rl.ppo import Curriculum, parse_seeds
+ from mc_rl.render import save_replay
+@@ -139,14 +139,23 @@
+         with np.load(path) as data:
+             width = data["mask"].shape[1]
+             schema = str(data["action_schema"]) if "action_schema" in data else None
+-            if (width > NUM_MACROS or schema not in (None, ACTION_SCHEMA)
+-                    or (width == NUM_MACROS and schema is None and (data["labels"] >= HUMAN_COUNT).any())):
++            # A legacy export sliced to the shared prefix may retain the
++            # parent manifest. Its labels must also fit that prefix.
++            prefix = (width <= HUMAN_COUNT and schema in (None, ACTION_SCHEMA, schema_for(46))
++                      and not (data["labels"] >= width).any())
++            old_padded = (width in (46, NUM_MACROS) and schema is None
++                          and not (data["labels"] >= HUMAN_COUNT).any())
++            if not (prefix or old_padded or compatible(width, schema)):
+                 raise ValueError(f"Incompatible macro protocol: {path}")
+             keep = np.ones(len(data["labels"]), dtype=bool)
+             if drop_idx and os.path.abspath(path) in drop_from:
+                 keep = ~np.isin(task_of_vectors(data["vec"]), drop_idx)
+             for key in ("vec", "pov", "mask", "labels"):
+-                parts[key].append(data[key][keep])
++                values = data[key][keep]
++                if key == "mask" and old_padded:
++                    # Untagged arrays may only describe the common 45 controls.
++                    values[:, HUMAN_COUNT:] = False
++                parts[key].append(values)
+             if "groups" in data:
+                 parts["groups"].append(data["groups"][keep])
+             else:
+@@ -163,7 +172,7 @@
+         parts.pop("groups", None)
+     # Explicit fixed-head mode for Route 3. Never remap a newer action to an old one.
+     if action_count is not None:
+-        if not 0 < action_count <= NUM_MACROS:
++        if not 0 < action_count <= NUM_MACROS or action_count == 47:
+             raise ValueError("Invalid action_count")
+         if any(np.any(y >= action_count) for y in parts["labels"]):
+             raise ValueError("Labels exceed requested action head; filter explicitly before loading")
+diff --git a/mc_rl/macros.py b/mc_rl/macros.py
+--- a/mc_rl/macros.py
++++ b/mc_rl/macros.py
+@@ -5,6 +5,8 @@
+ 
+ 掩码只看标准观测和智能体自己的记忆（例如自己把工作台放在了哪里），评测时同样可用。
+ """
++
++import os
+ 
+ import numpy as np
+ 
+@@ -62,13 +64,29 @@
+ MACRO_TABLE += tuple((key, "5°") for key in FINE)
+ 
+ HUMAN_COUNT = len(MACRO_TABLE)
+-ACTION_SCHEMA = "day46-fine5-air-repeat8-v1"
++# Pick one immutable protocol for the process, including worker subprocesses.
++# Old collectors/checkpoints stay on the 46-action protocol unless opted in.
++DAY46 = "day46-fine5-air-repeat8-v1"
++DAY48 = "day48-walk30-repeat8-v1"
++WALK_TURNS = os.environ.get("MC_RL_WALK_TURNS", "0") == "1"
++ACTION_SCHEMA = DAY48 if WALK_TURNS else DAY46
+ # Only this branch uses index 45 for empty hand. Do not mix with the scan-47 fork.
+ MACRO_TABLE += (("equip_air", "切换空手"),)
++if WALK_TURNS:
++    MACRO_TABLE += (("walk_turn_left", "前进并左转 30°"), ("walk_turn_right", "前进并右转 30°"))
+ MACROS = tuple(name for name, _ in MACRO_TABLE)
+ MACRO_INDEX = {name: index for index, name in enumerate(MACROS)}
+ MACRO_DESCRIPTIONS = dict(MACRO_TABLE)
+ NUM_MACROS = len(MACROS)
++
++
++def schema_for(width):
++    return {46: DAY46, 48: DAY48}.get(width)
++
++
++def compatible(width, schema):
++    # No prefix interpretation of the incompatible 47-action scan fork.
++    return (0 < width <= NUM_MACROS and width != 47 and schema == schema_for(width))
+ 
+ 
+ def _cam(pitch, yaw, repeat):
+@@ -117,6 +135,8 @@
+ def expand(name, state, repeat):
+     """宏动作 -> 底层动作覆盖列表。每个元素会合进 no_op 再发给环境。"""
+     pitch = state["pitch"]
++    if WALK_TURNS and name in ("walk_turn_left", "walk_turn_right"):
++        return [{"forward": 1, "camera": _cam(0., -30. if name.endswith("left") else 30., repeat)}]
+     if name in MOVES:
+         return [dict.fromkeys(MOVES[name], 1)]
+     if name in FINE:
+diff --git a/mc_rl/models.py b/mc_rl/models.py
+--- a/mc_rl/models.py
++++ b/mc_rl/models.py
+@@ -10,7 +10,7 @@
+ from torch.distributions import Categorical
+ 
+ from mc_rl.features import VECTOR_NAMES
+-from mc_rl.macros import ACTION_SCHEMA, MACRO_INDEX, NUM_MACROS
++from mc_rl.macros import compatible, schema_for, MACRO_INDEX, NUM_MACROS
+ 
+ # PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
+ # 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
+@@ -84,6 +84,9 @@
+     def policy_mask(self, obs):
+         """Restrict the student only when the standard pitch is exactly level."""
+         mask = obs.get("mask")
++        if mask is not None and self.num_actions == 48 and mask.shape[-1] in (33, 45, 46):
++            # No invented legal controls when consuming an old observation.
++            mask = torch.nn.functional.pad(mask, (0, 48-mask.shape[-1]), value=False)
+         if not self.zero_level_mask:
+             return mask
+         if mask is None:
+@@ -138,7 +141,7 @@
+     handle, temporary = tempfile.mkstemp(prefix="checkpoint_", suffix=".pt", dir=os.path.dirname(path) or ".")
+     os.close(handle)
+     try:
+-        torch.save({"config": model.config(), "action_schema": ACTION_SCHEMA if model.num_actions == NUM_MACROS else None, "state_dict": state_dict if state_dict is not None else model.state_dict(),
++        torch.save({"config": model.config(), "action_schema": schema_for(model.num_actions), "state_dict": state_dict if state_dict is not None else model.state_dict(),
+                     "extra": extra or {}}, temporary)
+         os.replace(temporary, path)
+     finally:
+@@ -163,9 +166,7 @@
+             raise ValueError("Expected a state-dict checkpoint, not a TorchScript archive")
+     data = torch.load(path, map_location=device, weights_only=True)
+     config = dict(data["config"])
+-    if (config["num_actions"] > NUM_MACROS
+-            or (config["num_actions"] == NUM_MACROS and data.get("action_schema") != ACTION_SCHEMA)
+-            or data.get("action_schema") not in (None, ACTION_SCHEMA)):
++    if not compatible(config["num_actions"], data.get("action_schema")):
+         raise ValueError("Incompatible macro protocol. Do not reinterpret scan controls as empty hand.")
+     model = ActorCritic(**config).to(device)
+     model.load_state_dict(data["state_dict"])
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -4,6 +4,7 @@
+ import math
+ 
+ from mc_rl.features import HORIZONTAL_MOVES
++from mc_rl.macros import WALK_TURNS
+ from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_MAX, grid_index
+ 
+ from mc_rl.teacher_sight import SUPPORT
+@@ -130,12 +131,19 @@
+         self.avoid = {k:t for k,t in self.avoid.items() if t > self.now}
+         x, z = s["x"], s["z"]
+         self.looks.append(last)
+-        if tuple(self.looks) in (("look_down","look_up")*2, ("look_up","look_down")*2):
++        # A repeated reversal with no intervening step is a contested target,
++        # not a movement collision. Release it rather than spinning to face it.
++        yaw_loop = (len(self.looks) == 4 and all((m or "").startswith("turn_") for m in self.looks)
++                    and all(("left" in a) != ("left" in b)
++                            for a,b in zip(self.looks,list(self.looks)[1:])))
++        if yaw_loop or tuple(self.looks) in (("look_down","look_up")*2, ("look_up","look_down")*2):
++            if yaw_loop and self.goal:
++                self.avoid[self.goal] = self.now+120
+             if self.lock:
+                 self.avoid[self.lock] = self.now + 120
+             self.goal = self.lock = self.roam = None
+             self.looks.clear()
+-            self.note["replan"] = "lost_lock"
++            self.note["replan"] = "yaw_conflict" if yaw_loop else "lost_lock"
+         # Preserve the last surface approach, not the map behind it. Brief
+         # flashes of sky through a shaft do not overwrite the higher waypoint.
+         self.sky_run = self.sky_run + 1 if s["sky"] else 0
+@@ -199,6 +207,110 @@
+             self.roam = self.lock = self.animal = self.goal = None
+             self.still = self.failures = 0
+ 
++    def _lane(self, s, offset, sweep=0., distance=1.85):
++        """Check a short flat footprint, including the insides of diagonal corners."""
++        t = self.terrain
++        x, y, z = t.start
++        if abs(s["y"]-y) > .1 or s["stuck"]:
++            return None
++        a, b = s["x"], s["z"]
++        n = max(8, math.ceil(distance/.2))
++        checked = {t.start}
++        last = t.start
++        edge = None
++        for j in range(1,n+1):
++            theta = math.radians(s["yaw"] + offset + sweep*j/n)
++            a -= distance/n*math.sin(theta)
++            b += distance/n*math.cos(theta)
++            pos = (math.floor(a),y,math.floor(b))
++            if pos != last:
++                if (last,pos) in self.failed:
++                    return None
++                edge = edge or (last,pos)
++                last = pos
++            for u in (math.floor(a-.29),math.floor(a+.29)):
++                for v in (math.floor(b-.29),math.floor(b+.29)):
++                    cell = (u,y,v)
++                    if cell not in checked:
++                        if not t.stand(*cell) or (t.start,cell) in self.failed:
++                            return None
++                        checked.add(cell)
++        return edge
++
++    def _stride(self, s, kind, path, straight):
++        """Look beyond grid elbows. Keep the camera near a target while sidestepping."""
++        x, y, z = self.terrain.start
++        if path[0][1] != y or abs(s["pitch"]) > 40 or s["stuck"]:
++            return None
++        # Do not turn a clear long sprint or a precise short pickup into a curve.
++        if (kind == "scout" and straight >= 5 and self.walked < self.next_glance
++                and abs((math.degrees(math.atan2(x-path[0][0],path[0][2]-z))-s["yaw"]+180)%360-180) < 12):
++            return None
++        for a,h,b in reversed(path[:5]):
++            if h != y:
++                continue
++            dx, dz = a+.5-s["x"], b+.5-s["z"]
++            d = math.hypot(dx,dz)
++            if d < 1.3:
++                continue
++            heading = math.degrees(math.atan2(-dx,dz))
++            diff = (heading-s["yaw"]+180)%360-180
++            if not self._lane(s,diff,distance=d):
++                continue
++            # Commit to the first clear line, never shortcut a cliff to keep speed.
++            moves = []
++            opposite = "walk_turn_left" if diff > 0 else "walk_turn_right"
++            reverse = self.looks and self.looks[-1] == opposite
++            # Don't steer 30 degrees to correct half that error. After a
++            # curve, keep the bearing if the next stride is safe and useful.
++            tolerance = (27 if reverse else 19) if kind == "scout" else 13
++            if abs(diff) <= tolerance:
++                moves.append(("forward",0,0))
++            if WALK_TURNS and 12 <= abs(diff) <= 41 and not (reverse and kind == "scout"):
++                sweep = 30 if diff > 0 else -30
++                moves.append(("walk_turn_right" if diff>0 else "walk_turn_left",0,sweep))
++            if 29 <= abs(diff) <= 61:
++                moves.append(("forward_right" if diff>0 else "forward_left",45 if diff>0 else -45,0))
++            if 72 <= abs(diff) <= 108 and (kind in ("animal","pickup") or d < 2.65):
++                moves.append(("strafe_right" if diff>0 else "strafe_left",90 if diff>0 else -90,0))
++            for action,offset,turn in moves:
++                edge = self._lane(s,offset,turn)
++                if edge:
++                    self.edge = edge
++                    self.note.update(aim=(a,h,b), steer=action)
++                    return action
++            break
++        return None
++
++    def _bend(self, s, path):
++        """Follow a tight elbow into the next tile instead of overshooting it."""
++        t = self.terrain
++        x,y,z = t.start
++        a,h,b = path[0]
++        u,k,v = path[1]
++        if (h != y or k != y or abs(x-u) != 1 or abs(z-v) != 1
++                or abs(s["y"]-y) > .1 or s["stuck"]):
++            return None
++        side = (x+u-a, y, z+v-b)
++        if (t.start,side) in self.failed or not (t.stand(*side) or t.block(*side) in SOLID):
++            return None
++        # The inside corner must be walkable or a wall to slide along.
++        # Both landing cells must be level. Reject liquid and unseen ground.
++        bearing = math.degrees(math.atan2(x-u, v-z))
++        diff = (bearing-s["yaw"]+180)%360-180
++        for angle,move in ((0,"forward"),(45,"forward_right"),(-45,"forward_left"),
++                           (90,"strafe_right"),(-90,"strafe_left")):
++            if abs(diff-angle) > 12:
++                continue
++            theta = math.radians(s["yaw"]+angle)
++            end = (math.floor(s["x"]-1.75*math.sin(theta)),y,
++                   math.floor(s["z"]+1.75*math.cos(theta)))
++            if end != path[1] and not (t.stand(*end) or t.block(*end) in SOLID):
++                continue
++            self.note.update(corner=True,steer="bend",aim=path[1])
++            return move
++        return None
++
+     def plan(self, s, kind, goal, radius, partial=False):
+         """Return a macro, 'arrived', or None. No plan crosses unobserved terrain."""
+         key = (kind, *map(math.floor, goal))
+@@ -229,8 +341,35 @@
+         # stretch and avoid changing heading solely to recenter by a fraction.
+         yaw = math.degrees(math.atan2(-dx, dz))
+         angle = (yaw-s["yaw"]+180) % 360 - 180
++        # Already aimed at a visible trunk but the ray missed: approach on
++        # that bearing rather than turning away to face the centre of a tile.
++        if kind in ("log","coal_ore") and len(path) == 1 and h == y and abs(angle) <= 23:
++            edge = self._lane(s,0,distance=1.15)
++            if edge and edge[1] == path[0]:
++                self.note["steer"] = "close_in"
++                return "forward"
++        if len(path) >= 2 and (kind in ("scout","return_surface","return_trail") or len(path) > 2):
++            move = self._stride(s,kind,path,straight)
++            if move:
++                return move
++        if len(path) >= 2 and kind in ("scout","return_surface","return_trail"):
++            bend = self._bend(s,path)
++            if bend:
++                return bend
++        # Side-step one known edge to keep sight of a moving target. Do not
++        # blindly move a second cell if the route steps down or ends at water.
++        if kind in ("animal","pickup") and 74 <= abs(angle) <= 106 and h == y:
++            edge = self._lane(s,90 if angle>0 else -90)
++            if edge and edge[1] == path[0]:
++                self.note["steer"] = "strafe"
++                return "strafe_right" if angle>0 else "strafe_left"
+         if abs(angle) > 100 and len(path) <= 2 and h == y and abs(angle) >= 165:
+             return "back"
++        if 12 <= abs(angle) <= 21 and h > y and not s["stuck"]:
++            theta = math.radians(s["yaw"])
++            if (math.floor(s["x"]-math.sin(theta)), math.floor(s["z"]+math.cos(theta))) == (a,b):
++                self.note["steer"] = "rise"
++                return "forward_jump"
+         if abs(angle) >= 40:
+             return "turn_right_big" if angle > 0 else "turn_left_big"
+         if abs(angle) >= 12:
+@@ -292,6 +431,29 @@
+         self.exit_moves = 0
+         return None
+ 
++    def _scout_goal(self, s, candidates):
++        """Prefer a walkable line over a nominally close goal across a cliff."""
++        best, score = None, math.inf
++        t = self.terrain
++        for base, goal in sorted(candidates)[:10]:
++            if base >= score:
++                break
++            if ("scout", *map(math.floor,goal)) in self.avoid:
++                continue
++            path = t.route(goal, .6, self.failed)
++            if not path:
++                continue
++            legs = [(b[0]-a[0],b[2]-a[2]) for a,b in zip([t.start]+path,path)]
++            heading = math.degrees(math.atan2(-legs[0][0],legs[0][1]))
++            turn = abs((heading-s["yaw"]+180)%360-180)
++            corners = sum(a != b for a,b in zip(legs, legs[1:]))
++            climbs = sum(abs(b[1]-a[1]) for a,b in zip([t.start]+path,path))
++            direct = math.hypot(goal[0]-s["x"],goal[2]-s["z"])
++            cost = base + turn/80 + .4*corners + .25*climbs + .45*max(0,len(path)-direct)
++            if cost < score:
++                best, score = goal,cost
++        return best
++
+     def scout(self, s, priv):
+         """Commit to a reachable local destination, favor new ground and daylight."""
+         t = self.terrain
+@@ -310,11 +472,32 @@
+                 self.note["source"] = "footprints"
+                 return action
+             self.relocate = None
++        # After recovering a workbench the camera can stay on the feet for
++        # an entire expedition. Keep the horizon in view on clear ground.
++        if s["pitch"] < 5 and self.walked >= 3:
++            self.note["replan"] = "inspect_ground"
++            return "look_down"
++        if 32 < s["pitch"] <= 55 and self._lane(s,0):
++            self.note["replan"] = "lift_gaze"
++            return "look_up"
+         if self.walked >= self.next_glance and abs(s["pitch"]) < 40:
+             self.next_glance = self.walked+12
+             self.glance_right = not self.glance_right
+-            self.note["replan"] = "scan_horizon"
+-            return "turn_right_big" if self.glance_right else "turn_left_big"
++            # A glance is part of the next leg. Do not immediately turn back
++            # to a stale waypoint, and skip the glance if there is no safe arc.
++            if WALK_TURNS:
++                sign = 1 if self.glance_right else -1
++                edge = self._lane(s,0,30*sign)
++                opposite = "walk_turn_left" if sign > 0 else "walk_turn_right"
++                if edge and (not self.looks or self.looks[-1] != opposite):
++                    self.edge = edge
++                    self.roam = self.goal = None
++                    self.note.update(replan="scan_horizon",kind="scout",steer="glance")
++                    return "walk_turn_right" if sign>0 else "walk_turn_left"
++            else:
++                self.roam = None
++                self.note["replan"] = "scan_horizon"
++                return "turn_right_big" if self.glance_right else "turn_left_big"
+         if self.roam and math.hypot(self.roam[0]-s["x"], self.roam[2]-s["z"]) > 1.4:
+             action = self.plan(s, "scout", self.roam, .6)
+             if action and action != "arrived":
+@@ -323,7 +506,10 @@
+         x, y, z = t.start
+         candidates = []
+         for radius in (6, 4, 3):
+-            for angle in range(0, 360, 30):
++            # Sample relative to the actual heading, not world-aligned 30°
++            # bins that can force a correction on every new waypoint.
++            for offset in range(0, 360, 30):
++                angle = s["yaw"] + offset
+                 r = math.radians(angle)
+                 a, b = x-round(radius*math.sin(r)), z+round(radius*math.cos(r))
+                 for dy in (0, -1, 1, -2, 2):
+@@ -332,12 +518,15 @@
+                     goal = (a+.5,y+dy,b+.5)
+                     turn = abs((angle-s["yaw"]+180)%360-180)
+                     seen = sum(self.visited[(a+i,b+j)] for i,j in DIRECTIONS+((0,0),))
+-                    cost = min(20,seen)*2 + turn/50 - radius*.35 + abs(dy)*.45
++                    # Keep a broad bearing instead of zigzagging to the least
++                    # visited individual cell. Prefer unbroken ground ahead.
++                    cost = min(10,seen)*1.25 + turn/28 - radius*.40 + abs(dy)*.55
+                     if t.block(a,y+dy-1,b) == BLOCK_CODES["leaves"]:
+                         cost += 1.5
+                     candidates.append((cost,goal))
+                     break
+-        for _, goal in sorted(candidates)[:10]:
++        goal = self._scout_goal(s, candidates)
++        if goal is not None:
+             action = self.plan(s, "scout", goal, .6)
+             if action and action != "arrived":
+                 self.roam = goal
+diff --git a/scripts/collect_route3.py b/scripts/collect_route3.py
+--- a/scripts/collect_route3.py
++++ b/scripts/collect_route3.py
+@@ -11,7 +11,7 @@
+ import numpy as np
+ 
+ from mc_rl.expert import Expert
+-from mc_rl.macros import ACTION_SCHEMA, MACROS
++from mc_rl.macros import ACTION_SCHEMA, MACROS, schema_for
+ from mc_rl.features import vector_size
+ from mc_rl.render import render_replay, save_replay
+ from mc_rl.task_env import TaskEnv, make_base_factory
+@@ -82,7 +82,7 @@
+         if image.shape != (128, 128, 3) or image.dtype != np.uint8:
+             raise ValueError(f'Expected native 128 RGB uint8, got {image.shape} {image.dtype}')
+         obs = super().observation(raw)
+-        if obs['vec'].shape != (vector_size(),) or len(NAMES) != 46 or not np.isfinite(obs['vec']).all():
++        if obs['vec'].shape != (vector_size(),) or schema_for(len(NAMES)) != ACTION_SCHEMA or not np.isfinite(obs['vec']).all():
+             raise ValueError('Unexpected Route 3 feature schema')
+         return obs
+ 
+diff --git a/tests/test_teacher_navigation.py b/tests/test_teacher_navigation.py
+--- a/tests/test_teacher_navigation.py
++++ b/tests/test_teacher_navigation.py
+@@ -60,8 +60,9 @@
+             self.put(0,y,1,"log")
+         self.priv.update(ray=dict(hit="block",type="log",distance=.3),
+                          entities=[dict(name="Pig",dx=0,dy=0,dz=6)])
+-        self.assertIn(self.plan_food(),("turn_left_big","turn_right_big"))
++        action = self.plan_food()
+         route = self.e.nav.note["path"]
++        self.assertEqual(action,"strafe_right" if route[0][0] < 0 else "strafe_left")
+         self.assertFalse(any(a==0 and b==1 for a,_,b in route))
+         self.assertGreaterEqual(len(route), 6)
+         self.s["yaw"] = 90 if route[0][0] < 0 else -90
+@@ -70,6 +71,93 @@
+         self.priv["entities"].append(dict(name="Cow",dx=-3,dy=0,dz=0))
+         self.plan_food(1116)
+         self.assertEqual(self.e.nav.note["entity"],"Pig")
++
++    def test_offscreen_animal_does_not_undo_detour(self):
++        # Reproduce the left/right flip: a tree forces a side approach and
++        # neither flank has two clear cells to strafe through.
++        for x,z in ((0,1),(-2,0),(2,0)):
++            for y in range(3):
++                self.put(x,y,z,"log")
++        self.priv.update(entities=[dict(name="Cow",dx=0,dy=0,dz=6)])
++        self.e.mem = self.mem
++        a = self.plan_food()
++        self.assertIn(a,("turn_left_big","turn_right_big"))
++        self.priv["entities"] = []
++        self.s["yaw"] = 60 if "right" in a else -60
++        for i in range(1,4):
++            self.mem.ticks = self.s["ticks"] = 1100+8*i
++            self.e.nav.observe(self.s,self.priv,a)
++            a = self.e._day_resources(self.s,self.priv,self.t)
++            self.assertEqual(self.e.day_reason,"finish_detour")
++            if a == "forward":
++                break
++            self.assertEqual(a,"turn_right" if self.s["yaw"]>0 else "turn_left")
++            self.s["yaw"] += 15 if "right" in a else -15
++        self.assertEqual(a,"forward")
++        self.assertIsNone(self.e.prey_step)
++
++    def test_flat_diagonal_and_curve_do_not_cross_water_or_gap(self):
++        n = self.e.nav
++        n.observe(self.s,self.priv,None)
++        from mc_rl.macros import WALK_TURNS
++        self.assertEqual(n.plan(self.s,"scout",(3.5,64,3.5),.1),
++                         "walk_turn_left" if WALK_TURNS else "forward_left")
++        self.assertTrue(n._lane(self.s,0,-30))
++        for block in ("water","air","lava"):
++            self.put(0,-1,1,block)
++            self.assertIsNone(n._lane(self.s,0,-30))
++            self.assertIsNone(n._lane(self.s,-45))
++        self.put(0,-1,1,"dirt")
++        self.put(1,1,1,"log")
++        self.assertIsNone(n._lane(self.s,0,-30))
++
++    def test_aimed_tree_miss_does_not_realign_to_grid(self):
++        self.s.update(x=.10,z=.40,yaw=-15.,pitch=30.)
++        self.put(0,0,2,"log")
++        self.priv.update(logs=[(.4,.5,2.1)],ray=dict(type="air",distance=1.2))
++        n = self.e.nav
++        n.observe(self.s,self.priv,"turn_left")
++        self.assertEqual(self.e._day_block(self.s,self.priv,"log",None),"forward")
++        self.assertEqual(n.note["steer"],"close_in")
++        self.put(0,-1,1,"water")
++        n.observe(self.s,self.priv,"turn_left")
++        self.assertNotEqual(self.e._day_block(self.s,self.priv,"log",None),"forward")
++
++    def test_no_countersteer_on_open_lane_or_drifting_camera(self):
++        n = self.e.nav
++        self.s.update(yaw=105.,pitch=24.)
++        n.observe(self.s,self.priv,"walk_turn_right")
++        self.assertEqual(n.plan(self.s,"scout",(-4.5,64,.5),.6),"forward")
++        self.s["pitch"] = 39.
++        self.assertEqual(n.scout(self.s,self.priv),"look_up")
++        self.s["pitch"] = 24.
++        for m in ("turn_left","turn_right")*2:
++            n.observe(self.s,self.priv,m)
++        self.assertEqual(n.note.get("replan"),"yaw_conflict")
++        self.assertFalse(n.failed)
++
++    def test_bend_uses_next_landing_and_rejects_water(self):
++        # Slight momentum has taken the player past a one-block turn.
++        n = self.e.nav
++        self.s.update(x=.30,z=.236,yaw=135.)
++        n.observe(self.s,self.priv,"turn_right")
++        path = [(0,64,-1),(-1,64,-1),(-2,65,-1)]
++        self.put(-1,0,0,"dirt")
++        self.assertEqual(n._bend(self.s,path),"forward")
++        self.put(-1,0,0,"water")
++        self.assertIsNone(n._bend(self.s,path))
++        self.put(-1,0,0,"air")
++        self.put(-1,-1,0,"air")
++        self.assertIsNone(n._bend(self.s,path))
++
++    def test_scout_prefers_open_route_over_shorter_detour(self):
++        n = self.e.nav
++        n.observe(self.s,self.priv,None)
++        for z in (1,2,3):
++            self.put(0,0,z,"water")
++        open_lane=(4.5,64,.5)
++        goal=n._scout_goal(self.s,[(0,(.5,64,4.5)),(.1,open_lane)])
++        self.assertEqual(goal,open_lane)
+ 
+     def test_tree_lock_lasts_until_target_disappears(self):
+         self.s.update(wooden_pickaxe=0, wooden_sword=0)
+diff --git a/tests/test_teacher_sight.py b/tests/test_teacher_sight.py
+--- a/tests/test_teacher_sight.py
++++ b/tests/test_teacher_sight.py
+@@ -110,7 +110,8 @@
+         for i in range(12):
+             self.s["z"] = i+.5
+             moves.append(self.act(i*8))
+-        self.assertIn("turn_left_big", moves)
++        from mc_rl.macros import WALK_TURNS
++        self.assertIn("walk_turn_left" if WALK_TURNS else "turn_left_big", moves)
+         self.assertIsNone(self.e.last_prey)
+ 
+     def test_mock_still_respects_cone_and_range(self):
+diff --git a/tests/test_walk_turns.py b/tests/test_walk_turns.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_walk_turns.py
+@@ -0,0 +1,69 @@
++"""Verify the opt-in walking protocol in a separate process."""
++import os
++from pathlib import Path
++import subprocess
++import sys
++import unittest
++
++
++class WalkTurnsTest(unittest.TestCase):
++    def test_walk_protocol(self):
++        env = dict(os.environ, MC_RL_WALK_TURNS="1", OMP_NUM_THREADS="2", PYTHONPATH=".")
++        subprocess.run([sys.executable, str(Path(__file__).resolve())], check=True, env=env,
++                       cwd=Path(__file__).resolve().parents[1])
++
++
++if __name__ == "__main__":
++    import tempfile
++    import numpy as np
++    import torch
++    from mc_rl.macros import MACROS, expand, DAY46, DAY48, ACTION_SCHEMA, compatible
++    from mc_rl.agents import MacroAgent
++    from mc_rl.features import vector_size
++    from mc_rl.imitation import load_demos
++    from mc_rl.models import ActorCritic, load_checkpoint, save_checkpoint
++
++    assert len(MACROS) == 48 and MACROS[45] == "equip_air" and ACTION_SCHEMA == DAY48
++    assert not compatible(47,None) and not compatible(48,DAY46)
++    agent = MacroAgent()
++    for i,yaw in ((46,-30.),(47,30.)):
++        step = expand(MACROS[i],dict(pitch=17),8)
++        for repeat in (1,8):
++            actions = agent._emit(step,repeat)
++            assert len(actions)*repeat == 8 and all(a["forward"] for a in actions)
++            np.testing.assert_allclose(np.sum([a["camera"] for a in actions],axis=0)*repeat,[0,yaw])
++
++    with tempfile.TemporaryDirectory() as temp:
++        path = Path(temp)
++        vec = vector_size()
++        files = []
++        for w,schema in ((46,DAY46),(48,DAY48)):
++            p = path/f"{w}.pt"
++            model = ActorCritic(vec,w,arch="mlp")
++            save_checkpoint(p,model)
++            upgraded,_ = load_checkpoint(p,upgrade=True)
++            torch.testing.assert_close(upgraded.pi.weight[:w],model.pi.weight)
++            assert upgraded.num_actions == 48
++            files.append(p.with_suffix(".npz"))
++            np.savez(files[-1],labels=[w-1],vec=np.zeros((1,vec)),pov=np.zeros((1,64,64,3),np.uint8),
++                     mask=np.ones((1,w),bool),groups=[w],action_schema=schema)
++        m = upgraded.policy_mask({"mask":torch.ones((1,46),dtype=torch.bool)})
++        assert m.shape == (1,48) and not m[:,46:].any()
++        for label in (44,45,46,47):
++            legacy = path/"padded.npz"
++            np.savez(legacy,labels=[label],vec=np.zeros((1,vec)),pov=np.zeros((1,64,64,3),np.uint8),
++                     mask=np.ones((1,48),bool))
++            try:
++                values = load_demos([legacy])
++            except ValueError:
++                assert label >= 45
++            else:
++                assert label == 44 and not values["mask"][:,45:].any()
++        data = load_demos(files)
++        assert data["labels"].tolist() == [45,47] and not data["mask"][0,46:].any()
++        try:
++            load_demos(files,action_count=46)
++        except ValueError:
++            pass
++        else:
++            raise AssertionError("Walk controls must not be treated as old actions")

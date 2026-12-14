@@ -1,0 +1,115 @@
+FEFFEF
+======================================================================
+ERROR: test_dry_detour_wins_even_if_a_water_shortcut_exists (test_teacher_shore.ShoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 57, in test_dry_detour_wins_even_if_a_water_shortcut_exists
+    path=t.route((.5,64,3.5),.1,{},water=True)
+TypeError: route() got an unexpected keyword argument 'water'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='low_air')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='lava')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='roof')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='one_high')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='wrong_ray')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='no_tool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_never_cut_wrong_face_or_hazard (test_teacher_shore.ShoreTests) (case='unknown')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 135, in test_never_cut_wrong_face_or_hazard
+    self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
+AttributeError: 'Expert' object has no attribute '_bank_step'
+
+======================================================================
+ERROR: test_no_known_landing_and_lava_are_not_crossings (test_teacher_shore.ShoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 85, in test_no_known_landing_and_lava_are_not_crossings
+    self.assertIsNone(t.route((.5,64,3.5),.1,{},water=True))
+TypeError: route() got an unexpected keyword argument 'water'
+
+======================================================================
+FAIL: test_attempt_cap_and_reset (test_teacher_shore.ShoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 141, in test_attempt_cap_and_reset
+    self.assertIn("mine_hold",moves)
+AssertionError: 'mine_hold' not found in ['turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_left_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_left_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_left_big', 'turn_right_big', 'turn_right_big']
+
+======================================================================
+FAIL: test_mine_only_upper_dirt_and_wait_for_actual_step (test_teacher_shore.ShoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 98, in test_mine_only_upper_dirt_and_wait_for_actual_step
+    self.assertEqual(self.act(),"mine_hold")
+AssertionError: 'turn_right_big' != 'mine_hold'
+- turn_right_big
++ mine_hold
+
+
+======================================================================
+FAIL: test_no_dry_exit_one_scan_then_commit_to_landing (test_teacher_shore.ShoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 69, in test_no_dry_exit_one_scan_then_commit_to_landing
+    self.assertIn("forward_jump",moves)
+AssertionError: 'forward_jump' not found in ['turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big', 'turn_right_big']
+
+======================================================================
+FAIL: test_stone_needs_pickaxe_and_dirt_uses_empty_hand (test_teacher_shore.ShoreTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_shore.py", line 110, in test_stone_needs_pickaxe_and_dirt_uses_empty_hand
+    self.assertEqual(self.act(),"equip_pickaxe")
+AssertionError: 'turn_right_big' != 'equip_pickaxe'
+- turn_right_big
++ equip_pickaxe
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.131s
+
+FAILED (failures=4, errors=9)

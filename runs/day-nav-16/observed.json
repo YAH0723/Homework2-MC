@@ -1,0 +1,635 @@
+{
+  "seed": 86243,
+  "spawn": [
+    -161.5,
+    93.0,
+    248.5
+  ],
+  "ticks": 23987.0,
+  "decisions": 2666,
+  "end": {
+    "food": 20.0,
+    "life": 20.0,
+    "meat": 1.0,
+    "log": 17.0,
+    "planks": 1.0,
+    "crafting_table": 1.0,
+    "torch": 0.0,
+    "coal": 0.0,
+    "sealed": 1.0,
+    "alive": 1.0
+  },
+  "illegal": 0,
+  "actions": {
+    "turn_right": 85,
+    "look_down": 50,
+    "turn_left": 107,
+    "forward": 301,
+    "turn_right_big": 195,
+    "mine_hold": 70,
+    "look_up": 33,
+    "chop": 55,
+    "equip_air": 8,
+    "fine_right": 1,
+    "fine_down": 3,
+    "turn_left_big": 84,
+    "look_level": 18,
+    "fine_left": 1,
+    "fine_up": 2,
+    "forward_jump": 82,
+    "craft_planks": 3,
+    "craft_stick": 1,
+    "craft_table": 1,
+    "place_table": 1,
+    "craft_sword": 1,
+    "craft_pickaxe": 1,
+    "walk_turn_right": 24,
+    "walk_turn_left": 12,
+    "equip_sword": 1,
+    "attack": 3,
+    "forward_right": 5,
+    "back": 1,
+    "sneak": 1507,
+    "forward_left": 1,
+    "dig_down": 7,
+    "seal_above": 2
+  },
+  "reasons": {
+    "tool_materials": 52,
+    "morning_reserve": 307,
+    "materials_ready": 4,
+    "first_table": 1,
+    "place_carried_table": 1,
+    "use_local_table": 2,
+    "pack_prepare": 1,
+    "pack_table": 2,
+    "scout_surface": 564,
+    "clear_view": 10,
+    "pursue_prey": 15,
+    "check_last_sighting": 5,
+    "water": 7,
+    "dry_site_before_dusk": 1,
+    "relocate_shaft": 177,
+    "continue_shaft": 7,
+    "settle_shaft": 8,
+    "short_dig": 2,
+    "seal_checked_shaft": 2,
+    "sealed_without_torch": 1498
+  },
+  "turns": [
+    {
+      "begin": 10152,
+      "end": 10392,
+      "decisions": 30,
+      "x0": -235.21,
+      "y0": 71.0,
+      "z0": 148.58,
+      "x1": -235.21,
+      "y1": 71.0,
+      "z1": 148.58,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 11016,
+      "end": 11256,
+      "decisions": 30,
+      "x0": -229.4,
+      "y0": 71.0,
+      "z0": 147.25,
+      "x1": -229.4,
+      "y1": 71.0,
+      "z1": 147.25,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 10400,
+      "end": 10488,
+      "decisions": 11,
+      "x0": -235.7,
+      "y0": 69.0,
+      "z0": 148.58,
+      "x1": -235.7,
+      "y1": 69.0,
+      "z1": 148.58,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 11264,
+      "end": 11352,
+      "decisions": 11,
+      "x0": -229.4,
+      "y0": 69.0,
+      "z0": 147.7,
+      "x1": -229.4,
+      "y1": 69.0,
+      "z1": 147.7,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 10512,
+      "end": 10576,
+      "decisions": 8,
+      "x0": -235.7,
+      "y0": 69.0,
+      "z0": 148.58,
+      "x1": -235.7,
+      "y1": 69.0,
+      "z1": 148.58,
+      "horizontal": 0.0
+    }
+  ],
+  "hunt": [
+    {
+      "begin": 5840,
+      "end": 6032,
+      "decisions": 20,
+      "x0": -141.98,
+      "y0": 77.23,
+      "z0": 259.7,
+      "x1": -134.85,
+      "y1": 76.0,
+      "z1": 252.58,
+      "horizontal": 10.08,
+      "targets": {
+        "Sheep": 20
+      },
+      "meat_before": 0.0,
+      "meat_after": 1.0,
+      "following": "scout_surface"
+    }
+  ],
+  "water": [
+    {
+      "begin": 8032,
+      "end": 8088,
+      "decisions": 7,
+      "x0": -37.45,
+      "y0": 62.0,
+      "z0": 240.29,
+      "x1": -37.49,
+      "y1": 63.0,
+      "z1": 241.43,
+      "horizontal": 1.14,
+      "actions": {
+        "turn_left_big": 1,
+        "turn_left": 2,
+        "forward_jump": 2,
+        "turn_right_big": 1,
+        "sneak": 1
+      },
+      "events": {
+        "reach_bank": 6,
+        "other": 1
+      },
+      "min_air": 300.0,
+      "confirmed": true
+    }
+  ],
+  "shore": [],
+  "events": [
+    [
+      4944,
+      4952,
+      "craft_table",
+      {
+        "crafting_table": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      4952,
+      4968,
+      "place_table",
+      {
+        "crafting_table": [
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    [
+      4968,
+      4984,
+      "craft_sword",
+      {
+        "wooden_sword": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      4984,
+      5000,
+      "craft_pickaxe",
+      {
+        "wooden_pickaxe": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      5056,
+      5104,
+      "chop",
+      {
+        "crafting_table": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      6016,
+      6032,
+      "attack",
+      {
+        "mutton": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      11976,
+      12008,
+      "seal_above",
+      {
+        "sealed": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  ],
+  "interval_5000_7000": {
+    "rows": 236,
+    "turns": 96,
+    "hunt": 20
+  },
+  "hunt_log": [
+    {
+      "tick": 6032,
+      "reason": "scout_surface",
+      "lost": null,
+      "meat": "mutton"
+    }
+  ],
+  "shelter_checks": [
+    {
+      "tick": 9952,
+      "action": "forward",
+      "why": "relocate_shaft",
+      "depth": 0.9215999984741217,
+      "walls": null,
+      "unsafe": "side_open",
+      "roof": null,
+      "height": [
+        72.0,
+        72.0
+      ]
+    },
+    {
+      "tick": 9968,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        72.0,
+        70.92159999847412
+      ]
+    },
+    {
+      "tick": 10016,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 1.0784000015258783,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        70.92159999847412,
+        70.0
+      ]
+    },
+    {
+      "tick": 10024,
+      "action": "look_level",
+      "why": "relocate_shaft",
+      "depth": 2.0,
+      "walls": null,
+      "unsafe": "side_open",
+      "roof": null,
+      "height": [
+        70.0,
+        70.0
+      ]
+    },
+    {
+      "tick": 10072,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 10136,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 0.0,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 10144,
+      "action": "look_level",
+      "why": "relocate_shaft",
+      "depth": 0.0,
+      "walls": null,
+      "unsafe": "bad_floor",
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 10792,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.02442408821369,
+        70.92159999847412
+      ]
+    },
+    {
+      "tick": 10856,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 0.10282408973957047,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        70.92159999847412,
+        70.0
+      ]
+    },
+    {
+      "tick": 10864,
+      "action": "look_level",
+      "why": "relocate_shaft",
+      "depth": 1.0244240882136921,
+      "walls": null,
+      "unsafe": "side_open",
+      "roof": null,
+      "height": [
+        70.0,
+        70.0
+      ]
+    },
+    {
+      "tick": 10936,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 11000,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 0.0,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 11008,
+      "action": "look_level",
+      "why": "relocate_shaft",
+      "depth": 0.0,
+      "walls": null,
+      "unsafe": "bad_floor",
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 11656,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.02442408821369,
+        71.0
+      ]
+    },
+    {
+      "tick": 11720,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 0.02442408821369213,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 11728,
+      "action": "look_level",
+      "why": "relocate_shaft",
+      "depth": 0.02442408821369213,
+      "walls": null,
+      "unsafe": "bad_floor",
+      "roof": null,
+      "height": [
+        71.0,
+        71.0
+      ]
+    },
+    {
+      "tick": 11768,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        71.0,
+        70.0
+      ]
+    },
+    {
+      "tick": 11816,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 1.0,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        70.0,
+        70.0
+      ]
+    },
+    {
+      "tick": 11824,
+      "action": "look_level",
+      "why": "relocate_shaft",
+      "depth": 1.0,
+      "walls": null,
+      "unsafe": "bad_floor",
+      "roof": null,
+      "height": [
+        70.0,
+        70.0
+      ]
+    },
+    {
+      "tick": 11848,
+      "action": "dig_down",
+      "why": "continue_shaft",
+      "depth": null,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        70.0,
+        68.0
+      ]
+    },
+    {
+      "tick": 11912,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 2.0,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        68.0,
+        68.0
+      ]
+    },
+    {
+      "tick": 11920,
+      "action": "mine_hold",
+      "why": "short_dig",
+      "depth": 2.0,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        68.0,
+        68.0
+      ]
+    },
+    {
+      "tick": 11928,
+      "action": "mine_hold",
+      "why": "short_dig",
+      "depth": 2.0,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        68.0,
+        67.76636799395752
+      ]
+    },
+    {
+      "tick": 11936,
+      "action": "sneak",
+      "why": "settle_shaft",
+      "depth": 2.233632006042484,
+      "walls": null,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        67.76636799395752,
+        67.0
+      ]
+    },
+    {
+      "tick": 11944,
+      "action": "seal_above",
+      "why": "seal_checked_shaft",
+      "depth": 3.0,
+      "walls": 8,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        67.0,
+        67.0
+      ]
+    },
+    {
+      "tick": 11976,
+      "action": "seal_above",
+      "why": "seal_checked_shaft",
+      "depth": 3.0,
+      "walls": 8,
+      "unsafe": null,
+      "roof": null,
+      "height": [
+        67.0,
+        67.0
+      ]
+    },
+    {
+      "tick": 12008,
+      "action": "sneak",
+      "why": "sealed_without_torch",
+      "depth": 3.0,
+      "walls": 8,
+      "unsafe": null,
+      "roof": true,
+      "height": [
+        67.0,
+        67.0
+      ]
+    }
+  ],
+  "damage": []
+}

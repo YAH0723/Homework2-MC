@@ -1,8 +1,57 @@
-# 小组交接 · 2026-12-11
+# 小组交接 · 2026-12-14
+
+**主线是从出生到天亮的路线 3 规则教师。** 最新源码是第 17 版，实机回放截至第 16 版。先复测导航和庇护，再决定是否扩大采集。这里的生存成绩来自规则教师。学生正式评测仍为 P4 十图 2/10，三个基线已由组员完成。没有新增学生训练。
+
+[实际路线与朝向](runs/day-nav-17/ROUTE_16.html) · [中文回放](runs/day-nav-16/NARRATED.html) · [实测记录](runs/day-nav-16/REAL_RUN.md) · [第 17 版修改](runs/day-nav-17/changes.patch) · [21 份实验包与下载说明](TEACHER_ARCHIVES.md) · [完整进度](PROJECT_STATUS.md)
+
+克隆后在本地打开 HTML。路线图上北下南，可按顺序选择改向、入水和换址片段，跳到原画面。源码页只能查看 HTML 文本。完整回放需要保留相邻 viewer-frames 和 run 目录。
+
+## 接下来先做什么
+
+1. 用当前代码复测开发地图 86243，保持单环境、原生 128×128、动作重复 8。第 16 版采到原木 20 根，制作并收回工作台，做出两种工具，拾取 1 块羊肉，确认屋顶后活到 23,987 刻。重点看 8,032 刻附近入水和 10,152、11,016 刻两次换址连转。新路线可能在别处触发相同问题，按实际事件比较。出生点也可能不同。
+2. 核对第 17 版靠岸择路、坑沿支撑检查在真实环境是否有效。新日志包含 water_distance、bank_reselect、step_off_rim 和 support。地形按可见范围过滤，不能用原始传感器中存在的物体推断教师已经看到。观察水边仍有无安全路线、转向后是否真的走出、是否掉进旧坑、屋顶和侧墙是否有效。再用 86241 / 86242 复查，三张都是开发图。
+3. 后续看搜煤改向、真实进食和照明。第 16 版没有采煤或进食，封顶不等于照明成功。优先保留成功的局部技能和失败后的恢复动作，等待段单独标记。历史数据中高频转身、等待、采集空挥均需要筛选。先分清训练和开发用途，再做同源 64 / 128 对照。
+4. 组员的 [teacher-20261213](https://github.com/YAH0723/Homework2-MC/tree/teacher-20261213) 仍是独立的采木实验，这次没有把它或其他 47 动作分支合进全天主线。请各自在最新 main 上开分支提交 PR，附上代码版本、种子、出生坐标、日志和复测结果。
+
+## 组员快速启动
+
+使用完整的 Linux / WSL 克隆和已有课程 Python 3.8 环境。需要安装时先看[课程说明](Homework2-Minecraft.md)。进入仓库根目录，先做离线检查。
+
+~~~bash
+git pull --ff-only
+export PYTHONPATH=. MC_RL_WALK_TURNS=1
+python -m unittest discover -s tests -v
+python -m scripts.verify_handoff
+python -m scripts.check_route3 runs/day-nav-16/run/paired
+python runs/day-nav-16/verify.py
+~~~
+
+验收参考为 179 项通过、1 项可选扩展跳过。第 16 版开发集 2,666 行全部通过配对校验。核对工作台位置时，输入来自自身放置动作和标准状态估计。TeacherSight、Navigator 与 Expert 只做教师决策。
+
+下面这条命令会启动真实 Minecraft，使用已有 Java 8、MineRL 和 Xvfb 环境。只运行一名规则教师，不训练学生。脚本每次创建全新目录，结束后输出中文回放路径。
+
+~~~bash
+bash scripts/run_day_teacher.sh 86243
+~~~
+
+可选离线重建方式见[数据包说明](TEACHER_ARCHIVES.md)。启动器已经在第 16 版完整原始文件副本上跑通离线回放生成。第 17 版的真实启动、走位和技能结果仍需验证。历史运行目录中的 launch.sh、build.sh 保留原机器路径和当时配置，复跑请用根目录下的新脚本。
+
+## 动作协议与入口
+
+|用途|约定|
+|---|---|
+|全天教师采集|启动 Python 前设 MC_RL_WALK_TURNS=1，使用 48 动作、71 维向量。默认不设时为 46 动作。|
+|动作编号|0–32 是历史核心，33–44 是人工控制扩展，45 为空手，46、47 分别为边走边左转、右转 30°。其他分支 47 类编码不能拼接。|
+|历史模型|P4 固定在 33 动作、67 维和冻结源码。复现用 P4 的 frozen 快照，避免把今天的教师或动作掩码混入正式结果。|
+|教师与训练|[全天日程](mc_rl/expert.py) · [有限视野](mc_rl/teacher_sight.py) · [导航](mc_rl/teacher_navigation.py) · [采集](scripts/collect_route3.py) · [导出](scripts/export_route3.py) · [采集契约](ROUTE3_CAPTURE.md) · [训练计划](ROUTE3_TRAINING_PLAN.md)|
+
+## 12 月 11 日交接存档
+
+以下段落按当时版本保留，包含历史脚本、旧动作空间、P4 与基线结果。新采集以本文上半部分为准。
 
 **当前阶段是完善路线 3 的规则教师和筛选数据。** P4 正式评测与三项公共基线已经完成。最新教师在开发图上已通过推迟庇护的实机短测。优先减少工作台回访循环，并验证实际进食和持续照明，再扩大采集和做同源 64／128 BC 对照。详见 [路线 3 方案](ROUTE3_TRAINING_PLAN.md) 和 [采集实测](ROUTE3_CAPTURE.md)。
 
-## 最新代码与证据
+## 当时的代码与证据
 
 - 自动采集、配对导出、数据校验分别用 [collect_route3.py](scripts/collect_route3.py)、[export_route3.py](scripts/export_route3.py)、[check_route3.py](scripts/check_route3.py)。教师规则见 [expert.py](mc_rl/expert.py)。以原生 128 采集，导出同源 64。课程路线的 33 类应通过 load_demos(paths, action_count=33) 显式加载。人工工具继续支持 45 类。
 - [短采与 66 条初筛样本](runs/route3-native-01/QUALITY.html)覆盖多类技能，但样本集中、缺转向与进食。原始合法池和初筛清单分开。

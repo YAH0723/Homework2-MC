@@ -1,0 +1,4 @@
+40 mine_hold -> fine_left aim_trunk
+1144 mine_hold -> turn_left aim_trunk
+3616 turn_left -> turn_right aim_animal
+11528 forward_jump -> turn_right_big scan_bank

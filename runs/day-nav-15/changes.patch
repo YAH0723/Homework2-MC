@@ -1,0 +1,629 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -414,3 +414,13 @@
+ - 实体表没有唯一编号，无法证明每块肉都来自锁定的同一个体，同种动物交叉时可能认错。目标永久消失或没有掉肉时，新版可能一直寻找至庇护时限，仍要观察真实代价。
+ - 第 13 版没有保存完整三维地形。用日志里的位置、可见实体、准星及朝向，在同一模拟斜坡上逐步回放输入。新旧两版在 4024 刻分别选择前进和回正，4040 刻分别为低头寻找和退出狩猎。该对照没有重演后续真实游戏。两种 Mock 场景均在取得羊肉后恢复找煤，无动物时不专门寻找。46 与 48 动作配置各 152 项通过、1 项可选任务跳过。没有新开真实游戏或训练。
+ - [第 13 版连续转向](runs/day-nav-13/NARRATED.html#turns)从 7632 到 10512 刻。360 步全部为陆上状态，空气 300，bank 为空。341 步为 no_walkable_exit，其中 320 步标记 drop。地面直走和局部 A* 不允许规划横穿水域。没有可用的陆地出口时，程序循环右转。第 10520 刻庇护选址开始向前跳。[第 10552 刻](runs/day-nav-13/NARRATED.html#tick=10552)实际入水后才锁定岸点 (-161.5, 65, 358.5)，10616 刻确认上岸。没有证据表明教师站在原位置时已识别该岸点。本次按要求解释水边行为，未改变涉水策略。
++
++## 2026-12-14 · 第 15 版全天教师绕水、离岛和挖台阶上岸
++
++[本轮差异](runs/day-nav-15/changes.patch) · [出发测试](runs/day-nav-15/route.log) · [靠墙动作记录](runs/day-nav-15/wall.log) · [回归用例](runs/day-nav-15/source/tests/test_teacher_shore.py)
++
++- [第 13 版 6384 刻](runs/day-nav-13/NARRATED.html#tick=6384)脚部 Y=64、候选岸面 Y=66，准星指向约 0.346 格外的泥土。向前跳后 Y 达 64.467，X、Z 不变。6392 刻开始向右环视，丢弃原先的上岸点。日志没有完整方块网格，脚部高度也不能直接当作湖底高度。两格岸壁是与观测相符的模拟条件。[7632 刻起的原地转向](runs/day-nav-13/NARRATED.html#turns)则发生在陆地上，旧寻路不允许跨水。
++- 全天教师对普通目标继续避水。白天、生命高于 8、尚未承诺挖庇护且连续 6 次没有步行出口时，在同一张局部图里允许经过看过的水面。平地基础代价 1、水面 9。优先能直接上岸的位置，其次是需要挖一格的岸壁前方。四周都能确认有水但看不见岸时，要求至少有 3 格已知水路才向外探索，继续观察岸线。短暂回避出发点。入水后保留上岸方向，连续两次脚部接近整数高度、空气恢复且没有检测到水才结束脱险。
++- 游到墙脚跳进无效后，检查相邻岸壁的下层支撑、上层材质和上方空间。必要时低头看下层。准星命中确认的上层才持续挖，泥土和砂类空手，石头用木镐。低氧、附近可见岩浆、头顶受阻、支撑不明或工具不足时不挖。最多 12 次挖掘、单次尝试最多 168 刻。确认上层变为空气且支撑仍在才向前跳。保留此前路遇动物时的追猎逻辑。
++- 24 个受控几何场景覆盖 3 种岛面高度、2 个站位、平岸、一格岸、两格岸和看不到岸。全部在第 9 至 11 次决策启动过水，仅验证出发。另用旧日志第 6392 刻的位置、朝向及泥土准星构造近墙场景，模拟上层方块移除。泥土与石头场景都只对 Y=65 发出挖掘，保留 Y=64，观察到空气后才发出跳进。模拟预设的方块移除时间没有实测意义。未重跑真实 Minecraft，不能据此断言真实上岸成功。
++- [46 动作](runs/day-nav-15/tests-46.log)和[48 动作](runs/day-nav-15/tests-48.log)各通过 163 项、仅跳过自创任务 1 项。没有训练或评测新增用量。官方环境、任务、学生与冻结权重等受保护文件校验通过。源文件快照在 `runs/day-nav-15/source/`，更改前副本在 `before/`。复现时在 WSL 项目根目录用 `PYTHONPATH=tests:. MC_RL_WALK_TURNS=1 python runs/day-nav-15/islands.py`，近墙测试将文件名换成 `wall.py` 并保留第 13 版原始日志。
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -99,6 +99,10 @@
+         self.bank_best = math.inf
+         self.bank_stall = 0
+         self.bank_avoid = {}
++        self.bank_cut = None
++        self.cut_avoid = {}
++        self.cut_support = False
++        self.cut_until = self.cut_moves = 0
+         self.water_scan = None
+         self.water_leg_until = 0
+         self.water_stalls = 0
+@@ -202,23 +206,155 @@
+         )
+         if self.spawn_in_water is None:
+             self.spawn_in_water = in_water
+-        if state["air"] < 290 or in_water:
++        # A jump from an island can make contact with the surface without
++        # submerging the body. Keep the chosen destination across that jump.
++        on_water = has_grid and grid[grid_index(0,-1,0)] == BLOCK_CODES["water"]
++        if state["air"] < 290 or in_water or (on_water and self.escape_heading is not None):
+             self.water_escape = True
+             self.dry_steps = 0
+         if self.water_escape:
+-            wet = in_water or (has_grid and grid[grid_index(0, -1, 0)] == BLOCK_CODES["water"])
+-            # 游泳跳出水面时空气会立刻回满，脚下仍有水时继续脱险。
+-            self.dry_steps = self.dry_steps + 1 if state["air"] >= 299 and not wet else 0
++            # Bobbing above the water is not a landing, even with full air.
++            level = not has_grid or abs(state["y"] - round(state["y"])) < .06
++            dry = level and state["air"] >= 299 and not (in_water or on_water)
++            self.dry_steps = self.dry_steps + 1 if dry else 0
+             if self.dry_steps >= (2 if has_grid else 3):
+                 self.water_escape = False
+                 self.dry_steps = 0
+                 self.escape_heading = None
+                 self.bank = None
+                 self.bank_avoid.clear()
++                self.bank_cut = None
+                 self.water_scan = None
+                 self.water_leg_until = self.water_stalls = 0
+                 self.bank_stall = 0
+         return self.water_escape
++
++    def _shore_move(self, s):
++        """Use the ordinary local route graph before entry and while swimming."""
++        nav = self.nav
++        t = nav.terrain
++        if t is None:
++            return None
++        plan = nav.shore_path(self.bank,self.bank_avoid,s["wooden_pickaxe"],self.cut_avoid)
++        if not plan:
++            return None
++        path,bank = plan
++        if not self.water_escape:
++            if not path or not t.water_surface(*path[0]):
++                return None  # The normal dry planner can handle this.
++            # Do not pick the launch block as the landing after the first jump.
++            a,b,c = t.start
++            self.bank_avoid[(a+.5,b,c+.5)] = nav.now+160
++        if bank != self.bank:
++            self.bank, self.bank_stall = bank, 0
++        # Once immediately adjacent to a high wall, try the jump before digging.
++        a,b,c = path[0] if path else tuple(map(math.floor,bank))
++        yaw = target_angles(a+.5-s["x"],0,c+.5-s["z"])[0]
++        self.escape_heading = yaw
++        nav.note.update(kind="shore",goal=bank,path=path[:10],length=len(path),
++                        replan="cross_water" if not self.water_escape else "reach_bank")
++        nav.roam = None
++        turn = self._turn_towards(s,yaw)
++        if turn:
++            return turn
++        nav.edge = (t.route_start(True),path[0]) if path else None
++        return "forward_jump"
++
++    def _bank_step(self, s, priv, failed):
++        """Cut only a verified upper face. Keep the lower support and verify the result."""
++        from mc_rl.privileged import BLOCK_CODES
++        t,now = self.nav.terrain, self.nav.now
++        if s["air"] < 290 or t is None:
++            self.bank_cut = None
++            return None
++        ray = priv.get("ray") or {}
++        hit = None
++        if ray.get("hit")=="block" and 0 <= ray.get("distance", math.inf) <= REACH:
++            a,b = map(math.radians,(s["yaw"],s["pitch"]))
++            d = ray["distance"]+.02
++            hit = (math.floor(s["x"]-math.sin(a)*math.cos(b)*d),
++                   math.floor(s["y"]+EYE-math.sin(b)*d),
++                   math.floor(s["z"]+math.cos(a)*math.cos(b)*d))
++        if self.bank_cut is None:
++            if not failed:
++                return None
++            x,y,z = map(math.floor, (s["x"],s["y"],s["z"]))
++            choices = []
++            for dx,dz in ((0,1),(0,-1),(1,0),(-1,0)):
++                a,b = x+dx,z+dz
++                key = (a,y+1,b)
++                if self.cut_avoid.get(key,0)>now:
++                    continue
++                if t.block(*key) not in (4,5,9) or t.block(a,y,b) not in (0,4,5,9):
++                    continue
++                if not t.block(a,y,b) and hit!=key and self.bank!=(a+.5,y+2,b+.5):
++                    continue
++                yaw,_,dist = target_angles(a+.5-s["x"],0,b+.5-s["z"])
++                if dist<=1.55 and abs(wrap(yaw-s["yaw"]))<=48:
++                    choices.append((abs(wrap(yaw-s["yaw"])),key))
++            if not choices:
++                return None
++            self.bank_cut = min(choices)[1]
++            self.cut_support = False
++            self.cut_until, self.cut_moves = now+168, 0
++
++        x,h,z = self.bank_cut
++        block = t.block(x,h,z)
++        above = t.block(x,h+1,z)
++        support = t.block(x,h-1,z)
++        yaw,pitch,dist = target_angles(*delta(s,(x+.5,h+.5,z+.5)))
++        nearby = [t.block(x+dx,h+dy,z+dz) for dx,dz in ((0,1),(0,-1),(1,0),(-1,0))
++                  for dy in (-1,0,1)]
++        if (now>=self.cut_until or dist>1.75 or support not in (0,4,5,9)
++                or above not in (0,1) or block not in (1,4,5,9)
++                or (block==5 and not s["wooden_pickaxe"]) or 8 in nearby
++                or not -.1<=h-s["y"]<=1.3):
++            self.cut_avoid[self.bank_cut] = now+160
++            self.bank_cut = None
++            return None
++        note = self.nav.note
++        note.update(kind="shore",bank_block=self.bank_cut,goal=(x+.5,h,z+.5))
++        if support in (4,5,9) or (hit==(x,h-1,z) and BLOCK_CODES.get(ray.get("type")) in (4,5,9)):
++            self.cut_support = True
++        if not self.cut_support:
++            # Water can hide the lower face from the sampled grid. Inspect it
++            # with the actual crosshair. Unknown support must never authorize a cut.
++            note["replan"] = "inspect_support"
++            if s["pitch"] < 80:
++                return self._turn_towards(s,yaw) or "look_down"
++            self.cut_avoid[self.bank_cut] = now+160
++            self.bank_cut = None
++            return None
++        if above==0:
++            # At very close range the top and foot may not fit in one view.
++            if s["pitch"] > -40:
++                note["replan"] = "inspect_bank"
++                return self._turn_towards(s,yaw) or "look_up"
++            self.bank_cut = None
++            return None
++        if block==1:
++            self.bank = (x+.5,h,z+.5)
++            self.bank_cut = None
++            self.water_stalls = self.water_leg_until = 0
++            self.water_scan = None
++            self.escape_heading = yaw
++            note["replan"] = "climb_step"
++            return self._turn_towards(s,yaw) or "forward_jump"
++        if self.cut_moves>=12:
++            self.cut_avoid[self.bank_cut] = now+200
++            self.bank_cut = None
++            return None
++
++        if hit==self.bank_cut and BLOCK_CODES.get(ray.get("type"))==block:
++            note["replan"]="cut_bank"
++            if block==5 and s["hand"]!="wooden_pickaxe":
++                return "equip_pickaxe"
++            if block!=5 and s["hand"] not in ("air","none"):
++                return "equip_air"
++            self.cut_moves += 1
++            return "mine_hold"
++        note["replan"]="aim_bank"
++        return self._turn_towards(s,yaw) or self._pitch_towards(s,pitch,7)
+ 
+     def _water_exit(self, s, priv, mem):
+         """Use actual swim progress even after the bank leaves the camera frustum."""
+@@ -236,6 +372,10 @@
+         failed = max(self.water_stalls, int(s["stuck"]))
+         note = self.nav.note
+         note["blocked_jumps"] = failed
++        if not self.dry_steps and self.water_scan is None:
++            cut = self._bank_step(s, priv, failed)
++            if cut:
++                return cut
+         if self.water_scan is None and failed >= (2 if wall else 3):
+             if self.bank is not None:
+                 self.bank_avoid[self.bank] = now+200
+@@ -295,7 +435,17 @@
+         if self.water_leg_until>now and not self.dry_steps:
+             note.update(replan="new_water_lane",exit_yaw=self.escape_heading)
+             return self._turn_towards(s,self.escape_heading) or "forward_jump"
+-        return None
++        if self.dry_steps:
++            return None
++        move = self._shore_move(s)
++        if move:
++            return move
++        # No complete route in sight. Stay afloat along the current bearing.
++        # Failed jumps still trigger the wall check / bounded scan above.
++        if self.escape_heading is None:
++            self.escape_heading = s["yaw"]
++        note.update(replan="surface", exit_yaw=self.escape_heading)
++        return self._turn_towards(s,self.escape_heading) or "forward_jump"
+ 
+     def swim_to_land(self, state, priv, mem):
+         """有可站立岸块时朝岸上游；水域出生且看不见岸时沿同一方向探索。"""
+@@ -804,6 +954,11 @@
+             if self.dry_steps and (priv or {}).get("grid") is not None:
+                 return "sneak"
+             return self.swim_to_land(state, priv, mem)
++        if (name=="survive_day" and self.nav.terrain and self.nav.no_exit>=6
++                and not self.committed and state["life"]>8 and mem.ticks<self.hunt_until):
++            move = self._shore_move(state)
++            if move:
++                return self._day_action("daylight","cross_water",move)
+         hungry = state["food"] < self.eat_below and state["meat"] >= 1
+         if name == "explore":
+             return self.wander(state, priv)
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -83,29 +83,44 @@
+             last = cell
+         return cells,None
+ 
+-    def neighbors(self, pos):
++    def water_surface(self, x, h, z):
++        # Water costs more than an ordinary step. Unknown headroom is not a lane.
++        return (self.block(x,h-1,z) == BLOCK_CODES["water"] and
++                self.block(x,h,z) == AIR and self.block(x,h+1,z) == AIR)
++
++    def neighbors(self, pos, *, water=False):
+         x, y, z = pos
+         for dx, dz in DIRECTIONS:
+             a, b = x+dx, z+dz
+             for step in (0, 1, -1, -2):
+                 h = y + step
+-                if not self.stand(a, h, b):
++                wet = water and self.water_surface(a,h,b)
++                if not wet and not self.stand(a, h, b):
+                     continue
+                 if step > 0 and self.block(x, y+2, z) != AIR:
+                     continue
+                 if step < 0 and any(self.block(a, j, b) != AIR for j in range(h+2, y+2)):
+                     continue
+-                yield (a, h, b), 1 + .45*abs(step) + (.65 if step == -2 else 0)
++                yield (a, h, b), (9 if wet else 1) + .45*abs(step) + (.65 if step == -2 else 0)
+                 break
+ 
+-    def route(self, goal, radius, forbidden, *, partial=False):
+-        """A* to a standing spot in range, or an improving frontier for distant entities."""
++    def route_start(self, water):
++        # Keep the surface height across the jump into the top water block.
++        x,y,z = self.start
++        if water and self.water_surface(x,y+1,z):
++            return (x,y+1,z)
++        return self.start
++
++    def route(self, goal, radius, forbidden, *, partial=False, water=False, landing=None):
++        """One graph for walking and crossings. With any landing, use zero heuristic."""
+         gx, gy, gz = goal
+         def remaining(p):
++            if landing is not None:
++                return 0.
+             return max(0., math.hypot(p[0]+.5-gx, p[2]+.5-gz)-radius)
+         def rank(p):
+             return remaining(p) + max(0., abs(p[1]-gy)-1.6)
+-        start = self.start
++        start = self.route_start(water)
+         best = start
+         parent = {start: None}
+         cost = {start: 0.}
+@@ -116,10 +131,11 @@
+                 continue
+             if rank(u) < rank(best):
+                 best = u
+-            if remaining(u) < 1e-5 and abs(u[1]-gy) <= 1.6:
++            if (landing(u) if landing is not None else
++                    remaining(u) < 1e-5 and abs(u[1]-gy) <= 1.6):
+                 best = u
+                 break
+-            for v, step in self.neighbors(u):
++            for v, step in self.neighbors(u, water=water):
+                 if (u, v) in forbidden or g+step >= cost.get(v, math.inf):
+                     continue
+                 cost[v], parent[v] = g+step, u
+@@ -255,7 +271,14 @@
+         self.terrain = None
+         self.note = {}
+ 
++        self.no_exit = 0
++
+     def observe(self, s, priv, last):
++        # Count failed exit scans, not ordinary turns, attacks or deliberate waits.
++        if self.note.get("replan") == "no_walkable_exit":
++            self.no_exit += 1
++        elif last in HORIZONTAL_MOVES or self.note.get("replan") not in ("coal_reorient","cross_water"):
++            self.no_exit = 0
+         self.note = {}
+         self.terrain = None
+         grid = (priv or {}).get("grid")
+@@ -596,6 +619,65 @@
+                 and not s["stuck"] and all(t.block(x+j*dx,y+2,z+j*dz) == AIR for j in range(6))):
+             return "sprint_jump"
+         return "forward"
++
++    def shore_path(self, preferred, avoid, can_mine_stone, cut_avoid):
++        """Return a path of traversable cells and a separate candidate bank."""
++        t = self.terrain
++        def centre(cell):
++            x,y,z = cell
++            return (x+.5,y,z+.5)
++        def valid(cell):
++            x,y,z = cell
++            return (cell != t.start and t.stand(x,y,z)
++                    and t.block(x,y-1,z) in (2,4,5,9,SUPPORT)
++                    and avoid.get(centre(cell),-1) <= self.now)
++        if preferred and valid(tuple(map(math.floor, preferred))):
++            path = t.route(preferred,.1,self.failed,water=True)
++            if path:
++                return path,preferred
++        path = t.route(t.start,0,self.failed,water=True,landing=valid)
++        if path:
++            return path,centre(path[-1])
++
++        # A two-high face isn't a walkable edge. Plan only up to the last
++        # water cell. Expert must verify both blocks again before mining.
++        def face(cell):
++            x,y,z = cell
++            if not t.water_surface(x,y,z):
++                return None
++            for dx,dz in DIRECTIONS:
++                a,b = x+dx,z+dz
++                goal = (a+.5,y+2,b+.5)
++                block = t.block(a,y+1,b)
++                if (block in (4,5,9) and (block!=5 or can_mine_stone)
++                        and t.block(a,y,b) in (4,5,9) and t.block(a,y+2,b) in (0,AIR)
++                        and avoid.get(goal,-1)<=self.now
++                        and cut_avoid.get((a,y+1,b),-1)<=self.now):
++                    return goal
++            return None
++        path = t.route(t.start,0,self.failed,water=True,landing=face)
++        if path is not None:
++            return path,face(path[-1] if path else t.route_start(True))
++
++        # A ledge can hide the first water block below the player. Require
++        # visible water on all four sides and a fully checked route out.
++        x,y,z = t.start
++        def water_side(dx,dz):
++            for j in (1,2):
++                a,b = x+j*dx,z+j*dz
++                if any(t.block(a,h,b)==BLOCK_CODES["lava"] for h in range(y-3,y+2)):
++                    return False
++                if any(t.water_surface(a,h,b) for h in (y,y-1,y-2)):
++                    return True
++            return False
++        if self.no_exit>=6 and all(water_side(*d) for d in DIRECTIONS):
++            def open_water(cell):
++                a,h,b = cell
++                return t.water_surface(a,h,b) and (a-x)**2+(b-z)**2>=9
++            path = t.route(t.start,0,self.failed,water=True,landing=open_water)
++            if path:
++                return path,None
++        return None
+ 
+     def _toward_surface(self, s, priv):
+         # Try to retrace a descent after local work, only while scouting.
+diff --git a/tests/test_teacher_shore.py b/tests/test_teacher_shore.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_teacher_shore.py
+@@ -0,0 +1,242 @@
++"""Cross only when boxed in, and remove only the top of a checked bank."""
++import math
++import unittest
++
++import numpy as np
++
++from mc_rl.expert import Expert
++from mc_rl.features import EpisodeMemory, snapshot
++from mc_rl.macros import MACRO_INDEX, action_mask, expand
++from mc_rl.privileged import BLOCK_CODES as B, GRID_CELLS, grid_index
++from mc_rl.tasks import TaskTracker, get_task
++from mc_rl.teacher_navigation import Terrain
++
++
++class ShoreTests(unittest.TestCase):
++    def setUp(self):
++        self.g = np.ones(GRID_CELLS, dtype=np.int8)
++        self.s = dict(snapshot({}), x=.5, y=64., z=.5, yaw=0., pitch=30.,
++                      ticks=0., wooden_sword=1, wooden_pickaxe=1, meat=2, food=20,
++                      air=300, life=20, sky=1, hand="air")
++        self.e = Expert()
++        self.m = EpisodeMemory()
++        self.m.observe(self.s)
++        self.task = get_task("survive_day")
++        self.e.reset(self.task)
++        self.t = TaskTracker(self.task)
++        self.t.start(self.s.copy(),self.m)
++        self.ray = None
++
++    def put(self,x,y,z,block):
++        self.g[grid_index(x,y,z)] = B[block] if block else 0
++
++    def act(self):
++        self.s["ticks"] = self.m.ticks = self.m.ticks + 8
++        a = self.e.act(self.s,dict(grid=self.g,entities=[],ray=self.ray),self.m,self.t)
++        self.m.last_macro = a
++        self.assertTrue(action_mask(self.s)[MACRO_INDEX[a]],a)
++        for step in expand(a,self.s,8):
++            dp, dy = step.get("camera",(0.,0.))
++            self.s["pitch"] = max(-90., min(90., self.s["pitch"] + dp*8))
++            self.s["yaw"] += dy*8
++        return a
++
++    def island(self):
++        for x in range(-6,7):
++            for z in range(-6,7):
++                self.put(x,-1,z,"water")
++        self.put(0,-1,0,"dirt")
++        for x in (-1,0,1):
++            for z in range(3,6):
++                self.put(x,-1,z,"dirt")
++
++    def test_dry_detour_wins_even_if_a_water_shortcut_exists(self):
++        self.island()
++        for z in range(4):
++            self.put(1,-1,z,"dirt")
++        t=Terrain(self.s,self.g)
++        path=t.route((.5,64,3.5),.1,{},water=True)
++        self.assertTrue(path)
++        self.assertTrue(all(t.stand(*v) for v in path))
++        self.assertNotIn((0,64,1),dict(t.neighbors(t.start)))
++
++    def test_no_dry_exit_one_scan_then_commit_to_landing(self):
++        self.island()
++        moves=[]
++        for i in range(18):
++            moves.append(self.act())
++            if moves[-1]=="forward_jump":
++                break
++        self.assertIn("forward_jump",moves)
++        self.assertEqual(self.e.nav.note["replan"],"cross_water")
++        self.assertGreaterEqual(self.e.bank[2],3.5)
++        self.assertFalse(self.e.water_escape)
++        self.assertGreaterEqual(len(moves),5)
++        self.assertEqual(self.e.nav.note["path"][-1][2],3)
++        self.assertTrue(any(v[2]==1 for v in self.e.nav.note["path"]))
++
++    def test_no_known_landing_and_lava_are_not_crossings(self):
++        self.island()
++        for x in range(-6,7):
++            self.put(x,-1,1,"lava")
++        self.assertNotIn("forward_jump",[self.act() for _ in range(18)])
++        for b in (None, "lava"):
++            self.put(0,-1,1,b)
++            t=Terrain(self.s,self.g)
++            self.assertIsNone(t.route((.5,64,3.5),.1,{},water=True))
++
++    def test_surface_contact_keeps_destination_until_two_dry_observations(self):
++        self.island()
++        for _ in range(18):
++            if self.act()=="forward_jump":
++                break
++        dest = self.e.bank
++        self.assertIsNotNone(dest)
++        # Move the local grid origin one cell towards the landing.
++        self.s.update(z=1.5)
++        self.put(0,-1,0,"water")
++        self.put(0,-1,-1,"dirt")
++        self.put(0,-1,2,"dirt")
++        self.act()
++        self.assertTrue(self.e.water_escape)
++        self.assertEqual(self.e.bank,dest)
++        self.s.update(y=64.47)
++        self.put(0,-1,0,"air")
++        for _ in range(2):
++            self.act()
++            self.assertEqual(self.e.dry_steps,0)
++        self.s.update(y=64.,z=3.5)
++        self.put(0,-1,0,"dirt")
++        self.assertEqual(self.act(),"sneak")
++        self.act()
++        self.assertFalse(self.e.water_escape)
++        self.assertIsNone(self.e.bank)
++
++    def test_two_high_wall_with_no_prior_memory(self):
++        # A close wall, the lower block initially occluded by water. Ray
++        # intersection is recomputed as the real camera macros change pitch.
++        for material, delay in (("dirt",3), ("stone",6)):
++            with self.subTest(material=material):
++                self.setUp()
++                self.put(0,0,0,"water")
++                self.put(0,0,1,"dirt")
++                self.put(0,1,1,material)
++                self.s.update(z=.7,stuck=1,pitch=30.)
++                self.m.last_macro="forward_jump"
++                mined=0
++                for i in range(28):
++                    angle=math.radians(self.s["pitch"])
++                    distance=.3/max(.001,math.cos(angle))
++                    h=math.floor(1.62-distance*math.sin(angle))
++                    self.ray=None
++                    if h==0 or (h==1 and mined<delay):
++                        self.ray=dict(hit="block",type="dirt" if h==0 else material,
++                                      distance=distance)
++                    move=self.act()
++                    self.s["stuck"]=0
++                    if move=="equip_pickaxe":
++                        self.s["hand"]="wooden_pickaxe"
++                    if move=="mine_hold":
++                        self.assertEqual(h,1)
++                        mined+=1
++                        if mined==delay:
++                            self.put(0,1,1,"air")
++                    if move=="forward_jump":
++                        break
++                self.assertEqual(mined,delay)
++                self.assertEqual(move,"forward_jump")
++                self.assertEqual(self.e.nav.note["replan"],"climb_step")
++                self.assertEqual(self.g[grid_index(0,0,1)],B["dirt"])
++
++    def test_high_bank_route_ends_in_front_of_the_wall(self):
++        self.island()
++        for x in (-1,0,1):
++            self.put(x,0,3,"dirt")
++            self.put(x,1,3,"dirt")
++        for _ in range(16):
++            if self.act()=="forward_jump":
++                break
++        self.assertEqual(self.e.bank,(.5,66,3.5))
++        self.assertEqual(self.e.nav.note["path"][-1],(0,64,2))
++        self.assertEqual(self.m.last_macro,"forward_jump")
++
++    def test_open_water_is_not_mistaken_for_dry_land(self):
++        for x in range(-6,7):
++            for z in range(-6,7):
++                self.put(x,-1,z,"water")
++        self.put(0,-1,0,"dirt")
++        for _ in range(16):
++            if self.act()=="forward_jump":
++                break
++        self.assertEqual(self.m.last_macro,"forward_jump")
++        self.assertIsNone(self.e.bank)
++        self.assertGreaterEqual(len(self.e.nav.note["path"]),3)
++        self.assertTrue(all(self.e.nav.terrain.water_surface(*v)
++                            for v in self.e.nav.note["path"]))
++
++    def tall_bank(self,block="dirt"):
++        # Foot Y=64 in contact with water. A two-high wall has a top at Y=66.
++        self.put(0,0,0,"water")
++        self.put(0,0,1,"dirt")
++        self.put(0,1,1,block)
++        self.ray=dict(hit="block",type=block,distance=.5/math.cos(math.radians(15)))
++        self.s.update(stuck=2,pitch=15.)
++        self.m.last_macro="forward_jump"
++        # Like a prior look at the bank before falling into this water cell.
++        # Feed the upper/lower faces through the ordinary sight filter.
++        dry=self.g.copy()
++        dry[grid_index(0,0,0)]=B["air"]
++        for angle in (60.,-30.):
++            self.e.sight.observe(dict(self.s,pitch=angle),dict(grid=dry))
++
++    def test_mine_only_upper_dirt_and_wait_for_actual_step(self):
++        self.tall_bank()
++        self.assertEqual(self.act(),"mine_hold")
++        self.assertEqual(tuple(self.e.nav.note["bank_block"]),(0,65,1))
++        self.assertEqual(self.act(),"mine_hold")
++        self.put(0,1,1,"air")
++        self.ray=None
++        self.assertEqual(self.act(),"forward_jump")
++        self.assertEqual(self.e.nav.note["replan"],"climb_step")
++        self.assertEqual(self.g[grid_index(0,0,1)],B["dirt"])
++        self.assertTrue(self.e.water_escape)
++
++    def test_stone_needs_pickaxe_and_dirt_uses_empty_hand(self):
++        self.tall_bank("stone")
++        self.assertEqual(self.act(),"equip_pickaxe")
++        self.s["hand"]="wooden_pickaxe"
++        self.assertEqual(self.act(),"mine_hold")
++        self.setUp()
++        self.tall_bank()
++        self.s["hand"]="wooden_pickaxe"
++        self.assertEqual(self.act(),"equip_air")
++        self.s["hand"]="air"
++        self.assertEqual(self.act(),"mine_hold")
++
++    def test_never_cut_wrong_face_or_hazard(self):
++        for case in ("low_air","lava","roof","one_high","wrong_ray","no_tool","unknown"):
++            with self.subTest(case=case):
++                self.setUp()
++                self.tall_bank("stone" if case=="no_tool" else "dirt")
++                if case=="low_air":self.s["air"]=225
++                if case=="lava":self.put(1,1,1,"lava")
++                if case=="roof":self.put(0,2,1,"stone")
++                if case=="one_high":self.put(0,1,1,"air")
++                if case=="wrong_ray":self.ray["distance"]=2.8
++                if case=="no_tool":self.s["wooden_pickaxe"]=0
++                if case=="unknown":self.put(0,0,1,None)
++                # Feed exactly the known cells to isolate target validation.
++                self.e.mem=self.m
++                self.e.nav.observe(self.s,dict(grid=self.g),self.m.last_macro)
++                self.assertNotIn(self.e._bank_step(self.s,dict(ray=self.ray),2),
++                                 ("mine_hold","chop","equip_pickaxe"))
++
++    def test_attempt_cap_and_reset(self):
++        self.tall_bank()
++        moves=[self.act() for _ in range(20)]
++        self.assertIn("mine_hold",moves)
++        self.assertLessEqual(moves.count("mine_hold"),12)
++        self.e.reset(self.task)
++        self.assertIsNone(self.e.bank_cut)
++        self.assertIsNone(self.e.bank)
++        self.assertEqual(self.e.nav.no_exit,0)

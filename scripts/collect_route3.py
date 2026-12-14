@@ -11,14 +11,15 @@ from pathlib import Path
 import numpy as np
 
 from mc_rl.expert import Expert
-from mc_rl.macros import LEGACY_COUNT, MACROS
+from mc_rl.macros import ACTION_SCHEMA, MACROS, schema_for
+from mc_rl.features import vector_size
 from mc_rl.render import render_replay, save_replay
 from mc_rl.task_env import TaskEnv, make_base_factory
 from mc_rl.tasks import TASK_NAMES
 from survive_day.constants import EVAL_SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = MACROS[:LEGACY_COUNT]
+NAMES = MACROS
 
 
 def encode(value):
@@ -81,7 +82,7 @@ class NativeEnv(TaskEnv):
         if image.shape != (128, 128, 3) or image.dtype != np.uint8:
             raise ValueError(f'Expected native 128 RGB uint8, got {image.shape} {image.dtype}')
         obs = super().observation(raw)
-        if obs['vec'].shape != (67,) or len(NAMES) != 33 or not np.isfinite(obs['vec']).all():
+        if obs['vec'].shape != (vector_size(),) or schema_for(len(NAMES)) != ACTION_SCHEMA or not np.isfinite(obs['vec']).all():
             raise ValueError('Unexpected Route 3 feature schema')
         return obs
 
@@ -108,25 +109,29 @@ def archive(job, env, folder):
             saw_resource |= bool(logs or ray.get('type') == 'log' or before['log'])
             proposal = env.expert.act(env.state, priv, env.mem, env.tracker)
             idx = NAMES.index(proposal)
-            mask = obs['mask'][:33].copy()
+            mask = obs['mask'].copy()
             if before['pitch'] == 0:
                 mask[NAMES.index('look_level')] = False
             legal = bool(mask[idx])
             action = idx if legal else NAMES.index('noop')
             # Preserve even rejected proposals. They are never exported as noop targets.
             np.savez_compressed(raw / f'{i:06d}.npz', pov=obs['pov'], vec=obs['vec'],
-                                mask=mask, env_mask=obs['mask'][:33], labels=idx if legal else -1,
+                                mask=mask, env_mask=obs['mask'], labels=idx if legal else -1,
                                 groups=job['seed'])
             audit = dict(day_stage=env.expert.day_stage, day_reason=env.expert.day_reason,
+                         navigation=env.expert.nav.note.copy(), search_focus=env.expert.focus,
+                         sight=env.expert.sight.audit, sensor_entities=len(priv.get("entities", [])),
                          pickup_active=env.expert.pickup_active,
                          nearby_dropped_logs=sum(e["name"] in ("log", "log2")
                                                  for e in priv.get("entities", [])),
-                         flood_risk=env.expert._flood_risk(priv), nearby_logs=logs, ray=priv.get('ray'), target=env.expert.target,
+                         flood_risk=env.expert._flood_risk(priv), nearby_logs=logs, ray=priv.get('ray'),
+                         target=env.expert.nav.note.get("goal") if env.expert.nav.terrain else env.expert.target,
                          water_escape=env.expert.water_escape, dry_steps=env.expert.dry_steps,
                          bank=env.expert.bank, bank_stall=env.expert.bank_stall)
             obs, reward, done, info = env.step(action)
             if info['macro'] != NAMES[action]:
                 raise RuntimeError('Executed macro mismatch')
+            audit["torch_sealed_total"] = env.tracker.events.get("torch_sealed", 0)
             row = dict(row=i, source='rule_teacher', proposal=proposal, legal=legal,
                        executed=info['macro'], before=before, after=env.state, audit=audit,
                        reward=reward, milestones=info['newly'], done=done)
@@ -175,6 +180,7 @@ def main():
     for f in files:
         shutil.copyfile(f, src / f.name)
     save(out / 'manifest.json', dict(jobs=jobs, macros=NAMES, native=128, repeat=8,
+         action_schema=ACTION_SCHEMA, vector_size=vector_size(),
          source='rule_teacher', hashes={p.name: sha(p) for p in src.glob('*.py')}))
     env = NativeEnv(make_base_factory(resolution=(128,128)), record=True, pov_size=128)
     try:

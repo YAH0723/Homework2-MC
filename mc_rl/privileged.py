@@ -34,17 +34,18 @@ BLOCK_CODES = {
     "flowing_lava": 8,
     "sand": 9,
     "gravel": 9,
+    "crafting_table": 10,
     "tallgrass": 1,
     "double_plant": 1,
     "red_flower": 1,
     "yellow_flower": 1,
 }
 CODE_NAMES = {0: "other", 1: "air", 2: "log", 3: "leaves", 4: "dirt", 5: "stone",
-              6: "coal_ore", 7: "water", 8: "lava", 9: "sand"}
+              6: "coal_ore", 7: "water", 8: "lava", 9: "sand", 10: "crafting_table"}
 
 ENTITY_CODES = {
     "Cow": 1, "Pig": 2, "Sheep": 3, "Chicken": 4, "Rabbit": 15,
-    "log": 17, "log2": 18,  # dropped logs, teacher only
+    "log": 17, "log2": 18, "crafting_table": 19, "coal": 20,  # dropped items, teacher only
     "Zombie": 5, "Skeleton": 6, "Creeper": 7, "Spider": 8,
     "beef": 9, "porkchop": 10,
     "mutton": 13, "chicken": 14, "rabbit": 16,

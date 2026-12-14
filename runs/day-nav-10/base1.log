@@ -1,0 +1,54 @@
+..............F..............FF....
+======================================================================
+FAIL: test_tree_lock_lasts_until_target_disappears (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 172, in test_tree_lock_lasts_until_target_disappears
+    self.assertEqual(self.e.nav.lock,key)
+AssertionError: Tuples differ: ('log', -1, 65, 2) != ('log', 0, 65, 4)
+
+First differing element 1:
+-1
+0
+
+- ('log', -1, 65, 2)
+?         ^^      ^
+
++ ('log', 0, 65, 4)
+?         ^      ^
+
+
+======================================================================
+FAIL: test_clear_leaves_before_turning_without_losing_trunk (test_teacher_tree.TreeAndTravel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_tree.py", line 88, in test_clear_leaves_before_turning_without_losing_trunk
+    self.assertEqual(self.act(),"mine_hold")
+AssertionError: 'turn_right' != 'mine_hold'
+- turn_right
++ mine_hold
+
+
+======================================================================
+FAIL: test_keep_location_when_view_changes_no_previous_scout (test_teacher_tree.TreeAndTravel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_tree.py", line 62, in test_keep_location_when_view_changes_no_previous_scout
+    self.assertEqual(self.e.nav.lock,target)
+AssertionError: Tuples differ: ('log', -2, 65, 0) != ('log', 0, 65, 5)
+
+First differing element 1:
+-2
+0
+
+- ('log', -2, 65, 0)
+?         ^^      ^
+
++ ('log', 0, 65, 5)
+?         ^      ^
+
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.119s
+
+FAILED (failures=3)

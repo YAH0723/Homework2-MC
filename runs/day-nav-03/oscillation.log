@@ -1,0 +1,2 @@
+{'row': 138, 'ticks': 1552.0, 'edge_moves': 7, 'goal': ('pickup', 193, 69, 264), 'until': 1872.0, 'stuck': 0.0}
+{'row': 1080, 'ticks': 9104.0, 'edge_moves': 76, 'goal': ('scout', 179, 69, 306), 'until': 9424.0, 'stuck': 0.0}

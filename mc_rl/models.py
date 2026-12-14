@@ -10,7 +10,7 @@ from torch import nn
 from torch.distributions import Categorical
 
 from mc_rl.features import VECTOR_NAMES
-from mc_rl.macros import MACRO_INDEX
+from mc_rl.macros import compatible, schema_for, MACRO_INDEX, NUM_MACROS
 
 # PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
 # 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
@@ -84,6 +84,9 @@ class ActorCritic(nn.Module):
     def policy_mask(self, obs):
         """Restrict the student only when the standard pitch is exactly level."""
         mask = obs.get("mask")
+        if mask is not None and self.num_actions == 48 and mask.shape[-1] in (33, 45, 46):
+            # No invented legal controls when consuming an old observation.
+            mask = torch.nn.functional.pad(mask, (0, 48-mask.shape[-1]), value=False)
         if not self.zero_level_mask:
             return mask
         if mask is None:
@@ -138,7 +141,7 @@ def save_checkpoint(path, model, extra=None, state_dict=None):
     handle, temporary = tempfile.mkstemp(prefix="checkpoint_", suffix=".pt", dir=os.path.dirname(path) or ".")
     os.close(handle)
     try:
-        torch.save({"config": model.config(), "state_dict": state_dict if state_dict is not None else model.state_dict(),
+        torch.save({"config": model.config(), "action_schema": schema_for(model.num_actions), "state_dict": state_dict if state_dict is not None else model.state_dict(),
                     "extra": extra or {}}, temporary)
         os.replace(temporary, path)
     finally:
@@ -163,12 +166,13 @@ def load_checkpoint(path, device="cpu", upgrade=False):
             raise ValueError("Expected a state-dict checkpoint, not a TorchScript archive")
     data = torch.load(path, map_location=device, weights_only=True)
     config = dict(data["config"])
+    if not compatible(config["num_actions"], data.get("action_schema")):
+        raise ValueError("Incompatible macro protocol. Do not reinterpret scan controls as empty hand.")
     model = ActorCritic(**config).to(device)
     model.load_state_dict(data["state_dict"])
     if not upgrade:
         return model, data.get("extra", {})
     from mc_rl.features import vector_size
-    from mc_rl.macros import NUM_MACROS
 
     if config["vec_dim"] >= vector_size() and config["num_actions"] >= NUM_MACROS:
         return model, data.get("extra", {})

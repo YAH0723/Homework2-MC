@@ -1,0 +1,14 @@
+at 10144 x y z [-235.21, 71.0, 148.58]
+10144 (-236, 69, 148) 90 look_level None None
+10152 (-236, 69, 148) 90 turn_right_big no_walkable_exit wall
+10192 (-236, 69, 148) 30 turn_right_big no_walkable_exit wall
+10240 (-236, 69, 148) 30 turn_right_big no_walkable_exit wall
+10384 (-236, 69, 148) 30 turn_right_big no_walkable_exit wall
+10392 (-236, 71, 148) 90 forward None None
+at 11008 x y z [-229.4, 71.0, 147.25]
+11008 (-230, 69, 147) 0 look_level None None
+11016 (-230, 69, 147) 0 turn_right_big no_walkable_exit wall
+11056 (-230, 69, 147) 300 turn_right_big no_walkable_exit wall
+11104 (-230, 69, 147) 300 turn_right_big no_walkable_exit wall
+11248 (-230, 69, 147) 300 turn_right_big no_walkable_exit wall
+11256 (-230, 71, 147) 0 forward None None

@@ -6,6 +6,8 @@
 掩码只看标准观测和智能体自己的记忆（例如自己把工作台放在了哪里），评测时同样可用。
 """
 
+import os
+
 import numpy as np
 
 from mc_rl.features import MEAT_ITEMS
@@ -61,10 +63,30 @@ FINE = {"fine_left": (0, -5), "fine_right": (0, 5),
 MACRO_TABLE += tuple((key, "+".join(keys)) for key, keys in MOVES.items())
 MACRO_TABLE += tuple((key, "5°") for key in FINE)
 
+HUMAN_COUNT = len(MACRO_TABLE)
+# Pick one immutable protocol for the process, including worker subprocesses.
+# Old collectors/checkpoints stay on the 46-action protocol unless opted in.
+DAY46 = "day46-fine5-air-repeat8-v1"
+DAY48 = "day48-walk30-repeat8-v1"
+WALK_TURNS = os.environ.get("MC_RL_WALK_TURNS", "0") == "1"
+ACTION_SCHEMA = DAY48 if WALK_TURNS else DAY46
+# Only this branch uses index 45 for empty hand. Do not mix with the scan-47 fork.
+MACRO_TABLE += (("equip_air", "切换空手"),)
+if WALK_TURNS:
+    MACRO_TABLE += (("walk_turn_left", "前进并左转 30°"), ("walk_turn_right", "前进并右转 30°"))
 MACROS = tuple(name for name, _ in MACRO_TABLE)
 MACRO_INDEX = {name: index for index, name in enumerate(MACROS)}
 MACRO_DESCRIPTIONS = dict(MACRO_TABLE)
 NUM_MACROS = len(MACROS)
+
+
+def schema_for(width):
+    return {46: DAY46, 48: DAY48}.get(width)
+
+
+def compatible(width, schema):
+    # No prefix interpretation of the incompatible 47-action scan fork.
+    return (0 < width <= NUM_MACROS and width != 47 and schema == schema_for(width))
 
 
 def _cam(pitch, yaw, repeat):
@@ -113,6 +135,8 @@ def _center_before_dig(state, repeat):
 def expand(name, state, repeat):
     """宏动作 -> 底层动作覆盖列表。每个元素会合进 no_op 再发给环境。"""
     pitch = state["pitch"]
+    if WALK_TURNS and name in ("walk_turn_left", "walk_turn_right"):
+        return [{"forward": 1, "camera": _cam(0., -30. if name.endswith("left") else 30., repeat)}]
     if name in MOVES:
         return [dict.fromkeys(MOVES[name], 1)]
     if name in FINE:
@@ -167,6 +191,8 @@ def expand(name, state, repeat):
     if name in ("craft_pickaxe", "craft_sword"):
         item = "wooden_pickaxe" if name == "craft_pickaxe" else "wooden_sword"
         return [_face_table(state, repeat), {"nearbyCraft": item}]
+    if name == "equip_air":
+        return [{"equip": "air"}]
     if name == "equip_sword":
         return [{"equip": "wooden_sword"}, {}]
     if name == "equip_pickaxe":
@@ -228,6 +254,7 @@ def action_mask(state):
     near = state.get("table_near", 0.0) > 0.5
     off("craft_pickaxe", near and state["planks"] >= 3 and state["stick"] >= 2)
     off("craft_sword", near and state["planks"] >= 2 and state["stick"] >= 1)
+    off("equip_air", hand not in ("none", "air"))
     off("equip_sword", state["wooden_sword"] >= 1 and hand != "wooden_sword")
     off("equip_pickaxe", state["wooden_pickaxe"] >= 1 and hand != "wooden_pickaxe")
     off("equip_meat", state["meat"] >= 1 and (hand not in MEAT_ITEMS or state.get(hand, 0) < 1))

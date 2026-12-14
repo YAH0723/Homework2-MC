@@ -1,0 +1,112 @@
+........FFFF............F..F.F.F..............F.............
+======================================================================
+FAIL: test_downhill_knockback_does_not_level_camera (test_teacher_hunt_lock.HuntLockTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_hunt_lock.py", line 42, in test_downhill_knockback_does_not_level_camera
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_only_new_matching_meat_releases_lock (test_teacher_hunt_lock.HuntLockTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_hunt_lock.py", line 67, in test_only_new_matching_meat_releases_lock
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_same_species_nearest_last_position_wins_over_closer_bystanders (test_teacher_hunt_lock.HuntLockTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_hunt_lock.py", line 55, in test_same_species_nearest_last_position_wins_over_closer_bystanders
+    self.assertEqual(self.e.last_prey,(1008,"Cow",(1.6,64.,4.75)))
+AssertionError: Tuples differ: (1000, 'Cow', (1.5, 64.0, 4.5)) != (1008, 'Cow', (1.6, 64.0, 4.75))
+
+First differing element 0:
+1000
+1008
+
+- (1000, 'Cow', (1.5, 64.0, 4.5))
+?     ^            ^
+
++ (1008, 'Cow', (1.6, 64.0, 4.75))
+?     ^            ^          +
+
+
+======================================================================
+FAIL: test_visible_prey_interrupts_ore_and_lock_survives_unrelated_ore (test_teacher_hunt_lock.HuntLockTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_hunt_lock.py", line 83, in test_visible_prey_interrupts_ore_and_lock_survives_unrelated_ore
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_no_timer_abandons_prey_but_shelter_still_preempts (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 286, in test_no_timer_abandons_prey_but_shelter_still_preempts
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_roadside_encounter_resumes_bearing_after_pickup (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 246, in test_roadside_encounter_resumes_bearing_after_pickup
+    self.assertEqual(self.e.focus,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_short_loss_keeps_the_last_visible_target (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 275, in test_short_loss_keeps_the_last_visible_target
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_symbolic_day_never_calls_empty_hunt (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 310, in test_symbolic_day_never_calls_empty_hunt
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+======================================================================
+FAIL: test_memory_never_tracks_unseen_motion_or_harvestable_blocks (test_teacher_sight.SightTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_sight.py", line 76, in test_memory_never_tracks_unseen_motion_or_harvestable_blocks
+    self.assertEqual(self.e.day_stage,"food")
+AssertionError: 'coal' != 'food'
+- coal
++ food
+
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.235s
+
+FAILED (failures=9)

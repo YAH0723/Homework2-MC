@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from mc_rl.features import vector_size
-from mc_rl.macros import MACROS, LEGACY_COUNT
+from mc_rl.macros import ACTION_SCHEMA, HUMAN_COUNT, MACROS, LEGACY_COUNT
 from mc_rl.features import pov_array
 from survive_day.constants import EVAL_SEEDS
 
@@ -27,7 +27,9 @@ def inspect_demo(directory):
     v2 = metadata.get("format_version") == 2
     names = metadata.get("macros")
     size = metadata["pov_size"]
-    if names != list(MACROS if v2 else MACROS[:LEGACY_COUNT]) or metadata.get("action_repeat") != 8:
+    valid = (list(MACROS[:HUMAN_COUNT]), list(MACROS)) if v2 else (list(MACROS[:LEGACY_COUNT]),)
+    if (names not in valid or metadata.get("action_repeat") != 8
+            or (len(names) == len(MACROS) and metadata.get("action_schema") != ACTION_SCHEMA)):
         raise ValueError("动作表或动作重复设置与项目不一致。")
     with (directory / "steps.jsonl").open(encoding="utf8") as log:
         steps = [json.loads(line) for line in log if line.strip()]
@@ -51,7 +53,7 @@ def inspect_demo(directory):
     with np.load(directory / "demo.npz", allow_pickle=False) as data:
         expected = {
             "pov": ((n, size, size, 3), np.uint8),
-            "vec": ((n, vector_size()), np.float32),
+            "vec": ((n, vector_size() if len(names) == len(MACROS) else 67), np.float32),
             "mask": ((n, len(names)), np.bool_),
             "labels": ((n,), np.int64),
             "groups": ((n,), np.int64),

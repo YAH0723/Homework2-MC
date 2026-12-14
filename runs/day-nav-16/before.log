@@ -1,0 +1,136 @@
+test_airborne_and_second_dig (test_teacher_day_safety.DaySafety) ... FAIL
+test_brief_occlusion_and_meat_remain_distinct (test_teacher_day_safety.DaySafety) ... ok
+test_fall_to_tunnel_never_seals (test_teacher_day_safety.DaySafety) ... FAIL
+test_intact_walls_real_roof_then_wait (test_teacher_day_safety.DaySafety) ... test_lost_prey_does_not_loop_or_fake_a_pickup (test_teacher_day_safety.DaySafety) ... FAIL
+test_old_seal_count_does_not_prove_this_roof (test_teacher_day_safety.DaySafety) ... FAIL
+test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) ... 
+======================================================================
+ERROR: test_intact_walls_real_roof_then_wait (test_teacher_day_safety.DaySafety) (x=0.5, z=0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 144, in test_intact_walls_real_roof_then_wait
+    self.assertEqual(len(self.e.nav.note["shaft_walls"]),8)
+KeyError: 'shaft_walls'
+
+======================================================================
+ERROR: test_intact_walls_real_roof_then_wait (test_teacher_day_safety.DaySafety) (x=0.32, z=0.69)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 144, in test_intact_walls_real_roof_then_wait
+    self.assertEqual(len(self.e.nav.note["shaft_walls"]),8)
+KeyError: 'shaft_walls'
+
+======================================================================
+ERROR: test_intact_walls_real_roof_then_wait (test_teacher_day_safety.DaySafety) (x=0.68, z=0.31)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 144, in test_intact_walls_real_roof_then_wait
+    self.assertEqual(len(self.e.nav.note["shaft_walls"]),8)
+KeyError: 'shaft_walls'
+
+======================================================================
+FAIL: test_airborne_and_second_dig (test_teacher_day_safety.DaySafety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 97, in test_airborne_and_second_dig
+    self.assertEqual(self.act(),"sneak")
+AssertionError: 'dig_down' != 'sneak'
+- dig_down
++ sneak
+
+
+======================================================================
+FAIL: test_fall_to_tunnel_never_seals (test_teacher_day_safety.DaySafety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 115, in test_fall_to_tunnel_never_seals
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_lost_prey_does_not_loop_or_fake_a_pickup (test_teacher_day_safety.DaySafety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 61, in test_lost_prey_does_not_loop_or_fake_a_pickup
+    self.assertEqual(self.e.day_stage,"coal")
+AssertionError: 'food' != 'coal'
+- food
++ coal
+
+
+======================================================================
+FAIL: test_old_seal_count_does_not_prove_this_roof (test_teacher_day_safety.DaySafety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 159, in test_old_seal_count_does_not_prove_this_roof
+    self.assertNotEqual(self.e.day_stage,"wait")
+AssertionError: 'wait' == 'wait'
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap='air', level=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap='air', level=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap='water', level=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap='water', level=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap='lava', level=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap='lava', level=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap=None, level=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+======================================================================
+FAIL: test_side_opening_or_unknown_even_at_nominal_depth (test_teacher_day_safety.DaySafety) (gap=None, level=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_day_safety.py", line 128, in test_side_opening_or_unknown_even_at_nominal_depth
+    self.assertNotIn(self.act(),("seal_above","dig_down","mine_hold"))
+AssertionError: 'seal_above' unexpectedly found in ('seal_above', 'dig_down', 'mine_hold')
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.077s
+
+FAILED (failures=12, errors=3)

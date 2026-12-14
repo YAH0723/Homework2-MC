@@ -1,0 +1,12 @@
+test_coal_drop_is_privileged_and_overrides_search (test_teacher_navigation.DayNavTests) ... ok
+test_failed_edge_survives_camera_rotation (test_teacher_navigation.DayNavTests) ... ok
+test_grid_avoids_lava_and_drop_on_shortest_route (test_teacher_navigation.DayNavTests) ... ok
+test_tree_lock_lasts_until_target_disappears (test_teacher_navigation.DayNavTests) ... ok
+test_tree_with_pig_behind_and_persistent_detour (test_teacher_navigation.DayNavTests) ... ok
+test_unmet_needs_after_timeout_and_opportunistic_loot (test_teacher_navigation.DayNavTests) ... ok
+test_walk_jump_drop_and_ceiling (test_teacher_navigation.DayNavTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK

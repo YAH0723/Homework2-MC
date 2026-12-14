@@ -1,0 +1,5 @@
+policy median 18544.5 mean 17434.6 completed 2
+noop median 20795.0 mean 19744.3 completed 3
+daytime median 16530.0 mean 16689.7 completed 1
+random_macro median 19438.0 mean 16836.4 completed 3
+OK: frozen weights, four reports, aggregate and 44 episode paths

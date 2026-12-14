@@ -1,0 +1,13 @@
+.........F...........
+======================================================================
+FAIL: test_tree_with_pig_behind_and_persistent_detour (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 63, in test_tree_with_pig_behind_and_persistent_detour
+    self.assertIn(self.plan_food(),("turn_left_big","turn_right_big"))
+AssertionError: 'strafe_right' not found in ('turn_left_big', 'turn_right_big')
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.087s
+
+FAILED (failures=1)

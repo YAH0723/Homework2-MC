@@ -1,0 +1,827 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -327,3 +327,11 @@
+ - 开发图 85236 的三次连续实测各自自然结束于 23998、23999、23999 刻，均生命与饥饿 20。累计 8730 次教师决策、71996 游戏刻，含重置 1883.8 秒。只增加开发示范，无新训练和正式评测。同图自然出生不同，不能推断跨图稳定性。
+ - 最终版 2896 步，制成木剑木镐并收回工作台，拾肉 2、煤 2、制作火把 4。10192 刻封顶，10208 刻光照 0→14 并保持。饥饿始终满，未吃。调度修订版在 10016 刻有真实进食，但未点亮。与改前比，树干前无效跳进 69→0、开局最长连转 12→4、白天封顶前最长连蹲 429→0。
+ - 后续重点是矿区的区域性徘徊。最终版行 456–1161 的 706 步只覆盖 52 个水平格且无备用木料入包，不能把走动等同于进展。全量 102 通过，1 项可选扩展跳过。原始和等待压缩的同源 128/64 配对核对通过，全部保留为开发数据。
++
++## 2026-12-13 · 限制全天教师视野并保留备用原木
++
++[两局记录与代码差异](runs/day-nav-05/NOTES.md) · [最终回放](runs/day-nav-05/QUALITY.html) · [发现牛](runs/day-nav-05/QUALITY.html#track) · [丢失目标](runs/day-nav-05/QUALITY.html#lost)
++
++- 首轮合成前争取 6 根原木，额外探索最多 960 刻。目标需在前方约 80° 方形视场、7 格内并通过遮挡判断。追丢后最多回看 48 刻。局部导航使用可见地形和曾走过的位置。教师仍使用可见目标的传感器类别与坐标，学生协议不变。
++- 85236 开发图两次真实全天教师各 23999 刻，生命和饥饿均 20。新增开发交互 5766 决策、47998 刻，含重置 2657.9 秒。没有增加策略训练或正式评测用量。第一局采木 7 留 4，第二局采木 6 留 3，都制作两件工具、回收工作台、拾肉 1、封顶。均未实际进食，第一局放火把未测得光照上升，第二局没发现煤。
++- 最终版 85 步动物定位均对应当前可见动物，最远水平距离 6.89 格。封顶前覆盖 360 个水平格，仍有 699/1157 步左右转向。两局出生点不同，未验证跨地图收益。111 项测试通过，1 项可选扩展跳过，原始与压缩配对检查通过。保留原始数据，暂不将整局直接加入训练集。
+diff --git a/ROUTE3_CAPTURE.md b/ROUTE3_CAPTURE.md
+--- a/ROUTE3_CAPTURE.md
++++ b/ROUTE3_CAPTURE.md
+@@ -128,3 +128,12 @@
+ - 移动后水平位移小于 0.15 格且还在同一出发格时，暂避该有向边 88 刻。镜头转动不清除禁行时间。
+ - 对同一目标，最近 12 次带路径的移动中若 240 刻内 3 次尝试同一有向边，暂避该目标 320 刻。这个判据专门覆盖坐标有变化却来回折返的情况。
+ - [最新版回放](runs/day-nav-03/QUALITY.html)可切换 64×64 画面和路径图。黄线是计划，绿线是实际位置历史，蓝点是执行后位置。点击同图对照可访问此前各局。完整数据在 WSL 同名目录，开发轨迹不用于训练。详见[结果与局限](runs/day-nav-03/NOTES.md)。
++
++## 2026-12-13 有限视野采集
++
++上述 21×9×21 是环境传感器提供的原始缓存尺寸。当前在 Expert.act 入口通过 `teacher_sight.py` 过滤后，教师才能发现目标和规划路线。使用眼高 1.62 格、前方水平和垂直各约 80° 的方形视锥、最远 7 格。31×31 条射线只保留到首个非空气方块为止。动物、掉落物另用目标点做视锥和遮挡检测。近身脚部与头部的液体接触、限距准星命中供操作和安全判断。旧近邻摘要重新计算，记住的实体方块只作障碍，避免把背后刚生成的目标直接传给教师。符号模拟器没有体素，仅应用距离和视角条件。
++
++- `audit.sight` 记录本步允许看到的方块总量（含空气）、原木、煤矿、实体和周围地形记忆量。原始传感器统计 `nearby_logs`、`sensor_entities`、`flood_risk` 仍用于事后对照，不参与教师动作选择。动作前的原始 POV、标准 71 维向量与 46 宏动作协议不变。原始网格仍交给原有奖励和记录流程，不能据此判断教师看到了全部内容。
++- 进入视野的地形记忆上限 240 刻，水平每轴至多 8 格，过期或超出局部高度范围就清除。另记最近 90 个换格位置与本局访问次数，决定探索方向。高处入口来自走过且可见天空的站立点，仅在水平距离不超过 20 格且记忆不超过 2400 刻时尝试回到入口。只在手里已有木镐、探索且高度明显低于入口时触发，有尝试上限。
++- 目标和方块类型仍由训练端游戏传感器识别，不能据此宣称 RGB 识别或与学生严格等信息。动态 FOV、屏幕亮度、体型差异和相机运动可能导致几何视野与画面不完全一致。继续保留失败片段，筛选时复核首次目击的真实画面。
++- [两局审计](runs/day-nav-05/NOTES.md) · [首次有限视野版](runs/day-nav-04/QUALITY.html) · [入口记忆版](runs/day-nav-05/QUALITY.html)
+diff --git a/ROUTE3_TRAINING_PLAN.md b/ROUTE3_TRAINING_PLAN.md
+--- a/ROUTE3_TRAINING_PLAN.md
++++ b/ROUTE3_TRAINING_PLAN.md
+@@ -56,12 +56,12 @@
+ 
+ |建议窗口|阶段|完成与切换依据|
+ |---|---|---|
+-|清晨起，约 0–3000 刻|脱困、探索、采木，再制作并放置工作台、制作工具|用真实原木入包、工作台放置与剑镐入包确认。累计 3 根原木作为常规目标。若没有进展，改变目标或选择安全备选|
++|清晨起，约 0–3000 刻|脱困、探索、采木，再制作并放置工作台、制作工具|用真实原木入包、工作台放置与剑镐入包确认。首次工具用料通常需 3 根原木，优先多收至 6 根，保留约 3 根备用。额外寻找最多 960 刻，最晚 3200 刻结束。同一拍捡到多份时可能超过目标。缺材料或遇险时优先基本需求|
+ |工具齐备至约 10500 刻|获取食物与照明材料|根据当前可达资源决定先后，有可达煤矿时装备镐、尝试取得煤并用木棍合成火把。狩猎以真实拾肉确认，符合进食条件时装备并吃。每 640 刻复核食物和煤的搜索偏好，眼前可用资源能打断当前方向。缺资源时继续找机会，不为补火把反复盲挖|
+ |约 9940–12600 刻|找安全地点，挖井封顶，已有火把时尝试在已确认庇护内放置|给定位与施工留时间。遭遇危险时提前进入避险。封顶看材料放置与井内遮蔽记录，火把看独立的放置记录。到 10800 刻将庇护作为优先目标，终止可选搜索|
+ |封顶后至自然结束|夜间等待，必要时进食或应急脱困|检查生命、饥饿和遮蔽。饥饿恢复并消耗肉类才记实际进食。最终至少 23800 刻且活着才记全天完成|
+ 
+-真实全天教师在有局部网格时使用导航分支。工具按缺口生产，白天优先拾取掉落物、补齐口粮和火把。满足基本需求后，就近尝试备料（最多补到 4 根原木和 4 份肉，每 800 刻限制备木与追猎尝试），其余时间向较少走过的地点勘察。约 9940 刻起可选择干地开挖，10500 刻转入常规庇护，10800 刻紧急兜底。低生命可提前。无网格的兼容分支仍保留旧窗口，不能用它推断真实全天教师的调度。收集主线以完整生存为单位，缺少肉、饱食或煤矿不可达时保留真实失败。封顶后的放置记录和光照上升分开核对。等待压缩使用 [采集脚本](ROUTE3_CAPTURE.md) 导出独立训练候选，不删除原始状态。教师输出每步的阶段、目标、切换条件、失败及里程碑，作为数据旁表。学生依旧使用标准画面、状态和掩码。阶段标签和教师特权只用于审计与筛选。
++真实全天教师在有局部网格时先按镜头和遮挡过滤，再用当前可见地形和短期记忆导航。猎物只在近距离被实际发现后追踪。离开视场后最多用旧位置回看 48 刻，不更新其隐藏坐标。没有找到猎物时可继续巡视，到庇护时间仍然没有收获就保留该失败。真实发现、追猎、拾肉和进食分开统计。工具按缺口生产，白天优先拾取掉落物、补齐口粮和火把。满足基本需求后，就近尝试备料（最多补到 4 根原木和 4 份肉，每 800 刻限制备木与追猎尝试），其余时间向较少走过的地点勘察。约 9940 刻起可选择干地开挖，10500 刻转入常规庇护，10800 刻紧急兜底。低生命可提前。无网格的兼容分支仍保留旧窗口，不能用它推断真实全天教师的调度。收集主线以完整生存为单位，缺少肉、饱食或煤矿不可达时保留真实失败。封顶后的放置记录和光照上升分开核对。等待压缩使用 [采集脚本](ROUTE3_CAPTURE.md) 导出独立训练候选，不删除原始状态。教师输出每步的阶段、目标、切换条件、失败及里程碑，作为数据旁表。学生依旧使用标准画面、状态和掩码。阶段标签和教师特权只用于审计与筛选。
+ 
+ 先在多张非正式开发地图用相同步数和原生 128 协议比较原教师与新路线，记录出生差异、完成首日率、实际采煤与点亮庇护、实际进食、死亡和提早结束原因。看到新路线在资源条件允许时能串联火把且保住全天能力后，再扩采训练地图。完整保留夜间等待和失败轨迹，BC 采用分段抽样限制重复蹲伏，保留着手庇护、进食与天亮前后的状态。开发地图不进入训练。先做同源 64/128 BC 与闭环对比，再按此前安排推进 DAgger 和混合 PPO。
+ 
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -11,6 +11,7 @@
+ 
+ from mc_rl.features import MEAT_ITEMS
+ from mc_rl.teacher_navigation import Navigator, delta, world
++from mc_rl.teacher_sight import TeacherSight
+ from mc_rl.privileged import ANIMALS, MEAT_DROPS
+ 
+ EYE = 1.62
+@@ -40,6 +41,12 @@
+ 
+     def reset(self, task):
+         self.nav = Navigator()
++        self.sight = TeacherSight()
++        self.extra_wood_until = None
++        self.last_prey = None
++        self.survey_yaw = None
++        self.survey_leg = 0
++        self.survey_origin = None
+         self.focus = None
+         self.focus_until = 0
+         self.day_stage = None
+@@ -393,7 +400,19 @@
+             return "forward_jump" if state["stuck"] >= 2 else "forward"
+         targets = drops or animals
+         if not targets:
+-            return self.wander(state, priv)
++            # Without an observed target, sweep outward around the last stop.
++            # Grow the search area from actual displacement, never entity positions.
++            if abs(state["pitch"]) > 20:
++                return "look_level"
++            here = (state["x"], state["z"])
++            if self.survey_yaw is None:
++                self.survey_yaw, self.survey_origin, self.survey_leg = state["yaw"], here, 0
++            if math.dist(here,self.survey_origin) >= 6*(1+self.survey_leg//2) or state["stuck"]>=2:
++                self.survey_leg += 1
++                self.survey_yaw += 90
++                self.survey_origin = here
++            return self._turn_towards(state,self.survey_yaw) or self.wander(state, priv)
++        self.survey_yaw = None
+         target = min(targets, key=lambda e: math.hypot(e["dx"], e["dz"]))
+         yaw, pitch, horiz = target_angles(target["dx"], target["dy"] + 0.6, target["dz"])
+         turn = self._turn_towards(state, yaw)
+@@ -509,6 +528,10 @@
+                 and state["hand"] != "wooden_pickaxe"):
+             return "equip_pickaxe"
+         if depth is None:
++            if (self.nav.terrain and self._ground(priv) in (0,11)
++                    and state["pitch"] < 80 and self.ground_search < 60):
++                self.ground_search += 1
++                return "look_down"
+             if self.ground_search < 60 and self._flood_risk(priv):
+                 self.ground_search += 1
+                 return self.wander(state, priv)
+@@ -604,6 +627,15 @@
+                              and self._key(state, p) not in self.blacklist]
+                 if reachable:
+                     return self.chop_toward(state, priv, kinds=("stone",))
++                # A longer search can end far from the table. With no spare
++                # boards, approach our remembered table before committing to a shaft.
++                offset = state.get("table_offset")
++                if (offset and state["planks"] + 4*state["log"] < 5
++                        and not state["crafting_table"] and self.table_return_steps < 12
++                        and abs(offset[1]) < 1.5 and 1.8 < math.hypot(offset[0],offset[2]) < 14):
++                    self.table_return_steps += 1
++                    yaw, _, _ = target_angles(*offset)
++                    return self._turn_towards(state, yaw) or self._go(state, priv)
+                 return "dig_down"  # 石头都在脚下：带着木镐往下挖，挖到石层后井壁就是可达的石头
+             if state["table_near"] < 0.5:
+                 if state["crafting_table"] >= 1:
+@@ -638,6 +670,7 @@
+         name = self.task.name
+         self.pickup_active = False
+         self.mem = mem
++        priv = self.sight.observe(state, priv)
+         if name == "survive_day":
+             self.nav.observe(state, priv, getattr(mem, "last_macro", None))
+         was_escaping = self.water_escape
+@@ -865,6 +898,8 @@
+                 continue
+             nav.animal = (name,goal)
+             nav.note["entity"] = name
++            nav.note["source"] = "visible"
++            self.last_prey = (nav.now, name, goal) if living else None
+             if action != "arrived":
+                 return action
+             turn = self._turn_towards(state, yaw) if dist > .35 else None
+@@ -947,6 +982,14 @@
+         planks = 2 * sword + 3 * pick + 2 * sticks + 4 * build
+         if state["planks"] + 4 * state["log"] < planks:
+             return self._day_action("wood", "tool_materials", self.chop_toward(state, priv))
++        # Try a second trunk while the morning is young. Never wait for
++        # optional spares if there is little daylight or crafting has begun.
++        if (self.nav.terrain and not carrying and not self.table_placements
++                and sword and pick and state["planks"] == 0):
++            if self.extra_wood_until is None:
++                self.extra_wood_until = min(3200, self.mem.ticks+960)
++            if state["log"] < 6 and self.mem.ticks < self.extra_wood_until:
++                return self._day_action("wood", "morning_reserve", self.chop_toward(state, priv))
+         if state["planks"] < planks:
+             return self._day_action("tools", "materials_ready", "craft_planks")
+         if sticks:
+@@ -1019,6 +1062,8 @@
+             return pack
+ 
+         if self.nav.terrain is not None:
++            if ticks >= self.hunt_until-560 and self._ground(priv) in (0,11) and state["pitch"] < 80:
++                return self._day_action("daylight", "inspect_ground", "look_down")
+             return self._day_resources(state, priv, tracker)
+         if self.day_food_since is None:
+             self.day_food_since = ticks
+@@ -1124,6 +1169,16 @@
+                 return self._day_action("food", "stock_food", action)
+         if ore:
+             return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
++        if need_food and not food and self.last_prey:
++            seen, name, point = self.last_prey
++            dx,dy,dz = delta(s, point)
++            yaw, _, dist = target_angles(dx,dy+.6,dz)
++            turn = self._turn_towards(s, yaw)
++            if now-seen <= 48 and dist > .8 and (turn or abs(s["pitch"]) > 20):
++                nav.note.update(kind="last_seen",goal=point,source="memory",
++                                entity=name,age=now-seen)
++                return self._day_action("food","check_last_sighting",turn or "look_level")
++            self.last_prey = None
+         if now >= self.hunt_until-560 and self._ground(priv) in (4,5) and not self._flood_risk(priv):
+             return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
+         return self._day_action(self.focus, "scout_food" if self.focus == "food" else "scout_surface",
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -6,9 +6,11 @@
+ from mc_rl.features import HORIZONTAL_MOVES
+ from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, GRID_MIN, GRID_MAX, grid_index
+ 
++from mc_rl.teacher_sight import SUPPORT
++
+ AIR = BLOCK_CODES["air"]
+ SOLID = frozenset(BLOCK_CODES[k] for k in (
+-    "log", "leaves", "dirt", "stone", "coal_ore", "sand", "crafting_table"))
++    "log", "leaves", "dirt", "stone", "coal_ore", "sand", "crafting_table")) | {SUPPORT}
+ DIRECTIONS = ((1, 0), (0, 1), (-1, 0), (0, -1))
+ 
+ 
+@@ -100,6 +102,15 @@
+         self.failed = {}
+         self.avoid = {}
+         self.visited = Counter()
++        self.trail = deque(maxlen=90)
++        self.relocate = None
++        self.relocate_until = 0
++        self.walked = 0
++        self.next_glance = 10
++        self.glance_right = True
++        self.looks = deque(maxlen=4)
++        self.outside = None
++        self.outside_tick = self.sky_run = self.exit_moves = self.exit_retry = 0
+         self.goal = self.edge = self.roam = self.lock = None
+         self.animal = None
+         self.anchor = None
+@@ -118,7 +129,43 @@
+         self.failed = {k:t for k,t in self.failed.items() if t > self.now}
+         self.avoid = {k:t for k,t in self.avoid.items() if t > self.now}
+         x, z = s["x"], s["z"]
+-        self.visited[(math.floor(x), math.floor(z))] += 1
++        self.looks.append(last)
++        if tuple(self.looks) in (("look_down","look_up")*2, ("look_up","look_down")*2):
++            if self.lock:
++                self.avoid[self.lock] = self.now + 120
++            self.goal = self.lock = self.roam = None
++            self.looks.clear()
++            self.note["replan"] = "lost_lock"
++        # Preserve the last surface approach, not the map behind it. Brief
++        # flashes of sky through a shaft do not overwrite the higher waypoint.
++        self.sky_run = self.sky_run + 1 if s["sky"] else 0
++        if self.outside and (self.now-self.outside_tick > 2400 or
++                math.hypot(x-self.outside[0],z-self.outside[2]) > 20):
++            self.outside = None
++        if (s["sky"] and abs(s["y"]-round(s["y"])) < .06 and
++                (not self.outside or s["y"] >= self.outside[1] or self.sky_run >= 6)):
++            self.outside = (x,round(s["y"]),z)
++            self.outside_tick = self.now
++            self.exit_moves = 0
++        cell = (math.floor(x), math.floor(z))
++        if not self.trail or cell != self.trail[-1][:2]:
++            self.visited[cell] += 1
++            self.trail.append((*cell, self.terrain.start[1], s["sky"]))
++            self.walked += 1
++        if self.walked >= 28 and len(self.trail) >= 28:
++            past = list(self.trail)
++            recent = past[-28:]
++            # Distinct paths can still circle the same patch. Prefer a previous
++            # exit, never a point on an unseen map.
++            if len({a[:2] for a in recent}) <= 15:
++                outside = [q for q in past[:-28] if 4 <= math.hypot(q[0]-x,q[1]-z) <= 8]
++                if outside:
++                    a,b,h,_ = max(outside,key=lambda q:(q[3],-self.visited[q[:2]]))
++                    self.relocate = (a+.5,h,b+.5)
++                    self.relocate_until = self.now+224
++                    self.roam = None
++                self.walked = 0
++                self.next_glance = 10
+         # Crafting, shelter and deliberate waits do not constitute a stalled route.
+         if last not in HORIZONTAL_MOVES and not (last or "").startswith(("turn_", "fine_", "look_")):
+             self.goal = None
+@@ -160,6 +207,9 @@
+         t = self.terrain
+         path = t.route(goal, radius, self.failed, partial=partial)
+         if path is None:
++            if s["pitch"] < 20 and not any(t.neighbors(t.start)):
++                self.note.update(kind=kind, goal=goal, replan="inspect_ground")
++                return "look_down"
+             self.avoid[key] = self.now+96
+             return None
+         self.goal = key
+@@ -185,7 +235,7 @@
+             return "turn_right_big" if angle > 0 else "turn_left_big"
+         if abs(angle) >= 12:
+             return "turn_right" if angle > 0 else "turn_left"
+-        if abs(s["pitch"]) > 25:
++        if abs(s["pitch"]) > 40:
+             return "look_level"
+         if h > y:
+             return "forward_jump"
+@@ -204,9 +254,67 @@
+             return "sprint_jump"
+         return "forward"
+ 
++    def _toward_surface(self, s, priv):
++        # Try to retrace a descent after local work, only while scouting.
++        if (not s.get("wooden_pickaxe") or self.outside is None or self.now < self.exit_retry or
++                self.now-self.outside_tick < 96 or s["y"] > self.outside[1]-1.5):
++            return None
++        if self.exit_moves >= 30:
++            self.exit_retry = self.now + 160
++            self.exit_moves = 0
++            return None
++        self.exit_moves += 1
++        dx,dy,dz = delta(s,self.outside)
++        dist = math.hypot(dx,dz)
++        yaw = math.degrees(math.atan2(-dx,dz))
++        diff = (yaw-s["yaw"]+180)%360-180
++        self.note.update(source="surface_memory",entry=self.outside,age=self.now-self.outside_tick)
++        # Look toward the remembered way out before asking for a path.
++        if abs(diff) >= 42 and dist > 1.0 and self.exit_moves == 1:
++            return "turn_right_big" if diff>0 else "turn_left_big"
++        action = self.plan(s,"return_surface",self.outside,.85,partial=True)
++        if action and action != "arrived":
++            return action
++        if abs(diff) >= 12 and dist > .5:
++            return ("turn_right_big" if diff>0 else "turn_left_big") if abs(diff)>40 else (
++                "turn_right" if diff>0 else "turn_left")
++        if abs(s["pitch"]) > 10:
++            return "look_level"
++        ray = priv.get("ray") or {}
++        # A two-high lip can be cut back at eye level. Require a confirmed
++        # visible face, not an inferred block in the unobserved hillside.
++        if (dist < 3.5 and abs(diff)<15 and ray.get("hit")=="block"
++                and ray.get("type") in ("dirt","leaves","stone","log")
++                and ray.get("distance",9)<1.65 and self.exit_moves <= 12):
++            self.note["replan"] = "clear_lip"
++            return "chop"
++        self.exit_retry = self.now+80
++        self.exit_moves = 0
++        return None
++
+     def scout(self, s, priv):
+         """Commit to a reachable local destination, favor new ground and daylight."""
+         t = self.terrain
++        if self.note.get("replan") == "lost_lock":
++            return "turn_right_big"
++        surface = self._toward_surface(s,priv)
++        if surface:
++            self.roam = None
++            return surface
++        self.note.pop("source",None)
++        self.note.pop("entry",None)
++        self.note.pop("age",None)
++        if self.relocate and self.now < self.relocate_until:
++            action = self.plan(s, "return_trail", self.relocate, 1.4, partial=True)
++            if action and action != "arrived":
++                self.note["source"] = "footprints"
++                return action
++            self.relocate = None
++        if self.walked >= self.next_glance and abs(s["pitch"]) < 40:
++            self.next_glance = self.walked+12
++            self.glance_right = not self.glance_right
++            self.note["replan"] = "scan_horizon"
++            return "turn_right_big" if self.glance_right else "turn_left_big"
+         if self.roam and math.hypot(self.roam[0]-s["x"], self.roam[2]-s["z"]) > 1.4:
+             action = self.plan(s, "scout", self.roam, .6)
+             if action and action != "arrived":
+@@ -214,7 +322,7 @@
+         self.roam = None
+         x, y, z = t.start
+         candidates = []
+-        for radius in (8, 5, 3):
++        for radius in (6, 4, 3):
+             for angle in range(0, 360, 30):
+                 r = math.radians(angle)
+                 a, b = x-round(radius*math.sin(r)), z+round(radius*math.cos(r))
+@@ -234,9 +342,13 @@
+             if action and action != "arrived":
+                 self.roam = goal
+                 return action
++        # Inspect the near ground when the current view only shows the horizon.
++        if s["pitch"] < 20:
++            self.note["replan"] = "inspect_ground"
++            return "look_down"
+         # Confined space: open a confirmed face or walk out in a checked direction.
+         ray = priv.get("ray") or {}
+-        if ray.get("type") in ("leaves", "dirt", "log", "sand") and ray.get("distance",9) < 2:
++        if ray.get("type") in ("leaves", "log") and ray.get("distance",9) < 2.4:
+             self.note["replan"] = "clear_exit"
+             return "chop"
+         for v, _ in t.neighbors(t.start):
+@@ -244,4 +356,4 @@
+             if action and action != "arrived":
+                 return action
+         self.note["replan"] = "no_walkable_exit"
+-        return "look_level" if abs(s["pitch"]) > 20 else "turn_right_big"
++        return "look_level" if abs(s["pitch"]) > 45 else "turn_right_big"
+diff --git a/mc_rl/teacher_sight.py b/mc_rl/teacher_sight.py
+new file mode 100644
+--- /dev/null
++++ b/mc_rl/teacher_sight.py
+@@ -0,0 +1,129 @@
++"""Bound the teacher's sensors. Never pass this memory to the student or to scoring."""
++import math
++import numpy as np
++
++from mc_rl.privileged import (ANIMALS, BLOCK_CODES, GRID_CELLS, GRID_MAX, GRID_MIN,
++                              GRID_SHAPE, grid_index, summarize_privileged)
++
++EYE = 1.62
++LIMIT = 7.
++HALF_ANGLE = 40.
++SLOPE = math.tan(math.radians(HALF_ANGLE))
++HISTORY = 240
++SUPPORT = 11  # remembered occupied cell, not a mineable resource
++AIR = BLOCK_CODES["air"]
++LO, HI = np.array(GRID_MIN), np.array(GRID_MAX)
++STRIDE = np.array([1, GRID_SHAPE[0]*GRID_SHAPE[2], GRID_SHAPE[0]])
++U, V = np.meshgrid(*[np.linspace(-SLOPE, SLOPE, 31)]*2)
++RAYS = np.stack((U.ravel(), V.ravel(), np.ones(U.size)), axis=1)
++RAYS /= np.linalg.norm(RAYS, axis=1, keepdims=True)
++
++
++def camera(s):
++    yaw, pitch = map(math.radians, (s["yaw"], s["pitch"]))
++    a, b, c, d = math.sin(yaw), math.cos(yaw), math.sin(pitch), math.cos(pitch)
++    return np.array([(b, 0, a), (-a*c, d, b*c), (-a*d, -c, b*d)])
++
++
++def cast(grid, eye, directions, limits, visible=None):
++    """Voxel DDA. Stop at first non-air cell, including unknown, leaves and water."""
++    start = np.floor(eye).astype(int)
++    cells = np.tile(start, (len(directions), 1))
++    sign = np.sign(directions).astype(int)
++    step = 1 / np.maximum(np.abs(directions), 1e-12)
++    boundary = (np.where(sign > 0, start+1-eye, eye-start))*step
++    active = np.arange(len(directions))
++    clear = np.zeros(len(active), dtype=bool)
++    while active.size:
++        axis = boundary[active].argmin(axis=1)
++        t = boundary[active,axis]
++        inside = t < limits[active]
++        clear[active[~inside]] = True
++        active, axis = active[inside], axis[inside]
++        cells[active,axis] += sign[active,axis]
++        boundary[active,axis] += step[active,axis]
++        pos = cells[active]
++        active = active[((pos>=LO) & (pos<=HI)).all(axis=1)]
++        index = (cells[active]-LO) @ STRIDE
++        if visible is not None:
++            visible[index] = True
++        active = active[grid[index] == AIR]
++    return clear
++
++
++class TeacherSight:
++    """Keep seen terrain briefly in world coordinates. Never refresh it through walls."""
++    def __init__(self):
++        self.memory = {}
++        self.audit = {}
++
++    def observe(self, s, raw):
++        self.audit = {}
++        if not raw:
++            return raw
++        # The symbolic mock does not supply occluders. Still apply range
++        # and camera orientation there, without enabling 3-D routing.
++        symbolic = raw.get("grid") is None
++        grid = np.ones(GRID_CELLS,dtype=np.int8) if symbolic else np.asarray(raw["grid"]).reshape(-1)
++        if len(grid) != GRID_CELLS:
++            return {}
++        xyz = np.array([s[k] for k in "xyz"])
++        origin = np.floor(xyz).astype(int)
++        eye = xyz-origin + [0,EYE,0]
++        basis = camera(s)
++        seen = np.zeros(GRID_CELLS, dtype=bool)
++        if not symbolic:
++            cast(grid, eye, RAYS @ basis, np.full(len(RAYS), LIMIT), seen)
++        now = s.get("ticks", 0)
++        view = np.zeros(GRID_CELLS, dtype=np.int8)
++        for key, (block, tick) in list(self.memory.items()):
++            x, y, z = (key[j]-int(origin[j]) for j in range(3))
++            if now-tick>HISTORY or max(abs(x),abs(z))>8 or not GRID_MIN[1]<=y<=GRID_MAX[1]:
++                del self.memory[key]
++                continue
++            idx = grid_index(x,y,z)
++            if not seen[idx]:
++                view[idx] = block
++        remembered = np.count_nonzero(view)
++        view[seen] = grid[seen]
++        # The two occupied cells are contact information, not a scan below the feet.
++        for dy in (0,1):
++            idx = grid_index(0,dy,0)
++            if not seen[idx]:
++                view[idx] = grid[idx] if grid[idx] in (7,8) else AIR
++        # Forget stale resources as targets even when the solidity is remembered.
++        logs = []
++        for idx in np.flatnonzero(seen):
++            key = (int(origin[0]+idx%GRID_SHAPE[0]+LO[0]),
++                   int(origin[1]+idx//STRIDE[1]+LO[1]),
++                   int(origin[2]+idx//STRIDE[2]%GRID_SHAPE[2]+LO[2]))
++            code = int(grid[idx])
++            if code == BLOCK_CODES["log"]:
++                logs.append(tuple(np.asarray(key)+.5-xyz))
++            self.memory[key] = (SUPPORT if code in (2,6,10) else code, now)
++        if symbolic:
++            for point in raw.get("logs", ()):
++                rel = np.asarray(point)-[0,EYE,0]
++                u,v,w = basis @ rel
++                if w>0 and max(abs(u),abs(v))<=SLOPE*w and np.linalg.norm(rel)<=LIMIT:
++                    logs.append(tuple(point))
++        entities = []
++        for obj in raw.get("entities", ()):
++            # Test a point on the body, not the ground below it.
++            h = .2 if obj["name"] not in ANIMALS else (.35 if obj["name"] in ("Rabbit","Chicken") else .78)
++            rel = np.array([obj["dx"], obj["dy"]+h-EYE, obj["dz"]])
++            dist = np.linalg.norm(rel)
++            if not .001 < dist <= LIMIT:
++                continue
++            u,v,w = basis @ rel
++            if w<=0 or max(abs(u),abs(v)) > SLOPE*w:
++                continue
++            if cast(grid,eye,(rel/dist)[None,:],np.array([dist]))[0]:
++                entities.append(dict(obj))
++        ray = raw.get("ray")
++        if ray and not 0 <= ray.get("distance",math.inf) <= LIMIT:
++            ray = None
++        self.audit = dict(visible_cells=int(seen.sum()), remembered_cells=int(remembered),
++                          logs=len(logs), entities=entities, coal=int((view==6).sum()))
++        return summarize_privileged(dict(grid=None if symbolic else view, grid_offset=tuple(origin-xyz),
++                                         logs=logs, entities=entities, ray=ray))
+diff --git a/scripts/collect_route3.py b/scripts/collect_route3.py
+--- a/scripts/collect_route3.py
++++ b/scripts/collect_route3.py
+@@ -120,6 +120,7 @@
+                                 groups=job['seed'])
+             audit = dict(day_stage=env.expert.day_stage, day_reason=env.expert.day_reason,
+                          navigation=env.expert.nav.note.copy(), search_focus=env.expert.focus,
++                         sight=env.expert.sight.audit, sensor_entities=len(priv.get("entities", [])),
+                          pickup_active=env.expert.pickup_active,
+                          nearby_dropped_logs=sum(e["name"] in ("log", "log2")
+                                                  for e in priv.get("entities", [])),
+diff --git a/tests/test_route3_capture.py b/tests/test_route3_capture.py
+--- a/tests/test_route3_capture.py
++++ b/tests/test_route3_capture.py
+@@ -337,7 +337,10 @@
+         env = self._workbench_scene()
+         teacher, state = env.expert, env.state
+         state.update(wooden_sword=1, hand="wooden_sword", table_near=1, table_offset=(0, 0, 1))
+-        raw = dict(priv_grid=np.zeros(GRID_CELLS, dtype=np.int8),
++        # An item one block ahead and below eye level needs a downward view
++        # and an unobstructed line of sight (0 is unknown, 1 is air).
++        state["pitch"] = 40
++        raw = dict(priv_grid=np.ones(GRID_CELLS, dtype=np.int8),
+                    priv_ray=[1, encode_block("crafting_table"), 1.2])
+         def act():
+             return teacher.act(state, extract(raw), env.mem, env.tracker)
+@@ -346,6 +349,7 @@
+         state["hand"] = "air"
+         self.assertEqual([act(), act()], ["chop", "chop"])
+         self.assertNotEqual(act(), "chop")
++        raw["priv_grid"][grid_index(0,-1,1)] = encode_block("dirt")
+         raw.update(priv_ray=[1, encode_block("dirt"), 1.2],
+                    priv_entities=[[ENTITY_CODES["crafting_table"], 0, 0, 1, 1]])
+         for _ in range(5):
+diff --git a/tests/test_teacher_navigation.py b/tests/test_teacher_navigation.py
+--- a/tests/test_teacher_navigation.py
++++ b/tests/test_teacher_navigation.py
+@@ -33,6 +33,13 @@
+         self.s["ticks"] = self.mem.ticks = ticks
+         return self.e.act(self.s, self.priv, self.mem, self.t)
+ 
++    def plan_food(self, ticks=1100):
++        # Exercise the route planner on a known synthetic map. Visibility
++        # and occlusion at the public act() boundary are tested separately.
++        self.s["ticks"] = self.mem.ticks = ticks
++        self.e.nav.observe(self.s,self.priv,self.mem.last_macro)
++        return self.e._day_food(self.s,self.priv)
++
+     def test_walk_jump_drop_and_ceiling(self):
+         self.put(0,0,1,"dirt")
+         t = Terrain(self.s,self.grid)
+@@ -53,27 +60,29 @@
+             self.put(0,y,1,"log")
+         self.priv.update(ray=dict(hit="block",type="log",distance=.3),
+                          entities=[dict(name="Pig",dx=0,dy=0,dz=6)])
+-        self.assertIn(self.act(),("turn_left_big","turn_right_big"))
++        self.assertIn(self.plan_food(),("turn_left_big","turn_right_big"))
+         route = self.e.nav.note["path"]
+         self.assertFalse(any(a==0 and b==1 for a,_,b in route))
+         self.assertGreaterEqual(len(route), 6)
+         self.s["yaw"] = 90 if route[0][0] < 0 else -90
+-        self.assertEqual(self.act(1108), "forward")
++        self.assertEqual(self.plan_food(1108), "forward")
+         self.assertEqual(self.e.nav.note["entity"], "Pig")
+         self.priv["entities"].append(dict(name="Cow",dx=-3,dy=0,dz=0))
+-        self.act(1116)
++        self.plan_food(1116)
+         self.assertEqual(self.e.nav.note["entity"],"Pig")
+ 
+     def test_tree_lock_lasts_until_target_disappears(self):
+         self.s.update(wooden_pickaxe=0, wooden_sword=0)
+-        self.priv["logs"] = [(0,1.5,4),(5,1.5,0)]
++        self.s["pitch"] = 20
++        self.put(0,1,4,"log")
++        self.put(2,1,5,"log")
+         self.act()
+         key = self.e.nav.lock
+         self.assertEqual(key, ("log",0,65,4))
+-        self.priv["logs"].append((-1,1.5,0))
++        self.put(-1,1,2,"log")
+         self.act(1108)
+         self.assertEqual(self.e.nav.lock,key)
+-        self.priv["logs"].pop(0)
++        self.put(0,1,4,"air")
+         self.act(1116)
+         self.assertNotEqual(self.e.nav.lock,key)
+         self.e.reset(get_task("survive_day"))
+@@ -82,20 +91,20 @@
+ 
+     def test_failed_edge_survives_camera_rotation(self):
+         self.priv["entities"] = [dict(name="Cow",dx=0,dy=0,dz=7)]
+-        self.assertEqual(self.act(),"forward")
++        self.assertEqual(self.plan_food(),"forward")
+         edge = self.e.nav.edge
+         self.mem.last_macro = "forward"
+         self.s["stuck"] = 1
+-        self.assertIn(self.act(1108), ("turn_left_big","turn_right_big"))
++        self.assertIn(self.plan_food(1108), ("turn_left_big","turn_right_big"))
+         self.assertIn(edge,self.e.nav.failed)
+         self.mem.last_macro = "turn_left_big"
+         self.s["stuck"] = 0
+-        self.act(1116)
++        self.plan_food(1116)
+         self.assertIn(edge,self.e.nav.failed)
+         self.assertNotEqual(edge,self.e.nav.edge)
+ 
+     def test_unmet_needs_after_timeout_and_opportunistic_loot(self):
+-        self.s.update(food=16, torch=0, meat=0, stick=1)
++        self.s.update(food=16, torch=0, meat=0, stick=1,pitch=25)
+         self.e.day_coal_since = 3040
+         self.e.day_food_since = 840
+         self.e.day_site_checks = 4
+@@ -110,6 +119,7 @@
+         self.assertEqual(self.act(7824),"eat")
+         self.s.update(beef=0,meat=0,hand="air",food=19,coal=1)
+         self.assertEqual(self.act(7900),"craft_torch")
++        self.s["pitch"] = 85
+         self.assertIn(self.act(10504),("dig_down","equip_pickaxe"))
+         self.assertEqual(self.e.day_stage,"shelter")
+ 
+@@ -125,17 +135,22 @@
+ 
+     def test_full_supplies_do_not_idle_or_start_shaft_before_dusk(self):
+         self.s.update(food=20, meat=2, torch=4, log=0)
+-        self.priv["logs"] = [(0,1.5,4)]
++        self.s["pitch"] = 25
++        self.put(0,1,4,"log")
+         self.act(2700)
+         self.assertEqual(self.e.day_reason,"nearby_reserve")
+         self.s.update(log=4, meat=4)
++        self.put(0,1,4,"air")
+         self.assertIn(self.act(4500),("forward","sprint_jump"))
+         self.assertEqual(self.e.day_reason,"survey_terrain")
+         self.assertIsNone(self.e.shaft_anchor)
+-        self.assertEqual(self.act(10000), "dig_down")
++        self.assertEqual(self.act(10000), "look_down")
++        self.s["pitch"]=85
++        self.assertEqual(self.act(10032), "dig_down")
+         self.assertEqual(self.e.day_stage,"shelter")
+ 
+     def test_no_false_stall_from_crafting_or_shelter_wait(self):
++        self.s["pitch"] = 25
+         self.act()
+         n = self.e.nav
+         self.assertIsNotNone(n.goal)
+@@ -158,14 +173,14 @@
+         self.put(0,1,1,"log")
+         self.s.update(yaw=90.)
+         self.priv["entities"] = [dict(name="beef",dx=-1,dy=0,dz=1.7)]
+-        self.assertEqual(self.act(),"forward_left")
++        self.assertEqual(self.plan_food(),"forward_left")
+         self.assertTrue(self.e.nav.note["corner"])
+         self.put(0,0,1,"water")
+-        self.assertEqual(self.act(1116),"forward")
++        self.assertEqual(self.plan_food(1116),"forward")
+         self.put(0,0,1,"log")
+         self.s.update(yaw=-90.)
+         self.priv["entities"][0]["dx"] = 1
+-        self.assertEqual(self.act(1124),"forward_right")
++        self.assertEqual(self.plan_food(1124),"forward_right")
+ 
+     def test_oscillating_approach_despite_nonzero_displacement(self):
+         from mc_rl.teacher_navigation import Navigator
+@@ -186,6 +201,7 @@
+ 
+     def test_coal_drop_is_privileged_and_overrides_search(self):
+         from mc_rl.privileged import ENTITY_CODES
++        self.s["pitch"] = 25
+         self.priv = extract(dict(priv_grid=self.grid,priv_entities=[[ENTITY_CODES["coal"],0,0,2,1]]))
+         self.assertEqual(self.act(),"forward")
+         self.assertEqual(self.e.day_reason,"collect_coal")
+diff --git a/tests/test_teacher_sight.py b/tests/test_teacher_sight.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_teacher_sight.py
+@@ -0,0 +1,144 @@
++"""What the teacher may know at the actual act() boundary."""
++import unittest
++import numpy as np
++
++from mc_rl.expert import Expert
++from mc_rl.features import EpisodeMemory, snapshot
++from mc_rl.privileged import BLOCK_CODES, GRID_CELLS, grid_index
++from mc_rl.tasks import TaskTracker, get_task
++from mc_rl.teacher_sight import TeacherSight, SUPPORT
++
++
++class SightTests(unittest.TestCase):
++    def setUp(self):
++        self.g = np.ones(GRID_CELLS,dtype=np.int8)
++        for x in range(-10,11):
++            for z in range(-10,11):
++                self.g[grid_index(x,-1,z)] = BLOCK_CODES["dirt"]
++        self.s = dict(snapshot({}),x=.5,y=64.,z=.5,yaw=0.,pitch=20.,ticks=0,
++                      wooden_sword=1,wooden_pickaxe=1,food=20,meat=0)
++        self.mem = EpisodeMemory()
++        self.mem.observe(self.s)
++        self.t = TaskTracker(get_task("survive_day"))
++        self.t.start(self.s,self.mem)
++        self.e = Expert()
++        self.e.reset(get_task("survive_day"))
++
++    def view(self, *objects):
++        return self.e.sight.observe(self.s,dict(grid=self.g,entities=objects))
++
++    def act(self,tick,*objects):
++        self.s["ticks"]=self.mem.ticks=tick
++        return self.e.act(self.s,dict(grid=self.g,entities=objects),self.mem,self.t)
++
++    def test_cannot_target_animal_behind_beside_or_beyond_range(self):
++        for x,z in [(1,-3), (5,1), (0,8), (-7,-20)]:
++            self.act(0,dict(name="Cow",dx=x,dy=0,dz=z))
++            self.assertFalse(self.e.sight.audit["entities"])
++            self.assertNotIn(self.e.nav.note.get("kind"),("animal","last_seen"))
++        self.s["pitch"] = 85
++        self.assertFalse(self.view(dict(name="Cow",dx=0,dy=0,dz=4))["entities"])
++
++    def test_trunk_blocks_pig_and_coal_until_seen(self):
++        self.g[grid_index(0,1,4)] = 6
++        pig = dict(name="Pig",dx=0,dy=0,dz=6)
++        for x in [-1,0,1]:
++            for y in range(4):
++                self.g[grid_index(x,y,1)] = 2
++        v = self.view(pig)
++        self.assertIsNone(v["nearest_animal"])
++        self.assertEqual(v["grid"][grid_index(0,1,4)],0)
++        self.assertTrue(v["logs"])
++        self.act(0,pig)
++        self.assertNotEqual(self.e.nav.note.get("kind"),"animal")
++        for y in range(4):
++            self.g[grid_index(0,y,1)] = 1
++        v = self.view(pig)
++        self.assertEqual(v["grid"][grid_index(0,1,4)],6)
++        self.g[grid_index(0,1,4)] = 1
++        self.act(8,pig)
++        self.assertEqual(self.e.nav.note["entity"],"Pig")
++
++    def test_memory_never_tracks_unseen_motion_or_harvestable_blocks(self):
++        cow = dict(name="Cow",dx=0.,dy=0.,dz=4.)
++        self.g[grid_index(2,1,4)] = 2
++        self.act(8,cow)
++        goal = self.e.nav.note["goal"]
++        self.s["yaw"]=180
++        self.g[grid_index(2,1,4)] = 6
++        self.act(16,dict(cow,dx=2.))
++        self.assertEqual(self.e.nav.note["kind"],"last_seen")
++        self.assertEqual(self.e.nav.note["goal"],goal)
++        v=self.view()
++        self.assertFalse(v["logs"])
++        self.assertEqual(v["grid"][grid_index(2,1,4)],SUPPORT)
++        self.act(80,dict(cow,dx=2.))
++        self.assertNotEqual(self.e.nav.note.get("kind"),"last_seen")
++        self.s["ticks"]=300
++        self.assertEqual(self.view()["grid"][grid_index(2,1,4)],0)
++        self.e.reset(get_task("survive_day"))
++        self.assertFalse(self.e.sight.memory)
++        self.assertIsNone(self.e.last_prey)
++
++    def test_underground_ore_and_obscured_drops_do_not_affect_action(self):
++        self.g[grid_index(0,-2,3)] = 6
++        for y in range(3):
++            self.g[grid_index(0,y,2)] = 3
++        raw = self.g.copy()
++        item=dict(name="beef",dx=0,dy=0,dz=4)
++        self.assertFalse(self.view(item)["entities"])
++        self.assertEqual(self.e.sight.audit["coal"],0)
++        a = self.act(0,item)
++        np.testing.assert_array_equal(self.g,raw)
++        self.e.reset(get_task("survive_day"))
++        self.g[grid_index(0,-2,3)] = 5
++        self.assertEqual(a,self.act(0))
++
++    def test_reserve_is_bounded_and_left_as_logs(self):
++        self.s.update(wooden_sword=0,wooden_pickaxe=0,log=3)
++        self.act(500)
++        self.assertEqual(self.e.day_reason,"morning_reserve")
++        self.s["log"]=6
++        self.assertEqual(self.act(510),"craft_planks")
++        self.s.update(log=3,planks=12)
++        self.assertEqual(self.act(534),"craft_stick")
++        self.s.update(log=3,planks=0)
++        self.assertEqual(self.act(1461),"craft_planks")
++
++    def test_scout_changes_heading_without_entities(self):
++        moves=[]
++        for i in range(12):
++            self.s["z"] = i+.5
++            moves.append(self.act(i*8))
++        self.assertIn("turn_left_big", moves)
++        self.assertIsNone(self.e.last_prey)
++
++    def test_mock_still_respects_cone_and_range(self):
++        v = self.e.sight.observe(self.s,dict(logs=[(0,1,2),(0,1,-3),(0,1,12)],
++               entities=[dict(name="Pig",dx=0,dy=0,dz=-4)]))
++        self.assertEqual(v["logs"],[(0,1,2)])
++        self.assertFalse(v["entities"])
++        self.assertIsNone(v["grid"])
++
++    def test_return_to_actual_surface_and_reject_brief_skylight(self):
++        self.s.update(sky=1, x=.5, y=68, z=5.5)
++        self.act(0)
++        self.s.update(sky=0, x=.5, y=65, z=.5)
++        self.act(112)
++        self.assertEqual(self.e.nav.note["source"], "surface_memory")
++        self.assertEqual(self.e.nav.note["entry"],(.5,68,5.5))
++        self.s.update(sky=1)
++        self.act(120)
++        self.assertEqual(self.e.nav.outside,(.5,68,5.5))
++        self.e.reset(get_task("survive_day"))
++        self.assertIsNone(self.e.nav.outside)
++
++    def test_break_pitch_reversal_without_removing_normal_aiming(self):
++        self.e.nav.lock = ("log",0,65,3)
++        for i,a in enumerate(["look_down","look_up"]*2):
++            self.mem.last_macro = a
++            self.s["pitch"] = 15 if i%2==0 else 0
++            action = self.act(100+i*8)
++        self.assertEqual(self.e.nav.note["replan"],"lost_lock")
++        self.assertEqual(action,"turn_right_big")
++        self.assertIn(("log",0,65,3),self.e.nav.avoid)

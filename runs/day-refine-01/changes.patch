@@ -1,0 +1,1117 @@
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -310,3 +310,11 @@
+ - 修正 mc_rl/features.py 的 EpisodeMemory。只有实际执行水平移动且宏动作结束时 XZ 位移小于 0.15 格才累计连续受阻。有效前进及原地操作清零。mc_rl/expert.py 的通用赶路分支在连续受阻 2 次后尝试清障或跳进，4 次后转向。原有 stuck 输入维度保持不变，数值含义已变。新旧数据联合训练前需按完整原轨迹重算此字段，复现旧模型仍使用配套冻结源码。
+ - 两份开发图 85236 的固定动作日志分别复算 2489、1260 步，动作后 stuck≥2 的行数分别从 2201、1056 降至 56、19。非移动动作后此类行从 2121、882 降至 0、0。回收工作台成功的第 82 行计数从 47 改为 0。以上只验证计数修正，不推断换路后实际成绩。tests/test_route3_capture.py 新增 3 项回归测试。全量 83 项通过，跳过 1 项可选 my_task。原任务、评测接口、动作、部署权重和历史轨迹未改。本轮真实交互、训练及正式评测增量均为 0。
+ - 85236 的 [放置前](runs/movement-review-01/observations/638.png)、[放置后](runs/movement-review-01/observations/639.png)、[末帧](runs/movement-review-01/observations/2488.png) 可见首次火把放置后持续照明，库存由 4 减至 3，light 仍为 0，教师重试 3 次。另见 [转向前](runs/movement-review-01/observations/281.png)、[对准矿石后](runs/movement-review-01/observations/286.png)。第 281 行记录的煤矿目标与当前朝向约差 139°，教师转向使用了特权信息。该案例仅说明精确选向可能缺少可见依据，不否定巡视和发现目标后的接近示范。照明确认、按目标切换工具和工作台相对方向特征暂未改动。
++
++## 2026-12-13 工作台记忆、工具选择与全天教师复测
++
++[本次说明](runs/day-refine-01/NOTES.md) · [回放与模型输入](runs/day-refine-01/QUALITY.html) · [补丁](runs/day-refine-01/changes.patch) · [统计](runs/day-refine-01/result.log)
++
++- 依据课程接口和原版 EpisodeMemory，工作台记忆仅由本局标准观测、自己执行的放置与背包变化估计。状态向量从 67 维追加到 71 维。原 45 动作末尾增加切换空手，共 46 项。旧模型保留，禁止直接混用 47 动作分支。P4 在 139 条既有开发观测上原动作 logits、价值、确定性动作一致。已修正火把放稳确认并与实际亮度区分。支持单独导出等待压缩候选。
++- 非正式开发地图 85236，规则教师单局 2649 步，23999 刻自然结束，生命 20、食物 16，耗时 1100.8 秒含重置。合成两件工具，33 次软方块持续采集为空手。10504 刻开始换镐，10648 刻有效封顶。没有取得肉或煤，无真实进食和照明。旧火把轨迹离线复算通过。压缩副本保留 615 行含 64 次蹲伏，原始记录保留，开发样本不进训练。
++- 运行后续修正针对追猎撞树后立即折返、两次合成之间过早装备。这两点仅做了受控回归，尚未真实复测。全量 90 通过、1 可选项跳过。下一次先查跨图采肉采煤和长时间等待，不扩大采集。上一步动作记忆在近邻诊断中比第二帧更有潜力，尚无学生收益证据。本次仅增加上述 1 局真实教师开发交互，BC/DAgger/PPO 及正式评测均无新增运行。未改冻结权重、正式部署文件或官方受保护文件。
+--- a/ROUTE3_CAPTURE.md
++++ b/ROUTE3_CAPTURE.md
+@@ -1,6 +1,6 @@
+ # 路线 3 原生示范采集
+ 
+-配合 [训练计划](ROUTE3_TRAINING_PLAN.md)。在 Ubuntu 项目根目录执行，使用现有 mc 环境。真实 CPU、单环境、宏动作重复 8。只采规则教师。当前学生、部署权重和官方环境均不变。
++配合 [训练计划](ROUTE3_TRAINING_PLAN.md)。在 Ubuntu 项目根目录执行，使用现有 mc 环境。真实 CPU、单环境、宏动作重复 8。只采规则教师。新版使用 71 维观测向量和 46 个宏动作。历史权重和官方环境保持原样。
+ 
+ ## 运行一批
+ 
+@@ -29,9 +29,9 @@
+ ## 数据契约
+ 
+ - manifest.json 保存配置、宏动作顺序和源码哈希，source 保存采集时的实现。每局 job.json 和 result.json 记录任务、种子、用途、预算、耗时、里程碑与结束原因。
+-- raw/000000.npz 等逐步保存执行前原生 128×128 uint8 RGB、67 维 vec、环境前 33 动作掩码、学生有效掩码、教师标签、分组。检查环境原始形状，拒绝静默放大。无效建议记 -1，实际回退另记。final_pov.npy 保存末帧。
++- raw/000000.npz 等逐步保存执行前原生 128×128 uint8 RGB、71 维 vec、46 动作环境掩码、学生有效掩码、教师标签、分组。检查环境原始形状，拒绝静默放大。无效建议记 -1，实际回退另记。final_pov.npy 保存末帧。
+ - trace.jsonl 按 0 起始行号记录执行前后标准状态、建议、实际宏、奖励及里程碑。audit 内含教师专用诊断，禁止输入学生。replays/teacher.html 是决策帧回放，teacher.npz 含首尾原帧，非每游戏刻视频。
+-- paired/每局/demo-128.npz 和 demo-64.npz 是同一顺序的合法候选。64 使用 2×2 区域均值四舍五入。row_ids 指向原始行。逐行重算 vec 和 mask、检查标签、回放及状态连续性。index.json 含来源、哈希和 33 类计数。两种尺寸只能择一加载，不得拼接。
++- paired/每局/demo-128.npz 和 demo-64.npz 是同一顺序的合法候选。64 使用 2×2 区域均值四舍五入。row_ids 指向原始行。逐行重算 vec 和 mask、检查标签、回放及状态连续性。index.json 含来源、哈希、动作版本和逐类计数。两种尺寸只能择一加载，不得拼接。
+ - audit.jsonl 的 outcome 表示观察到结果，不能证明每个动作都有因果贡献。segments.json 给出事件前最多八步的短候选窗口，长链需回看原轨迹。已遮蔽状态下封顶材料消耗、任务里程碑与天空变化分列。长等待、失败和上下文保留供复核。
+ - 崩溃保留逐行原件与 interrupted.json。最后一个落盘动作可能尚未执行；缺少完成记录的局禁止直接训练。修复后只在新目录重试未完成作业。已完成的局可离线重新导出。
+ 
+@@ -43,8 +43,18 @@
+ python -m scripts.export_route3 "$run/raw-batch" --out "$run/reviewed" --review "$run/approved.json"
+ ```
+ 
+-省略 --review 会导出合法未审核池。BC 用 load_demos(paths, action_count=33) 显式保持原动作宽度，创建带 zero_level_mask=True、对应 pov_size 和 33 输出的模型。默认加载仍兼容 45 动作工具。训练前还要在训练入口接入固定地图划分及检查 DAgger/PPO 维度，不能直接用默认 CLI 假定已对齐。正式模型取决于后续对照，本轮没有训练。
++省略 `--review` 会导出合法未审核池。建议对已审核的训练轨迹再启用等待压缩，另存目录。开发图继续留作验证。
+ 
++```bash
++python -m scripts.export_route3 "$run/raw-batch" --out "$run/compact" --review "$run/approved.json" --compact-waits
++python -m scripts.check_route3 "$run/compact"
++```
++
++- 压缩只针对白天定点等待和封顶后的稳定蹲伏。位置、生命、食物、空气、手持、火把、肉、遮蔽或里程碑变化会打断区间。每段已选行保留至多 12 个均匀采样点，保留首尾。脱水确认、火把检查、移动、持续采集、进食等动作不按此规则删除。原始文件与全量 paired 保留。
++- `torch_placed_stable` 表示封顶后发生新的课程放置事件且下一次检查时库存仍下降。`shelter_lit` 要求环境光照连续上升到高于放置前的数值。前后帧平均 RGB 和回放供人工核查。放稳不等同于一定变亮。
++- `day46-fine5-air-repeat8-v1` 使用原 33 动作、手操的 12 个追加动作（含 5° 微调），在末尾追加编号 45 的 `equip_air`。不要混入其他分支的 47 动作或 1° 微调数据。旧 45 维无版本文件需人工核对来源。原始检查先于加载器补齐。新 BC 读取 `load_demos(paths, action_count=46)`，使用 `ActorCritic(71,46,pov_size=size,zero_level_mask=True)`。推理保持每拍 8 刻，正式接口 repeat=1 时逐刻展开。旧模型按原配置加载，继续训练显式使用 upgrade=True。指定 33/45 宽度时超出范围的标签直接报错。
++- 最新追加的四列只编码本局放置估计。已知标记、水平距离除以 32 后截到 1、相对方向的正弦和余弦。未知时全零。实际位置可能与记忆不同。禁止用教师网格、实体、准星或地图预览纠正这些列。
++- 旧 33 动作完整原始档案在 `--compact-waits` 模式先逐行验证原向量和掩码，再从时间顺序重建受阻和工作台信息，生成 71 列、33 个原动作，最后按原始行号筛选。缺完整轨迹的旧 NPZ 通过兼容加载时只补零，不能视为已重建记忆。复现历史成绩用历史源码和原件。
+ 
+ ## 2026-12-10 首轮实测
+ 
+--- a/ROUTE3_TRAINING_PLAN.md
++++ b/ROUTE3_TRAINING_PLAN.md
+@@ -1,6 +1,6 @@
+ # 路线 3 主训练与实验方案
+ 
+-2026-12-10 · 执行中。已完成教师局部修复和首轮 632 步真实试采，尚未开展新训练。取代此前分层接管提案和 V2 中与此冲突的试验顺序。所有配额、阈值、学习率和耗时均为建议或估算。不得将目标值填进结果表。
++2026-12-13 · 更新输入和工具协议。已完成教师局部修复和首轮 632 步真实试采，尚未开展新训练。取代此前分层接管提案和 V2 中与此冲突的试验顺序。所有配额、阈值、学习率和耗时均为建议或估算。不得将目标值填进结果表。
+ 
+ ## 1　主问题与固定条件
+ 
+@@ -8,9 +8,11 @@
+ 
+ 遵循[课程发布版](https://github.com/SeasonMist/Homework2-MC/blob/3add573f62ec1aad576012ef38c02cc73bac0edb/Homework2-Minecraft.md)第 3、4.3、5、6、7、8 章。五项 TODO 保留并在报告解释，白天脚本仅作基线。教师可看特权信息，只在训练提供示范和标签。学生从第一次采木到最后一次等待都自己选宏动作。禁止手写高层接管、自动合成、按种子脚本、以掩码强制唯一战略动作。程序只维护标准状态、历史、合法性和展开。训练任务编号保持实际任务，最终恒用 survive_day。教师阶段和后验结果仅用于审计和抽样。
+ 
+-所有新增教师示范原生 128×128 RGB。首轮沿用 P4 网络主体，配对比较 64 和 128。两组均使用 67 维标准向量、CNN+MLP ActorCritic、33 动作、标量价值、约 47 万参数，PolicyAgent 确定性推理。保持水平时屏蔽零效果回正。训练按原宏节奏重复 8，正式重复 1 时正确展开，按 env 清空记忆。单环境、单 worker、CPU。不改 survive_day/、mc_rl/tasks.py 或评分。45 动作人工工具隔离，暂不用人工、VLM、网上数据、外部权重或新网络。保留配置变化记录。这些具体参数是组内控制变量，课程允许调整。
++所有新增教师示范原生 128×128 RGB。两组共享同一筛选行、地图、更新次数和 CNN+MLP 主体。64 组由 128 原图缩小。当前开发版为 71 维标准观测特征、46 动作、标量价值、确定性推理，保持水平时屏蔽零效果回正。游戏每拍 8 刻，正式重复 1 时按拍展开。单环境、CPU，正式评测地图不用于训练或选模。教师使用训练专用信息，学生只用当前标准观测和从本局标准观测、执行动作维护的记忆。
+ 
+-**开跑前必须处理的兼容性。** 当前 imitation.load_demos 至少填充到 NUM_MACROS，train_bc 检查输出宽度，直接用当前默认值可能把 33 扩到 45。用独立配置贯穿加载、TaskEnv、采样、BC、DAgger、PPO、Replay、推理和保存，不改人工工具默认。先校验前 33 个名字与展开逐项一致，明确过滤并计数超范围标签，禁止取模、截掉后重编号或把 45 维标签强行改成近邻。断言 vec=67、mask=logits=33，实际学生与标签均合法。对 P4 固定观测做零差异回归。以原冻结快照加载 P4，不能用根目录旧部署权重代替。
++**2026-12-13 的版本决定。** 旧 P4 的 67 维、33 动作及其冻结源码保留。新版本的最后 4 列为自身工作台记忆，动作 45 为空手。旧 45 项的编号及 5° 角度保留，禁用其他分支的 47 动作数据。详见 [采集与压缩](ROUTE3_CAPTURE.md)。新旧版本同时改变了特征和可选动作，不能直接拿总分差归因于工作台记忆。单独消融时保持同一 46 动作表、初始化及数据，基准在所有训练和推理入口将 67–70 列置零，对照正常使用记忆，比较跨地图工作台放置后制作、回收或重建和无效折返。得到证据之前不替换正式策略。
++
++**历史信息实验。** 先以固定地图上的已执行动作和前帧做离线近邻检查，区分重复与切换动作。若进入学生对照，优先加上一个实际执行动作的 one-hot，按局清空。多帧与 GRU 留作独立假设，不与分辨率实验同时改变。
+ 
+ ## 2　为什么先改教师
+ 
+@@ -55,11 +57,11 @@
+ |建议窗口|阶段|完成与切换依据|
+ |---|---|---|
+ |清晨起，约 0–3000 刻|脱困、探索、采木，再制作并放置工作台、制作工具|用真实原木入包、工作台放置与剑镐入包确认。累计 3 根原木作为常规目标。若没有进展，改变目标或选择安全备选|
+-|工具齐备至约 9000 刻|获取食物与照明材料|根据当前可达资源决定先后，有可达煤矿时装备镐、尝试取得煤并用木棍合成火把。狩猎以真实拾肉确认，符合进食条件时装备并吃。对寻煤和追猎设尝试时限，到期停止并记录缺失原因，不为补火把反复盲挖|
+-|约 9000–10800 刻|找安全地点，挖井封顶，已有火把时尝试在已确认庇护内放置|给定位与施工留时间。遭遇危险时提前进入避险。封顶看材料放置与井内遮蔽记录，火把看独立的放置记录。到 10800 刻将庇护作为优先目标，终止可选搜索|
++|工具齐备至约 10500 刻|获取食物与照明材料|根据当前可达资源决定先后，有可达煤矿时装备镐、尝试取得煤并用木棍合成火把。狩猎以真实拾肉确认，符合进食条件时装备并吃。对寻煤和追猎设尝试时限，到期停止并记录缺失原因，不为补火把反复盲挖|
++|约 10500–12600 刻|找安全地点，挖井封顶，已有火把时尝试在已确认庇护内放置|给定位与施工留时间。遭遇危险时提前进入避险。封顶看材料放置与井内遮蔽记录，火把看独立的放置记录。到 10800 刻将庇护作为优先目标，终止可选搜索|
+ |封顶后至自然结束|夜间等待，必要时进食或应急脱困|检查生命、饥饿和遮蔽。饥饿恢复并消耗肉类才记实际进食。最终至少 23800 刻且活着才记全天完成|
+ 
+-这些时间是建议窗口。当前实现对储粮给最多 2200 刻、找煤给最多 4000 刻，用 9000 刻结束可选搜索，10800 刻作紧急庇护兜底。详见 [实测](ROUTE3_CAPTURE.md)。资源已就绪可提前结束收集。材料就绪或找煤超时后做白天补给和巡视。默认 9000 刻开始准备庇护，除非触发紧急避险。食物缺失或仍然饱食时保留真实分支和原因，同时用独立 eat 局补实际进食。煤矿不可达时停止反复搜索并按时庇护，同时用独立 torch 局补找煤、合成和放置。教师输出每步的阶段、目标、切换条件、失败及里程碑，作为数据旁表。学生依旧使用标准画面、状态和掩码。阶段标签和教师特权只用于审计与筛选。
++这些时间是建议窗口。当前对储粮给最多 2200 刻，找煤给最多 4000 刻。食材、火把齐全或搜索耗尽后，仅在附近有限补给、选择干燥地点，检查四个朝向后等候。10500 刻前后正常开挖，10800 刻作紧急庇护兜底，低生命可提前。收集主线以完整生存为单位，缺少肉、饱食或煤矿不可达时保留真实失败。封顶后的放置记录和光照上升分开核对。等待压缩使用 [采集脚本](ROUTE3_CAPTURE.md) 导出独立训练候选，不删除原始状态。教师输出每步的阶段、目标、切换条件、失败及里程碑，作为数据旁表。学生依旧使用标准画面、状态和掩码。阶段标签和教师特权只用于审计与筛选。
+ 
+ 先在多张非正式开发地图用相同步数和原生 128 协议比较原教师与新路线，记录出生差异、完成首日率、实际采煤与点亮庇护、实际进食、死亡和提早结束原因。看到新路线在资源条件允许时能串联火把且保住全天能力后，再扩采训练地图。完整保留夜间等待和失败轨迹，BC 采用分段抽样限制重复蹲伏，保留着手庇护、进食与天亮前后的状态。开发地图不进入训练。先做同源 64/128 BC 与闭环对比，再按此前安排推进 DAgger 和混合 PPO。
+ 
+@@ -104,7 +106,7 @@
+ 3. 以可验证事件切片。先回溯同一目标的前置接近、调整与执行，再保留结果后的下一步切换。失败局中成功前缀可用。恢复片段保留犯错前后记录，仅把合理纠正作为正标签。不能事后把成功动作贴到早先画面。延迟结果标所属窗口，证据不清记未知。
+ 4. A 类为结果可证且标准输入可解释，B 类为合理铺垫但结果或方向不确定，C 类含反复空耗、非法、错位和特权独占。主集用 A 和人工抽检通过的 B，C 归档不训练。DAgger 的未执行建议单列，不能冒充成功执行。每批每技能随机审至少 5 段或全部不足者，所有罕见成功、冲突和失败恢复优先核对。若 20 个抽样标签中有超过 2 个明显误标，暂停该类导出，重审规则。
+ 5. 文件哈希、行来源键、内容哈希三层去重。聚合与父集不重复拼接。连续相似状态分簇，采样保留首尾、转折、里程碑和有限中间帧。正常长操作、进食和安全等待不能仅按重复判错。保留自然频率开发集。
+-6. 输出逐层流失表、33 类训练/开发计数、任务×地图×技能×来源交叉表、每批合格率、成功地图、歧义率、采集秒数、峰值内存、磁盘和失败日志。训练数据版本关联所有源文件及筛选参数。先试跑再估存储，30000 张 64 RGB 原始单帧约 352 MiB，含日志、视频和重复导出需额外空间。
++6. 输出逐层流失表、按当前动作表的训练/开发计数、任务×地图×技能×来源交叉表、每批合格率、成功地图、歧义率、采集秒数、峰值内存、磁盘和失败日志。训练数据版本关联所有源文件及筛选参数。先试跑再估存储，30000 张 64 RGB 原始单帧约 352 MiB，含日志、视频和重复导出需额外空间。
+ 
+ ## 4　训练顺序和明确对照
+ 
+@@ -176,7 +178,7 @@
+ 
+ ## 7　第一轮分工与停止点
+ 
+-1. 工程负责人核对累计账、隔离地图、33 维兼容和跨局清空。验 BC/DAgger/PPO/推理同掩码、动作前标签、截断自举、DAgger 初始文件显式保留与预算停机。
++1. 工程负责人核对累计账、隔离地图、历史 33/45 动作兼容、新协议和跨局清空。验 BC/DAgger/PPO/推理同掩码、动作前标签、截断自举、DAgger 初始文件显式保留与预算停机。
+ 2. 教师负责人先复现 1241 合成循环、1204 封顶恢复、1802 正常合成与 1203 进食检测。只修证实问题，冻结旧新两版。
+ 3. 数据负责人建立自动队列、轨迹旁表、分段报告和抽检。先 200 步，确认对齐再扩至 T1。每批交付原始记录、来源清单、删行原因、覆盖表和代表回放。
+ 4. 训练负责人先做 B0/B1，同图同更新，待补样再做 B2。首份决策报告只回答新图能否更稳定地取得原木、进入合成、主动封顶，以及每小时产出多少可学片段。
+--- a/mc_rl/agents.py
++++ b/mc_rl/agents.py
+@@ -76,7 +76,8 @@
+             consumed = after.get(item, 0) < before.get(item, 0)
+             if consumed:
+                 if item == "crafting_table":
+-                    self.mem.place_table(before)
++                    # Match TaskEnv: estimate from the pose at macro start.
++                    self.mem.place_table(self.prev_state if self.prev_state is not None else before)
+                 elif item == "furnace":
+                     self.mem.place_furnace(before)
+                 elif item in ("dirt", "cobblestone") and self.pending == "seal_above":
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -30,7 +30,7 @@
+ 
+ 
+ class Expert:
+-    def __init__(self, seed=0, eat_below=15, shelter_tick=10800, hunt_until=9000, safe_shelter_tick=2400):
++    def __init__(self, seed=0, eat_below=15, shelter_tick=10800, hunt_until=10500, safe_shelter_tick=2400):
+         self.rng = np.random.default_rng(seed)
+         self.safe_shelter_tick = safe_shelter_tick
+         self.eat_below = eat_below
+@@ -43,6 +43,9 @@
+         self.day_food_since = None
+         self.day_coal_since = None
+         self.day_food_restock_moves = 0
++        self.reserve_moves = 0
++        self.day_site_checks = 0
++        self.site_search = 0
+         self.day_coal_water_entries = 0
+         self.day_light_tries = 0
+         self.day_light_before = None
+@@ -365,14 +368,14 @@
+         return self.craft_chain(state, want_tools=True, tracker=tracker) or self.chop_toward(state, priv)
+ 
+     def hunt(self, state, priv):
+-        if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
+-            return "equip_sword"
+         entities = (priv or {}).get("entities") or []
+         drops = [e for e in entities if e["name"] in MEAT_DROPS]
+         animals = [e for e in entities if e["name"] in ANIMALS]
+         ray = (priv or {}).get("ray")
+         if ray and ray["hit"] == "entity" and ray["type"] in ANIMALS and ray["distance"] <= 3.2:
+             self.hunt_detour_steps = 0
++            if state["wooden_sword"] >= 1 and state["hand"] != "wooden_sword":
++                return "equip_sword"
+             return "attack"
+         if self.hunt_detour_steps:
+             if self._hazard_ahead(state, priv):
+@@ -392,8 +395,11 @@
+         if target in drops or horiz > 2.2:
+             if abs(state["pitch"]) > 30:
+                 return "look_level"
+-            if horiz > 3 and self._hazard_ahead(state, priv):
+-                # 先沿避险方向移动，再重新追踪；下一拍立刻对准原目标会抵消转向。
++            if (state["stuck"] >= 2 and ray and ray["hit"] == "block"
++                    and ray["type"] in ("log", "log2") and ray["distance"] <= 2):
++                return "chop"
++            if state["stuck"] >= 4 or (horiz > 3 and self._hazard_ahead(state, priv)):
++                # Move around obstacles before reacquiring the animal.
+                 self.hunt_detour_steps = 3
+                 return "turn_right_big" if self.turn_dir > 0 else "turn_left_big"
+             return self._go(state, priv)
+@@ -492,7 +498,8 @@
+                 if state["food"] < self.eat_below and state["meat"] >= 1:
+                     return self.eat(state)
+                 return "sneak"
+-        if state["wooden_pickaxe"] >= 1 and state["hand"] != "wooden_pickaxe":
++        if (self.task.name != "survive_day" and state["wooden_pickaxe"] >= 1
++                and state["hand"] != "wooden_pickaxe"):
+             return "equip_pickaxe"
+         if depth is None:
+             if self.ground_search < 60 and self._flood_risk(priv):
+@@ -742,14 +749,18 @@
+         if self.day_light_before is not None and sealed(tracker):
+             if getattr(self.mem, "last_macro", None) == "place_torch":
+                 return self._day_action("lighting", "check_light", "sneak")
+-            torch_count, light_level = self.day_light_before
+-            if tracker.events.get("torch_sealed") and state["torch"] < torch_count and state["light"] > light_level:
+-                return self._day_action("wait", "shelter_lit", "sneak")
++            # A fresh placement event plus a settled inventory drop is sufficient.
++            # The MineRL light field can remain zero even with a visible torch.
++            torch_count, light_level, prior_events = self.day_light_before
++            if (tracker.events.get("torch_sealed", 0) > prior_events
++                    and state["torch"] < torch_count):
++                label = "shelter_lit" if state["light"] > light_level else "torch_placed_stable"
++                return self._day_action("wait", label, "sneak")
+         if state["torch"] >= 1 and sealed(tracker):
+             if self.day_light_tries < 7:
+                 self.day_light_tries += 1
+                 if self.day_light_tries % 2:
+-                    self.day_light_before = (state["torch"], state["light"])
++                    self.day_light_before = (state["torch"], state["light"], tracker.events.get("torch_sealed", 0))
+                     action = "place_torch"
+                 else:
+                     action = "turn_right_big"
+@@ -766,7 +777,24 @@
+             self.day_food_restock_moves += 1
+             local = dict(priv or {}, entities=nearby)
+             return self._day_action("food", "daylight_food_opportunity", self.hunt(state, local))
+-        return self._day_action("daylight", reason, self.wander(state, priv))
++        # Gather a small repair reserve only from local trees. No long scouting
++        # loop once supplied. Never start a shaft simply to pass time.
++        local_logs = [p for p in (priv or {}).get("logs", []) if math.hypot(*p) <= 6]
++        if (local_logs and state["log"] < 2 and self.reserve_moves < 48
++                and self.mem.ticks < self.hunt_until - 600):
++            self.reserve_moves += 1
++            return self._day_action("wood", "nearby_reserve",
++                                    self.chop_toward(state, priv, points=local_logs))
++        ground = self._ground(priv)
++        if (self._flood_risk(priv) or ground not in (None, 4, 5)) and self.site_search < 48:
++            self.site_search += 1
++            return self._day_action("daylight", "find_dry_site", self.wander(state, priv))
++        if abs(state["pitch"]) > 20:
++            return self._day_action("daylight", "survey_level", "look_level")
++        if self.day_site_checks < 4:
++            self.day_site_checks += 1
++            return self._day_action("daylight", "survey_site", "turn_right_big")
++        return self._day_action("daylight", reason, "sneak")
+ 
+     def _reset_workbench(self, placements):
+         self.table_placements = placements
+@@ -807,7 +835,7 @@
+         if carrying:
+             return self._day_action("tools", "place_carried_table", self._place_table())
+         if nearby:
+-            return self._day_action("tools", "use_local_table", self._craft_at_table(state, True))
++            return self._day_action("tools", "use_local_table", self._craft_at_table(state, sword))
+         if can_return:
+             self.table_return_steps += 1
+             yaw, _, _ = target_angles(*offset)
+@@ -823,8 +851,8 @@
+         ray = priv.get("ray") or {}
+         if (ray.get("hit") == "block" and ray.get("type") == "crafting_table"
+                 and ray["distance"] <= REACH and self.pack_chops < 2):
+-            if state["hand"] == "wooden_sword" and self.mem.last_macro != "equip_pickaxe":
+-                return self._day_action("tools", "pack_prepare", "equip_pickaxe")
++            if state["hand"] != "air" and self.mem.last_macro != "equip_air":
++                return self._day_action("tools", "pack_prepare", "equip_air")
+             self.pack_chops += 1
+             return self._day_action("tools", "pack_table", "chop")
+         if self.pack_moves >= 5:
+@@ -886,8 +914,7 @@
+                 points = self._exposed_coal(state, priv)
+                 ray = (priv or {}).get("ray") or {}
+                 if points or ray.get("type") == "coal_ore":
+-                    action = ("equip_pickaxe" if state["hand"] != "wooden_pickaxe" else
+-                              self.chop_toward(state, priv, ("coal_ore",), points=points))
++                    action = self.chop_toward(state, priv, ("coal_ore",), points=points)
+                     return self._day_action("coal", "exposed_ore", action)
+                 action = self.wander(state, priv)
+                 if action == "forward" and state["food"] >= 8 and not self._water_near_scout(priv):
+@@ -896,6 +923,25 @@
+             return self._daylight_supplies(state, priv, "coal_search_exhausted")
+         return self._daylight_supplies(state, priv, "supplies_ready")
+ 
++    def _day_tool(self, action, state, priv):
++        """Switch on the actual block, not on the objective of the current phase."""
++        if action == "dig_down":
++            from mc_rl.privileged import CODE_NAMES
++            block = CODE_NAMES.get(self._ground(priv))
++        elif action == "chop":
++            ray = (priv or {}).get("ray") or {}
++            block = ray.get("type") if ray.get("hit") == "block" else None
++        else:
++            return action
++        if block in ("stone", "coal_ore", "cobblestone") and state["wooden_pickaxe"]:
++            if state["hand"] != "wooden_pickaxe" and self.mem.last_macro != "equip_pickaxe":
++                return "equip_pickaxe"
++        elif block in ("dirt", "grass", "log", "log2", "leaves", "leaves2",
++                       "crafting_table", "gravel", "sand"):
++            if state["hand"] != "air" and self.mem.last_macro != "equip_air":
++                return "equip_air"
++        return action
++
+     def survival_strategy(self, state, priv, mem, tracker, hungry):
+         """nightfall / survive_day 两个任务里老师怎么安排这一天，返回宏动作名。
+ 
+@@ -905,7 +951,8 @@
+         """
+         # TODO(学生)：调度已有的采集、工具、狩猎和庇护技能。
+         if self.task.name == "survive_day":
+-            return self._full_day(state, priv, mem, tracker, hungry)
++            action = self._full_day(state, priv, mem, tracker, hungry)
++            return self._day_tool(action, state, priv)
+         if self.shaft_anchor is not None or self.committed:
+             return self.shelter(state, tracker, priv)
+         if self.in_danger(state):
+--- a/mc_rl/features.py
++++ b/mc_rl/features.py
+@@ -254,19 +254,35 @@
+             len(VECTOR_HAND_ITEMS) + _task_counts()[0])
+ 
+ 
++TABLE_MEMORY_NAMES = ("table_known", "table_horizontal_dist", "table_rel_sin", "table_rel_cos")
++
++
++def table_memory_features(state):
++    """Only the agent's own placement estimate, relative to current position and yaw."""
++    offset = state.get("table_offset")
++    if offset is None:
++        return (0., 0., 0., 0.)
++    dx, _, dz = offset
++    distance = math.hypot(dx, dz)
++    if distance < 1e-6:
++        return (1., 0., 0., 0.)
++    angle = math.atan2(-dx, dz) - math.radians(state["yaw"])
++    return (1., min(distance / 32., 1.), math.sin(angle), math.cos(angle))
++
++
+ def vector_size(num_tasks=None):
+     """完整向量长度（num_tasks 参数只为兼容旧调用，忽略）。
+ 
+-    布局：核心 | 扩展特征 | 扩展任务 one-hot | 追加的肉类维度（v1.1.0）。
++    布局：核心 | 扩展特征 | 扩展任务 one-hot | 追加的肉类维度（v1.1.0） | 自己放置的工作台估计。
+     新增维度放在最后，老模型只读前 vec_dim 维，天然兼容。
+     """
+     return (core_vector_size() + len(EXTRA_NAMES) + _task_counts()[1] +
+-            len(APPENDED_MEAT_ITEMS))
++            len(APPENDED_MEAT_ITEMS) + len(TABLE_MEMORY_NAMES))
+ 
+ 
+ def task_of_vectors(vec):
+     """从一批向量里读出任务编号（TASK_INDEX），兼容旧的核心长度向量和完整长度向量。
+-    核心任务 one-hot 在 [core-n_core, core)，扩展任务 one-hot 在完整向量的最后 n_ext 维。"""
++    核心任务 one-hot 在 [core-n_core, core)，扩展任务 one-hot 紧跟 EXTRA_NAMES。"""
+     vec = np.asarray(vec)
+     n_core, n_ext = _task_counts()
+     core = core_vector_size()
+@@ -281,7 +297,7 @@
+ def vectorize(state, task_index, num_tasks=None):
+     """标量观测 -> 约 [-1, 1] 的向量。背包计数用 log1p，避免 64 块泥土压过一根木棍。
+ 
+-    布局：[核心标量][朝向][背包][主手][核心任务 one-hot] | [扩展特征][扩展任务 one-hot] | [追加肉类]
++    布局：[核心标量][朝向][背包][主手][核心任务 one-hot] | [扩展特征][扩展任务 one-hot] | [追加肉类] | [工作台记忆]
+     """
+     n_core, n_ext = _task_counts()
+     values = [np.clip(state[name] / scale, -4.0, 4.0) for name, scale in VECTOR_NAMES]
+@@ -310,6 +326,7 @@
+     values += ext
+     # v1.1.0 追加：羊/鸡肉计数。放最后，老 checkpoint 的列语义不变。
+     values += [math.log1p(max(state[item], 0.0)) / 3.0 for item in APPENDED_MEAT_ITEMS]
++    values.extend(table_memory_features(state))
+     return np.asarray(values, dtype=np.float32)
+ 
+ 
+--- a/mc_rl/imitation.py
++++ b/mc_rl/imitation.py
+@@ -13,7 +13,7 @@
+ import torch
+ import torch.nn.functional as F
+ 
+-from mc_rl.macros import MACROS, NUM_MACROS
++from mc_rl.macros import ACTION_SCHEMA, HUMAN_COUNT, MACROS, NUM_MACROS
+ from mc_rl.models import ActorCritic, LOOK_LEVEL_INDEX, PITCH_INDEX, to_tensors
+ from mc_rl.ppo import Curriculum, parse_seeds
+ from mc_rl.render import save_replay
+@@ -85,7 +85,7 @@
+         if not out_path or not data["labels"]:
+             return
+         os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+-        np.savez_compressed(out_path, **{key: np.stack(value) for key, value in data.items()})
++        np.savez_compressed(out_path, action_schema=ACTION_SCHEMA, **{key: np.stack(value) for key, value in data.items()})
+         with open(os.path.splitext(out_path)[0] + "_episodes.jsonl", "w") as handle:
+             for ep in episodes:
+                 handle.write(json.dumps(ep, ensure_ascii=False) + "\n")
+@@ -137,6 +137,11 @@
+     grouped = True
+     for path in paths:
+         with np.load(path) as data:
++            width = data["mask"].shape[1]
++            schema = str(data["action_schema"]) if "action_schema" in data else None
++            if (width > NUM_MACROS or schema not in (None, ACTION_SCHEMA)
++                    or (width == NUM_MACROS and schema is None and (data["labels"] >= HUMAN_COUNT).any())):
++                raise ValueError(f"Incompatible macro protocol: {path}")
+             keep = np.ones(len(data["labels"]), dtype=bool)
+             if drop_idx and os.path.abspath(path) in drop_from:
+                 keep = ~np.isin(task_of_vectors(data["vec"]), drop_idx)
+@@ -148,7 +153,6 @@
+                 grouped = False
+     # 旧版本的示范向量更短、动作更少：在末尾补 0 / False（新增特征和动作都追加在末尾）
+     from mc_rl.features import vector_size
+-    from mc_rl.macros import NUM_MACROS
+ 
+     width = {"vec": max([vector_size()] + [a.shape[1] for a in parts["vec"]]),
+              "mask": max([NUM_MACROS] + [a.shape[1] for a in parts["mask"]])}
+--- a/mc_rl/macros.py
++++ b/mc_rl/macros.py
+@@ -61,6 +61,10 @@
+ MACRO_TABLE += tuple((key, "+".join(keys)) for key, keys in MOVES.items())
+ MACRO_TABLE += tuple((key, "5°") for key in FINE)
+ 
++HUMAN_COUNT = len(MACRO_TABLE)
++ACTION_SCHEMA = "day46-fine5-air-repeat8-v1"
++# Only this branch uses index 45 for empty hand. Do not mix with the scan-47 fork.
++MACRO_TABLE += (("equip_air", "切换空手"),)
+ MACROS = tuple(name for name, _ in MACRO_TABLE)
+ MACRO_INDEX = {name: index for index, name in enumerate(MACROS)}
+ MACRO_DESCRIPTIONS = dict(MACRO_TABLE)
+@@ -167,6 +171,8 @@
+     if name in ("craft_pickaxe", "craft_sword"):
+         item = "wooden_pickaxe" if name == "craft_pickaxe" else "wooden_sword"
+         return [_face_table(state, repeat), {"nearbyCraft": item}]
++    if name == "equip_air":
++        return [{"equip": "air"}]
+     if name == "equip_sword":
+         return [{"equip": "wooden_sword"}, {}]
+     if name == "equip_pickaxe":
+@@ -228,6 +234,7 @@
+     near = state.get("table_near", 0.0) > 0.5
+     off("craft_pickaxe", near and state["planks"] >= 3 and state["stick"] >= 2)
+     off("craft_sword", near and state["planks"] >= 2 and state["stick"] >= 1)
++    off("equip_air", hand not in ("none", "air"))
+     off("equip_sword", state["wooden_sword"] >= 1 and hand != "wooden_sword")
+     off("equip_pickaxe", state["wooden_pickaxe"] >= 1 and hand != "wooden_pickaxe")
+     off("equip_meat", state["meat"] >= 1 and (hand not in MEAT_ITEMS or state.get(hand, 0) < 1))
+--- a/mc_rl/models.py
++++ b/mc_rl/models.py
+@@ -10,7 +10,7 @@
+ from torch.distributions import Categorical
+ 
+ from mc_rl.features import VECTOR_NAMES
+-from mc_rl.macros import MACRO_INDEX
++from mc_rl.macros import ACTION_SCHEMA, MACRO_INDEX, NUM_MACROS
+ 
+ # PovEncoder 卷积后统一池化到 4×4，再进固定大小的 Linear。
+ # 这样任意分辨率（含默认 64）都能用同一套权重；64 输入下 4×4 恒等，老 checkpoint 兼容。
+@@ -138,7 +138,7 @@
+     handle, temporary = tempfile.mkstemp(prefix="checkpoint_", suffix=".pt", dir=os.path.dirname(path) or ".")
+     os.close(handle)
+     try:
+-        torch.save({"config": model.config(), "state_dict": state_dict if state_dict is not None else model.state_dict(),
++        torch.save({"config": model.config(), "action_schema": ACTION_SCHEMA if model.num_actions == NUM_MACROS else None, "state_dict": state_dict if state_dict is not None else model.state_dict(),
+                     "extra": extra or {}}, temporary)
+         os.replace(temporary, path)
+     finally:
+@@ -163,12 +163,15 @@
+             raise ValueError("Expected a state-dict checkpoint, not a TorchScript archive")
+     data = torch.load(path, map_location=device, weights_only=True)
+     config = dict(data["config"])
++    if (config["num_actions"] > NUM_MACROS
++            or (config["num_actions"] == NUM_MACROS and data.get("action_schema") != ACTION_SCHEMA)
++            or data.get("action_schema") not in (None, ACTION_SCHEMA)):
++        raise ValueError("Incompatible macro protocol. Do not reinterpret scan controls as empty hand.")
+     model = ActorCritic(**config).to(device)
+     model.load_state_dict(data["state_dict"])
+     if not upgrade:
+         return model, data.get("extra", {})
+     from mc_rl.features import vector_size
+-    from mc_rl.macros import NUM_MACROS
+ 
+     if config["vec_dim"] >= vector_size() and config["num_actions"] >= NUM_MACROS:
+         return model, data.get("extra", {})
+--- a/scripts/check_human_demo.py
++++ b/scripts/check_human_demo.py
+@@ -7,7 +7,7 @@
+ import numpy as np
+ 
+ from mc_rl.features import vector_size
+-from mc_rl.macros import MACROS, LEGACY_COUNT
++from mc_rl.macros import ACTION_SCHEMA, HUMAN_COUNT, MACROS, LEGACY_COUNT
+ from mc_rl.features import pov_array
+ from survive_day.constants import EVAL_SEEDS
+ 
+@@ -27,7 +27,9 @@
+     v2 = metadata.get("format_version") == 2
+     names = metadata.get("macros")
+     size = metadata["pov_size"]
+-    if names != list(MACROS if v2 else MACROS[:LEGACY_COUNT]) or metadata.get("action_repeat") != 8:
++    valid = (list(MACROS[:HUMAN_COUNT]), list(MACROS)) if v2 else (list(MACROS[:LEGACY_COUNT]),)
++    if (names not in valid or metadata.get("action_repeat") != 8
++            or (len(names) == len(MACROS) and metadata.get("action_schema") != ACTION_SCHEMA)):
+         raise ValueError("动作表或动作重复设置与项目不一致。")
+     with (directory / "steps.jsonl").open(encoding="utf8") as log:
+         steps = [json.loads(line) for line in log if line.strip()]
+@@ -51,7 +53,7 @@
+     with np.load(directory / "demo.npz", allow_pickle=False) as data:
+         expected = {
+             "pov": ((n, size, size, 3), np.uint8),
+-            "vec": ((n, vector_size()), np.float32),
++            "vec": ((n, vector_size() if len(names) == len(MACROS) else 67), np.float32),
+             "mask": ((n, len(names)), np.bool_),
+             "labels": ((n,), np.int64),
+             "groups": ((n,), np.int64),
+--- a/scripts/check_route3.py
++++ b/scripts/check_route3.py
+@@ -8,6 +8,8 @@
+ import torch
+ 
+ from mc_rl.imitation import load_demos
++from mc_rl.features import vector_size
++from mc_rl.macros import ACTION_SCHEMA, NUM_MACROS
+ from mc_rl.models import ActorCritic, to_tensors
+ from scripts.collect_route3 import sha, validate
+ from scripts.export_route3 import downsample
+@@ -22,6 +24,11 @@
+         if meta['files'] or meta['row_ids']:
+             raise ValueError('Inconsistent empty export')
+         return job, 0
++    width = meta.get('action_count', 33)
++    dim = meta.get('vector_size', 67)
++    if ((width, dim) not in ((33, 67), (33, vector_size()), (NUM_MACROS, vector_size()))
++            or (width == NUM_MACROS and meta.get("action_schema") != ACTION_SCHEMA)):
++        raise ValueError("Invalid export schema")
+     data = {}
+     for size in (64, 128):
+         p = folder / f'demo-{size}.npz'
+@@ -29,17 +36,20 @@
+             raise ValueError(f'Hash mismatch {p}')
+         with np.load(p) as f:
+             np.testing.assert_array_equal(f['row_ids'], meta['row_ids'])
+-        x = data[size] = load_demos([p], action_count=33)
++            if (f['mask'].shape != (meta['rows'], width) or f['vec'].shape != (meta['rows'], dim)
++                    or (width == NUM_MACROS and str(f['action_schema']) != ACTION_SCHEMA)):
++                raise ValueError("Raw data does not match declared schema")
++        x = data[size] = load_demos([p], action_count=width)
+         n = meta['rows']
+         if (x['pov'].shape != (n,size,size,3) or x['pov'].dtype != np.uint8
+-                or x['vec'].shape != (n,67) or x['mask'].shape != (n,33)
++                or x['vec'].shape != (n,vector_size()) or x['mask'].shape != (n,width)
+                 or not np.all(x['groups'] == job['seed'])
+-                or not np.all((x['labels'] >= 0) & (x['labels'] < 33))
++                or not np.all((x['labels'] >= 0) & (x['labels'] < width))
+                 or not x['mask'][np.arange(n), x['labels']].all()):
+             raise ValueError(f'Invalid samples in {p}')
+         for i in range(0, n, 64):
+             batch = to_tensors({k:v[i:i+64] for k,v in x.items()}, 'cpu')
+-            model = models[size]
++            model = models[width, size]
+             logits, value = model(batch)
+             valid = model.policy_mask(batch)
+             labels = torch.as_tensor(x['labels'][i:i+64],dtype=torch.long)
+@@ -60,8 +70,10 @@
+     p.add_argument('exports', nargs='+', type=Path, help='One or more paired/ or reviewed/ directories')
+     args = p.parse_args()
+     torch.manual_seed(0)
+-    models = {n:ActorCritic(67,33,pov_size=n,zero_level_mask=True).eval() for n in (64,128)}
+-    models[128].load_state_dict(models[64].state_dict())
++    models = {(w,n):ActorCritic(vector_size(),w,pov_size=n,zero_level_mask=True).eval()
++              for w in (33,NUM_MACROS) for n in (64,128)}
++    for w in (33,NUM_MACROS):
++        models[w,128].load_state_dict(models[w,64].state_dict())
+     jobs, counts = [], Counter()
+     for root in args.exports:
+         paths = sorted(root.glob('*/index.json'))
+--- a/scripts/collect_human.py
++++ b/scripts/collect_human.py
+@@ -12,7 +12,7 @@
+ from PIL import Image, ImageTk
+ 
+ from mc_rl.features import pov_array
+-from mc_rl.macros import MACROS, MACRO_INDEX, LEGACY_COUNT
++from mc_rl.macros import ACTION_SCHEMA, MACROS, MACRO_INDEX, LEGACY_COUNT
+ from mc_rl.task_env import TaskEnv, make_base_factory
+ from survive_day.constants import EVAL_SEEDS
+ from survive_day.wrappers import action_for_repeat
+@@ -39,7 +39,8 @@
+     if rows:
+         tmp = target.with_suffix(".tmp")
+         with tmp.open("xb") as out:
+-            np.savez_compressed(out, **dict(zip(("pov", "vec", "mask", "labels", "groups"),
++            metadata = {"action_schema": ACTION_SCHEMA} if len(rows[0][2]) == len(MACROS) else {}
++            np.savez_compressed(out, **metadata, **dict(zip(("pov", "vec", "mask", "labels", "groups"),
+                                                 map(np.stack, zip(*rows)))))
+         tmp.replace(target)
+     return len(rows)
+@@ -94,7 +95,7 @@
+         self.meta = dict(format_version=2, task=task, seed=seed, environment=kind, source=source,
+                          training_approval="pending_ta" if kind == "minerl" and source == "human_pending_ta"
+                          else "engineering_only", started_utc=datetime.now(timezone.utc).isoformat(),
+-                         macros=list(MACROS), action_repeat=REPEAT, pov_size=size,
++                         macros=list(MACROS), action_schema=ACTION_SCHEMA, action_repeat=REPEAT, pov_size=size,
+                          requested_resolution=resolution, checkpoint_sha256=digest)
+         self.log = (self.directory / "steps.jsonl").open("x", encoding="utf8")
+         self.frame = self.observation = self.last = None
+--- a/scripts/collect_route3.py
++++ b/scripts/collect_route3.py
+@@ -11,14 +11,15 @@
+ import numpy as np
+ 
+ from mc_rl.expert import Expert
+-from mc_rl.macros import LEGACY_COUNT, MACROS
++from mc_rl.macros import ACTION_SCHEMA, MACROS
++from mc_rl.features import vector_size
+ from mc_rl.render import render_replay, save_replay
+ from mc_rl.task_env import TaskEnv, make_base_factory
+ from mc_rl.tasks import TASK_NAMES
+ from survive_day.constants import EVAL_SEEDS
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-NAMES = MACROS[:LEGACY_COUNT]
++NAMES = MACROS
+ 
+ 
+ def encode(value):
+@@ -81,7 +82,7 @@
+         if image.shape != (128, 128, 3) or image.dtype != np.uint8:
+             raise ValueError(f'Expected native 128 RGB uint8, got {image.shape} {image.dtype}')
+         obs = super().observation(raw)
+-        if obs['vec'].shape != (67,) or len(NAMES) != 33 or not np.isfinite(obs['vec']).all():
++        if obs['vec'].shape != (vector_size(),) or len(NAMES) != 46 or not np.isfinite(obs['vec']).all():
+             raise ValueError('Unexpected Route 3 feature schema')
+         return obs
+ 
+@@ -108,14 +109,14 @@
+             saw_resource |= bool(logs or ray.get('type') == 'log' or before['log'])
+             proposal = env.expert.act(env.state, priv, env.mem, env.tracker)
+             idx = NAMES.index(proposal)
+-            mask = obs['mask'][:33].copy()
++            mask = obs['mask'].copy()
+             if before['pitch'] == 0:
+                 mask[NAMES.index('look_level')] = False
+             legal = bool(mask[idx])
+             action = idx if legal else NAMES.index('noop')
+             # Preserve even rejected proposals. They are never exported as noop targets.
+             np.savez_compressed(raw / f'{i:06d}.npz', pov=obs['pov'], vec=obs['vec'],
+-                                mask=mask, env_mask=obs['mask'][:33], labels=idx if legal else -1,
++                                mask=mask, env_mask=obs['mask'], labels=idx if legal else -1,
+                                 groups=job['seed'])
+             audit = dict(day_stage=env.expert.day_stage, day_reason=env.expert.day_reason,
+                          pickup_active=env.expert.pickup_active,
+@@ -127,6 +128,7 @@
+             obs, reward, done, info = env.step(action)
+             if info['macro'] != NAMES[action]:
+                 raise RuntimeError('Executed macro mismatch')
++            audit["torch_sealed_total"] = env.tracker.events.get("torch_sealed", 0)
+             row = dict(row=i, source='rule_teacher', proposal=proposal, legal=legal,
+                        executed=info['macro'], before=before, after=env.state, audit=audit,
+                        reward=reward, milestones=info['newly'], done=done)
+@@ -175,6 +177,7 @@
+     for f in files:
+         shutil.copyfile(f, src / f.name)
+     save(out / 'manifest.json', dict(jobs=jobs, macros=NAMES, native=128, repeat=8,
++         action_schema=ACTION_SCHEMA, vector_size=vector_size(),
+          source='rule_teacher', hashes={p.name: sha(p) for p in src.glob('*.py')}))
+     env = NativeEnv(make_base_factory(resolution=(128,128)), record=True, pov_size=128)
+     try:
+--- a/scripts/collect_vlm.py
++++ b/scripts/collect_vlm.py
+@@ -8,7 +8,7 @@
+ from PIL import Image
+ 
+ from mc_rl.features import INVENTORY_ITEMS
+-from mc_rl.macros import MACROS, MACRO_INDEX
++from mc_rl.macros import ACTION_SCHEMA, MACROS, MACRO_INDEX
+ from mc_rl.render import render_replay, save_replay
+ from mc_rl.task_env import TaskEnv, make_base_factory
+ from mc_rl.tasks import TASK_NAMES
+@@ -72,7 +72,7 @@
+             return
+         pending = self.folder/"demo.tmp"
+         with pending.open("wb") as file:
+-            np.savez_compressed(file, **{key:np.stack(rows) for key,rows in self.rows.items()})
++            np.savez_compressed(file, action_schema=ACTION_SCHEMA, **{key:np.stack(rows) for key,rows in self.rows.items()})
+         pending.replace(self.folder/"demo.npz")
+ 
+     def step(self, req, log):
+--- a/scripts/export_route3.py
++++ b/scripts/export_route3.py
+@@ -8,7 +8,8 @@
+ import numpy as np
+ 
+ from scripts.collect_route3 import NAMES, encode, save, sha, validate
+-from mc_rl.features import vectorize
++from mc_rl.features import vectorize, vector_size, EpisodeMemory
++from mc_rl.macros import ACTION_SCHEMA, LEGACY_COUNT
+ from mc_rl.macros import action_mask
+ from mc_rl.tasks import TASK_INDEX, TASKS
+ 
+@@ -48,9 +49,13 @@
+         after = row['after']
+         settled = rows[i+1]['after']
+         if ('torch_inventory_drop' in events[i] and before['sealed'] >= 1
+-                and after['light'] > before['light'] and settled['light'] > before['light']
+-                and settled['torch'] < before['torch']):
+-            events[i].append('shelter_lit')
++                and after['sky'] < .5 and settled['sky'] < .5 and settled['torch'] < before['torch']):
++            old = rows[i-1].get('audit', {}).get('torch_sealed_total', 0) if i else 0
++            if ('★lit' in row.get('milestones', ()) or
++                    row.get('audit', {}).get('torch_sealed_total', 0) > old):
++                events[i].append('torch_placed_stable')
++            if after['light'] > before['light'] and settled['light'] > before['light']:
++                events[i].append('shelter_lit')
+     previous, streak = None, 0
+     for i, r in enumerate(rows):
+         action = r['executed']
+@@ -72,12 +77,40 @@
+         yield dict(row=i, action=action, evidence=events[i], window_end=future, quality=quality)
+ 
+ 
+-def export(folder, dest, approved=None):
++def compact_wait_rows(rows, selected):
++    """Subsample long uninterrupted stationary waits only. Never alter raw data."""
++    keep = set(selected)
++    keys = ('life','food','air','torch','meat','sealed','sky','light','hand','x','y','z')
++    start = None
++    for i in range(len(rows) + 1):
++        r = rows[i] if i < len(rows) else None
++        wait = (r is not None and r['executed'] == 'sneak' and r['legal']
++                and not r.get('milestones') and r['audit'].get('day_stage') in ('daylight','wait')
++                and r['audit'].get('day_reason') != 'check_light'
++                and all(r['before'][k] == r['after'][k] for k in keys))
++        stage = r['audit'].get('day_stage') if wait else None
++        if start is not None and (not wait or stage != rows[start]['audit'].get('day_stage')):
++            candidates = [j for j in range(start, i) if j in keep]
++            if len(candidates) > 12:
++                anchors = {candidates[j] for j in np.linspace(0, len(candidates)-1, 12, dtype=int)}
++                keep.difference_update(set(candidates) - anchors)
++            start = None
++        if wait and start is None:
++            start = i
++    return keep
++
++
++def export(folder, dest, approved=None, *, compact_waits=False):
+     result = json.loads((folder/'result.json').read_text())
+     job = result['job']
+     validate([job])
+     manifest = json.loads((folder.parent/'manifest.json').read_text())
+-    if manifest['macros'] != list(NAMES) or job not in manifest['jobs'] or manifest['native'] != 128:
++    legacy = manifest['macros'] == list(NAMES[:LEGACY_COUNT])
++    names = NAMES[:LEGACY_COUNT] if legacy else NAMES
++    dim = 67 if legacy else vector_size()
++    if (manifest['macros'] != list(names) or job not in manifest['jobs'] or manifest['native'] != 128
++            or manifest.get('repeat', 8 if legacy else None) != 8
++            or (not legacy and (manifest.get('action_schema') != ACTION_SCHEMA or manifest.get('vector_size') != dim))):
+         raise ValueError('Wrong source contract')
+     trace = folder/'trace.jsonl'
+     rows = [json.loads(line) for line in trace.read_text().splitlines()]
+@@ -87,26 +120,38 @@
+         raise ValueError('Review must contain valid row IDs')
+     dest.mkdir(parents=True)
+     audit = list(annotate(rows))
++    eligible = {i for i, entry in enumerate(audit) if entry['quality'] != 'reject'}
++    if approved is not None and not set(approved) <= eligible:
++        raise ValueError('Rejected row in review')
++    selected = eligible if approved is None else set(approved)
++    keep = compact_wait_rows(rows, selected) if compact_waits else selected
+     chosen, samples = [], []
++    memory = EpisodeMemory()
++    memory.observe(rows[0]['before'])
+     digest = hashlib.sha256()
+     with np.load(folder/'replays/teacher.npz') as replay:
+         frames = replay['frames']
+     if len(frames) != len(rows)+1 or not np.array_equal(frames[-1], np.load(folder/'final_pov.npy')):
+         raise ValueError('Missing terminal frame')
++    for i, entry in enumerate(audit):
++        if 'torch_placed_stable' in entry['evidence']:
++            # Image brightness is only a review aid. A camera turn can change it too.
++            entry['mean_rgb_before_after_settled'] = [round(float(frame.mean()), 2)
++                                                       for frame in frames[i:i+3]]
+     for i, r in enumerate(rows):
+         path = folder/'raw'/f'{i:06d}.npz'
+         digest.update(bytes.fromhex(sha(path)))
+         with np.load(path) as data:
+             x = {k: data[k] for k in ('pov','vec','mask','labels','groups','env_mask')}
+         a = r['before']
+-        v = vectorize(a, TASK_INDEX[job['task']], len(TASKS))
+-        m = action_mask(a)[:33].copy()
++        v = vectorize(a, TASK_INDEX[job['task']], len(TASKS))[:dim]
++        m = action_mask(a)[:len(names)].copy()
+         if not np.array_equal(m, x.pop('env_mask')):
+             raise ValueError(f'Environment mask mismatch {i}')
+         if a['pitch'] == 0:
+             m[NAMES.index('look_level')] = False
+         label = int(x['labels'])
+-        proposed = NAMES.index(r['proposal'])
++        proposed = names.index(r['proposal'])
+         if (i != r['row'] or (i and rows[i-1]['after'] != a)
+                 or int(x['groups']) != job['seed'] or x['pov'].shape != (128,128,3)
+                 or x['pov'].dtype != np.uint8 or not np.array_equal(x['pov'], frames[i])
+@@ -114,12 +159,27 @@
+                 or bool(m[proposed]) != r['legal'] or label != (proposed if r['legal'] else -1)
+                 or r['executed'] != (r['proposal'] if r['legal'] else 'noop')):
+             raise ValueError(f'Alignment failure at {i}')
+-        if approved is not None and i not in approved:
++        # Rebuild estimates from the complete timeline, before selecting samples.
++        # No privileged fields or future states are used for the current vector.
++        state = dict(a, stuck=float(memory.stuck), table_near=float(memory.table_near(a)),
++                     table_offset=memory.table_offset(a))
++        if not legacy and not np.array_equal(vectorize(state, TASK_INDEX[job['task']]), v):
++            raise ValueError(f'Memory mismatch {i}')
++        b = r['after']
++        if r['executed'] == 'place_table' and b['crafting_table'] < a['crafting_table']:
++            memory.place_table(a)
++        memory.observe(b, previous=a, macro=r['executed'])
++        if i not in keep:
+             continue
+-        if audit[i]['quality'] == 'reject':
+-            if approved is not None:
+-                raise ValueError(f'Rejected row {i}')
+-            continue
++        if legacy and compact_waits:
++            x['vec'] = vectorize(state, TASK_INDEX[job['task']])
++            # Rebuild the two potentially changed table-dependent mask entries.
++            new_mask = action_mask(state)[:len(names)].copy()
++            if state['pitch'] == 0:
++                new_mask[names.index('look_level')] = False
++            if not new_mask[label]:
++                raise ValueError(f'Review incompatible historical label {i}')
++            x['mask'] = new_mask
+         chosen.append(i)
+         samples.append(x)
+     # Candidate intervals never replace full trajectories. Keep their source indices.
+@@ -137,6 +197,8 @@
+     hashes = {}
+     if samples:
+         arr = {k: np.stack([s[k] for s in samples]) for k in samples[0]}
++        if not legacy:
++            arr['action_schema'] = np.asarray(ACTION_SCHEMA)
+         for size in (128,64):
+             if size == 64:
+                 arr['pov'] = np.stack([downsample(x) for x in arr['pov']])
+@@ -146,8 +208,11 @@
+     summary = dict(source=str(folder), job=job, trace_sha=result['trace_sha'],
+                    source_manifest_sha=sha(folder.parent/'manifest.json'), raw_digest=digest.hexdigest(),
+                    selection='legal_unreviewed' if approved is None else 'reviewed',
+-                   row_ids=chosen, files=hashes, rows=len(chosen),
+-                   actions={name:sum(rows[i]['executed']==name for i in chosen) for name in NAMES},
++                   row_ids=chosen, files=hashes, rows=len(chosen), compact_waits=compact_waits,
++                   removed_waits=len(selected)-len(keep), action_count=len(names),
++                   vector_size=vector_size() if compact_waits else dim,
++                   action_schema='legacy33' if legacy else ACTION_SCHEMA,
++                   actions={name:sum(rows[i]['executed']==name for i in chosen) for name in names},
+                    quality=Counter(r['quality'] for r in audit),
+                    evidence=Counter(e for r in audit for e in r['evidence']))
+     save(dest/'index.json', summary)
+@@ -159,6 +224,7 @@
+     p.add_argument('batch', type=Path)
+     p.add_argument('--out', type=Path, required=True)
+     p.add_argument('--review', type=Path, help='JSON mapping episode folder names to approved 0-based row IDs')
++    p.add_argument('--compact-waits', action='store_true', help='Keep at most 12 samples per stable wait, including both ends')
+     args = p.parse_args()
+     review = json.loads(args.review.read_text()) if args.review else None
+     folders = sorted(f.parent for f in args.batch.glob('*/result.json'))
+@@ -169,7 +235,7 @@
+     for f in folders:
+         if review is not None and f.name not in review:
+             continue
+-        s = export(f, args.out/f.name, None if review is None else review[f.name])
++        s = export(f, args.out/f.name, None if review is None else review[f.name], compact_waits=args.compact_waits)
+         reports.append(s)
+         print(f.name, s['rows'], s['quality'], s['evidence'])
+     save(args.out/'summary.json', reports)
+--- a/tests/test_route3_capture.py
++++ b/tests/test_route3_capture.py
+@@ -7,6 +7,7 @@
+ import numpy as np
+ 
+ from mc_rl.expert import Expert
++from mc_rl.macros import ACTION_SCHEMA, MACRO_INDEX, MACROS
+ from mc_rl.imitation import load_demos
+ from mc_rl.mock_env import MockSurviveEnv
+ from mc_rl.privileged import GRID_CELLS, grid_index
+@@ -52,7 +53,7 @@
+     def test_archive_and_alignment(self):
+         with tempfile.TemporaryDirectory() as d:
+             root = Path(d)
+-            save(root/'manifest.json', dict(jobs=[self.job], macros=NAMES, native=128))
++            save(root/'manifest.json', dict(jobs=[self.job], macros=NAMES, native=128, repeat=8, action_schema=ACTION_SCHEMA, vector_size=71))
+             env = NativeEnv(lambda seed: Synthetic128(seed=seed), record=True, pov_size=128)
+             try:
+                 archive(self.job, env, root/'ep')
+@@ -83,7 +84,8 @@
+                      vec=np.zeros((1,67)), pov=np.zeros((1,128,128,3),np.uint8))
+             with self.assertRaisesRegex(ValueError, 'exceed'):
+                 load_demos([p], action_count=33)
+-            self.assertEqual(load_demos([p])['mask'].shape[1],45)
++            self.assertEqual(load_demos([p], action_count=45)['mask'].shape[1], 45)
++            self.assertFalse(load_demos([p])['mask'][0, 45])
+ 
+     def test_near_bank_lock_stall_and_reset(self):
+         e = Expert()
+@@ -326,8 +328,8 @@
+         teacher.reset(get_task("survive_day"))
+         env.mem.last_macro = "noop"
+         self.assertEqual(act(), "craft_sword")
+-        env.mem.ticks = 9000
+-        self.assertEqual(act(), "equip_pickaxe")
++        env.mem.ticks = 10500
++        self.assertEqual(act(), "dig_down")
+         self.assertEqual(teacher.day_stage, "shelter")
+ 
+     def test_day_pack_requires_real_table_and_bounded_pickup(self):
+@@ -340,19 +342,21 @@
+         def act():
+             return teacher.act(state, extract(raw), env.mem, env.tracker)
+ 
+-        self.assertEqual(act(), "equip_pickaxe")
+-        state["hand"] = "wooden_pickaxe"
++        self.assertEqual(act(), "equip_air")
++        state["hand"] = "air"
+         self.assertEqual([act(), act()], ["chop", "chop"])
+-        self.assertEqual(act(), "equip_sword")
++        self.assertNotEqual(act(), "chop")
+         raw.update(priv_ray=[1, encode_block("dirt"), 1.2],
+                    priv_entities=[[ENTITY_CODES["crafting_table"], 0, 0, 1, 1]])
+         for _ in range(5):
+             self.assertEqual(act(), "forward")
+-        self.assertEqual(act(), "equip_sword")
++        act()
++        self.assertNotEqual(teacher.day_reason, "pickup_table")
+         teacher.reset(get_task("survive_day"))
+         self.assertEqual(act(), "forward")
+         state["crafting_table"] = 1
+-        self.assertEqual(act(), "equip_sword")
++        act()
++        self.assertNotEqual(teacher.day_reason, "pickup_table")
+ 
+     def test_day_uses_resource_feedback_and_deadlines(self):
+         from mc_rl.task_env import TaskEnv
+@@ -368,17 +372,25 @@
+             self.assertEqual(e.day_reason, 'first_meal_with_reserve')
+             mem.ticks = 2784
+             e.act(dict(s, coal=0, torch=4), {}, mem, tracker)
+-            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'supplies_ready'))
++            self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'survey_site'))
++            for _ in range(3):
++                self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), "turn_right_big")
++            self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), "sneak")
++            self.assertEqual(e.day_reason, "supplies_ready")
+             self.assertIsNone(e.shaft_anchor)
+             e.day_coal_since = 3000
+             mem.ticks = 7704
+             e.act(dict(s, coal=0), {}, mem, tracker)
+             self.assertEqual((e.day_stage, e.day_reason), ('daylight', 'coal_search_exhausted'))
+             self.assertIsNone(e.shaft_anchor)
+-            self.assertEqual(e.act(dict(s, life=8, coal=0), {}, mem, tracker), 'equip_pickaxe')
++            mem.ticks = 9000
++            self.assertEqual(e.act(dict(s, coal=0, torch=4), {}, mem, tracker), 'sneak')
++            self.assertIsNone(e.shaft_anchor)
++            self.assertEqual(e.act(dict(s, life=8, coal=0), {}, mem, tracker), 'dig_down')
+             self.assertEqual(e.day_reason, 'urgent_shelter')
+-            mem.ticks = 9000
+-            self.assertEqual(e.act(dict(s, coal=0), {}, mem, tracker), 'equip_pickaxe')
++            e.reset(get_task("survive_day"))
++            mem.ticks = 10500
++            self.assertEqual(e.act(dict(s, coal=0), {}, mem, tracker), 'dig_down')
+             self.assertEqual(e.day_reason, 'daylight_budget')
+         finally:
+             env.close()
+@@ -395,6 +407,7 @@
+             priv = {"grid": grid}
+             self.assertFalse(e._exposed_coal(s, priv))
+             grid[grid_index(1,0,0)] = 1
++            priv["ray"] = dict(hit="block", type="coal_ore", distance=2.)
+             self.assertEqual(e.act(s, priv, mem, tracker), 'equip_pickaxe')
+             self.assertEqual(e.day_reason, 'exposed_ore')
+             anchor = (s['x'], s['y'], s['z'])
+@@ -411,6 +424,8 @@
+             self.assertEqual(e.act(dict(s, torch=3), {}, mem, tracker), 'sneak')
+             self.assertEqual(e.day_reason, 'check_light')
+             mem.last_macro = 'sneak'
++            self.assertEqual(e.act(dict(s, torch=3), {}, mem, tracker), 'sneak')
++            self.assertEqual(e.day_reason, 'torch_placed_stable')
+             self.assertEqual(e.act(dict(s, torch=3, light=s['light'] + 1), {}, mem, tracker), 'sneak')
+             self.assertEqual(e.day_reason, 'shelter_lit')
+             self.assertEqual(e.act(s, {}, mem, tracker), 'turn_right_big')
+@@ -419,6 +434,144 @@
+             self.assertEqual(e.day_light_tries, 0)
+         finally:
+             env.close()
++
++    def test_day_uses_observed_block_and_does_not_equip_between_recipes(self):
++        env = self._workbench_scene()
++        e, s = env.expert, env.state
++        s.update(table_near=1, table_offset=(0,0,1), wooden_sword=1, wooden_pickaxe=0, hand="air")
++        self.assertEqual(e.act(s, {}, env.mem, env.tracker), "craft_pickaxe")
++        s.update(wooden_pickaxe=1, hand="wooden_pickaxe")
++        for block in ("log", "leaves", "crafting_table", "dirt"):
++            self.assertEqual(e._day_tool("chop", s, {"ray": dict(hit="block", type=block)}), "equip_air")
++        env.mem.last_macro = "equip_air"
++        self.assertEqual(e._day_tool("chop", s, {"ray": dict(hit="block", type="log")}), "chop")
++        s.update(hand="air")
++        grid = np.ones(GRID_CELLS, dtype=int)
++        grid[grid_index(0,-1,0)] = 5
++        self.assertEqual(e._day_tool("dig_down", s, dict(grid=grid)), "equip_pickaxe")
++        grid[grid_index(0,-1,0)] = 4
++        self.assertEqual(e._day_tool("dig_down", s, dict(grid=grid)), "dig_down")
++        self.assertEqual(e.hunt(s, dict(ray=dict(hit="entity", type="Pig", distance=1))), "equip_sword")
++
++    def test_hunt_blocked_by_trunk_then_solid_wall(self):
++        env = self._workbench_scene()
++        e, s = env.expert, env.state
++        s.update(wooden_sword=1, hand="air", yaw=90, pitch=0, stuck=2)
++        priv = dict(entities=[dict(name="Pig", dx=-6, dy=0, dz=0)],
++                    ray=dict(hit="block", type="log", distance=.3))
++        self.assertEqual(e.hunt(s, priv), "chop")
++        priv["ray"]["type"] = "stone"
++        s.update(stuck=4)
++        self.assertEqual(e.hunt(s, priv), "turn_right_big")
++        s.update(stuck=0, yaw=150)
++        self.assertEqual(e.hunt(s, priv), "forward")
++
++    def test_table_features_come_only_from_standard_memory(self):
++        from mc_rl.features import EpisodeMemory, snapshot, vectorize
++        m = EpisodeMemory()
++        raw = {"location_stats": dict(xpos=10, zpos=12, yaw=0)}
++        s = snapshot(raw)
++        m.observe(s)
++        private = dict(raw, priv_grid=np.full(GRID_CELLS, 10), priv_ray=[1,10,1],
++                       priv_entities=[[19,1,2,3,1]], table_offset=[2,3,4])
++        vec = lambda obs: vectorize(snapshot(obs, m), 0)
++        self.assertEqual(len(vec(raw)), 71)
++        np.testing.assert_array_equal(vec(private), vec(raw))
++        np.testing.assert_array_equal(vec(private)[-4:], 0)
++        m.place_table(s)
++        np.testing.assert_allclose(vec(private)[-4:], [1,1.4/32,0,1], atol=1e-6)
++        raw["location_stats"]["yaw"] = 90
++        np.testing.assert_allclose(vec(raw)[-4:], [1,1.4/32,-1,0], atol=1e-6)
++        m.reset()
++        np.testing.assert_array_equal(vec(private)[-4:], 0)
++
++    def test_table_estimate_matches_training_and_inference_without_privilege(self):
++        from mc_rl.agents import MacroAgent
++        from mc_rl.features import vectorize
++        from mc_rl.task_env import TaskEnv
++        class Scripted(MacroAgent):
++            def choose(self, observation, state):
++                self.vec = vectorize(state, self.task_index)
++                return "place_table" if not self.macros else "noop"
++        env = TaskEnv(lambda seed: MockSurviveEnv(seed=seed, privileged=False))
++        self.addCleanup(env.close)
++        env.reset("survive_day", 8002)
++        env.base.inv["crafting_table"] = env.state["crafting_table"] = 1
++        obs, _, _, _ = env.step(MACRO_INDEX["place_table"])
++        self.assertEqual(obs["vec"][-4], 1)
++        for repeat in (1, 8):
++            base = MockSurviveEnv(seed=8002, action_repeat=repeat, privileged=False)
++            self.addCleanup(base.close)
++            agent = Scripted("survive_day")
++            raw = base.reset()
++            base.inv["crafting_table"] = raw["inventory"]["crafting_table"] = 1
++            for _ in range(16 // repeat):
++                raw, *_ = base.step(agent(raw, base))
++            agent(raw, base)
++            np.testing.assert_allclose(agent.vec[-4:], obs["vec"][-4:], atol=1e-6)
++            other = MockSurviveEnv(seed=8003, action_repeat=repeat, privileged=False)
++            self.addCleanup(other.close)
++            agent(other.reset(), other)
++            np.testing.assert_array_equal(agent.vec[-4:], 0)
++
++    def test_wait_compaction_preserves_events_and_rejects_other_protocols(self):
++        from scripts.export_route3 import compact_wait_rows
++        from mc_rl.features import snapshot
++        s = snapshot({})
++        rows = [dict(before=s, after=s, executed="sneak", legal=True, milestones=[],
++                     audit=dict(day_stage="wait", day_reason="torch_placed_stable")) for _ in range(200)]
++        rows[47]["after"] = dict(s, food=17)
++        rows[93]["milestones"] = ["night"]
++        rows[122]["executed"] = "eat"
++        rows[153]["audit"] = dict(day_stage="escape")
++        keep = compact_wait_rows(rows, set(range(len(rows))))
++        self.assertTrue({0,47,93,122,153,199} <= keep)
++        self.assertLess(len(keep), 70)
++        with tempfile.TemporaryDirectory() as d:
++            for w, schema in ((47, ""), (46, "visual47-scan3-v2"), (46, "")):
++                p = Path(d)/"other.npz"
++                np.savez(p, mask=np.ones((1,w), bool), labels=[45], action_schema=schema)
++                with self.assertRaisesRegex(ValueError, "protocol"):
++                    load_demos([p], action_count=33)
++
++    def test_placement_audit_distinguishes_returned_torch_and_light(self):
++        from scripts.export_route3 import annotate
++        from mc_rl.features import snapshot
++        a = dict(snapshot({}), torch=4, light=0, sky=0, sealed=1)
++        b = dict(a, torch=3)
++        place = dict(executed="place_torch", legal=True, before=a, after=b, milestones=["★lit"])
++        wait = dict(executed="sneak", legal=True, before=b, after=b, milestones=[])
++        evidence = lambda end: list(annotate([place, dict(wait, after=end)]))[0]["evidence"]
++        self.assertIn("torch_placed_stable", evidence(b))
++        self.assertNotIn("shelter_lit", evidence(b))
++        self.assertNotIn("torch_placed_stable", evidence(a))
++        place.update(milestones=[])
++        self.assertNotIn("torch_placed_stable", evidence(b))
++        place.update(audit={"torch_sealed_total":1}, after=dict(b, light=12))
++        self.assertIn("shelter_lit", evidence(dict(b, light=12)))
++
++    def test_legacy_policy_and_new_policy_protocol(self):
++        import torch
++        from mc_rl.models import ActorCritic, save_checkpoint, load_checkpoint
++        with tempfile.TemporaryDirectory() as d:
++            p = Path(d) / "model.pt"
++            for width in (33,45,46,47):
++                model = ActorCritic(67 if width < 46 else 71, width, arch="mlp")
++                save_checkpoint(p, model)
++                if width == 47:
++                    with self.assertRaisesRegex(ValueError, "protocol"):
++                        load_checkpoint(p, upgrade=True)
++                    continue
++                obs = dict(vec=torch.randn(2,71), mask=torch.ones(2,46,dtype=torch.bool))
++                smaller = dict(obs, vec=obs["vec"][:, :model.vec_dim], mask=obs["mask"][:, :width])
++                with torch.no_grad():
++                    old_logits, old_value = model(smaller)
++                    original, _ = load_checkpoint(p)
++                    upgraded, _ = load_checkpoint(p, upgrade=True)
++                    for m in (original, upgraded):
++                        logits, value = m(obs)
++                        torch.testing.assert_close(old_logits, logits[:, :width])
++                        torch.testing.assert_close(old_value, value)
+ 
+     def test_hunt_recovers_from_stationary_attack_without_animal_ray(self):
+         from mc_rl.privileged import ANIMALS

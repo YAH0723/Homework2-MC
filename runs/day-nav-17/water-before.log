@@ -1,0 +1,11 @@
+source /home/lenovo/projects/Homework2-MC/runs/day-nav-17/before/mc_rl/teacher_navigation.py
+shore 1 glance False forward (0.5, 64, 6.5) None None
+shore 1 glance True walk_turn_left None scan_horizon None
+shore 2 glance False forward (0.5, 64, 6.5) None None
+shore 2 glance True walk_turn_left None scan_horizon None
+shore 3 glance False forward (0.5, 64, 6.5) None None
+shore 3 glance True walk_turn_left None scan_horizon None
+shore 4 glance False forward (0.5, 64, 6.5) None None
+shore 4 glance True walk_turn_left None scan_horizon None
+shore 6 glance False forward (0.5, 64, 6.5) None None
+shore 6 glance True walk_turn_left None scan_horizon None

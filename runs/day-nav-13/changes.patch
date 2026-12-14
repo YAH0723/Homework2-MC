@@ -1,0 +1,484 @@
+diff --git a/PROJECT_STATUS.md b/PROJECT_STATUS.md
+--- a/PROJECT_STATUS.md
++++ b/PROJECT_STATUS.md
+@@ -385,3 +385,14 @@
+ - 第 12 版完整搜索段触发 4 次重新选向。全天存活 23982 刻，共 2748 个宏动作。实际拾取 2 块肉、0 块煤，已封顶。两次运行的开发种子都是 86243，出生位置和搜索起点不同，单次结果不能证明跨地图收益。
+ - 第 12 版在第 4968 刻取得 2 块生羊肉。之后 641 步中，620 步地表搜索，21 步水域脱困。第 6392、7184、7912、9536 刻触发重新选向。搜索段 641 步的 audit.sight.coal 都为 0，没有触发石壁接近或试挖。第 10232 刻装备木镐发生在挖掘庇护时。第 10328 刻封顶，结束时生命与饥饿均为 20，未点火把。这一局绕回附近的窗口占比从 32.1% 降到 12.6%，还存在折返，未证实采煤成功率改善。路线图展示完整搜索时段，包含脱困时经过的区域，教师内部计数只在调用地表搜索时更新。
+ - 单环境 128×128，repeat=8，48 动作。两套动作配置各 142 项通过，跳过 1 项可选自创任务。未训练，未改任务、评测、部署权重。历史版本保留。开发回放已校验双分辨率配对、时间连续性和 29 个解说节点，详见 route_stats.json、paired.log。
++
++## 2026-12-13 · 第 13 版全天教师改为沿找煤路线顺路狩猎
++
++[代码补丁](runs/day-nav-13/changes.patch) · [闭环模拟日志](runs/day-nav-13/encounter_mock.log) · [修改前复现](runs/day-nav-13/old-schedule.log)
++
++- 本条取代第 12 版的备肉调度说明。只改变全天教师，保留 15 根原木的早期目标、合成与回收工作台、进食、庇护和课程独立 hunt 的判定。取消缺肉时主动找动物、每 640 刻切换找肉与找煤、无网格时先巡猎 2,200 刻的分支。肉量不再决定是否出发或是否响应路上的猎物。
++- 工具就绪后以找煤为主。只对受限视野里可见的牛、猪、羊、鸡、兔或掉落的肉作出反应。找煤期间 search_focus 保留 coal，临时动作记为 day_stage=food，day_reason=daylight_food_opportunity。正在采准星下的煤或拾取煤时先处理煤。临近庇护时间不再开启追逐。
++- 目标离开视野后只允许短暂完成绕障或回看最后目击位置。捡到肉或跟丢就从当前位置恢复搜索方向，保留搜过的区域，不走回旧落脚点。连续追逐到 640 刻还没结束时，留出 96 刻继续赶路，避免被同一群动物留住。这些时长属于教师策略，课程任务与评分未改。
++- 第 12 版真实记录第 4,544 刻刚收完工作台就看见了羊。类似开局仍可能立即触发狩猎。第 13 版的备份在 before，当前快照在 source。新增 5 个回归用例，旧版均未通过。两套动作配置各跑 148 项，通过 147 项，跳过 1 个可选自创任务。受保护文件和权重通过校验。
++- 验证使用工具已齐的受控 Mock 场景。平地网格与无网格各跑有羊、没有动物两组。有羊时先找煤，见羊后狩猎，捡到 1 块羊肉后第 112 刻恢复找煤。无动物时 18 次决策均未启动狩猎。此次没有重跑真实 Minecraft 全天，没有新增训练或示范样本，原有回放保留。
++
+diff --git a/mc_rl/expert.py b/mc_rl/expert.py
+--- a/mc_rl/expert.py
++++ b/mc_rl/expert.py
+@@ -56,10 +56,10 @@
+         self.survey_leg = 0
+         self.survey_origin = None
+         self.focus = None
+-        self.focus_until = 0
++        self.encounter_until = None
++        self.encounter_retry = 0
+         self.day_stage = None
+         self.day_reason = None
+-        self.day_food_since = None
+         self.day_coal_since = None
+         self.stone_trials = set()
+         self.wall_approach = None
+@@ -68,7 +68,6 @@
+         self.stone_target = None
+         self.stone_until = self.stone_swings = 0
+         self.aim_retry_after = 0
+-        self.day_food_restock_moves = 0
+         self.reserve_moves = 0
+         self.reserve_until = 0
+         self.day_site_checks = 0
+@@ -1175,7 +1174,8 @@
+         """A dropped item takes precedence. Track a moving animal by type and last position."""
+         nav = self.nav
+         ray = priv.get("ray") or {}
+-        if ray.get("type") in ANIMALS and ray["distance"] <= 3.2:
++        if (ray.get("type") in ANIMALS and ray["distance"] <= 3.2 and
++                not any(e["name"] in MEAT_DROPS for e in priv.get("entities", ()))):
+             nav.note.update(kind="animal", direct_hit=True)
+             return self.hunt(state, priv)
+         candidates = []
+@@ -1243,13 +1243,6 @@
+ 
+     def _daylight_supplies(self, state, priv, reason):
+         """Use the remaining safe daylight after the lighting objective ends."""
+-        nearby = [entity for entity in (priv or {}).get("entities", [])
+-                  if entity["name"] in ANIMALS + MEAT_DROPS and abs(entity["dy"]) <= 2
+-                  and math.hypot(entity["dx"], entity["dz"]) <= 10]
+-        if nearby and state["meat"] < 2 and self.day_food_restock_moves < 48:
+-            self.day_food_restock_moves += 1
+-            local = dict(priv or {}, entities=nearby)
+-            return self._day_action("food", "daylight_food_opportunity", self.hunt(state, local))
+         # Gather a small repair reserve only from local trees. No long scouting
+         # loop once supplied. Never start a shaft simply to pass time.
+         local_logs = [p for p in (priv or {}).get("logs", []) if math.hypot(*p) <= 6]
+@@ -1380,41 +1373,7 @@
+         if pack:
+             return pack
+ 
+-        if self.nav.terrain is not None:
+-            if ticks >= self.hunt_until-560 and self._ground(priv) in (0,11) and state["pitch"] < 80:
+-                return self._day_action("daylight", "inspect_ground", "look_down")
+-            return self._day_resources(state, priv, tracker)
+-        if self.day_food_since is None:
+-            self.day_food_since = ticks
+-        if state["meat"] < (1 if tracker.events.get("ate") else 2) and ticks - self.day_food_since < 2200:
+-            return self._day_action("food", "stock_food", self.hunt(state, priv))
+-
+-        if state["torch"] < 1:
+-            if state["coal"] >= 1:
+-                if state["stick"] >= 1:
+-                    return self._day_action("torch", "coal_and_stick", "craft_torch")
+-                if state["planks"] >= 2:
+-                    return self._day_action("torch", "replace_sticks", "craft_stick")
+-                if state["log"] >= 1:
+-                    return self._day_action("torch", "replace_planks", "craft_planks")
+-                return self._day_action("torch", "replace_wood", self.chop_toward(state, priv))
+-
+-            if self.day_coal_since is None:
+-                self.day_coal_since = ticks
+-            if self.day_coal_water_entries >= 3:
+-                return self._daylight_supplies(state, priv, "coal_water_limit")
+-            if ticks - self.day_coal_since < 4000:
+-                points = self._exposed_coal(state, priv)
+-                ray = (priv or {}).get("ray") or {}
+-                if points or ray.get("type") == "coal_ore":
+-                    action = self.chop_toward(state, priv, ("coal_ore",), points=points)
+-                    return self._day_action("coal", "exposed_ore", action)
+-                action = self.wander(state, priv)
+-                if action == "forward" and state["food"] >= 8 and not self._water_near_scout(priv):
+-                    action = "sprint_jump"
+-                return self._day_action("coal", "scout_surface", action)
+-            return self._daylight_supplies(state, priv, "coal_search_exhausted")
+-        return self._daylight_supplies(state, priv, "supplies_ready")
++        return self._day_resources(state, priv or {}, tracker)
+ 
+     def _probe_stone(self, s, priv):
+         """Test a few distinct exposed stone faces, never infer the ore behind them."""
+@@ -1517,97 +1476,34 @@
+         self.stone_target = None
+         return None
+ 
+-    def _day_resources(self, s, priv, tracker):
+-        """Opportunities and actual stock outrank the current search window."""
++    def _end_encounter(self):
++        self.last_prey = self.prey_step = self.nav.animal = None
++        self.encounter_until = None
++        self.hunt_detour_steps = 0
++
++    def _route_encounter(self, s, priv, tracker):
++        """Interrupt travel only for visible prey, loot, or a just-seen detour."""
+         nav, now = self.nav, self.mem.ticks
+-        need_coal = s["torch"] < 1
+-        need_food = s["meat"] < (1 if tracker.events.get("ate") else 2)
+-        if need_coal and s["coal"]:
+-            if s["stick"]:
+-                return self._day_action("torch", "coal_and_stick", "craft_torch")
+-            if s["planks"] >= 2:
+-                return self._day_action("torch", "replace_sticks", "craft_stick")
+-            if s["log"]:
+-                return self._day_action("torch", "replace_planks", "craft_planks")
+-            return self._day_action("torch", "replace_wood", self.chop_toward(s,priv))
+-
+-        # When looking for coal, inspect visible ore and stone before
+-        # clearing foliage that may be off the intended route.
+-        coal_search = need_coal and (not need_food or self.focus=="coal")
+-        if not coal_search and now < self.hunt_until-560:
+-            clear = self._clear_leaves(s,priv)
+-            if clear:
+-                return self._day_action("daylight", "clear_view", clear)
+-        if not (need_coal or need_food):
+-            # A torch and a meal are the minimum, not a reason to crouch until
+-            # night. Gather spares on the way, then survey dry, unvisited ground.
+-            self.focus = None
+-            if now >= self.hunt_until - 560:
+-                if self._ground(priv) in (4, 5) and not self._flood_risk(priv):
+-                    return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
+-                return self._day_action("daylight", "find_dry_site", nav.scout(s, priv))
+-            if self.reserve_until <= now:
+-                self.reserve_moves = self.day_food_restock_moves = 0
+-                self.reserve_until = now + 800
+-            if s["log"] < 4 and (priv.get("logs") or self.pickup_until > now
+-                                  or (nav.lock and nav.lock[0] in ("leaves","log"))):
+-                # Leave a difficult tree after a bounded attempt and try the next area.
+-                if self.reserve_moves < 48:
+-                    self.reserve_moves += 1
+-                    return self._day_action("wood", "nearby_reserve", self.chop_toward(s, priv))
+-            if s["meat"] < 4 and self.day_food_restock_moves < 80:
+-                local = [e for e in priv.get("entities", ()) if e["name"] in ANIMALS + MEAT_DROPS
+-                         and abs(e["dy"]) <= 2 and math.hypot(e["dx"], e["dz"]) <= 9]
+-                if local:
+-                    action = self._day_food(s, dict(priv, entities=local))
+-                    if action:
+-                        self.day_food_restock_moves += 1
+-                        return self._day_action("food", "daylight_food_opportunity", action)
+-            return self._day_action("daylight", "survey_terrain", nav.scout(s, priv))
+-        entities = priv.get("entities", [])
++        if self.encounter_until is not None and now >= self.encounter_until:
++            # Give the travel route a chance to leave an unreachable herd.
++            self.encounter_retry = now + 96
++        if (now < self.encounter_retry or now >= self.hunt_until - 560 or
++                (self.encounter_until is not None and s["meat"] > tracker.prev["meat"])):
++            return self._end_encounter()
++
+         ray = priv.get("ray") or {}
+-        if need_coal:
+-            for obj in entities:
+-                if obj["name"] == "coal" and abs(obj["dy"]) <= 2:
+-                    target = world(s, (obj["dx"],obj["dy"],obj["dz"]))
+-                    action = nav.plan(s, "coal_drop", target, .8)
+-                    if action == "arrived":
+-                        yaw = target_angles(obj["dx"],obj["dy"],obj["dz"])[0]
+-                        action = self._turn_towards(s,yaw) or "forward"
+-                    if action:
+-                        return self._day_action("coal", "collect_coal", action)
+-        # Revisit available skills after short commitments. No permanent timeout
+-        # for an unmet need. Exhaustion of a search window changes area, not to idle.
+-        points = self._exposed_coal(s, priv) if need_coal else []
+-        ore = need_coal and (points or ray.get("type") == "coal_ore")
+-        food = need_food and (any(obj["name"] in ANIMALS + MEAT_DROPS for obj in entities)
+-                              or ray.get("type") in ANIMALS)
+-        urgent_food = need_food and (ray.get("type") in ANIMALS or
+-                                    any(obj["name"] in MEAT_DROPS for obj in entities))
+-        if self.focus is None or now >= self.focus_until or self.focus == "food" and not need_food or self.focus == "coal" and not need_coal:
+-            prev_focus = self.focus
+-            self.focus = "food" if need_food and (not need_coal or self.focus != "food") else "coal"
+-            self.focus_until = now + 640
+-            if self.focus != prev_focus:
+-                nav.roam = None
+-        if ore and not urgent_food and (not food or self.focus == "coal" or
+-                ray.get("type") == "coal_ore" or min((math.hypot(*p) for p in points), default=99) <= 4):
+-            return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
+-        if food:
+-            action = self._day_food(s,priv)
++        visible = (ray.get("hit") == "entity" and ray.get("type") in ANIMALS
++                   and ray.get("distance", math.inf) <= 3.2)
++        if visible or any(e["name"] in ANIMALS + MEAT_DROPS for e in priv.get("entities", ())):
++            action = self._day_food(s, priv) if nav.terrain else self.hunt(s, priv)
+             if action:
+-                return self._day_action("food", "stock_food", action)
+-        if ore:
+-            return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
+-        if need_coal and self.focus=="coal":
+-            if self.day_coal_since is None:
+-                self.day_coal_since = now
+-            if now-self.day_coal_since>=200:
+-                action = self._probe_stone(s,priv)
+-                if action:
+-                    reason = "approach_stone" if nav.note.get("replan")=="approach_stone" else "probe_stone"
+-                    return self._day_action("coal",reason,action)
+-        if need_food and not food and self.last_prey:
++                if self.encounter_until is None:
++                    self.encounter_until = now + 640
++                    if self.focus == "coal" and nav.terrain:
++                        nav.coal.pause(s["yaw"])
++                    nav.roam = None
++                return self._day_action("food", "daylight_food_opportunity", action)
++        elif nav.terrain and self.last_prey:
+             seen, name, point = self.last_prey
+             if self.prey_step and now-seen <= 32 and not s["stuck"]:
+                 action = nav.plan(s,"detour",self.prey_step,.2)
+@@ -1625,18 +1521,92 @@
+                                 entity=name,age=now-seen)
+                 self.last_prey = None
+                 return self._day_action("food","check_last_sighting",turn or "look_level")
+-            self.last_prey = None
+-        if now >= self.hunt_until-560 and self._ground(priv) in (4,5) and not self._flood_risk(priv):
+-            return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
+-        if self.focus=="coal" and now < self.hunt_until-560:
+-            # Clear a leaf touching the player or blocking a failed stride,
+-            # rather than pruning the forest during each glance.
+-            if (s["stuck"] or ray.get("distance",9)<1.15) and now>=nav.coal.turn_until:
+-                clear = self._clear_leaves(s,priv)
+-                if clear:
+-                    return self._day_action("daylight","clear_view",clear)
+-        return self._day_action(self.focus, "scout_food" if self.focus == "food" else "scout_surface",
+-                                nav.scout(s,priv,coal=self.focus=="coal"))
++        return self._end_encounter()
++
++    def _day_resources(self, s, priv, tracker):
++        """Coal is the travel objective. Meat inventory never starts a search."""
++        nav, now = self.nav, self.mem.ticks
++        need_coal = s["torch"] < 1
++        self.focus = "coal" if need_coal else None
++        if need_coal and s["coal"]:
++            if s["stick"]:
++                return self._day_action("torch", "coal_and_stick", "craft_torch")
++            if s["planks"] >= 2:
++                return self._day_action("torch", "replace_sticks", "craft_stick")
++            if s["log"]:
++                return self._day_action("torch", "replace_planks", "craft_planks")
++            return self._day_action("torch", "replace_wood", self.chop_toward(s,priv))
++
++        if nav.terrain and now >= self.hunt_until - 560:
++            ground = self._ground(priv)
++            if ground in (0, 11) and s["pitch"] < 80:
++                return self._day_action("daylight", "inspect_ground", "look_down")
++            if ground in (4, 5) and not self._flood_risk(priv):
++                return self._day_shelter(s, priv, tracker, "dry_site_before_dusk")
++            return self._day_action("daylight", "find_dry_site", nav.scout(s, priv))
++
++        entities = priv.get("entities", ())
++        ray = priv.get("ray") or {}
++        if need_coal and nav.terrain:
++            for obj in entities:
++                if obj["name"] == "coal" and abs(obj["dy"]) <= 2:
++                    target = world(s, (obj["dx"],obj["dy"],obj["dz"]))
++                    action = nav.plan(s, "coal_drop", target, .8)
++                    if action == "arrived":
++                        yaw = target_angles(obj["dx"],obj["dy"],obj["dz"])[0]
++                        action = self._turn_towards(s,yaw) or "forward"
++                    if action:
++                        return self._day_action("coal", "collect_coal", action)
++        # Do not abandon mining or picking up coal to chase an animal.
++        if need_coal and ray.get("type") == "coal_ore":
++            points = self._exposed_coal(s, priv)
++            return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
++        encounter = self._route_encounter(s, priv, tracker)
++        if encounter:
++            return encounter
++
++        if not need_coal:
++            if not nav.terrain:
++                return self._daylight_supplies(s, priv, "supplies_ready")
++            clear = self._clear_leaves(s, priv)
++            if clear:
++                return self._day_action("daylight", "clear_view", clear)
++            if self.reserve_until <= now:
++                self.reserve_moves = 0
++                self.reserve_until = now + 800
++            if s["log"] < 4 and (priv.get("logs") or self.pickup_until > now
++                                 or (nav.lock and nav.lock[0] in ("leaves", "log"))):
++                if self.reserve_moves < 48:
++                    self.reserve_moves += 1
++                    return self._day_action("wood", "nearby_reserve", self.chop_toward(s, priv))
++            return self._day_action("daylight", "survey_terrain", nav.scout(s, priv))
++
++        if self.day_coal_since is None:
++            self.day_coal_since = now
++        points = self._exposed_coal(s, priv)
++        if points:
++            return self._day_action("coal", "exposed_ore", self.chop_toward(s, priv, ("coal_ore",), points))
++        if not nav.terrain:
++            if self.day_coal_water_entries >= 3:
++                return self._daylight_supplies(s, priv, "coal_water_limit")
++            if now - self.day_coal_since >= 4000:
++                return self._daylight_supplies(s, priv, "coal_search_exhausted")
++            action = self.wander(s, priv)
++            if action == "forward" and s["food"] >= 8 and not self._water_near_scout(priv):
++                action = "sprint_jump"
++            return self._day_action("coal", "scout_surface", action)
++        if now - self.day_coal_since >= 200:
++            action = self._probe_stone(s, priv)
++            if action:
++                reason = "approach_stone" if nav.note.get("replan") == "approach_stone" else "probe_stone"
++                return self._day_action("coal", reason, action)
++        # Open the view when setting off. Once under way, only trim leaves
++        # touching the player or blocking forward progress.
++        if (nav.coal.heading is None or s["stuck"] or ray.get("distance", 9) < 1.15) and now >= nav.coal.turn_until:
++            clear = self._clear_leaves(s, priv)
++            if clear:
++                return self._day_action("daylight", "clear_view", clear)
++        return self._day_action("coal", "scout_surface", nav.scout(s, priv, coal=True))
+ 
+     def _day_tool(self, action, state, priv):
+         """Switch on the actual block, not on the objective of the current phase."""
+diff --git a/mc_rl/teacher_navigation.py b/mc_rl/teacher_navigation.py
+--- a/mc_rl/teacher_navigation.py
++++ b/mc_rl/teacher_navigation.py
+@@ -141,6 +141,7 @@
+         self.areas = Counter()
+         self.area = None
+         self.heading = None
++        self.resume_heading = None
+         self.track = deque(maxlen=80)
+         self.last_tick = -math.inf
+         self.turn_until = 0
+@@ -167,6 +168,11 @@
+         self.heading = min((s["yaw"]+a for a in range(0,360,30)),key=cost)%360
+         self.turn_until = s["ticks"]+32
+ 
++    def pause(self, yaw):
++        """Remember the search bearing, not a waypoint behind a moving target."""
++        if self.resume_heading is None:
++            self.resume_heading = self.heading if self.heading is not None else yaw % 360
++
+     def update(self,s):
+         now = s["ticks"]
+         x,z = s["x"],s["z"]
+@@ -174,12 +180,16 @@
+         if cell!=self.area:
+             self.areas[cell]+=1
+             self.area=cell
+-        if now-self.last_tick>96:
+-            # Recovering from water or hunting is not a failed scouting leg.
++        if self.resume_heading is not None or now-self.last_tick>96:
++            # Hunt travel is neither a coal-search loop nor a new bearing.
+             self.track.clear()
+             self.last_progress = now
+-            self.heading = s["yaw"]%360
+-            self.turn_until = 0
++            if self.resume_heading is not None:
++                self.heading, self.resume_heading = self.resume_heading, None
++                self.turn_until = now + 32
++            else:
++                self.heading = s["yaw"] % 360
++                self.turn_until = 0
+         self.last_tick = now
+         if not self.track:
+             self.track.append((0.,x,z))
+diff --git a/tests/test_teacher_navigation.py b/tests/test_teacher_navigation.py
+--- a/tests/test_teacher_navigation.py
++++ b/tests/test_teacher_navigation.py
+@@ -198,7 +198,6 @@
+     def test_unmet_needs_after_timeout_and_opportunistic_loot(self):
+         self.s.update(food=16, torch=0, meat=0, stick=1,pitch=25)
+         self.e.day_coal_since = 3040
+-        self.e.day_food_since = 840
+         self.e.day_site_checks = 4
+         self.assertNotEqual(self.act(7072), "sneak")
+         self.assertGreater(self.e.nav.note["length"],0)
+@@ -224,6 +223,91 @@
+         path = t.route((.5,64,4.5),.3,{})
+         self.assertEqual(path[0],(0,64,-1))
+         self.assertEqual(path[-1],(0,64,4))
++
++    def test_coal_is_always_the_search_goal_even_with_no_food(self):
++        self.s.update(meat=0,food=12,pitch=25)
++        for tick in (600,1240,1880,2520,3900,6900):
++            self.act(tick)
++            self.assertEqual(self.e.focus,"coal")
++            self.assertEqual(self.e.day_reason,"scout_surface")
++            self.assertIn("coal_heading",self.e.nav.note)
++        self.s.update(torch=4,log=5)
++        self.act(7200)
++        self.assertEqual(self.e.day_reason,"survey_terrain")
++        self.assertIsNone(self.e.focus)
++
++    def test_roadside_encounter_resumes_bearing_after_pickup(self):
++        self.s.update(meat=2,food=20,pitch=25)
++        self.act(1000)
++        bearing=self.e.nav.coal.heading
++        self.priv["entities"]=[dict(name="Sheep",dx=0,dy=0,dz=3)]
++        self.act(1008)
++        self.assertEqual(self.e.day_stage,"food")
++        self.assertEqual(self.e.focus,"coal")
++        self.priv.update(ray=dict(hit="entity",type="Sheep",distance=2.))
++        self.assertEqual(self.act(1016),"equip_sword")
++        self.s.update(hand="wooden_sword")
++        self.assertEqual(self.act(1024),"attack")
++        self.s.update(yaw=90,pitch=30)
++        self.priv.update(ray=None,entities=[dict(name="mutton",dx=-1,dy=0,dz=0)])
++        self.assertEqual(self.act(1176),"forward")
++        self.assertEqual(self.e.nav.note["kind"],"pickup")
++        self.priv["entities"]=[dict(name="Cow",dx=-3,dy=0,dz=0)]
++        self.t.prev = self.s.copy()
++        self.s.update(meat=4,mutton=2)
++        self.act(1184)
++        self.assertEqual(self.e.day_reason,"scout_surface")
++        self.assertEqual(self.e.nav.note["coal_heading"],bearing)
++        self.assertIsNone(self.e.nav.roam)
++        self.assertNotIn("coal_redirect",self.e.nav.note)
++        self.assertIsNone(self.e.last_prey)
++
++    def test_prey_loss_does_not_start_a_food_patrol(self):
++        self.s.update(food=20,meat=0,pitch=25)
++        self.priv["entities"]=[dict(name="Cow",dx=0,dy=0,dz=4)]
++        self.act(900)
++        self.assertEqual(self.e.day_stage,"food")
++        self.s["yaw"]=120
++        self.priv["entities"]=[]
++        self.act(908)
++        self.assertEqual(self.e.day_reason,"check_last_sighting")
++        self.act(916)
++        self.assertEqual(self.e.day_reason,"scout_surface")
++        self.assertEqual(self.e.nav.note["coal_heading"],0)
++        self.assertIsNone(self.e.last_prey)
++
++    def test_chase_is_bounded_and_cannot_delay_shelter(self):
++        self.s.update(meat=0,pitch=20)
++        self.priv["entities"]=[dict(name="Pig",dx=0,dy=0,dz=2)]
++        self.act(1000)
++        self.assertEqual(self.e.day_stage,"food")
++        for tick in (1640,1648):
++            self.act(tick)
++            self.assertEqual(self.e.day_reason,"scout_surface")
++        self.act(1800)
++        self.assertEqual(self.e.day_stage,"food")
++        self.s["pitch"]=85
++        self.act(10000)
++        self.assertEqual(self.e.day_stage,"shelter")
++        self.e.reset(get_task("survive_day"))
++        self.assertIsNone(self.e.encounter_until)
++        self.assertIsNone(self.e.nav.coal.heading)
++
++    def test_symbolic_day_never_calls_empty_hunt(self):
++        from unittest.mock import patch
++        self.s.update(food=20,meat=0,pitch=15)
++        self.priv={}
++        with patch.object(self.e,"hunt",side_effect=AssertionError("empty patrol")):
++            self.act(1000)
++            self.assertEqual(self.e.day_reason,"scout_surface")
++            self.priv["entities"]=[dict(name="Pig",dx=0,dy=0,dz=-2)]
++            self.act(1008)
++            self.assertEqual(self.e.day_stage,"coal")
++        self.priv.update(ray=dict(hit="entity",type="Cow",distance=2.))
++        self.assertEqual(self.act(1016),"equip_sword")
++        self.priv={}
++        self.act(1024)
++        self.assertEqual(self.e.day_reason,"scout_surface")
+ 
+     def test_full_supplies_do_not_idle_or_start_shaft_before_dusk(self):
+         self.s.update(food=20, meat=2, torch=4, log=0)

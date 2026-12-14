@@ -1,0 +1,388 @@
+FF
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='noop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='forward')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 4 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='forward_jump')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 6 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='back')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 8 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='turn_left')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 10 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='turn_right')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 12 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='turn_left_big')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 14 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='turn_right_big')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 16 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='look_up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 18 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='look_down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 20 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='look_level')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 22 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='attack')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 24 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='chop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 26 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='use')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 28 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='sneak')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 30 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_planks')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 32 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_stick')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 34 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_table')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 36 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_torch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 38 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='place_table')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 40 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_pickaxe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 42 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_sword')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 44 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='equip_sword')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 46 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='equip_pickaxe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 48 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='equip_meat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 50 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='eat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 52 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='dig_down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 54 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='seal_above')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 56 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='place_torch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 58 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='craft_furnace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 60 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='place_furnace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 62 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='smelt_meat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 64 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='sprint_jump')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 66 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='strafe_left')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 68 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='strafe_right')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 70 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='forward_left')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 72 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='forward_right')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 74 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='back_left')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 76 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='back_right')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 78 != 2
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='jump')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 80 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='mine_hold')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 82 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='fine_left')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 84 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='fine_right')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 86 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='fine_up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 88 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture) (macro='fine_down')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 173, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 2 if walking else 0)
+AssertionError: 90 != 0
+
+======================================================================
+FAIL: test_stuck_only_counts_failed_horizontal_movement (tests.test_route3_capture.TestRoute3Capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 179, in test_stuck_only_counts_failed_horizontal_movement
+    self.assertEqual(memory.stuck, 1)
+AssertionError: 91 != 1
+
+======================================================================
+FAIL: test_stuck_training_and_agent_count_once_per_macro (tests.test_route3_capture.TestRoute3Capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_route3_capture.py", line 219, in test_stuck_training_and_agent_count_once_per_macro
+    self.assertEqual(counts, [1, 2, 0, 1, 0])
+AssertionError: Lists differ: [1.0, 2.0, 3.0, 4.0, 5.0] != [1, 2, 0, 1, 0]
+
+First differing element 2:
+3.0
+0
+
+- [1.0, 2.0, 3.0, 4.0, 5.0]
++ [1, 2, 0, 1, 0]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=47)

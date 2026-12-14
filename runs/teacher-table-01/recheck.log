@@ -1,0 +1,4 @@
+Old states only, independent re-evaluation, incomplete teacher sensors.
+Do not interpret the following as a continuous new trajectory.
+Counter({'rebuild_table': 632, 'tool_materials': 8}) [{'row': 283, 'tick': 3744.0, 'planks': 3.0, 'stick': 5.0, 'old': 'turn_left', 'new_reason': 'tool_materials', 'new_proposal': 'chop'}, {'row': 293, 'tick': 3864.0, 'planks': 11.0, 'stick': 5.0, 'old': 'chop', 'new_reason': 'rebuild_table', 'new_proposal': 'craft_table'}, {'row': 924, 'tick': 8992.0, 'planks': 11.0, 'stick': 5.0, 'old': 'turn_right_big', 'new_reason': 'rebuild_table', 'new_proposal': 'craft_table'}]
+Same student vector + mask, only vary table memory in row 293: {'(6, 0, 0)': 'turn_right_big', '(-6, 0, 0)': 'turn_left_big', '(40, 0, 0)': 'craft_table'}

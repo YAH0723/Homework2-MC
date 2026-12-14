@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>86243 · 第 16 版路径</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1190px;padding:24px;background:#f5f5ee;color:#1a342e;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}header,nav,.flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:clamp(23px,3vw,32px);margin:0}p{margin:6px 0 14px;color:#4c665e}button,a{border:1px solid #c7d3cd;background:white;color:#1b433a;font:inherit;text-decoration:none;border-radius:7px;cursor:pointer;padding:6px 11px}button:hover,a:hover{background:#dbede2}button.active,a{background:#10584d;color:white}a:hover{color:#10584d}section{margin:18px 0;display:grid;grid-template-columns:3fr 1.15fr;gap:16px}aside,article{background:white;border:1px solid #d5ded8;border-radius:14px;padding:16px;min-width:0}aside{display:flex;flex-direction:column;gap:11px}h2{margin:0;font-size:25px}canvas{display:block;width:100%;aspect-ratio:1.45;cursor:crosshair}input{width:100%;accent-color:#126656}strong{font-size:19px}small{font-size:14px;color:#527068}.mono{font-variant-numeric:tabular-nums}.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.key b{border-bottom:4px solid;padding-bottom:1px}.sep{border-top:1px solid #dce6e0;padding-top:11px}#replay{margin-top:auto;text-align:center}#desc{color:#51655e} @media(max-width:790px){body{padding:12px}section{grid-template-columns:1fr}article{padding:8px}nav button{font-size:14px}}
+</style>
+<header><h1>86243　全天教师路线</h1><small>第 16 版 · 开发地图 · 23,987 刻</small></header>
+<p>上北下南，左西右东。黑色箭头表示当时的视线，蓝色虚线表示搜煤方向。彩线按每次决策的位置连接，未记录的地形留空。</p>
+<nav id="events"></nav>
+<section><article><div class="flex" style="justify-content:space-between"><div class="key" id="legend"></div><button id="zoom">放大当前位置</button></div>
+<canvas id="map" width="1450" height="1000" aria-label="第 16 版实际路线图"></canvas>
+<input type="range" id="seek" min="0" step="1" aria-label="逐步定位">
+<div class="flex"><button id="prev">← 上一步</button><button id="next">下一步 →</button><small>点击轨迹定位，或用方向键逐步看转向。</small></div></article>
+<aside class="mono"><small id="phase"></small><h2 id="time"></h2><strong id="move"></strong><div id="info"></div><div id="coords"></div><div id="target"></div><div class="sep" id="desc"></div><a id="replay" target="_blank" rel="noopener">打开这一刻的游戏回放 ↗</a></aside></section>
+<p>第 7,400、7,624 和 8,088 刻触发搜煤改向。第 10,152 和 11,016 刻开始的两段转向都发生在换庇护位置时。每段连续转了 30 次，水平位置未变。这里展示的是修改前的实测记录。</p>
+<script>
+const rows=/*TRACE*/;
+const $=id=>document.getElementById(id), canvas=$('map'), c=canvas.getContext('2d'), seek=$('seek');
+const colors={wood:'#187152',tools:'#187152',coal:'#b37816',daylight:'#b37816',food:'#bc4233',shelter:'#7956ad',escape:'#007fb9',wait:'#7956ad'};
+const names={wood:'采木',tools:'合成',coal:'搜煤',daylight:'探索',food:'狩猎',escape:'脱水上岸',shelter:'庇护',wait:'等待天亮'};
+const events=[[0,'出生'],[4912,'合成'],[5104,'找煤'],[5840,'遇羊'],[6032,'拾肉'],[7400,'改向 1'],[7624,'改向 2'],[8032,'入水'],[8088,'改向 3'],[10152,'连转 1'],[11016,'连转 2'],[12008,'封顶确认'],[23984,'最后一步']];
+const explain={coal_loop:'搜煤时检测到绕回，重新选远行方向。',no_walkable_exit:'没有找到可通行出口。检查高度和水平位移，转身本身不会触发移动受阻计数。',reach_bank:'已进入水域，尝试靠岸。',scan_horizon:'一边走一边观察周围。',blocked_edge:'上次移动未取得预期位移，暂时避开这条边。',inspect_ground:'脚下通行情况不明，低头观察。',inspect_ceiling:'抬头确认跳跃空间。',short_dig:'短挖后重新检查高度。',seal_checked_shaft:'检查过侧面后尝试封顶。'};
+const obstacles={corner:'拐角受限',liquid:'液体挡路',wall:'规划器判定前方有墙',blocked:'上次移动受阻',bypass:'沿用绕行路线',drop:'落差',height:'高度不符',headroom:'头顶空间未确认'};
+const dir=y=>['南','西南','西','西北','北','东北','东','东南'][Math.round((y+360)%360/45)%8];
+const rads=Math.PI/180;
+let local=false,idx=0,px,pz;
+seek.max=rows.length-1;
+for(const [k,v] of Object.entries({wood:'采木与合成',coal:'搜煤与探索',food:'狩猎',escape:'水中',shelter:'庇护'})){let el=document.createElement('b');el.style.borderColor=colors[k];el.textContent=v;$('legend').append(el)}
+for(const [t,label] of events){let b=document.createElement('button');b.textContent=label;b.dataset.tick=t;b.onclick=()=>show(rows.findIndex(x=>x[0]===t));$('events').append(b)}
+function draw(){
+const [t,x,z,h,y,p,m,d,goal]=rows[idx],s=local?34:6.15;
+px=u=>725+s*(u-(local?x:-136));pz=v=>500+s*(v-(local?z:207));
+c.clearRect(0,0,1450,1000);c.lineJoin=c.lineCap='round';c.font='26px sans-serif';
+function line(a,b,u,v,color,w){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(u,v);c.stroke()}
+const spacing=local?2:10;
+for(let u=-300;u<330;u+=spacing){line(px(u),30,px(u),962,'#e9eeec',1.6);line(40,pz(u),1410,pz(u),'#e9eeec',1.6)}
+for(let j=1;j<rows.length;j++){let b=rows[j-1],a=rows[j];if(a[1]===b[1]&&a[2]===b[2])continue;line(px(b[1]),pz(b[2]),px(a[1]),pz(a[2]),colors[b[5]],local?8:6)}
+const X=px(x),Z=pz(z);
+if(goal!=null){c.setLineDash([10,9]);line(X,Z,X-95*Math.sin(goal*rads),Z+95*Math.cos(goal*rads),'#087bd6',6);c.setLineDash([])}
+c.save();c.translate(X,Z);c.rotate(y*rads);c.beginPath();c.moveTo(0,34);c.lineTo(-16,-16);c.lineTo(0,-9);c.lineTo(16,-16);c.closePath();c.strokeStyle='white';c.lineWidth=9;c.stroke();c.fillStyle='#102729';c.fill();c.restore();
+c.textAlign='center';c.fillStyle='#26493f';c.fillText('北  −Z',725,24);c.fillText('南  +Z',725,990);c.fillText('西',20,510);c.fillText('东',1430,510);
+if(!local){c.fillText('出生',px(rows[0][1]),pz(rows[0][2])-28);c.fillText('庇护',px(rows.at(-1)[1])+66,pz(rows.at(-1)[2])+5)}
+const length=local?4:20;line(90,920,90+s*length,920,'#315949',4);c.fillText(length+' 格',90+s*length/2,907);
+}
+function show(i){
+idx=Math.min(rows.length-1,Math.max(0,i));seek.value=idx;
+const [t,x,z,h,y,p,m,d,goal,r,o]=rows[idx];
+$('time').textContent=t.toLocaleString('zh-CN')+' 刻';$('phase').textContent=names[p]+'　·　决策 '+(idx+1)+' / '+rows.length;
+$('move').textContent=m;$('coords').textContent='X '+x.toFixed(2)+'　Y '+h.toFixed(2)+'　Z '+z.toFixed(2);
+$('info').textContent='面朝'+dir(y)+' '+y+'°　水平移动 '+d.toFixed(2)+' 格';
+$('target').textContent=goal==null?'':'搜煤方向　'+dir(goal)+' '+Math.round(goal)+'°';
+$('desc').textContent=[explain[r],obstacles[o]].filter(Boolean).join('　')||(p==='wait'?'本局已在 12,008 刻确认封顶，之后留在坑中。':'箭头显示动作前的朝向，位移是动作执行后的结果。');
+$('replay').href='../day-nav-16/NARRATED.html#tick='+t;
+for(const b of $('events').children)b.classList.toggle('active',+b.dataset.tick===t);
+draw()
+}
+seek.oninput=()=>show(+seek.value);$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);
+$('zoom').onclick=()=>{local=!local;$('zoom').textContent=local?'显示全程':'放大当前位置';draw()};
+window.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(idx+(e.key==='ArrowRight'?1:-1))}};
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1450/r.width,z=(e.clientY-r.top)*1000/r.height;let best=Infinity,k=idx;rows.forEach((a,i)=>{let d=Math.hypot(px(a[1])-x,pz(a[2])-z);if(d<best){best=d;k=i}});show(k)};
+show(rows.findIndex(x=>x[0]===7400));
+</script></html>

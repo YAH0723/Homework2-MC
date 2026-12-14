@@ -1,0 +1,384 @@
+{
+  "seed": 86243,
+  "spawn": [
+    -160.5,
+    91.0,
+    246.5
+  ],
+  "ticks": 18784.0,
+  "decisions": 2142,
+  "end": {
+    "food": 20.0,
+    "life": 20.0,
+    "meat": 7.0,
+    "log": 12.0,
+    "planks": 1.0,
+    "crafting_table": 1.0,
+    "torch": 0.0,
+    "coal": 0.0,
+    "sealed": 1.0,
+    "alive": 1.0
+  },
+  "illegal": 0,
+  "actions": {
+    "mine_hold": 59,
+    "turn_right_big": 134,
+    "turn_left_big": 95,
+    "turn_left": 113,
+    "look_down": 22,
+    "forward": 255,
+    "turn_right": 106,
+    "look_level": 4,
+    "chop": 34,
+    "forward_jump": 146,
+    "equip_air": 8,
+    "fine_up": 1,
+    "look_up": 10,
+    "forward_right": 9,
+    "fine_down": 1,
+    "walk_turn_left": 8,
+    "fine_left": 3,
+    "fine_right": 1,
+    "craft_planks": 3,
+    "craft_stick": 1,
+    "craft_table": 1,
+    "place_table": 5,
+    "back": 2,
+    "craft_sword": 1,
+    "craft_pickaxe": 1,
+    "walk_turn_right": 7,
+    "forward_left": 5,
+    "equip_sword": 1,
+    "attack": 10,
+    "strafe_right": 1,
+    "sprint_jump": 2,
+    "strafe_left": 2,
+    "sneak": 1087,
+    "dig_down": 2,
+    "equip_pickaxe": 1,
+    "seal_above": 1
+  },
+  "reasons": {
+    "tool_materials": 77,
+    "morning_reserve": 153,
+    "materials_ready": 4,
+    "first_table": 1,
+    "place_carried_table": 7,
+    "use_local_table": 2,
+    "pack_prepare": 1,
+    "pack_table": 2,
+    "pickup_table": 5,
+    "scout_surface": 689,
+    "clear_view": 8,
+    "pursue_prey": 37,
+    "check_last_sighting": 11,
+    "reach_last_sighting": 4,
+    "scan_last_sighting": 7,
+    "check_nearby": 1,
+    "finish_detour": 4,
+    "water": 40,
+    "dry_site_before_dusk": 1,
+    "continue_shaft": 4,
+    "sealed_without_torch": 1084
+  },
+  "turns": [
+    {
+      "begin": 4312,
+      "end": 4392,
+      "decisions": 10,
+      "x0": -178.93,
+      "y0": 86.0,
+      "z0": 262.48,
+      "x1": -178.93,
+      "y1": 86.0,
+      "z1": 262.48,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 32,
+      "end": 88,
+      "decisions": 7,
+      "x0": -160.5,
+      "y0": 91.0,
+      "z0": 246.5,
+      "x1": -160.5,
+      "y1": 91.0,
+      "z1": 246.5,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 9240,
+      "end": 9288,
+      "decisions": 6,
+      "x0": -59.16,
+      "y0": 63.77,
+      "z0": 190.58,
+      "x1": -58.57,
+      "y1": 61.0,
+      "z1": 190.58,
+      "horizontal": 0.59
+    },
+    {
+      "begin": 1368,
+      "end": 1408,
+      "decisions": 5,
+      "x0": -169.39,
+      "y0": 87.0,
+      "z0": 250.69,
+      "x1": -169.39,
+      "y1": 87.0,
+      "z1": 250.69,
+      "horizontal": 0.0
+    },
+    {
+      "begin": 3464,
+      "end": 3504,
+      "decisions": 5,
+      "x0": -166.5,
+      "y0": 84.0,
+      "z0": 265.37,
+      "x1": -166.58,
+      "y1": 84.0,
+      "z1": 265.64,
+      "horizontal": 0.28
+    }
+  ],
+  "hunt": [
+    {
+      "begin": 4256,
+      "end": 4472,
+      "decisions": 22,
+      "x0": -182.45,
+      "y0": 86.0,
+      "z0": 262.44,
+      "x1": -180.39,
+      "y1": 86.0,
+      "z1": 262.46,
+      "horizontal": 2.07,
+      "targets": {
+        "Sheep": 22
+      },
+      "meat_before": 0.0,
+      "meat_after": 2.0,
+      "following": "scout_surface"
+    },
+    {
+      "begin": 4504,
+      "end": 4816,
+      "decisions": 36,
+      "x0": -180.63,
+      "y0": 86.0,
+      "z0": 262.49,
+      "x1": -175.92,
+      "y1": 87.0,
+      "z1": 260.93,
+      "horizontal": 4.96,
+      "targets": {
+        "Cow": 32,
+        "unknown": 4
+      },
+      "meat_before": 2.0,
+      "meat_after": 4.0,
+      "following": "scout_surface"
+    },
+    {
+      "begin": 4864,
+      "end": 4936,
+      "decisions": 6,
+      "x0": -175.89,
+      "y0": 88.0,
+      "z0": 255.37,
+      "x1": -175.8,
+      "y1": 88.0,
+      "z1": 255.2,
+      "horizontal": 0.19,
+      "targets": {
+        "Cow": 6
+      },
+      "meat_before": 4.0,
+      "meat_after": 7.0,
+      "following": "scout_surface"
+    }
+  ],
+  "water": [
+    {
+      "begin": 8416,
+      "end": 8456,
+      "decisions": 5,
+      "x0": -71.88,
+      "y0": 62.0,
+      "z0": 207.76,
+      "x1": -71.23,
+      "y1": 63.0,
+      "z1": 206.6,
+      "horizontal": 1.33,
+      "actions": {
+        "turn_left": 1,
+        "forward_jump": 2,
+        "turn_left_big": 1,
+        "sneak": 1
+      },
+      "events": {
+        "reach_bank": 4,
+        "other": 1
+      },
+      "min_air": 300.0,
+      "confirmed": true
+    },
+    {
+      "begin": 9064,
+      "end": 9184,
+      "decisions": 15,
+      "x0": -59.67,
+      "y0": 61.18,
+      "z0": 191.32,
+      "x1": -60.27,
+      "y1": 63.0,
+      "z1": 191.74,
+      "horizontal": 0.73,
+      "actions": {
+        "turn_right_big": 5,
+        "forward_jump": 7,
+        "turn_left": 1,
+        "turn_right": 1,
+        "sneak": 1
+      },
+      "events": {
+        "reach_bank": 7,
+        "surface": 7,
+        "other": 1
+      },
+      "min_air": 276.0,
+      "confirmed": true
+    },
+    {
+      "begin": 9248,
+      "end": 9408,
+      "decisions": 20,
+      "x0": -58.62,
+      "y0": 62.54,
+      "z0": 190.58,
+      "x1": -59.23,
+      "y1": 64.0,
+      "z1": 189.62,
+      "horizontal": 1.14,
+      "actions": {
+        "turn_left_big": 5,
+        "turn_left": 2,
+        "forward_jump": 9,
+        "turn_right_big": 3,
+        "sneak": 1
+      },
+      "events": {
+        "reach_bank": 10,
+        "surface": 9,
+        "other": 1
+      },
+      "min_air": 265.0,
+      "confirmed": true
+    }
+  ],
+  "shore": [],
+  "events": [
+    [
+      3152,
+      3160,
+      "craft_table",
+      {
+        "crafting_table": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      3240,
+      3256,
+      "place_table",
+      {
+        "crafting_table": [
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    [
+      3256,
+      3272,
+      "craft_sword",
+      {
+        "wooden_sword": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      3272,
+      3288,
+      "craft_pickaxe",
+      {
+        "wooden_pickaxe": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      3432,
+      3440,
+      "turn_right",
+      {
+        "crafting_table": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    [
+      4464,
+      4472,
+      "walk_turn_left",
+      {
+        "mutton": [
+          0.0,
+          2.0
+        ]
+      }
+    ],
+    [
+      4800,
+      4816,
+      "attack",
+      {
+        "beef": [
+          0.0,
+          2.0
+        ]
+      }
+    ],
+    [
+      4920,
+      4936,
+      "attack",
+      {
+        "beef": [
+          2.0,
+          5.0
+        ]
+      }
+    ],
+    [
+      10080,
+      10112,
+      "seal_above",
+      {
+        "sealed": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  ],
+  "incomplete": true
+}

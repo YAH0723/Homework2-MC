@@ -1,0 +1,8 @@
+at 10144 x y z [-235.21, 71.0, 148.58]
+10144 (-236, 71, 148) 90 look_level step_off_rim None
+10152 (-236, 71, 148) 90 turn_left_big step_off_rim None
+10176 (-236, 71, 148) 270 forward step_off_rim None
+at 11008 x y z [-229.4, 71.0, 147.25]
+11008 (-230, 71, 147) 0 look_level step_off_rim None
+11016 (-230, 71, 147) 0 turn_left_big step_off_rim None
+11040 (-230, 71, 147) 180 forward step_off_rim None

@@ -130,7 +130,6 @@ class TaskEnv:
                 break
         self.mem.ticks = int(info.get("survival_steps", ticks_before + executed * self.action_repeat))
         self.mem.decisions += 1
-        self.mem.last_macro = macro
         current = snapshot(raw, self.mem)
         if macro == "place_table" and "crafting_table" in placed:
             self.mem.place_table(prev)
@@ -138,7 +137,7 @@ class TaskEnv:
             self.mem.place_furnace(prev)
         if macro == "seal_above" and placed.intersection(("dirt", "cobblestone")):
             self.mem.sealed += 1
-        self.mem.observe(current)
+        self.mem.observe(current, previous=prev, macro=macro)
         self.state = snapshot(raw, self.mem)
         self.priv = extract(raw)
         self.history.append(self.state)

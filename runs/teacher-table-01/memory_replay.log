@@ -1,0 +1,5 @@
+Pickup 82 old proximity 1.0 corrected False
+Pickup 262 old proximity 1.0 corrected False
+Pickup 494 old proximity 1.0 corrected False
+Through 2489 actions. Rows with modified proximity: [83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 607, 608, 609, 610, 611, 612, 613]
+Observed labels made illegal by the correction: []

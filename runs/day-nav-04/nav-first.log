@@ -1,0 +1,81 @@
+FF.FF.F.FFE.
+======================================================================
+ERROR: test_unmet_needs_after_timeout_and_opportunistic_loot (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 103, in test_unmet_needs_after_timeout_and_opportunistic_loot
+    self.assertGreater(self.e.nav.note["length"],0)
+KeyError: 'length'
+
+======================================================================
+FAIL: test_coal_drop_is_privileged_and_overrides_search (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 190, in test_coal_drop_is_privileged_and_overrides_search
+    self.assertEqual(self.act(),"forward")
+AssertionError: 'look_down' != 'forward'
+- look_down
++ forward
+
+
+======================================================================
+FAIL: test_failed_edge_survives_camera_rotation (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 85, in test_failed_edge_survives_camera_rotation
+    self.assertEqual(self.act(),"forward")
+AssertionError: 'look_down' != 'forward'
+- look_down
++ forward
+
+
+======================================================================
+FAIL: test_food_corner_does_not_overshoot_one_cell_turn (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 161, in test_food_corner_does_not_overshoot_one_cell_turn
+    self.assertEqual(self.act(),"forward_left")
+AssertionError: 'look_down' != 'forward_left'
+- look_down
++ forward_left
+
+
+======================================================================
+FAIL: test_full_supplies_do_not_idle_or_start_shaft_before_dusk (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 130, in test_full_supplies_do_not_idle_or_start_shaft_before_dusk
+    self.assertEqual(self.e.day_reason,"nearby_reserve")
+AssertionError: 'survey_terrain' != 'nearby_reserve'
+- survey_terrain
++ nearby_reserve
+
+
+======================================================================
+FAIL: test_no_false_stall_from_crafting_or_shelter_wait (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 141, in test_no_false_stall_from_crafting_or_shelter_wait
+    self.assertIsNotNone(n.goal)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_tree_lock_lasts_until_target_disappears (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 72, in test_tree_lock_lasts_until_target_disappears
+    self.assertEqual(key, ("log",0,65,4))
+AssertionError: None != ('log', 0, 65, 4)
+
+======================================================================
+FAIL: test_tree_with_pig_behind_and_persistent_detour (test_teacher_navigation.DayNavTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lenovo/projects/Homework2-MC/tests/test_teacher_navigation.py", line 56, in test_tree_with_pig_behind_and_persistent_detour
+    self.assertIn(self.act(),("turn_left_big","turn_right_big"))
+AssertionError: 'look_down' not found in ('turn_left_big', 'turn_right_big')
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.020s
+
+FAILED (failures=7, errors=1)

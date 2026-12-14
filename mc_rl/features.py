@@ -65,6 +65,13 @@ def hand_type(observation):
     return hand if hand in HAND_ITEMS else ("air" if hand in ("none", "") else "other")
 
 
+# 移动受阻按宏动作结算。原地跳跃、原地作业和挖井前的自动居中不算赶路。
+HORIZONTAL_MOVES = frozenset((
+    "forward", "back", "forward_jump", "sprint_jump", "walk_turn_left", "walk_turn_right",
+    "strafe_left", "strafe_right", "forward_left", "forward_right", "back_left", "back_right",
+))
+
+
 class EpisodeMemory:
     """一局里由智能体自己记下的量：出生点、步数、工作台位置、封顶次数、伤害历史。
 
@@ -89,16 +96,26 @@ class EpisodeMemory:
         self.meals = 0
         self.last_macro = "noop"
 
-    def observe(self, state):
+    def observe(self, state, *, previous=None, macro=None):
+        if macro is not None:
+            self.last_macro = macro
+        # Use only standard inventory feedback. Crafting another table does not
+        # invalidate a nearby one, picking it up after mining normally does.
+        if (previous is not None and macro != "craft_table"
+                and state["crafting_table"] > previous["crafting_table"]
+                and self.table_near(state)):
+            self.table_pos = None
         pos = (state["x"], state["y"], state["z"])
         if self.spawn is None:
             self.spawn = pos
         drop = max(0.0, self.last_life - state["life"])
         self.damage_recent = 0.8 * self.damage_recent + drop
         self.last_life = state["life"]
-        if self.last_pos is not None:
+        if macro in HORIZONTAL_MOVES and self.last_pos is not None:
             moved = math.hypot(pos[0] - self.last_pos[0], pos[2] - self.last_pos[2])
             self.stuck = self.stuck + 1 if moved < 0.15 else 0
+        else:
+            self.stuck = 0
         self.last_pos = pos
 
     @staticmethod
@@ -237,19 +254,35 @@ def core_vector_size():
             len(VECTOR_HAND_ITEMS) + _task_counts()[0])
 
 
+TABLE_MEMORY_NAMES = ("table_known", "table_horizontal_dist", "table_rel_sin", "table_rel_cos")
+
+
+def table_memory_features(state):
+    """Only the agent's own placement estimate, relative to current position and yaw."""
+    offset = state.get("table_offset")
+    if offset is None:
+        return (0., 0., 0., 0.)
+    dx, _, dz = offset
+    distance = math.hypot(dx, dz)
+    if distance < 1e-6:
+        return (1., 0., 0., 0.)
+    angle = math.atan2(-dx, dz) - math.radians(state["yaw"])
+    return (1., min(distance / 32., 1.), math.sin(angle), math.cos(angle))
+
+
 def vector_size(num_tasks=None):
     """完整向量长度（num_tasks 参数只为兼容旧调用，忽略）。
 
-    布局：核心 | 扩展特征 | 扩展任务 one-hot | 追加的肉类维度（v1.1.0）。
+    布局：核心 | 扩展特征 | 扩展任务 one-hot | 追加的肉类维度（v1.1.0） | 自己放置的工作台估计。
     新增维度放在最后，老模型只读前 vec_dim 维，天然兼容。
     """
     return (core_vector_size() + len(EXTRA_NAMES) + _task_counts()[1] +
-            len(APPENDED_MEAT_ITEMS))
+            len(APPENDED_MEAT_ITEMS) + len(TABLE_MEMORY_NAMES))
 
 
 def task_of_vectors(vec):
     """从一批向量里读出任务编号（TASK_INDEX），兼容旧的核心长度向量和完整长度向量。
-    核心任务 one-hot 在 [core-n_core, core)，扩展任务 one-hot 在完整向量的最后 n_ext 维。"""
+    核心任务 one-hot 在 [core-n_core, core)，扩展任务 one-hot 紧跟 EXTRA_NAMES。"""
     vec = np.asarray(vec)
     n_core, n_ext = _task_counts()
     core = core_vector_size()
@@ -264,7 +297,7 @@ def task_of_vectors(vec):
 def vectorize(state, task_index, num_tasks=None):
     """标量观测 -> 约 [-1, 1] 的向量。背包计数用 log1p，避免 64 块泥土压过一根木棍。
 
-    布局：[核心标量][朝向][背包][主手][核心任务 one-hot] | [扩展特征][扩展任务 one-hot] | [追加肉类]
+    布局：[核心标量][朝向][背包][主手][核心任务 one-hot] | [扩展特征][扩展任务 one-hot] | [追加肉类] | [工作台记忆]
     """
     n_core, n_ext = _task_counts()
     values = [np.clip(state[name] / scale, -4.0, 4.0) for name, scale in VECTOR_NAMES]
@@ -293,6 +326,7 @@ def vectorize(state, task_index, num_tasks=None):
     values += ext
     # v1.1.0 追加：羊/鸡肉计数。放最后，老 checkpoint 的列语义不变。
     values += [math.log1p(max(state[item], 0.0)) / 3.0 for item in APPENDED_MEAT_ITEMS]
+    values.extend(table_memory_features(state))
     return np.asarray(values, dtype=np.float32)
 
 
