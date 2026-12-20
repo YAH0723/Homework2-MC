@@ -1,13 +1,13 @@
 {
-  "completed": 3,
+  "completed": 4,
   "total": {
-    "seen": 0,
-    "coal": 0,
-    "made": 0,
+    "seen": 1,
+    "coal": 1,
+    "made": 1,
     "sealed": 2,
     "lit": 0,
     "stable": 0,
-    "day": 2,
+    "day": 3,
     "chain": 0
   },
   "results": [
@@ -351,6 +351,196 @@
       "clips": {
         "侧挖及木镐耗尽": "MINE3.html",
         "下挖与封顶": "ROOF3.html"
+      }
+    },
+    {
+      "order": 4,
+      "seed": 42891804,
+      "steps": 2688,
+      "ticks": 23999,
+      "seconds": 779.96,
+      "life": 20.0,
+      "food": 20.0,
+      "died": false,
+      "death": null,
+      "seen": true,
+      "coal": true,
+      "made": true,
+      "sealed": false,
+      "lit": false,
+      "stable": false,
+      "chain": false,
+      "day": true,
+      "stone_attempts": 32,
+      "ore_attempts": 4,
+      "inventory": {
+        "log": 4.0,
+        "crafting_table": 1.0,
+        "planks": 16.0,
+        "stick": 8.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 2.0,
+        "meat": 4.0,
+        "raw_meat": 4.0,
+        "cobblestone": 29.0,
+        "dirt": 6.0,
+        "coal": 1.0,
+        "torch": 4.0
+      },
+      "torch_count": 4,
+      "light": [],
+      "events": {
+        "原木入包": {
+          "step": 107,
+          "tick": 936
+        },
+        "木板": {
+          "step": 135,
+          "tick": 1456
+        },
+        "工作台": {
+          "step": 141,
+          "tick": 1504
+        },
+        "放工作台": {
+          "step": 150,
+          "tick": 1608
+        },
+        "木剑": {
+          "step": 151,
+          "tick": 1624
+        },
+        "木镐": {
+          "step": 152,
+          "tick": 1640
+        },
+        "肉入包": {
+          "step": 317,
+          "tick": 3176
+        },
+        "煤入包": {
+          "step": 1105,
+          "tick": 11336
+        },
+        "制火把": {
+          "step": 1106,
+          "tick": 11344
+        },
+        "活到23800刻": {
+          "step": 2663,
+          "tick": 23800
+        },
+        "备木": {
+          "step": 134,
+          "tick": 1448
+        },
+        "双镐": {
+          "step": 153,
+          "tick": 1656
+        },
+        "攻击猎物": {
+          "step": 297,
+          "tick": 2992
+        },
+        "狩猎取肉": {
+          "step": 317,
+          "tick": 3176
+        },
+        "挖煤动作": {
+          "step": 1083,
+          "tick": 11040
+        },
+        "挖煤入包": {
+          "step": 1105,
+          "tick": 11336
+        },
+        "选址": {
+          "step": 1152,
+          "tick": 11704
+        },
+        "全天": {
+          "step": 2688,
+          "tick": 23999
+        },
+        "感知岩石": {
+          "step": 205,
+          "tick": 2112
+        },
+        "发现煤矿": {
+          "step": 932,
+          "tick": 9656
+        },
+        "锁定煤矿": {
+          "step": 932,
+          "tick": 9656
+        },
+        "暂不可见": {
+          "step": 943,
+          "tick": 9744
+        },
+        "超时": {
+          "step": 972,
+          "tick": 9976
+        },
+        "煤矿清障": {
+          "step": 1010,
+          "tick": 10320
+        },
+        "深坑边缘": {
+          "step": 1081,
+          "tick": 10968
+        },
+        "最长原地转向": {
+          "step": 1107,
+          "tick": 11344
+        }
+      },
+      "stats": {
+        "seen_steps": 1695,
+        "coal_goal": 102,
+        "coal_occluded": 6,
+        "ore_timeout": 2,
+        "coal": 1,
+        "torch": 4
+      },
+      "cuts": [
+        {
+          "step": 1010,
+          "cell": [
+            -307,
+            94,
+            -205
+          ],
+          "confirmed": true,
+          "lower": false,
+          "landing": null
+        }
+      ],
+      "remembered": 16,
+      "spin": 1582,
+      "reversals": 1349,
+      "drop": 674,
+      "risk": {
+        "floor": 52,
+        "drop": 1608
+      },
+      "edge_steps": 1660,
+      "rim_moves": 0,
+      "escaped": 0,
+      "post_life_steps": 0,
+      "post_life_ore": 0,
+      "verified": true,
+      "images": 1988,
+      "spawn": [
+        -249.5,
+        67.0,
+        -108.5
+      ],
+      "clips": {
+        "制火把后受困": "RIM4.html",
+        "采煤与拾取": "ORE4.html",
+        "深坑边缘反应": "EDGE4.html",
+        "最长连续原地转向": "SPIN4.html"
       }
     }
   ]
