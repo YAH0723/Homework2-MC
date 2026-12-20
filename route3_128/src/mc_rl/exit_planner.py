@@ -43,8 +43,8 @@ class ExitPlanner:
         # A successful stride can still close a loop. Measure progress against
         # a fixed fork (or the departure point), never a sliding waypoint.
         if e.exit_origin is None:return
-        fork=self.branches.fork
-        key=(e.exit_origin,fork,self.branches.outbound)
+        fork=None if self.mode=='site' else self.branches.fork
+        key=(self.mode,e.exit_origin,fork,self.branches.outbound)
         distance=math.dist(xy(s),horizontal(fork) if fork else e.exit_origin)
         metric=distance if fork and not self.branches.outbound else -distance
         if self.return_key!=key or metric<self.return_best-.6:
@@ -72,7 +72,7 @@ class ExitPlanner:
                 self.fail[edge]=now+160
                 self.path=[]
                 e.step_note['blocked_edge']=edge
-            elif (self.mode=='loop' and e.mem.last_macro==op and not e.swimming
+            elif (self.mode in ('loop','site') and e.mem.last_macro==op and not e.swimming
                   and e.terrain and e.exit_origin is not None):
                 self._track_return(e,s,edge)
             self.pending=None
@@ -152,7 +152,7 @@ class ExitPlanner:
                 elif problem or not t.stand(*nxt):continue
                 if (q,nxt) in self.fail:continue
                 if rock and e.guard.risk(horizontal(nxt),now):continue
-                if mode=='loop' and e.lava.recent(horizontal(nxt),now):continue
+                if mode in ('loop','site') and e.lava.recent(horizontal(nxt),now):continue
                 if abs(nxt[1]-y)>1 or max(abs(nxt[0]-start[0]),abs(nxt[2]-start[2]))>8:continue
                 if ((a,b),(nxt[0],nxt[2])) in e.failed_edges:continue
                 count,expiry=self.visits.get(nxt,(0,0))

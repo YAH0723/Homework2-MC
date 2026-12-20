@@ -126,3 +126,57 @@ def test_dry_fork_beats_pacing_even_if_revisited():
     for x in range(-6,0):planner.visits[(x,64,0)]=(4,300)
     planner.plan(e,s,'loop',None,(-5,64,0))
     assert planner.path[-1]==(-5,64,0)
+
+
+def test_sand_shaft_in_flight_recheck_before_digging_again():
+    from tests.test_sand_site import sandy
+    env,g=sandy()
+    s,e=env.state,env.expert
+    assert choose(env)=='dig_down'
+    s['y']=62.23
+    for x,z in ((0,1),(0,-1),(1,0),(-1,0)):
+        g[k(x,0,z)]=g[k(x,1,z)]=9
+    g[k(0,-3,0)]=1
+    env.mem.ticks+=48
+    assert choose(env)=='sneak'
+    assert 'shaft_settle' in e.step_note
+    s['y']=62.
+    env.mem.ticks+=8
+    assert choose(env)=='seal_above'
+    s.update(yaw=90.,pitch=-70.)
+    env.mem.ticks+=32
+    assert choose(env) not in ('dig_down','sneak')
+    assert 'site_open' in e.step_note
+
+
+def test_site_escape_opens_step_and_preserves_landing():
+    from mc_rl.fieldwork import site_release
+    env,g=scene('shelter')
+    s,e=env.state,env.expert
+    s.update(yaw=0.,pitch=0.,hand='air')
+    g[k(0,0,1)]=g[k(0,1,1)]=4
+    choose(env)
+    e.aim_log=dict(type='dirt',hit='block',distance=.5)
+    assert site_release(e,s)=='chop'
+    assert e.step_note['site_open']==(0,65,1)
+    g[k(0,1,1)]=1
+    assert site_release(e,s)=='forward_jump'
+    assert e.field.site_step is None
+    g[k(0,1,1)]=4
+    g[k(1,1,1)]=8
+    assert site_release(e,s) is None
+
+
+def test_site_release_only_crosses_to_visible_landing():
+    from mc_rl.fieldwork import site_release
+    env,g=scene('shelter')
+    s,e=env.state,env.expert
+    choose(env)
+    for x in range(-8,9):
+        g[k(x,-1,1)]=7
+    assert site_release(e,s)=='forward_jump'
+    assert 'site_bank' in e.step_note
+    assert e.cross_goal==e.step_note['site_bank']
+    for x in range(-8,9):
+        for z in range(2,9):g[k(x,-1,z)]=7
+    assert site_release(e,s) is None

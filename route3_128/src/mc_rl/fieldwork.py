@@ -34,6 +34,67 @@ def shaft_site(t,cell,has_pick,has_roof=False):
     return ''
 
 
+def site_release(e,s):
+    """Open a safe uphill step or cross a short gap to a confirmed dry bank."""
+    from mc_rl.rock_path import opening,clear_path
+    from mc_rl.woodcraft import target_angles
+    t=e.terrain
+    x,y,z=t.start
+    if (not t.stand(*t.start) or abs(s['y']-y)>.12 or e.swimming or e.landing):
+        return
+    options=[]
+    now=e.mem.ticks
+    f=e.field
+    if f.site_step:
+        goal,expiry=f.site_step
+        a,h,b=goal
+        if now>=expiry or h!=y+1 or abs(a-x)+abs(b-z)!=1 or e.blocked>=2:
+            f.site_step=None
+        elif t.stand(*goal) and t.block(x,y+2,z)==1:
+            yaw,_,_=target_angles(a+.5-s['x'],0,b+.5-s['z'])
+            turn=e._turn_towards(s,yaw)
+            if turn:return e.note('选址开路','转向已经清开的台阶',turn)
+            cells,bad=t.straight(s,s['yaw'],1.4,{})
+            f.site_step=None
+            if (cells and cells[0]==goal and not bad and not e._wet_ahead(s)
+                    and not e._exit_risk(s,0,False) and not e.guard.risk((a+.5,b+.5),now)
+                    and not e.lava.recent((a+.5,b+.5),now)):
+                return e.note('选址开路','落脚和净空已复核，从台阶跳出','forward_jump')
+    for dx,dz in DIRECTIONS:
+        a,b=x+dx,z+dz
+        if e.lava.recent((a+.5,b+.5),now) or e.guard.risk((a+.5,b+.5),now):continue
+        gate=opening(e,s,t.start,a,b)
+        if not gate or gate[0][1]<=y or (t.start,gate[0]) in e.guard.exits.fail:continue
+        # No unsupported sand at the landing, and no cutting overhead.
+        if gate[1][0][::2]==(x,z) or t.block(a,y-1,b) not in SHAFT_WALL:continue
+        locked=f.site_step and f.site_step[0]==gate[0]
+        options.append((not locked,gate[2],gate[1][0],gate[0]))
+    if options:
+        _,_,cell,goal=min(options)
+        move=clear_path(e,s,cell)
+        if move:
+            if not f.site_step or f.site_step[0]!=goal:f.site_step=(goal,now+224)
+            e.step_note['site_open']=cell
+            return e.note('选址开路','复核台阶上方障碍，保留下层落脚格',move)
+    # Only commit to water when both the landing and the full stride are safe.
+    choices=[]
+    for d in range(-165,181,15):
+        ray=e._escape_ray(s,d)
+        if not ray or ray[1] is None or ray[1]>4 or e._exit_risk(s,d,True):continue
+        target=project(s,d,ray[1])
+        a,b=map(math.floor,target)
+        if not any(t.stand(a,h,b) for h in (y,y+1,y-1)):continue
+        if e.lava.recent(target,now) or e.guard.risk(target,now):continue
+        if any(math.dist(target,q)<2 for q,until in e.field.failed_zones if until>now):continue
+        choices.append((abs(d)/90+ray[1],d,target))
+    if choices:
+        _,d,target=min(choices)
+        e.step_note['site_bank']=target
+        if d:return e.note('选址脱困','干地反复折返，转向已核实的近岸',e._turn_towards(s,s['yaw']+d))
+        e.cross_goal=e.shore_goal=target
+        return e.note('主动涉水','已复核短水道、对岸支撑和跳跃落点','forward_jump')
+
+
 def site_search(e,s,why):
     e.ground_search+=1
     e.step_note['site_reject']=why
@@ -70,11 +131,19 @@ def site_search(e,s,why):
         e.guard.exits.clear()
         e.queue.clear()
         e.step_note['site_escape_begin']=e.loop_event or '连续未找到可挖井位'
+        if any(math.dist(xy(s),q)<6 for q,_ in f.failed_zones[:-1]):
+            f.site_release_until=now+128
     if f.evac_origin is not None:
         e.step_note['site_escape_from']=f.evac_origin
         e.exit_origin=f.evac_origin
         e.exit_until=f.evac_until
-        move=e.guard.exits.step(e,s,'site')
+        planner=e.guard.exits
+        # A second failed sweep needs a different exit, not another visit to
+        # the same dry tile. A real shaft candidate still wins in cover().
+        if f.site_step or now<max(planner.recover_until,f.site_release_until):
+            move=site_release(e,s)
+            if move:return move
+        move=planner.step(e,s,'site')
         if move:return move
         # No local path: use the existing branch memory and exit fallback.
         move=e.leave_loop(s)
@@ -87,7 +156,7 @@ def site_search(e,s,why):
         cells,bad=t.straight(s,s['yaw']+d,1.85,{})
         if bad or not cells or any(not t.stand(*q) for q in cells):continue
         goal=cells[-1]
-        if goal in f.site_blocked:continue
+        if goal in f.site_blocked or (t.start,cells[0]) in e.guard.exits.fail:continue
         jump=any(y>t.origin[1] for _,y,_ in cells)
         if jump:
             beyond,bad=t.straight(s,s['yaw']+d,2.55,{})
@@ -142,6 +211,8 @@ class Field:
         self.rejections=0
         self.evac_origin=None
         self.evac_until=0
+        self.site_release_until=0
+        self.site_step=None
         self.failed_zones=[]
         self.committed=False
         self.reason=''

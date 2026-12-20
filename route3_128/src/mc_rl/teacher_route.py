@@ -334,6 +334,13 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             self.committed=False
             self.sealed_fail=self.dig_failed=self.ground_search=0
             return self.detour(s,'可能跌入洞穴或坑位不合适，尝试离开')
+        # A full dig macro may end part way through a fall in loose sand.
+        # At 1.77 blocks the two-block roof check would otherwise be skipped.
+        if (depth>0 and self.terrain and abs(s['y']-round(s['y']))>.025
+                and (self.mem.last_macro=='dig_down'
+                     or (self.at_start and self.at_start['y']-s['y']>.05))):
+            self.step_note['shaft_settle']=round(depth,3)
+            return self.note('井内落稳','下挖后仍在下落，等落地复查井深和下方支撑','sneak')
         self.committed=depth>=2
         have=roof_stock(s)
         unsafe_below=(depth>=2 and self.terrain is not None and any(
@@ -360,6 +367,12 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
                 self.step_note['roof_deepen']=depth
                 return self.note('修整竖井','原高度缺少可用井壁，确认下方三层后只补挖一次','dig_down')
             self.step_note['roof_reject']=unsafe or '已尝试可用井壁'
+            if depth<3 and unsafe and self.roof_misses:
+                # No top support in a shallow shaft. Retain the anchor until
+                # a real step out; digging deeper could drop into a cavity.
+                from mc_rl.fieldwork import site_release
+                move=site_release(self,s)
+                if move:return move
             return self.note('封顶受阻','无可靠落点，保留原井口，不盲目下挖','sneak')
         ground=self._ground(p)
         if s['wooden_pickaxe'] and s['hand']!='wooden_pickaxe' and ground in (None,5,6):
