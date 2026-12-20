@@ -1,0 +1,32 @@
+[
+  {
+    "task": "survive_day",
+    "seed": 51448346,
+    "round": 1,
+    "split": "teacher-stability"
+  },
+  {
+    "task": "survive_day",
+    "seed": 44416097,
+    "round": 2,
+    "split": "teacher-stability"
+  },
+  {
+    "task": "survive_day",
+    "seed": 44378640,
+    "round": 3,
+    "split": "teacher-stability"
+  },
+  {
+    "task": "survive_day",
+    "seed": 42891804,
+    "round": 4,
+    "split": "teacher-stability"
+  },
+  {
+    "task": "survive_day",
+    "seed": 46788173,
+    "round": 5,
+    "split": "teacher-stability"
+  }
+]

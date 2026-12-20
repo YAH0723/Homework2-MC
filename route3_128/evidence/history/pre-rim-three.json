@@ -1,0 +1,336 @@
+[
+  {
+    "seed": 49775331,
+    "ticks": 23999,
+    "steps": 2706,
+    "seconds": 683.56,
+    "life": 20.0,
+    "food": 20.0,
+    "events": {
+      "原木入包": {
+        "step": 5,
+        "tick": 120
+      },
+      "木板": {
+        "step": 23,
+        "tick": 520
+      },
+      "工作台": {
+        "step": 29,
+        "tick": 568
+      },
+      "放工作台": {
+        "step": 35,
+        "tick": 632
+      },
+      "木剑": {
+        "step": 36,
+        "tick": 648
+      },
+      "木镐": {
+        "step": 37,
+        "tick": 664
+      },
+      "肉入包": {
+        "step": 531,
+        "tick": 5456
+      },
+      "煤入包": {
+        "step": 746,
+        "tick": 7440
+      },
+      "制火把": {
+        "step": 747,
+        "tick": 7448
+      },
+      "下挖": {
+        "step": 1200,
+        "tick": 11880
+      },
+      "井内封顶": {
+        "step": 1202,
+        "tick": 11960
+      },
+      "放火把": {
+        "step": 1204,
+        "tick": 11984
+      },
+      "活到23800刻": {
+        "step": 2681,
+        "tick": 23800
+      },
+      "备木": {
+        "step": 22,
+        "tick": 512
+      },
+      "双镐": {
+        "step": 38,
+        "tick": 680
+      },
+      "攻击猎物": {
+        "step": 525,
+        "tick": 5392
+      },
+      "狩猎取肉": {
+        "step": 531,
+        "tick": 5456
+      },
+      "挖煤动作": {
+        "step": 733,
+        "tick": 7176
+      },
+      "挖煤入包": {
+        "step": 746,
+        "tick": 7440
+      },
+      "选址": {
+        "step": 1197,
+        "tick": 11792
+      },
+      "封顶照明": {
+        "step": 1204,
+        "tick": 11984,
+        "luma": [
+          9.5,
+          44.3
+        ]
+      },
+      "全天": {
+        "step": 2706,
+        "tick": 23999
+      },
+      "持续照明": {
+        "step": 1204,
+        "tick": 11984
+      }
+    },
+    "death": null,
+    "counts": {
+      "log": 4.0,
+      "crafting_table": 1.0,
+      "planks": 16.0,
+      "stick": 8.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 2.0,
+      "dirt": 18.0,
+      "cobblestone": 7.0,
+      "meat": 2.0,
+      "raw_meat": 2.0,
+      "coal": 1.0,
+      "torch": 4.0
+    },
+    "lighting": [
+      {
+        "placed": 1204,
+        "stock": [
+          4.0,
+          3.0,
+          3.0
+        ],
+        "returned": null,
+        "at_end": 43.6,
+        "baseline": 9.5,
+        "later": 43.6,
+        "stable": true
+      }
+    ]
+  },
+  {
+    "seed": 50025525,
+    "ticks": 23999,
+    "steps": 2662,
+    "seconds": 534.08,
+    "life": 20.0,
+    "food": 20.0,
+    "events": {
+      "原木入包": {
+        "step": 6,
+        "tick": 128
+      },
+      "木板": {
+        "step": 77,
+        "tick": 968
+      },
+      "工作台": {
+        "step": 83,
+        "tick": 1016
+      },
+      "放工作台": {
+        "step": 88,
+        "tick": 1064
+      },
+      "木剑": {
+        "step": 89,
+        "tick": 1080
+      },
+      "木镐": {
+        "step": 90,
+        "tick": 1096
+      },
+      "肉入包": {
+        "step": 391,
+        "tick": 4136
+      },
+      "煤入包": {
+        "step": 1065,
+        "tick": 10960
+      },
+      "制火把": {
+        "step": 1066,
+        "tick": 10968
+      },
+      "下挖": {
+        "step": 1160,
+        "tick": 11912
+      },
+      "井内封顶": {
+        "step": 1162,
+        "tick": 11992
+      },
+      "放火把": {
+        "step": 1164,
+        "tick": 12016
+      },
+      "活到23800刻": {
+        "step": 2637,
+        "tick": 23800
+      },
+      "备木": {
+        "step": 76,
+        "tick": 960
+      },
+      "双镐": {
+        "step": 91,
+        "tick": 1112
+      },
+      "攻击猎物": {
+        "step": 388,
+        "tick": 4104
+      },
+      "狩猎取肉": {
+        "step": 391,
+        "tick": 4136
+      },
+      "挖煤动作": {
+        "step": 1043,
+        "tick": 10488
+      },
+      "挖煤入包": {
+        "step": 1065,
+        "tick": 10960
+      },
+      "选址": {
+        "step": 1140,
+        "tick": 11704
+      },
+      "封顶照明": {
+        "step": 1164,
+        "tick": 12016,
+        "luma": [
+          9.4,
+          44.4
+        ]
+      },
+      "全天": {
+        "step": 2662,
+        "tick": 23999
+      },
+      "持续照明": {
+        "step": 1164,
+        "tick": 12016
+      }
+    },
+    "death": null,
+    "counts": {
+      "log": 4.0,
+      "crafting_table": 1.0,
+      "planks": 16.0,
+      "stick": 8.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 2.0,
+      "dirt": 9.0,
+      "meat": 1.0,
+      "raw_meat": 1.0,
+      "cobblestone": 10.0,
+      "coal": 2.0,
+      "torch": 4.0
+    },
+    "lighting": [
+      {
+        "placed": 1164,
+        "stock": [
+          4.0,
+          3.0,
+          3.0
+        ],
+        "returned": null,
+        "at_end": 43.5,
+        "baseline": 9.4,
+        "later": 43.5,
+        "stable": true
+      }
+    ]
+  },
+  {
+    "seed": 38651777,
+    "ticks": 18364,
+    "steps": 1675,
+    "seconds": 1403.67,
+    "life": 0.0,
+    "food": 17.0,
+    "events": {
+      "原木入包": {
+        "step": 38,
+        "tick": 384
+      },
+      "木板": {
+        "step": 61,
+        "tick": 904
+      },
+      "工作台": {
+        "step": 67,
+        "tick": 952
+      },
+      "放工作台": {
+        "step": 68,
+        "tick": 968
+      },
+      "木剑": {
+        "step": 69,
+        "tick": 984
+      },
+      "木镐": {
+        "step": 70,
+        "tick": 1000
+      },
+      "死亡": {
+        "step": 1675,
+        "tick": 18364
+      },
+      "备木": {
+        "step": 60,
+        "tick": 896
+      },
+      "双镐": {
+        "step": 71,
+        "tick": 1016
+      },
+      "选址": {
+        "step": 850,
+        "tick": 11704
+      }
+    },
+    "death": "night_monster",
+    "counts": {
+      "log": 5.0,
+      "crafting_table": 1.0,
+      "planks": 20.0,
+      "stick": 8.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 2.0,
+      "cobblestone": 39.0,
+      "dirt": 3.0
+    },
+    "lighting": []
+  }
+]

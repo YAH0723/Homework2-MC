@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · 规则教师回放</title>
+<style>
+:root{color-scheme:dark;--ink:#ebf6f2;--muted:#a5b9bf;--line:#314550;--bg:#0d151c;--sheet:#15232d;--sea:#78e2be;--warn:#ffc878}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 20px 38px;background:var(--bg);color:var(--ink);font:15px/1.5 "Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto}
+h1,h2,p,figure{margin:0}
+h1{font-size:24px;font-weight:650;letter-spacing:.03em}
+h2{font-size:18px;font-weight:600}
+b{font-weight:600}
+button,input,select{font:inherit;accent-color:var(--sea)}
+button,select{cursor:pointer;background:#1d303d;border:1px solid #3a5262;padding:6px 12px;color:inherit;border-radius:7px;max-width:100%}
+button:hover,select:hover{border-color:var(--sea)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+#play{color:#0c2620;background:var(--sea);border-color:var(--sea);font-weight:650;min-width:82px}
+.sub,small,figcaption{font-size:13px;color:var(--muted)}
+.good{color:var(--sea)}
+.warn{color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px}
+.split{justify-content:space-between}
+.panel{background:var(--sheet);border-radius:12px;border:1px solid #263943;padding:14px 16px;margin-top:13px}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 4px}
+.meta{font-size:13px;color:var(--muted)}
+.head .meta{padding-left:12px;border-left:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:minmax(0,auto) minmax(316px,1fr);gap:20px;align-items:start}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 3px;min-height:30px}
+figcaption b{color:var(--ink);font-size:15px}
+img{display:block;image-rendering:pixelated;aspect-ratio:1;width:384px;max-width:100%;background:#0c1115;border-radius:6px}
+.flex{flex:1}
+.live{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:9px}
+#phase{color:var(--sea)}
+#why{margin:7px 0 0;min-height:45px;overflow-wrap:anywhere}
+#delta{margin-top:6px;min-height:24px;font-size:16px;font-weight:600}
+#feedback:empty,#dig:empty{display:none}
+#feedback{margin-top:4px}
+.traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.traits p{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap}
+.stats{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+#bag{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:5px;font-size:14px;min-height:46px;align-content:flex-start}
+#bag span{white-space:nowrap}
+#bar{width:100%;margin:7px 0;display:block;cursor:pointer}
+.clock{font-size:14px;color:var(--muted)}
+.clock b{color:var(--ink)}
+.metrics{padding-top:8px;display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls select{font-size:14px}
+#mark{white-space:nowrap}
+#skip{font-size:14px}
+#points{margin-top:10px;gap:6px}
+#points button{font-size:14px;padding:4px 9px;text-align:left}
+#points button.active{border-color:var(--sea);color:var(--sea);background:#193c37}
+#points small{margin-left:7px;font-size:12px}
+.pickers{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.pickers label{flex:1;min-width:min(100%,200px);font-size:13px;color:var(--muted)}
+.pickers select{display:block;margin-top:4px;max-width:100%;width:100%;color:var(--ink);font-size:14px}
+details{margin-top:12px;font-size:14px;color:var(--muted)}
+details p{margin-top:6px}
+summary{cursor:pointer;color:var(--ink)}
+#step{flex:1}
+@media(max-width:1190px){img{width:256px}.stage{grid-template-columns:minmax(0,522px) minmax(285px,1fr);gap:16px}}
+@media(max-width:915px){.stage{display:block}.side{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}img{width:100%}#why,#bag{min-height:0}.frames{max-width:778px;margin:auto}}
+@media(max-width:580px){body{padding:10px 8px 26px;font-size:14px}.panel{padding:10px}.row{gap:6px 10px}.frames{gap:6px}.head{gap:5px}h1{font-size:21px}.head .meta{border:0;padding:0}.traits{gap:4px 10px}.controls{gap:5px}button,select{padding:6px 8px}figcaption{min-height:40px}#shortcuts{display:none}}
+</style>
+<main>
+<header>
+<div class="row split">
+<div class="head"><h1>@@TITLE@@</h1><span class="meta" id="info"></span></div>
+<div class="row"><b id="outcome"></b><span class="sub" id="scope"></span></div>
+</div>
+<p id="goal" class="sub"></p>
+</header>
+<section class="panel">
+<div class="stage">
+<div>
+<div class="frames">
+<figure><figcaption><b>执行前 · 模型画面</b><span id="preTick"></span></figcaption><img id="pre" alt="宏动作执行前的真实第一人称观测"></figure>
+<figure><figcaption><b>执行后 · 实际结果</b><span id="postTick"></span></figcaption><img id="post" alt="宏动作结束后的真实第一人称观测"></figure>
+</div>
+<div id="motion" class="metrics sub"></div>
+<div id="dig" class="metrics sub"></div>
+</div>
+<div class="side">
+<div class="live">
+<div class="row split"><span id="phase"></span><span id="stepScore" class="sub"></span></div>
+<div class="row"><h2 id="op"></h2><span class="sub" id="label"></span></div>
+<p id="why"></p>
+<p id="delta"></p>
+<p id="feedback" class="warn"></p>
+</div>
+<div class="traits" id="traits"></div>
+<div class="stats">
+<div class="row split"><b>背包</b><small>执行前 → 执行后</small></div>
+<div id="bag"></div>
+</div>
+</div>
+</div>
+<div class="row split stats"><div id="step" class="clock"></div><div id="mark" class="clock"></div></div>
+<input id="bar" type="range" aria-label="宏动作决策步" min="1" step="1" value="1">
+<div class="row split">
+<div class="controls">
+<button id="prev" type="button">上一步</button><button id="play" type="button">播放</button><button id="next" type="button">下一步</button>
+<select id="speed" aria-label="播放速度"><option value="1">每秒 1 步</option><option value="3" selected>每秒 3 步</option><option value="6">每秒 6 步</option><option value="12">每秒 12 步</option><option value="24">每秒 24 步</option></select>
+<button type="button" id="skip">跳过重复</button>
+</div>
+<small id="shortcuts">← → 逐步　空格 播放或暂停　Home / End 首尾</small>
+</div>
+</section>
+<section class="panel">
+<div class="row split"><h2>关键动作</h2><small>按首次观测到的变化定位 · 数字为动作结束刻</small></div>
+<div id="points" class="row"></div>
+<div class="pickers">
+<label>课程里程碑<select id="events"></select></label>
+<label>需复核的动作<select id="issues"></select></label>
+<label>同一动作连续至少 5 步<select id="runs"></select></label>
+</div>
+<details>
+<summary>查看执行前状态、动作掩码与教师信息</summary>
+<p id="position"></p><p id="mask"></p><p id="priv"></p><p id="detail"></p>
+</details>
+</section>
+<details>
+<summary>回放说明</summary>
+<p>每步只对应一个宏动作，左侧帧与示范文件的动作前画面逐像素核对，右侧帧为动作结束后的观测。像素采用无损 PNG，放大显示。播放按决策步计时，动作实际耗时看游戏刻。</p>
+<p>执行依据取自教师日志。库存增加记录在实际入包时，可能晚于挥击。放置与合成操作当步未确认，随后仍可能生效。移动提示指连续两次移动宏动作的单步水平位移均小于 0.15 格。重复次数只标明记录特征，持续砍伐或安全等待也可能合理。</p>
+<p>挥击主手取第一次实际攻击前的记录，可能与宏动作开始时不同。准星目标、画面均值和第 90 百分位亮度（P90）取自动作前，画面读数与右侧游戏亮度分开显示。隧道方位来自教师记录。挥击不代表获得矿物，请核对库存。</p>
+<p>¹ 饱和度为客户端最后同步的读数，不能用它精算服务端消耗。任务达标和得分按原始课程记录。空气、圆石及熔炉优先读取执行前向量，最终一帧如缺少数据会省略相应变化。背包只列出现过的物品，肉类合并统计。准星和实体距离属于教师特权信息。按键定位可在地址末尾添加 #step=数字 或 #tick=数字。</p>
+</details>
+</main>
+<script>
+const images=[@@FRAMES@@], data=@@DATA@@;
+const $=id=>document.getElementById(id), text=(id,v)=>{$(id).textContent=v}, trace=data.trace, n=data.steps
+const act={noop:'等待',forward:'前进',forward_jump:'前跳',back:'后退',turn_left:'左转 15°',turn_right:'右转 15°',turn_left_big:'左转 60°',turn_right_big:'右转 60°',look_up:'抬头',look_down:'低头',look_level:'回正视角',attack:'攻击',chop:'持续挥击',use:'使用',sneak:'蹲伏',craft_planks:'合成木板',craft_stick:'合成木棍',craft_table:'合成工作台',place_table:'放下工作台',craft_torch:'合成火把',craft_pickaxe:'制作木镐',craft_sword:'制作木剑',equip_sword:'装备木剑',equip_pickaxe:'切换木镐',equip_meat:'装备食物',eat:'进食',dig_down:'向下挖掘',seal_above:'尝试封顶',place_torch:'放置火把',sprint_jump:'疾跑跳跃',craft_furnace:'合成熔炉',place_furnace:'放置熔炉',smelt_meat:'烤肉'}
+const hands={...data.items,other:'其他',air:'空手',beef:'生牛肉',porkchop:'生猪肉',chicken:'生鸡肉',rabbit:'兔肉',mutton:'生羊肉'}
+const fmt=x=>x==null?'—':typeof x==='number'?String(+x.toFixed(2)):String(x)
+const pair=(x,y)=>y==null||fmt(x)===fmt(y)?fmt(x):fmt(x)+' → '+fmt(y)
+const hand=x=>hands[x.hand]||x.hand
+const stow=(op,a)=>op==='equip_pickaxe'&&a.hand==='wooden_pickaxe'
+const actionName=(op,a)=>op==='equip_pickaxe'?(stow(op,a)?'收起木镐':'装备木镐'):(act[op]||op)
+const description=(op,a)=>op==='equip_pickaxe'?(stow(op,a)?'收起木镐，切回空手':'切换主手，装备木镐'):data.descriptions[op]
+const targets={leaves:'树叶',sand:'沙子',dirt:'泥土',stone:'石头',coal_ore:'煤矿',log:'原木'}
+function showDig(b){
+  const el=$('dig'),t=b.tunnel
+  el.replaceChildren()
+  if(b.attack_hand!=null)child(el,'b','挥击主手 '+(hands[b.attack_hand]||b.attack_hand),'good')
+  if(b.attack_hand!=null&&b.aimed)child(el,'span','动作前准星 '+(targets[b.aimed]||b.aimed))
+  if(t&&t.yaw!=null)child(el,'span','进洞方向 '+fmt(t.yaw)+'°')
+  if(t&&Array.isArray(t.entry))child(el,'span','入口 ('+t.entry.map(fmt).join(', ')+')')
+  if(Array.isArray(b.bri))child(el,'span','画面亮度均值 '+fmt(b.bri[0])+'　P90 '+fmt(b.bri[1]))
+}
+const xyz=x=>[x.x,x.y,x.z].map(fmt).join(', ')
+const name=k=>data.labels[k]||k
+function child(el,tag,str,cls=''){const x=document.createElement(tag);x.textContent=str;x.className=cls;el.appendChild(x);return x}
+text('info','规则教师 / '+data.task+' / '+data.size+' × '+data.size)
+text('goal','任务目标　'+data.goal)
+text('outcome',data.status!=='complete'?'未跑完':data.success?'任务达标':'未达标')
+$('outcome').className=data.success?'good':'warn'
+text('scope','最终 '+fmt(data.score)+' 分　'+data.ticks.toLocaleString('zh-CN')+' 刻　'+n.toLocaleString('zh-CN')+' 次决策')
+const points=$('points')
+function jump(label,i){
+  const button=child(points,'button',label)
+  button.dataset.index=i
+  child(button,'small',trace[i].ticks)
+  button.onclick=()=>go(i)
+}
+jump('开局',1)
+for(const [label,i] of Object.entries(data.points))jump(label,i)
+jump('最后一步',n)
+function menu(id,rows,empty){
+  const el=$(id);el.add(new Option(rows.length?'选择跳转 · '+rows.length+' 处':empty,''))
+  for(const [i,msg] of rows)el.add(new Option('第 '+i+' 步 · '+msg,i))
+  el.disabled=!rows.length
+  el.onchange=()=>{if(el.value)go(+el.value);el.selectedIndex=0}
+}
+menu('events',trace.flatMap((r,i)=>i?(r.newly||[]).map(k=>[i,name(k)]):[]),'尚无里程碑')
+menu('issues',data.issues,'未触发检查项')
+menu('runs',data.repeats.map(([i,k,l])=>[i,act[k]+' × '+l]),'没有连续重复段')
+const bar=$('bar');bar.max=n
+let i=1, timer=null, endOfRun=1
+function drawFrame(id,index){
+  const el=$(id),ref=data.refs[index]
+  if(el.dataset.ref!==String(ref)){
+    el.src='data:image/png;base64,'+images[ref]
+    el.dataset.ref=ref
+  }
+}
+function render(next){
+  i=Math.max(1,Math.min(n,Math.floor(next)||1))
+  const a=trace[i-1],b=trace[i],op=b.macro
+  bar.value=i
+  text('preTick',a.ticks+' 刻');text('postTick',b.ticks+' 刻')
+  drawFrame('pre',i-1);drawFrame('post',i)
+  const label=actionName(op,a)
+  text('op',label);text('label',op)
+  showDig(b)
+  text('phase',b.phase||data.title)
+  text('stepScore',fmt(b.score)+' 分')
+  text('why',b.why||'本步无额外说明')
+  text('step','第 '+i+' / '+n+' 步'+(b.run?'　·　连续'+act[op]+' '+b.run[0]+' / '+b.run[1]+' 步':''))
+  text('mark',a.ticks+' → '+b.ticks+' 刻')
+  text('motion','水平位移 '+b.dist.toFixed(2)+' 格　高度 '+pair(a.y,b.y)+'　朝向 '+pair(a.yaw,b.yaw)+'°　俯仰 '+pair(a.pitch,b.pitch)+'°')
+  let changes=[]
+  $('bag').replaceChildren()
+  for(const [key,label] of Object.entries(data.items)){
+    if(!a[key]&&!b[key])continue
+    const changed=a[key]!=null&&b[key]!=null&&a[key]!==b[key]
+    const str=label+' '+pair(a[key],b[key])
+    child($('bag'),'span',str,changed?'good':'')
+    if(changed)changes.push(str)
+  }
+  if(!$('bag').childElementCount)text('bag','没有记录到物品')
+  if(a.hand!==b.hand)changes.push('主手 '+pair(hand(a),hand(b)))
+  if(a.food!==b.food)changes.push('饥饿 '+pair(a.food,b.food))
+  const ev=(b.newly||[]).map(name)
+  text('delta',changes.concat(ev).join('　')||'当步背包未见变化')
+  $('delta').className=changes.length||ev.length?'good':'sub'
+  const alert=[b.warn,b.life<a.life?'生命下降 '+fmt(a.life-b.life):'',b.run&&b.run[1]>=5&&op!=='sneak'?'连续'+act[op]+' '+b.run[1]+' 次':'']
+  text('feedback',alert.filter(Boolean).join(' · '))
+  $('traits').replaceChildren()
+  for(const [label,v] of [['生命',pair(a.life,b.life)],['饥饿',pair(a.food,b.food)],['饱和度¹',pair(a.saturation,b.saturation)],['空气',pair(a.air,b.air)],['主手',pair(hand(a),hand(b))],['亮度',pair(a.light,b.light)],['天空可见',pair(a.sky?'是':'否',b.sky?'是':'否')]]){
+    const row=child($('traits'),'p','');child(row,'small',label);child(row,'span',v)
+  }
+  text('position','坐标 ('+xyz(a)+') → ('+xyz(b)+')　饱和度 '+pair(a.saturation,b.saturation))
+  text('mask','可选宏动作 '+b.legal.length+' / '+data.macros.length+'　'+b.legal.map(k=>actionName(data.macros[k],a)).join('、'))
+  text('priv','教师专用　准星 '+(a.ray||'—')+'　最近原木 '+fmt(a.nearest_log)+'　最近动物或掉落物 '+fmt(a.nearest_animal)+'　最近威胁 '+fmt(a.nearest_hostile))
+  text('detail','标签编号 '+data.macros.indexOf(op)+'　'+description(op,a)+'　本步奖励 '+fmt(b.reward))
+  for(const p of points.children)p.classList.toggle('active',+p.dataset.index===i)
+  $('prev').disabled=i<=1;$('next').disabled=i>=n
+  endOfRun=b.run?Math.min(n,i+b.run[1]-b.run[0]+1):i
+  $('skip').disabled=endOfRun<=i
+  $('play').textContent=timer?'暂停':i===n?'重播':'播放'
+}
+function stop(){clearInterval(timer);timer=null}
+function go(k){stop();render(k)}
+function play(){
+  if(timer){go(i);return}
+  if(i>=n)i=1
+  timer=setInterval(()=>{if(i+1>=n)stop();render(i+1)},1000/Number($('speed').value))
+  render(i)
+}
+$('play').onclick=play
+$('speed').onchange=()=>{if(timer){stop();play()}}
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1)
+$('skip').onclick=()=>go(endOfRun);bar.oninput=()=>go(+bar.value)
+document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='ArrowRight')go(i+1)
+  else if(e.key==='ArrowLeft')go(i-1)
+  else if(e.key==='Home')go(1)
+  else if(e.key==='End')go(n)
+  else if(e.key===' '){play()}
+  else return
+  e.preventDefault()
+})
+function openLink(){
+  const q=new URLSearchParams(location.hash.slice(1))
+  if(q.has('tick')){const k=trace.findIndex((t,j)=>j>0&&t.ticks>=Number(q.get('tick')));go(k<0?n:k)}
+  else go(Number(q.get('step')||q.get('row')||1))
+}
+window.addEventListener('hashchange',openLink)
+openLink()
+</script>
+</html>

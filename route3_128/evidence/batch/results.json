@@ -1,0 +1,357 @@
+{
+  "completed": 3,
+  "total": {
+    "seen": 0,
+    "coal": 0,
+    "made": 0,
+    "sealed": 2,
+    "lit": 0,
+    "stable": 0,
+    "day": 2,
+    "chain": 0
+  },
+  "results": [
+    {
+      "order": 1,
+      "seed": 51448346,
+      "steps": 2739,
+      "ticks": 23999,
+      "seconds": 474.17,
+      "life": 20.0,
+      "food": 20.0,
+      "died": false,
+      "death": null,
+      "seen": false,
+      "coal": false,
+      "made": false,
+      "sealed": true,
+      "lit": false,
+      "stable": false,
+      "chain": false,
+      "day": true,
+      "stone_attempts": 26,
+      "ore_attempts": 0,
+      "inventory": {
+        "log": 4.0,
+        "crafting_table": 1.0,
+        "planks": 16.0,
+        "stick": 8.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 2.0,
+        "dirt": 8.0,
+        "cobblestone": 13.0
+      },
+      "torch_count": 0,
+      "light": [],
+      "events": {
+        "原木入包": {
+          "step": 4,
+          "tick": 112
+        },
+        "木板": {
+          "step": 22,
+          "tick": 592
+        },
+        "工作台": {
+          "step": 28,
+          "tick": 640
+        },
+        "放工作台": {
+          "step": 43,
+          "tick": 768
+        },
+        "木剑": {
+          "step": 44,
+          "tick": 784
+        },
+        "木镐": {
+          "step": 45,
+          "tick": 800
+        },
+        "下挖": {
+          "step": 1242,
+          "tick": 11960
+        },
+        "井内封顶": {
+          "step": 1244,
+          "tick": 12040
+        },
+        "活到23800刻": {
+          "step": 2714,
+          "tick": 23800
+        },
+        "备木": {
+          "step": 21,
+          "tick": 584
+        },
+        "双镐": {
+          "step": 46,
+          "tick": 816
+        },
+        "选址": {
+          "step": 1216,
+          "tick": 11704
+        },
+        "全天": {
+          "step": 2739,
+          "tick": 23999
+        },
+        "感知岩石": {
+          "step": 140,
+          "tick": 1608
+        },
+        "最长原地转向": {
+          "step": 593,
+          "tick": 5744
+        }
+      },
+      "stats": {},
+      "cuts": [],
+      "remembered": 0,
+      "spin": 104,
+      "reversals": 103,
+      "drop": 0,
+      "risk": {
+        "floor": 67
+      },
+      "edge_steps": 67,
+      "rim_moves": 0,
+      "escaped": 0,
+      "post_life_steps": 0,
+      "post_life_ore": 0,
+      "verified": true,
+      "images": 1234,
+      "spawn": [
+        -269.5,
+        64.0,
+        -220.5
+      ],
+      "clips": {
+        "最长连续原地转向": "SPIN1.html",
+        "下挖与封顶": "ROOF1.html"
+      }
+    },
+    {
+      "order": 2,
+      "seed": 44416097,
+      "steps": 845,
+      "ticks": 7961,
+      "seconds": 396.02,
+      "life": 0.0,
+      "food": 20.0,
+      "died": true,
+      "death": "fall",
+      "seen": false,
+      "coal": false,
+      "made": false,
+      "sealed": false,
+      "lit": false,
+      "stable": false,
+      "chain": false,
+      "day": false,
+      "stone_attempts": 0,
+      "ore_attempts": 0,
+      "inventory": {
+        "log": 5.0,
+        "crafting_table": 1.0,
+        "planks": 16.0,
+        "stick": 8.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 2.0,
+        "dirt": 1.0
+      },
+      "torch_count": 0,
+      "light": [],
+      "events": {
+        "原木入包": {
+          "step": 34,
+          "tick": 352
+        },
+        "木板": {
+          "step": 52,
+          "tick": 832
+        },
+        "工作台": {
+          "step": 58,
+          "tick": 880
+        },
+        "放工作台": {
+          "step": 63,
+          "tick": 928
+        },
+        "木剑": {
+          "step": 64,
+          "tick": 944
+        },
+        "木镐": {
+          "step": 65,
+          "tick": 960
+        },
+        "死亡": {
+          "step": 845,
+          "tick": 7961
+        },
+        "备木": {
+          "step": 51,
+          "tick": 824
+        },
+        "双镐": {
+          "step": 66,
+          "tick": 976
+        },
+        "感知岩石": {
+          "step": 725,
+          "tick": 7000
+        },
+        "最长原地转向": {
+          "step": 795,
+          "tick": 7560
+        }
+      },
+      "stats": {},
+      "cuts": [],
+      "remembered": 0,
+      "spin": 10,
+      "reversals": 4,
+      "drop": 0,
+      "risk": {
+        "floor": 45
+      },
+      "edge_steps": 45,
+      "rim_moves": 0,
+      "escaped": 0,
+      "post_life_steps": 3,
+      "post_life_ore": 3,
+      "verified": true,
+      "images": 841,
+      "spawn": [
+        224.5,
+        56.0,
+        248.5
+      ],
+      "clips": {
+        "死亡前经过": "END2.html"
+      }
+    },
+    {
+      "order": 3,
+      "seed": 44378640,
+      "steps": 2280,
+      "ticks": 23992,
+      "seconds": 711.3,
+      "life": 20.0,
+      "food": 20.0,
+      "died": false,
+      "death": null,
+      "seen": false,
+      "coal": false,
+      "made": false,
+      "sealed": true,
+      "lit": false,
+      "stable": false,
+      "chain": false,
+      "day": true,
+      "stone_attempts": 110,
+      "ore_attempts": 0,
+      "inventory": {
+        "log": 6.0,
+        "crafting_table": 2.0,
+        "planks": 24.0,
+        "stick": 8.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 3.0,
+        "cobblestone": 90.0,
+        "dirt": 23.0
+      },
+      "torch_count": 0,
+      "light": [],
+      "events": {
+        "原木入包": {
+          "step": 10,
+          "tick": 240
+        },
+        "木板": {
+          "step": 19,
+          "tick": 528
+        },
+        "工作台": {
+          "step": 25,
+          "tick": 576
+        },
+        "放工作台": {
+          "step": 28,
+          "tick": 608
+        },
+        "木剑": {
+          "step": 29,
+          "tick": 624
+        },
+        "木镐": {
+          "step": 30,
+          "tick": 640
+        },
+        "下挖": {
+          "step": 778,
+          "tick": 11912
+        },
+        "井内封顶": {
+          "step": 780,
+          "tick": 11992
+        },
+        "活到23800刻": {
+          "step": 2256,
+          "tick": 23800
+        },
+        "备木": {
+          "step": 18,
+          "tick": 520
+        },
+        "双镐": {
+          "step": 31,
+          "tick": 656
+        },
+        "选址": {
+          "step": 759,
+          "tick": 11704
+        },
+        "全天": {
+          "step": 2280,
+          "tick": 23992
+        },
+        "感知岩石": {
+          "step": 1,
+          "tick": 0
+        },
+        "最长原地转向": {
+          "step": 633,
+          "tick": 10408
+        }
+      },
+      "stats": {},
+      "cuts": [],
+      "remembered": 0,
+      "spin": 6,
+      "reversals": 1,
+      "drop": 0,
+      "risk": {
+        "floor": 30
+      },
+      "edge_steps": 30,
+      "rim_moves": 0,
+      "escaped": 0,
+      "post_life_steps": 0,
+      "post_life_ore": 0,
+      "verified": true,
+      "images": 767,
+      "spawn": [
+        79.5,
+        74.0,
+        248.5
+      ],
+      "clips": {
+        "侧挖及木镐耗尽": "MINE3.html",
+        "下挖与封顶": "ROOF3.html"
+      }
+    }
+  ]
+}

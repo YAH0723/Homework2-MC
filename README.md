@@ -1,6 +1,12 @@
 # Minecraft 生存课程小组项目
 
-**2026-12-14 请先读[组员交接](TEAM_HANDOFF.md)。** 当前为第 17 版全天教师，已完成离线测试，实机结果截至第 16 版。先复测河岸和坑沿，再考虑扩大示范。
+**2026-12-20 · 接手请先看 [路线三教师与采集入口](route3_128/README.md) 和 [小组分工](TEAM_HANDOFF.md)。** 当前开发版本使用十个独立教师、原生 128×128 和 33 个宏动作。拉取后先运行 `python route3_128/verify.py`，再按任务小批试采。仓库根目录仍保留此前的模型与工具。
+
+[新五图结果及回放](route3_128/evidence/README.md) · [十项准备度](route3_128/READINESS.md) · [进度](PROJECT_STATUS.md) · [P4 正式评测](P4_EVALUATION.md)
+
+## 历史教师与学生入口
+
+以下根目录操作、脚本和模型属于前期版本。新采集统一使用上面的 route3_128 入口。
 
 [第 16 版实际路线](runs/day-nav-17/ROUTE_16.html) · [完整中文解说](runs/day-nav-16/NARRATED.html) · [下载各版原始数据](TEACHER_ARCHIVES.md) · [全部进度](PROJECT_STATUS.md)
 

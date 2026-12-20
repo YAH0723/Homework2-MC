@@ -1,0 +1,122 @@
+[
+  {
+    "task": "explore",
+    "seed": 6946754,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 53,
+    "last_step": 70,
+    "mark": "离出生点32格",
+    "event_step": 70,
+    "filename": "explore-6946754.npz",
+    "sha256": "e4839f7df9d80fd9958c053b1bf1d099c59b1a1b3df806cdcf45d64b32d878ff",
+    "source_sha256": "c1bfbcea5a229ed4b8e8ca79513c457f678efdc163f78dfc4285d98a7ae3b809"
+  },
+  {
+    "task": "wood",
+    "seed": 6317620,
+    "source": "route3-128-progress-20261218-01",
+    "first_step": 92,
+    "last_step": 111,
+    "mark": "累计3根",
+    "event_step": 109,
+    "filename": "wood-6317620.npz",
+    "sha256": "6b28d0db8b0581a2e642a1eb4bc7ba46e41be24159ec9d259b68bdee97196cf1",
+    "source_sha256": "2aa8578b1e2cb12cb7b555fe5140d90ca5a7e4a0d58a4125563fb1465eab517f"
+  },
+  {
+    "task": "craft",
+    "seed": 6257591,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 11,
+    "last_step": 28,
+    "mark": "放工作台",
+    "event_step": 28,
+    "filename": "craft-6257591.npz",
+    "sha256": "02f82921e16c67bb13f2cc16c3533cbc628035de60bf0c2d9f056c09950a880a",
+    "source_sha256": "a1ada86e24c74c93ec7598f158af6f9f1edc3c1b05c5deb2fc4226a4e3fbfed8"
+  },
+  {
+    "task": "tools",
+    "seed": 7021219,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 90,
+    "last_step": 107,
+    "mark": "木镐",
+    "event_step": 107,
+    "filename": "tools-7021219.npz",
+    "sha256": "5283dc37953257e5ca95eccdafc79b0fd579371c99d3ae13e256e82b19f0cafd",
+    "source_sha256": "2d1f7da68741c6f569f5f5c82e838ec1e2650e0c25ce3636ec43ef4605d86537"
+  },
+  {
+    "task": "hunt",
+    "seed": 6733134,
+    "source": "route3-128-progress-20261218-01",
+    "first_step": 390,
+    "last_step": 409,
+    "mark": "肉入包",
+    "event_step": 407,
+    "filename": "hunt-6733134.npz",
+    "sha256": "5c0ec97b8ee4f1443861ef05fff2abf7676d2786ce6adb73ef54426fa1f7ff93",
+    "source_sha256": "95cfe40811b174c040291fb3d6661eb8a60438df0624eddfb4bf99220d3cc506"
+  },
+  {
+    "task": "eat",
+    "seed": 6723229,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 356,
+    "last_step": 373,
+    "mark": "进食",
+    "event_step": 373,
+    "filename": "eat-6723229.npz",
+    "sha256": "c02a6f03d10b035cd0d7a07716c5589936813ea6e1b6f2f62c311b407ba6d42b",
+    "source_sha256": "ee788eaa7c6345c587de0bbf9eca42cad09d48f2582a63ff7b6488b37ce4dc60"
+  },
+  {
+    "task": "shelter",
+    "seed": 6451930,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 38,
+    "last_step": 57,
+    "mark": "井内封顶",
+    "event_step": 55,
+    "filename": "shelter-6451930.npz",
+    "sha256": "c3a3b7e21e0ab0470e4a71ee858c81fa595adc68b4f2ea92370eb5774edd163c",
+    "source_sha256": "26ed083b22fdb12e0fd48ee91bac35bd43ffa87ce32d36823731456fc3cc35cd"
+  },
+  {
+    "task": "torch",
+    "seed": 6832895,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 1019,
+    "last_step": 1036,
+    "mark": "放火把",
+    "event_step": 1036,
+    "filename": "torch-6832895.npz",
+    "sha256": "ba5390a267cf6b1c679731d56c41f19a99c8ad9dcd3bc3c8e694774180d78244",
+    "source_sha256": "49dea325c9edff5f4003f2f68bf20f97ac1800803ecf5319ff9b79d86d3c6f2a"
+  },
+  {
+    "task": "nightfall",
+    "seed": 6627179,
+    "source": "route3-128-five-20261218-01",
+    "first_step": 117,
+    "last_step": 136,
+    "mark": "井内封顶",
+    "event_step": 134,
+    "filename": "nightfall-6627179.npz",
+    "sha256": "f105c555f082a4c394e49a9d3e7b2428ed85c1ea617309a4cc71a31303f6a649",
+    "source_sha256": "2454ae54593c5b31a3ef07082bc7a977febe2ed026c0883e117dc2da326975b3"
+  },
+  {
+    "task": "survive_day",
+    "seed": 50025525,
+    "source": "route3-128-ore-safety-20261219-01",
+    "first_step": 1147,
+    "last_step": 1166,
+    "mark": "放火把",
+    "event_step": 1164,
+    "filename": "survive_day-50025525.npz",
+    "sha256": "dae38e5d182011563bba6cf0c9e6edeee192d73c974af464c2eeebd4a137e292",
+    "source_sha256": "c39b98a78a2a293c20e15ae1df37c2ef56f5be021571f407633b25e50575e258"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "valid": true,
+  "active": 780,
+  "marks": [
+    [
+      "原木入包",
+      10
+    ],
+    [
+      "木板",
+      19
+    ],
+    [
+      "工作台",
+      25
+    ],
+    [
+      "放工作台",
+      28
+    ],
+    [
+      "木剑",
+      29
+    ],
+    [
+      "木镐",
+      30
+    ],
+    [
+      "下挖",
+      778
+    ],
+    [
+      "井内封顶",
+      780
+    ],
+    [
+      "活到23800刻",
+      2256
+    ]
+  ],
+  "error": "",
+  "task": "survive_day",
+  "seed": 44378640,
+  "steps": 2280,
+  "legacy_pick": false,
+  "success": true,
+  "success_key": "t24000",
+  "success_step": 2256,
+  "full_chain": true,
+  "died": false,
+  "alive_end": true,
+  "evidence": true,
+  "reason": "",
+  "unique_frames": 767
+}

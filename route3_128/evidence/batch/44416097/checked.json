@@ -1,0 +1,49 @@
+{
+  "verified": true,
+  "valid": false,
+  "active": 843,
+  "marks": [
+    [
+      "原木入包",
+      34
+    ],
+    [
+      "木板",
+      52
+    ],
+    [
+      "工作台",
+      58
+    ],
+    [
+      "放工作台",
+      63
+    ],
+    [
+      "木剑",
+      64
+    ],
+    [
+      "木镐",
+      65
+    ],
+    [
+      "死亡",
+      845
+    ]
+  ],
+  "error": "",
+  "task": "survive_day",
+  "seed": 44416097,
+  "steps": 845,
+  "legacy_pick": false,
+  "success": false,
+  "success_key": "t24000",
+  "success_step": null,
+  "full_chain": false,
+  "died": true,
+  "alive_end": false,
+  "evidence": false,
+  "reason": "未达到任务成功里程碑",
+  "unique_frames": 841
+}
