@@ -51,6 +51,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.field=Field()
         self.lamp=ShaftLight()
         self.rim_heading=None
+        self.last_veto=None
         self.sight=TeacherSight()
         self.prev=self.at_start=None
         self.bench=Workbench()

@@ -61,32 +61,78 @@ def _dry_exit(t,s,offset):
     return True
 
 
-def rim_departure(e,s):
+def _wall_stop(t,s,offset):
+    """Verify the entire strip swept while stepping back against a wall.
+
+    The centre stays in the supported lane. Shoulders may overlap either
+    adjacent lane, including during the slide after contact. No jumping.
+    """
+    x,y,z=t.origin
+    end=project(s,offset,2.3)
+    for a,h,b in t.rim:
+        dx,dz=a-x,b-z
+        if abs(dx)+abs(dz)!=1:continue
+        along=(end[0]-s['x'])*dx+(end[1]-s['z'])*dz
+        if along<2.26:continue
+        lane=z if dx else x
+        lo,hi=sorted((s['z'],end[1]) if dx else (s['x'],end[0]))
+        if lo<lane+.01 or hi>lane+.99:continue
+        if encounter(t,s,offset,2.3):continue
+        sides=range(math.floor(lo-.3)-lane,math.floor(hi+.3)-lane+1)
+        def strip(i):
+            return [(x+i*dx+j*abs(dz),z+i*dz+j*abs(dx)) for j in sides]
+        for i in range(4):
+            cells=strip(i)
+            body=[t.block(u,y+j,v) for u,v in cells for j in (0,1)]
+            if any(c not in (1,2,3,4,5,6,9) for c in body):break
+            if any(c!=1 for c in body):
+                # Side contact alone is not a stop. The centre lane must
+                # have a known full block at feet or head height.
+                if i<2:break
+                if all(t.block(x+i*dx,y+j,z+i*dz)==1 for j in (0,1)):break
+                return (x+.5+dx*(i-.8) if dx else end[0],
+                        z+.5+dz*(i-.8) if dz else end[1])
+            if any(t.block(u,y-1,v) not in (SOLID|{1}) for u,v in cells):break
+            if i and not t.stand(x+i*dx,y,z+i*dz):break
+
+
+def rim_departure(e,s,level=False):
     """A short, revalidated turn commitment, never an exception for the next pit."""
     t=e.terrain
     pending=e.rim_heading
     e.rim_heading=None
-    if not t or not t.rim or e.swimming or e.shaft_anchor:return
-    if exposed(t,*t.origin)!='drop':return
+    if not t or e.swimming or e.shaft_anchor:return
     now=e.mem.ticks
     if pending:
-        cell,heading,until=pending
+        cell,heading,until,level=pending
         if cell!=t.origin or now>until:return
         candidates=[(heading-s['yaw']+180)%360-180]
     else:
         until=now+64
         candidates=[0]+[v for n in range(15,181,15) for v in (n,-n)]
-    for offset in candidates:
-        if not _dry_exit(t,s,offset):continue
-        x,z=project(s,offset,1.7)
-        if e.guard.risk((x,z),now):continue
+    if level:
+        if not t.stand(*t.origin) or abs(s['y']-t.origin[1])>.01:return
+    elif not t.rim or exposed(t,*t.origin)!='drop':return
+    # Prefer an unobstructed stride. If none exists, use a verified stop.
+    routes=((stop,d) for stop in ([False] if level else [False,True]) for d in candidates)
+    for stop,offset in routes:
+        if stop:
+            landing=_wall_stop(t,s,offset)
+            if not landing:continue
+        else:
+            if not _dry_exit(t,s,offset):continue
+            landing=project(s,offset,1.7)
+        if e.guard.risk(landing,now):continue
         heading=s['yaw']+offset
         turn=e._turn_towards(s,heading)
         e.step_note.update(rim_support=t.rim,rim_heading=heading)
         if turn:
-            e.rim_heading=(t.origin,heading,until)
-            return e.note('边缘脱困','脚下仅有边角支撑，转向验证过的平地',turn)
+            e.rim_heading=(t.origin,heading,until,level)
+            return e.note('边缘脱困','原路线受阻，转向已核验的落脚点',turn)
         e.step_note['rim_exit']=True
+        if stop:
+            e.step_note['wall_stop']=landing
+            return e.note('边缘脱困','沿脚下支撑走回窄台，借实墙停步','forward')
         return e.note('边缘脱困','整步都能踩到实地，步行离开边缘','forward')
 
 
@@ -96,10 +142,14 @@ def safe_motion(e,s,move):
         return move
     # The body can still be supported for the first fraction of a step
     # even as its centre crosses another empty column at a corner.
-    if (move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop'
-            and _dry_exit(t,s,180 if move=='back' else 0)):
-        e.step_note.update(rim_exit=True,rim_support=t.rim)
-        return move
+    if move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop':
+        if _dry_exit(t,s,180 if move=='back' else 0):
+            e.step_note.update(rim_exit=True,rim_support=t.rim)
+            return move
+        landing=_wall_stop(t,s,0) if move=='forward' and not e.shaft_anchor else None
+        if landing and not e.guard.risk(landing,e.mem.ticks):
+            e.step_note.update(rim_exit=True,rim_support=t.rim,wall_stop=landing)
+            return e.note('边缘脱困','沿脚下支撑走回窄台，借实墙停步','forward')
     jump=move in ('forward_jump','sprint_jump')
     risk=None
     if jump:
@@ -117,9 +167,6 @@ def safe_motion(e,s,move):
                 risk=c,(a,b)
                 break
     if not risk:return move
-    if risk==('drop',(t.origin[0],t.origin[2])) and t.rim:
-        escape=rim_departure(e,s)
-        if escape:return escape
     e.step_note.update(veto_risk=risk,avoid_macro=move)
     e.queue.clear()
     e.guard.exits.pending=None
@@ -127,6 +174,16 @@ def safe_motion(e,s,move):
     e.field.site_attempt=None
     e.open_lane=None
     e.lane=None
+    # A goal (e.g. prey) can immediately undo a safety turn. After two
+    # rejected strides at the same position, commit to a verified dry lane.
+    prev=e.last_veto
+    e.last_veto=(xy(s),e.mem.ticks)
+    repeated=prev and e.mem.ticks-prev[1]<=64 and math.dist(prev[0],xy(s))<.1
+    if t.rim or repeated:
+        escape=rim_departure(e,s,level=not t.rim)
+        if escape:
+            e.last_veto=None
+            return escape
     # Record the first edge, so a route does not immediately ask for it again.
     if move!='back':
         cells,_=t.straight(s,s['yaw'],1.85,{})
