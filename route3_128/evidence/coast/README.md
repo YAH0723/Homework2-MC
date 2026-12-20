@@ -24,20 +24,16 @@ python route3_128/verify.py
 
 主线快照 f3e1b65 通过 464 项，跳过 1 项自创扩展。测试包括交替视角、沙砾逐层清理、危险拒挖、失去进展后的改道、短水道和浅井恢复。根目录旧版单独运行通过 179 项，跳过同一项。
 
-## 本次合并的组员代码
+## 两套独立教师的历史记录
 
-| 版本 | 内容和证据 | 兼容性 |
+当前 33 动作教师没有调用这两套实验代码。为避免组员误用其他采集入口，已从 main 移出两套副本。[原始提交](https://github.com/YAH0723/Homework2-MC/tree/2fbd72d7d6653015e9e124cc67bdd7128cc0c71e) 保留完整源码、测试和日志。以下均为组员开发数据，不能计作当前主线的成功率。
+
+| 实验 | 有参考价值的内容 | 使用限制 |
 |---|---|---|
-| [spec8563 采木 R6](../../../teacher_release/wood_r6/README.md) · [PR #2](https://github.com/YAH0723/Homework2-MC/pull/2) | 原木拾取确认、藤蔓区分、树冠及侧向清障。按组员 CSV 复核 7 局 3 木、3 局 5 木，共 2,512 次决策，均达各自目标 | 47 动作。ZIP 中补回遗漏的种子清单，核验 90 项哈希。独立测试 162 项通过，跳过 1 项 |
-| [Lyrics6 第九轮](../../../teacher_round9/REPORT.md) · 8769a26 | 备肉、分层采矿、工作间、烤肉、无煤夜间保底。组员自然局 86245 存活 23,998 刻，未采煤；预设采煤和烤肉单列 | 默认 46 动作，可选 48 动作。补回官方 v1.2.0 的 .gitignore、作业说明、更新日志。默认测试 238 项通过，跳过 1 项，48 动作专项 7 项通过 |
+| [spec8563 采木 R6](https://github.com/YAH0723/Homework2-MC/tree/2fbd72d7d6653015e9e124cc67bdd7128cc0c71e/teacher_release/wood_r6) · [实测 CSV](https://github.com/YAH0723/Homework2-MC/blob/2fbd72d7d6653015e9e124cc67bdd7128cc0c71e/teacher_release/wood_r6/validation/validation_summary.csv) | 采木后走近掉落物并检查背包。7 局拿到 3 根、3 局拿到 5 根，共 2,512 次决策 | 47 动作，仅验证采木子任务 |
+| [Lyrics6 全天第九版](https://github.com/YAH0723/Homework2-MC/tree/2fbd72d7d6653015e9e124cc67bdd7128cc0c71e/teacher_round9) · [实测记录](https://github.com/YAH0723/Homework2-MC/blob/2fbd72d7d6653015e9e124cc67bdd7128cc0c71e/teacher_round9/evidence/round9-results.json) | 无煤时在夜间转入庇护。自然图 86245 存活 23,998 刻，未采到煤。预设材料的烹饪实验单独记录 | 默认 46 动作，可选 48 动作。自然局实测使用 50 动作的 mine50 协议 |
 
-旧分支 teacher-20261213 是 R6 的开发基础。其变动涉及的 11 个 Python 文件在 R6 中都有同版或更新版。保留该分支，避免覆盖根目录兼容入口。三套动作编号和掩码不能直接互换。R6 的索引 45 用于扫描，第九版同一索引用于空手。请在各自目录使用独立进程，各自的数据、权重和计分条件分开记录。两份组员实机结果来自其提交材料，本次仅重跑了离线测试。
-
-```bash
-(cd teacher_release/wood_r6/source && PYTHONPATH=. python -m pytest -q tests)
-(cd teacher_round9/code && PYTHONPATH=. python -m pytest -q tests)
-(cd teacher_round9/code && PYTHONPATH=. MC_RL_WALK_TURNS=1 python -m pytest -q tests/test_walk_turns.py tests/test_night_fallback_cooking.py)
-```
+两套协议的同一编号也可能表示不同动作。索引 45 在 R6 表示扫描，在第九版表示切换空手。需要参考实现时可打开历史链接，不能直接把标签或权重混入 33 动作训练。
 
 ## 方块边缘的后续修订
 
