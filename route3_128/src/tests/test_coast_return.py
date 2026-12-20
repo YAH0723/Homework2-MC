@@ -180,3 +180,47 @@ def test_site_release_only_crosses_to_visible_landing():
     for x in range(-8,9):
         for z in range(2,9):g[k(x,-1,z)]=7
     assert site_release(e,s) is None
+
+
+# Actual pre-action grid from the second coast run. Relative geometry only.
+SHELF='eJztlDkOwCAMBE3hYv//4RQICcHiBEjhEE858oG8EiktAjDXSWAkW4sCkVpLSEaVSGFShVUeIz1iphnBOcYIjsud4JqZKK6V3fZhZdbPtp8VHMMM7vannW93Lz+Nw3tGcMtMHoS1s5l80WD73pN+GlwQBMErXDqBHBQ='
+
+
+def shelf_case():
+    import base64,zlib,numpy as np
+    from tests.test_field import flat
+    env,g=flat('survive_day')
+    g[:]=np.frombuffer(zlib.decompress(base64.b64decode(SHELF)),dtype=np.int8)
+    s=env.state
+    s.update(x=.70233159415676,y=67.,z=.45587138592788,yaw=-30.,pitch=15.,
+             hand='air',wooden_sword=1,wooden_pickaxe=2,dirt=1,stick=3,meat=2)
+    env.mem.ticks=9432
+    e=env.expert
+    e.still=10
+    return env,g
+
+
+def test_actual_sand_rim_selects_cardinal_walk_after_recheck():
+    from mc_rl.day_safety import _dry_exit
+    env,g=shelf_case()
+    s,e=env.state,env.expert
+    t=Terrain(s,g)
+    assert not any(_dry_exit(t,s,d) for d in range(-165,181,15))
+    assert choose(env)=='turn_left_big'
+    s['yaw']-=60
+    env.mem.ticks+=8
+    assert choose(env)=='forward'
+    assert e.step_note['rim_shelf']
+
+
+@pytest.mark.parametrize('offset,value',[
+    ((1,-1,0),1),((1,0,0),7),((2,0,0),1),((2,1,0),1),
+    ((2,1,0),8),((1,1,0),12),((2,0,0),0)])
+def test_no_wall_stop_after_changed_surface(offset,value):
+    from mc_rl.day_safety import shelf_stop
+    env,g=shelf_case()
+    s=env.state
+    assert shelf_stop(Terrain(s,g),s,-60)
+    assert not shelf_stop(Terrain(s,g),s,-45)
+    g[k(*offset)]=value
+    assert not shelf_stop(Terrain(s,g),s,-60)

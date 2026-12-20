@@ -449,7 +449,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             self.teacher.plan='昼夜自卫'
             self.queue.clear()
             move=defense
-        elif self.rim_heading and (recovery:=rim_departure(self,s)):
+        elif (self.rim_heading or (self.still>=4 and self.terrain and self.terrain.rim)) and (recovery:=rim_departure(self,s)):
             self.teacher.plan='先从边缘回到有支撑的地面'
             move=recovery
         elif name in ('nightfall','survive_day'):

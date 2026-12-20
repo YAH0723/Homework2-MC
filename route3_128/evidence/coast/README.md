@@ -38,3 +38,17 @@ python route3_128/verify.py
 (cd teacher_round9/code && PYTHONPATH=. python -m pytest -q tests)
 (cd teacher_round9/code && PYTHONPATH=. MC_RL_WALK_TURNS=1 python -m pytest -q tests/test_walk_turns.py tests/test_night_fallback_cooking.py)
 ```
+
+## 方块边缘的后续修订
+
+第二轮使用 f3e1b65。第 1,039 步开始，人物中心下方悬空，身体边缘仍搭在沙地上。前方只有一格有支撑的平地，再往前是两格高的实墙。旧检查要求连续 2.3 格平路，所以先长时间蹲伏，进入选址后又在 −30° 和 −90° 间反复转向。此问题与采木瞄准使用不同代码。
+
+后续补丁只允许朝正方向直走回正在支撑身体的同一块干地。要求人物站稳、身体横向留有余量、两格高实墙能挡住位移，拒绝单格台阶、斜向滑动、岩浆、水、未知墙面和仙人掌。转向后重新检查，通过才允许前进。主线测试 472 项通过，跳过 1 项可选扩展。
+
+用以下命令复核[实机保存的局部网格](rim.jsonl)。第一条显示相对左转 60°，第二条显示朝已经对准的支撑格前进。仅验证给定状态的动作选择，补丁没有在第二轮运行过程中替换教师。旧的 42891804 仍然没有满足该特例的通道。
+
+```bash
+python route3_128/inspect_edge.py route3_128/evidence/coast/rim.jsonl --step 1039
+python route3_128/inspect_edge.py route3_128/evidence/coast/rim.jsonl --step 1326
+(cd route3_128/src && python -m pytest -q tests/test_coast_return.py)
+```

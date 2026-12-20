@@ -31,6 +31,30 @@ def jump_risk(t,s,length):
     return None
 
 
+def shelf_stop(t,s,offset):
+    """Cardinal walk into a solid two-high wall across one dry support cell.
+
+    The player's 0.6-wide body must already overlap the same shelf. A step,
+    a diagonal slide, or a landing requiring a jump is not a wall stop.
+    """
+    if not t.rim or abs(s['y']-t.origin[1])>.025:return False
+    yaw=(s['yaw']+offset)%360
+    if abs(yaw-round(yaw/90)*90)>.01:return False
+    dx,dz=round(-math.sin(math.radians(yaw))),round(math.cos(math.radians(yaw)))
+    x,y,z=t.origin
+    side=s['z']-z if dx else s['x']-x
+    if not .32<=side<=.68:return False
+    a,b=x+dx,z+dz
+    if (a,y,b) not in t.rim or not t.stand(a,y,b):return False
+    if not all(t.block(x,y+h,z)==1 for h in (0,1)):return False
+    if t.block(a,y-1,b) not in (2,4,5,6,9):return False
+    # Full blocks in the same column arrest horizontal travel. Require a
+    # flat, straight approach and reject all ambiguous or hazardous ends.
+    if any(t.block(a+dx,y+h,b+dz) not in (2,4,5,6,9) for h in (0,1)):return False
+    if encounter(t,s,offset,2.3) or lava_contact(t,s,offset,2.3):return False
+    return True
+
+
 def _dry_exit(t,s,offset):
     """Walk back onto the supporting shelf. Check the whole 0.6-wide footprint."""
     if encounter(t,s,offset,2.3):return False
@@ -77,8 +101,9 @@ def rim_departure(e,s):
         until=now+64
         candidates=[0]+[v for n in range(15,181,15) for v in (n,-n)]
     for offset in candidates:
-        if not _dry_exit(t,s,offset):continue
-        x,z=project(s,offset,1.7)
+        shelf=shelf_stop(t,s,offset)
+        if not shelf and not _dry_exit(t,s,offset):continue
+        x,z=project(s,offset,1.0 if shelf else 1.7)
         if e.guard.risk((x,z),now):continue
         heading=s['yaw']+offset
         turn=e._turn_towards(s,heading)
@@ -87,6 +112,9 @@ def rim_departure(e,s):
             e.rim_heading=(t.origin,heading,until)
             return e.note('边缘脱困','脚下仅有边角支撑，转向验证过的平地',turn)
         e.step_note['rim_exit']=True
+        if shelf:
+            e.step_note['rim_shelf']=True
+            return e.note('边缘脱困','朝已踩住的干地直走，前方两格高实墙限位','forward')
         return e.note('边缘脱困','整步都能踩到实地，步行离开边缘','forward')
 
 
@@ -233,7 +261,8 @@ def safe_motion(e,s,move):
     # The body can still be supported for the first fraction of a step
     # even as its centre crosses another empty column at a corner.
     if (move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop'
-            and _dry_exit(t,s,180 if move=='back' else 0)):
+            and (_dry_exit(t,s,180 if move=='back' else 0)
+                 or (move=='forward' and e.step_note.get('rim_shelf') and shelf_stop(t,s,0)))):
         e.step_note.update(rim_exit=True,rim_support=t.rim)
         return move
     risk=stride_risk(t,s,move)

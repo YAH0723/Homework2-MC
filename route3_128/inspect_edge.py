@@ -9,7 +9,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root / 'src'))
-from mc_rl.day_safety import _dry_exit, exposed
+from mc_rl.day_safety import _dry_exit, exposed, shelf_stop
 from mc_rl.terrain import Terrain
 from mc_rl.privileged import GRID_CELLS
 
@@ -31,6 +31,7 @@ def inspect(path, step):
     print('原记录拦截', q['goal_stride'].get('veto_risk'))
     offsets = range(-165, 181, 15)
     print('当前代码可通过平地离开检查的相对角度', [k for k in offsets if _dry_exit(t, s, k)])
+    print('可依靠实墙限位走回支撑格的相对角度', [k for k in offsets if shelf_stop(t, s, k)])
     print('仅回放局部地形判定，不预测玩家落点。')
 
 
