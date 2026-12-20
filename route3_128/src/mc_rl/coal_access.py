@@ -4,6 +4,9 @@ from dataclasses import dataclass, field
 from mc_rl.woodcraft import face_cell, wrap, target_angles
 from mc_rl.rock_path import safe_cut, MATERIALS
 from mc_rl.terrain import SOLID
+from mc_rl.day_safety import stride_risk, _dry_exit
+from mc_rl.contact import encounter, STRIDE
+from mc_rl.dry_travel import xy, project
 
 def centre(q):
     return tuple(a+.5 for a in q)
@@ -34,12 +37,18 @@ class CoalAccess:
     def __init__(self):
         self.targets={}
         self.lock=None
+        self.patch=None
+        self.escape_heading=None
+        self.stationary_turns=0
+        self.last_visit=-1000
+        self.last_view=None
 
     def feedback(self,e,s):
         # Same coordinate keeps its clock across changing camera and recall states.
         if s['coal'] or s['torch'] or e.field.committed:
             self.targets.clear()
-            self.lock=None
+            self.lock=self.patch=self.escape_heading=None
+            self.stationary_turns=0
             return
         now=e.mem.ticks
         for q,a in list(self.targets.items()):
@@ -80,6 +89,63 @@ class CoalAccess:
             self.lock=q
         return e.note('采煤','准星已命中煤矿，用木镐开采，下一步检查掉落与库存','chop')
 
+    def safe_stride(self,e,s,angle,jump):
+        move='forward_jump' if jump else 'forward'
+        pose=dict(s,yaw=s['yaw']+angle)
+        return (not stride_risk(e.terrain,pose,move)
+                and not encounter(e.terrain,s,angle,STRIDE[move])
+                and not e._wet_ahead(s,angle,reach=3.15 if jump else 2.4))
+
+    def reposition(self,e,s,q):
+        """Count actual stationary turns over a vein, not each block separately."""
+        now=e.mem.ticks
+        view=(s['yaw']%360,s['pitch'])
+        if (not self.patch or math.dist(q,self.patch[0])>4 or
+                math.dist(xy(s),self.patch[1])>.6 or now-self.last_visit>32):
+            self.patch=(q,xy(s))
+            self.escape_heading=None
+            self.stationary_turns=0
+        elif now>self.last_visit:
+            if e.mem.last_macro.startswith(('turn_','look_')) and view!=self.last_view:
+                self.stationary_turns+=1
+            elif e.mem.last_macro=='chop':
+                self.stationary_turns=0
+        self.last_visit,self.last_view=now,view
+        if self.stationary_turns<12 or not e.terrain:return
+        # Hold one checked escape bearing through camera turns. Advancing to
+        # a neighbouring block in the vein must not send us back to the pit.
+        e.step_note['ore_stalled_turns']=self.stationary_turns
+        options=[]
+        for off in range(-165,181,15):
+            h=s['yaw']+off
+            locked=self.escape_heading is not None and abs(wrap(h-self.escape_heading))<8
+            if not _dry_exit(e.terrain,s,off) or not self.safe_stride(e,s,off,False):continue
+            end=project(s,off,1.7)
+            if e.guard.risk(end,now):continue
+            reverse=off==180
+            cost=math.dist(end,(q[0]+.5,q[2]+.5))+e.trail_cost(s,off)
+            options.append((not locked,cost+(.2 if reverse else abs(off)/120),h,reverse))
+        if options and self.stationary_turns<24:
+            _,_,h,reverse=min(options)
+            self.escape_heading=h
+            e.step_note['ore_escape_heading']=h
+            op='back' if reverse else (e._turn_towards(s,h) or 'forward')
+            return e.note('煤矿脱困','连续转向无位移，沿整步安全的平地换位后再看原矿脉',op)
+        # No viable flank or failed translation. Give the exit planner a
+        # chance without letting the next block from this vein restart the loop.
+        f=e.field
+        nearby=[k for k in f.seams if math.dist(k,self.patch[0])<=4]
+        for k in nearby:
+            f.fail[k]=now+240
+            self.targets.pop(k,None)
+        self.lock=self.patch=self.escape_heading=None
+        e.step_note['ore_pause_area']=nearby
+        e.exit_origin=xy(s)
+        e.exit_until=now+96
+        e.exit_heading=e.exit_goal=None
+        e.guard.exits.clear()
+        return e.leave_loop(s) or e._break_isolation(s) or e.note('煤矿脱困','没有安全侧路，先停止接近','sneak')
+
     def shift(self,e,s,q,a):
         # Commit to a reachable stance BEFORE levelling the camera.
         options=[]
@@ -89,6 +155,7 @@ class CoalAccess:
             cell=tuple(map(math.floor,end))
             if (cell[0],cell[2])==(q[0],q[2]):continue
             if not e.terrain.stand(*cell):continue
+            if not self.safe_stride(e,s,d,end[1]>s['y']+.4):continue
             heading=s['yaw']+d
             if a.heading is not None and abs(wrap(heading-a.heading))>8:continue
             h=math.hypot(end[0]-x,end[2]-z)
@@ -170,6 +237,9 @@ class CoalAccess:
         turn=e._turn_towards(s,yaw)
         if turn:return e.note('确认煤矿','转头确认已暴露的煤矿位置',turn)
         if distance>3.85:
+            if e.terrain and not self.safe_stride(e,s,0,False):
+                move=self.shift(e,s,q,a)
+                if move:return move
             return e.walk(s,p,'接近煤矿','靠近后复核准星与落点')
         if abs(s['pitch']-pitch)<28 or idle>=40:
             move=self.open_face(e,s,q,a,ray)

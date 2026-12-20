@@ -9,7 +9,7 @@ from mc_rl.woodcraft import WoodSkills, face_cell
 from mc_rl.approach import Approach
 from mc_rl.terrain import Terrain
 from mc_rl.contact import veto
-from mc_rl.day_safety import ShaftLight, airborne, safe_motion, rim_departure
+from mc_rl.day_safety import roof_action, roof_face, LavaRetreat, ShaftLight, airborne, safe_motion, rim_departure
 from mc_rl.fieldwork import Field, shaft_site, site_search, shaft_layers, roof_stock, SHAFT_FLOOR
 from mc_rl.site_choice import Workbench, landing_check
 from mc_rl.mining import Mining
@@ -50,6 +50,10 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.guard=Defense()
         self.field=Field()
         self.lamp=ShaftLight()
+        self.roof_misses=set()
+        self.roof_turns=0
+        self.roof_lowered=False
+        self.lava=LavaRetreat()
         self.rim_heading=None
         self.sight=TeacherSight()
         self.prev=self.at_start=None
@@ -116,7 +120,17 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
                 self.at_table=0
         if m=='dig_down':
             self.dig_failed=self.dig_failed+1 if a['y']-s['y']<.25 else 0
+            if a['y']-s['y']>=.75:
+                self.roof_misses.clear()
+                self.roof_turns=0
         if m=='seal_above':
+            if s['sealed']<=a['sealed']:
+                side,_=roof_face(a)
+                self.roof_misses.add(side)
+                self.step_note['roof_miss']=side
+            else:
+                self.roof_misses.clear()
+                self.roof_turns=0
             self.sealed_fail=self.sealed_fail+1 if s['sealed']<=a['sealed'] else 0
         if s['sealed']:
             self.lamp.observe(self,s)
@@ -311,8 +325,11 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             self.step_note['stable_site']=tuple(s[k] for k in 'xyz')
             self.shaft_anchor=tuple(s[k] for k in 'xyz')
             self.dig_failed=self.sealed_fail=0
+            self.roof_misses.clear()
+            self.roof_turns=0
+            self.roof_lowered=False
             depth=0
-        if depth>5 or (self.dig_failed>=3 and depth<2) or self.sealed_fail>=6:
+        if depth>(6.1 if self.roof_lowered else 5) or (self.dig_failed>=3 and depth<2):
             self.shaft_anchor=None
             self.committed=False
             self.sealed_fail=self.dig_failed=self.ground_search=0
@@ -325,11 +342,25 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             if self.grid is not None:
                 walls=sum(self.cell(s,s['x']+x,s['y']+j,s['z']+z) not in (1,7,8)
                           for j in (0,1) for x,z in ((1,0),(0,1),(-1,0),(0,-1)))
-                if walls<7 and not self.sealed_fail:
+                if walls<7:
                     self.shaft_anchor=None
                     self.committed=False
                     return self.detour(s,'侧壁存在开口，不能把洞穴当作密闭竖井')
-            return self.note('封顶','确认实际下降并取得封顶材料','seal_above')
+            move=roof_action(self,s,depth)
+            if move:return move
+            # Never reset the anchor in a deep shaft and call it a new site.
+            # One further dig is permitted only after rechecking all three layers.
+            tg=self.terrain
+            unsafe=shaft_site(tg,tg.origin,bool(s['wooden_pickaxe']),have)
+            if (not unsafe and not self.roof_lowered and depth<=3.1 and s['life']>10
+                    and not self.dig_failed):
+                if self._ground(p) in (5,6) and s['wooden_pickaxe'] and s['hand']!='wooden_pickaxe':
+                    return self.note('补挖准备','下方已复核，先装备木镐','equip_pickaxe')
+                self.roof_lowered=True
+                self.step_note['roof_deepen']=depth
+                return self.note('修整竖井','原高度缺少可用井壁，确认下方三层后只补挖一次','dig_down')
+            self.step_note['roof_reject']=unsafe or '已尝试可用井壁'
+            return self.note('封顶受阻','无可靠落点，保留原井口，不盲目下挖','sneak')
         ground=self._ground(p)
         if s['wooden_pickaxe'] and s['hand']!='wooden_pickaxe' and ground in (None,5,6):
             return self.note('准备庇护','脚下为石质层，装备木镐','equip_pickaxe')
@@ -427,6 +458,12 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
                     move=self.note('装备木镐','准星命中石头或煤矿，装备木镐后复核','equip_pickaxe')
             elif s['hand']=='wooden_pickaxe':
                 move=self.note('收镐','先收镐，下一步复核清障目标','equip_pickaxe')
+        # Keep the task's observations, timeouts and inventory bookkeeping alive.
+        # Override the proposed action before committing it to the environment.
+        retreat=self.lava.choose(self,s,p,move)
+        if retreat:
+            self.teacher.plan='避开可见岩浆，确认安全后再恢复任务'
+            move=retreat
         move=safe_motion(self,s,veto(self,s,move))
         if not action_mask(s)[MACRO_INDEX[move]]:
             raise ValueError('Teacher requested illegal macro '+move+' in '+name)

@@ -157,6 +157,8 @@ class Field:
         self.return_anchor=None
         self.return_since=0
         self.recall_tick=-1000
+        self.near_view=False
+        self.last_check=-1000
         self.recheck_since=None
 
     def remember(self,e,s,visible):
@@ -216,6 +218,12 @@ class Field:
                 math.dist(xy(s),self.return_anchor)>2 or now-self.recall_tick>32):
             self.return_area,self.return_anchor,self.return_since=q,xy(s),now
         self.recall_tick=now
+        d=distance(q)
+        # One step can drift a few tenths while braking. Use hysteresis and
+        # count only time actually looking back at the remembered face.
+        same_view=q==self.returning and self.near_view
+        self.near_view=d<(2.1 if same_view else 1.7)
+        if self.near_view:self.return_since=now
         if now-self.return_since>=64:
             nearby=[k for k in self.seams if math.dist(q,k)<=3]
             for k in nearby:
@@ -227,7 +235,6 @@ class Field:
             e.exit_heading=e.exit_goal=None
             e.guard.exits.clear()
             return e.leave_loop(s) or e._break_isolation(s)
-        d=distance(q)
         if q!=self.returning:
             self.returning=q
             self.approach_best=math.inf
@@ -235,18 +242,25 @@ class Field:
         if d<self.approach_best-.45:
             self.approach_best,self.return_progress=d,now
         e.step_note.update(ore_return=q,ore_view=self.seams[q][1],ore_distance=round(d,2))
-        if d<1.7 and self.recheck_since is None:self.recheck_since=now
+        op=None
+        if self.near_view:
+            dx,dz=q[0]+.5-s['x'],q[2]+.5-s['z']
+            aim=math.degrees(math.atan2(s['y']+1.62-q[1]-.5,math.hypot(dx,dz)))
+            op=e._turn_towards(s,math.degrees(math.atan2(-dx,dz))) or e._pitch_towards(s,aim,8)
+        if not self.near_view or op or now-self.last_check>24:
+            self.recheck_since=None
+        self.last_check=now
+        if self.near_view and not op:
+            if self.recheck_since is None:self.recheck_since=now
+            e.step_note['ore_aligned_ticks']=now-self.recheck_since
         if (now-self.return_progress>=200 or
-                (self.recheck_since is not None and now-self.recheck_since>=32)):
+                (self.recheck_since is not None and now-self.recheck_since>=64)):
             self.seams.pop(q,None)
             self.fail[q]=now+320
             self.returning=None
             e.step_note['ore_abandoned']=q
             return
-        if d<1.7:
-            dx,dz=q[0]+.5-s['x'],q[2]+.5-s['z']
-            aim=math.degrees(math.atan2(s['y']+1.62-q[1]-.5,math.hypot(dx,dz)))
-            op=e._turn_towards(s,math.degrees(math.atan2(-dx,dz))) or e._pitch_towards(s,aim,7)
+        if self.near_view:
             return e.note('复核矿面','回到观察位置，重新确认矿面，不对记忆位置盲挖',op or 'sneak')
         x,y,z=self.seams[q][1]
         target_yaw=math.degrees(math.atan2(s['x']-x,z-s['z']))
@@ -363,6 +377,8 @@ class Field:
         else:
             return self.recall(e,s,p)
         self.returning=None
+        recovery=self.access.reposition(e,s,q)
+        if recovery:return recovery
         if q in ores:e.step_note['exposed_ore']=q
         else:e.step_note['coal_occluded']=q
         return self.access.aim(e,s,p,q)

@@ -3,6 +3,7 @@ import math
 from collections import deque
 from mc_rl.dry_travel import DryTravel
 from mc_rl.macros import expand
+from mc_rl.day_safety import stride_risk
 
 MOVE={'forward','forward_jump','back','sprint_jump'}
 TURNS={'turn_left','turn_right','turn_left_big','turn_right_big'}
@@ -513,6 +514,14 @@ class Navigation(DryTravel):
         self.ledge_target=None
         return self.note('窄岸脱困','仅前进一格，复核新站位','forward_jump' if up else 'forward')
 
+    def _exit_risk(self,s,offset,water):
+        # The route may be clear over 1.85 blocks yet end over a pit
+        # before the macro can stop. Recheck both new and retained bearings.
+        if self.terrain is None or self.swimming:return
+        jump=water or self.blocked or self.column(s,offset)[3]!=1
+        return stride_risk(self.terrain,dict(s,yaw=s['yaw']+offset),
+                           'forward_jump' if jump else 'forward')
+
     def _break_isolation(self,s):
         """Commit to an exit until actual displacement, rather than renewing a turn timer."""
         here=point(s)
@@ -530,7 +539,9 @@ class Navigation(DryTravel):
             # past its last dry block merely because it was clear at the start.
             off=delta(self.cross_yaw-s['yaw'])
             ends_in_water=not self.cross_water and self._wet_ahead(s,off,reach=1.85)
-            if self.blocked>=2 or stalled or self.loop_event or ends_in_water:
+            risk=self._exit_risk(s,off,self.cross_water)
+            if risk:self.step_note['exit_rejected']=risk
+            if self.blocked>=2 or stalled or self.loop_event or ends_in_water or risk:
                 self.failed_bearings.append(self.cross_yaw)
                 self.cross_goal=self.cross_yaw=None
                 self.recovery_level=min(3,self.recovery_level+1)
@@ -544,6 +555,7 @@ class Navigation(DryTravel):
                 ray=self._escape_ray(s,d)
                 if not ray:continue
                 run,shore=ray
+                if self._exit_risk(s,d,shore is not None):continue
                 if shore is None and self._wet_ahead(s,d,reach=1.85):continue
                 if shore is None and self._edge(s,d):cost+=5
                 if shore is not None and not self._wide(s,d,shore+.4):cost+=4
@@ -569,7 +581,9 @@ class Navigation(DryTravel):
         turn=self._turn_towards(s,self.cross_yaw)
         if turn:
             if self.recovery_level>=2 and abs(delta(self.cross_yaw-s['yaw']))>165 and not self.cross_water:
-                if not self.hazard(s,180) and not self._wet_ahead(s,180) and self.column(s,180)[4]==1:
+                if (not self.hazard(s,180) and not self._wet_ahead(s,180)
+                        and self.column(s,180)[4]==1
+                        and (not self.terrain or not stride_risk(self.terrain,s,'back'))):
                     return self.note('脱困','前路受阻，沿干地后退','back')
             return self.note('脱困','锁定对岸方向' if self.cross_water else '锁定新的落脚方向',turn)
         self.lane=s['yaw']

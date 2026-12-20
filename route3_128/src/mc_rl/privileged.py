@@ -32,6 +32,8 @@ BLOCK_CODES = {
     "flowing_water": 7,
     "lava": 8,
     "flowing_lava": 8,
+    "minecraft:lava": 8,
+    "minecraft:flowing_lava": 8,
     "sand": 9,
     "gravel": 9,
     "cactus": 12,

@@ -114,6 +114,7 @@ class Branches:
             n=self.nodes.get(k)
             if not n or len(back)<4 or math.dist(xy(s),point(k))<4:continue
             if now-n['used']<880 or e.guard.risk(point(k),now)>0:continue
+            if e.lava.recent(point(k),now):continue
             if len(back)>64:break
             rank=(18 if n['arms']>=3 else 0)+(24 if n['sky'] and not s['sky'] else 0)
             rank-=len(back)+2*len(n['tried'])
@@ -149,7 +150,7 @@ class Branches:
             options=[]
             for a,end in clear_paths(e.terrain,s):
                 if any(abs(wrap(a-30*i))<50 for i in tried):continue
-                if e.guard.risk(point(end),now)>0:continue
+                if e.guard.risk(point(end),now)>0 or e.lava.recent(point(end),now):continue
                 count,expires=e.guard.exits.visits.get(end,(0,0))
                 cost=abs(wrap(a-s['yaw']))/150+e.terrain.bank_cost(end)+(count if expires>now else 0)
                 options.append((cost,a,end))

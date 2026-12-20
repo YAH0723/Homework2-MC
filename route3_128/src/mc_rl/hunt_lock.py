@@ -150,6 +150,32 @@ class HuntLock:
             # The previous closest approach says nothing about a new chase.
             self._hunt_best = float('inf')
 
+    def _chase_level(self,s,point,seen):
+        # Use only the last observed position, never the hidden animal table.
+        if not getattr(self,'terrain',None) or self.swimming or self.landing:return
+        dx,dy,dz=(v-s[k] for k,v in zip('xyz',point))
+        if abs(dy)<1.6 or abs(s['y']-round(s['y']))>.05:return
+        dist=math.hypot(dx,dz)
+        planner=self.guard.exits
+        goal=tuple(map(math.floor,point))
+        if planner.mode=='hunt' and planner.way_goal!=goal:
+            planner.clear()
+        planner.way_goal=goal
+        self.step_note['hunt_height_gap']=round(dy,2)
+        # A ledge above a nearby last sighting is out of a level camera's view.
+        if (not seen and dist<=4.5 and self._hunt_lost<=5
+                and not (planner.mode=='hunt' and planner.path)):
+            yaw=math.degrees(math.atan2(-dx,dz))
+            turn=self._turn_towards(s,yaw)
+            if dist>.6 and turn:return self.note('追猎换层','先看向最后发现猎物的方向',turn)
+            angle=math.degrees(math.atan2(.9-dy,max(.5,dist)))
+            aim=self._pitch_towards(s,max(-45,min(50,angle)),12)
+            if aim:return self.note('追猎换层','按记录高度仰视或俯视，复查同一目标',aim)
+        move=planner.step(self,s,'hunt')
+        if move:
+            self._hunt_scan=None
+            return move
+
     def forage(self, s, p):
         self.confirm_strike()
         if self._last_hunt_call != self.mem.decisions:
@@ -170,7 +196,7 @@ class HuntLock:
             name, anchor = self.prey
             # Meat can precede the disappearance of the animal by a frame.
             # Cache the physical drop even while the same animal is still visible.
-            if (name in _MEAT and now - self._hunt_strike <= LOST_STEPS and
+            if (name in _MEAT and now - self._hunt_strike <= LOST_STEPS+12 and
                     self._strike_tick is not None and ticks-self._strike_tick<=320):
                 anchors = (anchor, self._swing_at)
                 meat = [c for c in visible if c[0] == _MEAT[name]
@@ -239,6 +265,12 @@ class HuntLock:
             return self.note(phase, '准星命中锁定动物，挥击并复查', 'attack')
         # Missing is counted in actual tracking decisions. A safety
         # interruption does not consume the search window.
+        # Extra recovery only for an actual strike or a level change. Do not
+        # refresh the deadline on every invisible frame or extend stale flat locks.
+        if not seen and self._hunt_lost and self._hunt_lost<=32:
+            extra=12 if abs(y)>=1.6 or self._hunt_strike>=now-self._hunt_lost-1 else 0
+            if extra:
+                self.prey_until=max(self.prey_until,now-self._hunt_lost+LOST_STEPS+extra)
         if not seen and now > self.prey_until:
             self._hunt_skip.append((*self.prey, self.prey_id, self.mem.decisions + 32))
             self.hunt_event = '丢失超时'
@@ -251,6 +283,8 @@ class HuntLock:
                 self._hunt_scan=None
             return self.explore_route(s, p, '结束追踪', run=s['food'] >= 10)
 
+        if getattr(self,'terrain',None) and self.guard.exits.mode=='hunt' and (abs(y)<1.6 or seen and d<2.5):
+            self.guard.exits.clear()
         if seen and now-self._hunt_progress>=18:
             # Change the approach, not the target. A real attack, drop or
             # fresh sighting has priority over the movement watchdog.
@@ -273,6 +307,10 @@ class HuntLock:
                 if move:return move
         if not drop and s['wooden_sword'] and s['hand'] != 'wooden_sword':
             return self.note(phase, '先装备木剑，保留同一目标', 'equip_sword')
+
+        if not (seen and d<=2.5 and abs(y)<2.1) and (seen or self._hunt_lost<=24):
+            move=self._chase_level(s,point,seen)
+            if move:return move
 
         # A clear shot above wins. Otherwise commit to a checked detour
         # through the first actual stride, even if the animal is still visible.
@@ -300,7 +338,7 @@ class HuntLock:
                 turn = self._turn_towards(s, bearing)
         # Once at the last location, it is an observation post, not a
         # heading to restore after every search turn. Keep the original ID.
-        if not seen and not drop and (d<=1.4 or age>=64) and self._hunt_scan is None:
+        if not seen and not drop and ((d<=1.4 and abs(y)<1.6) or age>=64) and self._hunt_scan is None:
             if age>=64:
                 self.step_goal=None
                 self.hunt_event+='·坐标过期'

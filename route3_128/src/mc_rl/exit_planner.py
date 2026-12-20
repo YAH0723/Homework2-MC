@@ -89,6 +89,10 @@ class ExitPlanner:
                     # Same destination for detours and excavation. Penalise
                     # stopping short; do not prefer a random far-away exit.
                     score=-math.dist(q,goal_hint)*4.5-g-t.bank_cost(q)
+                if mode=='hunt':
+                    # A short climb can move away in X/Z while closing the real gap.
+                    score-=3.5*abs(q[1]-goal_hint[1])
+                    score-=e.guard.risk(loc,now)
                 if mode=='site':
                     from mc_rl.fieldwork import shaft_site,roof_stock
                     ready=not shaft_site(t,q,bool(s['wooden_pickaxe']),roof_stock(s))
@@ -108,6 +112,7 @@ class ExitPlanner:
                 elif problem or not t.stand(*nxt):continue
                 if (q,nxt) in self.fail:continue
                 if rock and e.guard.risk(horizontal(nxt),now):continue
+                if mode=='loop' and e.lava.recent(horizontal(nxt),now):continue
                 if abs(nxt[1]-y)>1 or max(abs(nxt[0]-start[0]),abs(nxt[2]-start[2]))>8:continue
                 if ((a,b),(nxt[0],nxt[2])) in e.failed_edges:continue
                 count,expiry=self.visits.get(nxt,(0,0))
@@ -143,7 +148,7 @@ class ExitPlanner:
         if mode!=self.mode or e.mem.ticks>=self.until:
             self.clear()
         here=xy(s)
-        goal=self.way_goal if mode=='rock' else None
+        goal=self.way_goal if mode in ('rock','hunt') else None
         if mode=='loop':
             if not self.path and not self.branches.route:self.branches.begin(e,s)
             goal=self.branches.next_goal(e,s)
@@ -176,7 +181,8 @@ class ExitPlanner:
             return
         phase='紧急撤离' if mode=='defense' else '沿出口撤离'
         if mode=='site':phase='选址脱困'
-        if mode=='rock':phase='石壁绕障'
+        if mode=='hunt':phase='追猎换层'
+        elif mode=='rock':phase='石壁绕障'
         elif goal:phase='尝试新岔路' if self.branches.outbound else '原路回退'
         e.step_note.update(waypoint=nxt,exit_to=self.path[-1],plan_mode=mode)
         # Aim at a further waypoint only if the complete stride is traversable.
@@ -187,9 +193,17 @@ class ExitPlanner:
             if not cells or bad or any(not t.stand(*c) for c in cells):continue
             end=project(s,d,1.5)
             if math.dist(end,target)>1.65:continue
-            if e.blocked and abs(d)<15:continue
+            # A previous walk into a stair is a reason to jump, not to
+            # alternate headings when the first uphill edge is clear.
+            climb=(mode=='hunt' and e.blocked==1 and e.mem.last_macro=='forward'
+                   and nxt[1]>t.start[1] and cells[0]==nxt)
+            if e.blocked and abs(d)<15 and not climb:continue
             if any((a,b) in self.fail for a,b in zip([t.start]+cells,cells)):continue
             cost=math.dist(end,target)+.75*math.dist(end,horizontal(self.path[min(1,len(self.path)-1)]))
+            if mode=='hunt':
+                height=cells[-1][1]
+                cost+=1.5*abs(height-nxt[1])
+                if goal[1]>t.start[1] and height<t.start[1]:continue
             if mode=='rock' and goal:
                 cost+=1.55*math.dist(end,horizontal(goal))
             cost+=abs(d)/160
@@ -204,6 +218,7 @@ class ExitPlanner:
             e.exit_heading=s['yaw']+d
         turn=e._turn_towards(s,s['yaw']+d)
         if turn:
+            if mode=='hunt':return e.note(phase,'记住猎物最后高度，转向可达的坡道',turn)
             if mode=='rock':return e.note(phase,'保持石壁目标，转向安全落脚点',turn)
             return e.note(phase,'朝可通行的出口转向，重新检查落脚点',turn)
         op='forward_jump' if any(c[1]>t.start[1] for c in cells) else 'forward'
@@ -212,5 +227,7 @@ class ExitPlanner:
             return e.note(phase,'沿通往原石壁的通道移动，下一步复查',op)
         self.pending=here,(t.start,cells[0]),op
         e.lane=s['yaw']
+        if mode=='hunt':
+            return e.note(phase,'沿可达台阶靠近最后目击位置，逐步复查同一目标',op)
         return e.note(phase,'沿已检查的通道离开，复核实际位移',op)
 

@@ -90,17 +90,116 @@ def rim_departure(e,s):
         return e.note('边缘脱困','整步都能踩到实地，步行离开边缘','forward')
 
 
-def safe_motion(e,s,move):
-    t=e.terrain
-    if not t or e.swimming or move not in ('forward','forward_jump','sprint_jump','back'):
-        return move
-    # The body can still be supported for the first fraction of a step
-    # even as its centre crosses another empty column at a corner.
-    if (move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop'
-            and _dry_exit(t,s,180 if move=='back' else 0)):
-        e.step_note.update(rim_exit=True,rim_support=t.rim)
-        return move
+def lava_contact(t,s,offset,length):
+    """Collision sweep including the four corners, with a small drift margin."""
+    if 8 not in t.grid:return
+    y=t.origin[1]
+    seen=set()
+    for i in range(1,math.ceil(length/.12)+1):
+        x,z=project(s,offset,min(length,.12*i))
+        for a in range(math.floor(x-.36),math.floor(x+.36)+1):
+            for b in range(math.floor(z-.36),math.floor(z+.36)+1):
+                if (a,b) in seen:continue
+                seen.add((a,b))
+                if exposed(t,a,y,b)!='lava':continue
+                # Allow movement away from a contact already at our heels.
+                if math.hypot(x-a-.5,z-b-.5)>math.hypot(s['x']-a-.5,s['z']-b-.5)+.01:
+                    continue
+                return a,b
+
+
+class LavaRetreat:
+    """Turn away once, keep the heading through the turn and recheck each stride."""
+    def __init__(self):
+        self.target=None
+        self.origin=None
+        self.yaw=None
+        self.until=0
+        self.failed=set()
+        self.hot=[]
+
+    def recent(self,point,now):
+        return any(expiry>now and math.dist(point,loc)<3.5 for loc,expiry in self.hot)
+
+    def choose(self,e,s,p,proposal):
+        t=e.terrain
+        if not t or e.swimming or (e.shaft_depth(s) or 0)>.5:
+            self.target=None
+            return
+        now=e.mem.ticks
+        pos=xy(s)
+        if self.target and (now>=self.until or math.dist(pos,self.origin)>=4.2):
+            self.target=None
+        if self.target is None:
+            # Only visible surfaces trigger a U-turn. A buried seam is harmless.
+            threats=[q for q,c in p.get('observed',{}).items() if c==8]
+            if not threats and 8 in t.grid:
+                fx,fz=project(s,0,1.)
+                for (x,y,z),c in e.sight.around.items():
+                    if c!=8:continue
+                    dx,dz=x+.5-s['x'],z+.5-s['z']
+                    if math.hypot(dx,dz)<=4 and dx*(fx-s['x'])+dz*(fz-s['z'])>0:
+                        threats.append((x,y,z))
+            if not threats:return
+            self.target=min(((x+.5,z+.5) for x,y,z in threats),key=lambda q:math.dist(q,pos))
+            self.origin=pos
+            self.hot=[q for q in self.hot if q[1]>now][-6:]
+            self.hot.extend([(pos,now+480),(self.target,now+480)])
+            self.yaw=s['yaw']+180.
+            self.until=now+112
+            self.failed.clear()
+            e.queue.clear()
+            e.guard.exits.clear()
+            e.escape_yaw=e.open_lane=e.lane=e.rim_heading=None
+            e.step_note['lava_seen']=self.target
+        if e.shaft_anchor and (e.shaft_depth(s) or 0)<=.5:
+            e.shaft_anchor=None
+            e.committed=False
+        if e.blocked and e.mem.last_macro in ('forward','forward_jump'):
+            self.failed.add(round(s['yaw']/15)%24)
+        # Retracing the approach is deliberate. It must not trigger the
+        # generic circuit detector's route back to the hazardous junction.
+        e.guard.exits.branches.stop()
+        e.exit_origin=e.exit_goal=e.exit_heading=None
+        e.next_exit=max(e.next_exit,e.walked+10)
+        e.track.steps.clear()
+        e.queue.clear()
+        e.escape_yaw=e.open_lane=None
+        closest=math.dist(pos,self.target)
+        e.step_note.update(lava_escape=self.target)
+        for correction in [0]+[a for n in range(15,181,15) for a in (n,-n)]:
+            yaw=self.yaw+correction
+            if round(yaw/15)%24 in self.failed:continue
+            d=yaw-s['yaw']
+            end=project(s,d,1.55)
+            if math.dist(end,self.target)<closest+.12:continue
+            cells,problem=t.straight(s,yaw,2.15,e.guard.exits.fail)
+            if not cells or problem or encounter(t,s,d,2.3):continue
+            move='forward_jump' if any(cell[1]>t.start[1] for cell in cells) else 'forward'
+            if stride_risk(t,dict(s,yaw=yaw),move):continue
+            self.yaw=yaw
+            e.step_note['lava_heading']=yaw
+            turn=e._turn_towards(s,yaw)
+            if turn:return e.note('岩浆避险','发现裸露岩浆，朝安全退路掉头',turn)
+            e.lane=yaw
+            if (proposal=='sprint_jump' and abs(s['pitch'])<=22 and s['food']>=10
+                    and e._runway(s,0)>=6.4 and not encounter(t,s,0,6.4)
+                    and not stride_risk(t,s,'sprint_jump')
+                    and not t.straight(s,s['yaw'],6.4,e.guard.exits.fail)[1]):
+                move='sprint_jump'
+            return e.note('远离岩浆','整步检查地面与身体两侧，离开熔岩边缘',move)
+        # A wall may close the original retreat. Use the existing local exit planner.
+        move=e.guard.exits.step(e,s,'defense',self.target)
+        if move:return move
+        return e.note('岩浆避险','没有可核实的安全落脚点，先制动','sneak')
+
+
+def stride_risk(t,s,move):
+    """Use the execution sweep when choosing mining stances, too."""
     jump=move in ('forward_jump','sprint_jump')
+    length=6.4 if move=='sprint_jump' else 3.15 if jump else 2.3
+    contact=lava_contact(t,s,180 if move=='back' else 0,length)
+    if contact:return 'lava',contact
     risk=None
     if jump:
         risk=jump_risk(t,s,6.4 if move=='sprint_jump' else 3.15)
@@ -116,6 +215,28 @@ def safe_motion(e,s,move):
             if c in ('lava','drop'):
                 risk=c,(a,b)
                 break
+    return risk
+
+
+def safe_motion(e,s,move):
+    t=e.terrain
+    if not t or move not in ('forward','forward_jump','sprint_jump','back'):
+        return move
+    if e.swimming:
+        # Let air rescue control the stroke, but don't swim onto a lava bank.
+        length=6.4 if move=='sprint_jump' else 3.15 if move=='forward_jump' else 2.3
+        hit=lava_contact(t,s,180 if move=='back' else 0,length)
+        if not hit:return move
+        e.step_note.update(veto_risk=('lava',hit),avoid_macro=move)
+        e.cross_yaw=e.cross_goal=None
+        return e.note('水中避险','上岸方向有岩浆，换向重新检查','turn_right_big')
+    # The body can still be supported for the first fraction of a step
+    # even as its centre crosses another empty column at a corner.
+    if (move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop'
+            and _dry_exit(t,s,180 if move=='back' else 0)):
+        e.step_note.update(rim_exit=True,rim_support=t.rim)
+        return move
+    risk=stride_risk(t,s,move)
     if not risk:return move
     if risk==('drop',(t.origin[0],t.origin[2])) and t.rim:
         escape=rim_departure(e,s)
@@ -127,6 +248,9 @@ def safe_motion(e,s,move):
     e.field.site_attempt=None
     e.open_lane=None
     e.lane=None
+    if e.cross_yaw is not None and move!='back':
+        e.failed_bearings.append(e.cross_yaw)
+        e.cross_yaw=e.cross_goal=None
     # Record the first edge, so a route does not immediately ask for it again.
     if move!='back':
         cells,_=t.straight(s,s['yaw'],1.85,{})
@@ -146,6 +270,49 @@ def airborne(e,s):
     return abs(s['y']-round(s['y']))>.01 or e.terrain.block(x,y-1,z)==1
 
 
+def roof_face(s,offset=0):
+    # seal_above rotates another +90 degrees and aims 70 degrees up.
+    a=math.radians(s['yaw']+offset+90)
+    sides=[]
+    for key,v in (('x',-math.sin(a)),('z',math.cos(a))):
+        if abs(v)<1e-6:continue
+        gap=(1-s[key]%1 if v>0 else s[key]%1)/abs(v)
+        side=(int(math.copysign(1,v)),0) if key=='x' else (0,int(math.copysign(1,v)))
+        sides.append((gap,side))
+    gap,side=min(sides)
+    return side,1.54+gap*math.tan(math.radians(70))
+
+
+def roof_action(e,s,depth):
+    # Check which wall the existing macro will actually hit from this pose.
+    # An oblique ray can go over the lip of a three-block shaft.
+    if e.terrain is None:
+        return e.note('封顶','尝试放置后检查库存与遮天','seal_above')
+    t=e.terrain
+    x,y,z=t.origin
+    options=[]
+    for d in range(-165,181,15):
+        (dx,dz),height=roof_face(s,d)
+        if (dx,dz) in e.roof_misses:continue
+        if not 2.05<=height<4.0:continue
+        h=math.floor(height)
+        if t.block(x+dx,y+h,z+dz) not in SOLID:continue
+        if any(t.block(x,y+j,z)!=1 for j in range(2,h+1)):continue
+        # Prefer a solid face at head+1, away from the upper edge.
+        options.append((h, height>=2.97, abs(d), abs(2.75-height),d,dx,dz,height))
+    if options and e.roof_turns<6:
+        h,_,_,_,d,dx,dz,height=min(options)
+        e.step_note.update(roof_face=(dx,h,dz),roof_height=round(height,3),roof_turn=d)
+        turn=e._turn_towards(s,s['yaw']+d)
+        if turn:
+            e.roof_turns+=1
+            return e.note('封顶对准','预留封顶动作自带的右转，瞄准有支撑的井壁',turn)
+        return e.note('封顶','对准未失败的井壁，放置后复核材料和遮天','seal_above')
+    if not e.roof_misses and not e.roof_turns and (s['life']<=10 or depth<3):
+        return e.note('封顶','浅井内先尝试紧急封顶，复核实际消耗','seal_above')
+    return None
+
+
 class ShaftLight:
     """Settle after placement and reject a torch immediately picked back up."""
     def __init__(self):
@@ -153,8 +320,12 @@ class ShaftLight:
         self.failed=[]
         self.confirmed=False
         self.align=0
+        self.craft_misses=0
 
     def observe(self,e,s):
+        if e.mem.last_macro=='craft_torch' and e.prev and e.prev['sealed']:
+            self.craft_misses=0 if s['torch']>e.prev['torch'] else self.craft_misses+1
+            e.step_note['shaft_craft_result']='已制成' if not self.craft_misses else '未增加'
         if e.mem.last_macro=='place_torch' and e.prev and not self.pending:
             self.pending=(e.mem.ticks,e.prev['torch'],e.prev.get('view_brightness'),s['yaw'])
             self.align=0
@@ -178,7 +349,14 @@ class ShaftLight:
     def choose(self,e,s):
         if self.confirmed:return
         if self.pending:return e.note('复核照明','等掉落物和光照更新，核对火把是否回包','sneak')
-        if not s['torch'] or len(self.failed)>=3 or self.align>=12:return
+        if len(self.failed)>=3 or self.align>=12:return
+        # Coal can be picked up on the last dig or even on the sealing step.
+        # Stay under cover and recheck actual inventory before attempting placement.
+        if not s['torch']:
+            if s['coal']>=1 and s['stick']>=1 and self.craft_misses<2:
+                e.step_note['shaft_craft_attempt']=self.craft_misses+1
+                return e.note('井内制火把','封顶后煤和木棍齐备，合成后复核库存','craft_torch')
+            return
         # Avoid the head-level cell. At 60 degrees downward the first
         # wall must be over .36 blocks away to place at foot level.
         if e.grid is not None and e.cell(s,s['x'],s['y']-1,s['z']) not in SOLID:
