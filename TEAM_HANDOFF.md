@@ -1,5 +1,7 @@
 # 小组交接 · 2026-12-20
 
+**[海岸复测、故障回放和组员合并说明](route3_128/evidence/coast/README.md)** · 日常开发用 33 动作主线。组员的采木 R6 与全天第九版已分目录合并，测试和数据请分开运行。
+
 **开发主线在 [route3_128/](route3_128/README.md)。** 从 main 拉取后先核对数据，再选一个方向接手。新入口已和根目录旧教师、学生权重隔离。
 
 [十项任务证据](route3_128/READINESS.md) · [五张新地图、日志与回放](route3_128/evidence/README.md) · [已用开发种子](route3_128/evidence/history/development-seeds.csv)

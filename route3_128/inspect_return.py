@@ -11,6 +11,7 @@ from mc_rl.exit_planner import ExitPlanner
 
 def inspect(segment):
     planner = ExitPlanner()
+    planner.mode = "loop"
     teacher = SimpleNamespace(mem=SimpleNamespace(), step_note={})
     for row in segment['strides']:
         teacher.exit_origin = tuple(row['exit_origin'])
