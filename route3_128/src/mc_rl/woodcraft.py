@@ -68,6 +68,7 @@ class WoodSkills:
         self.tree=self.tree_progress=self.leaf_face=self.view_hint=None
         self.leaf_aims=self.leaf_tries=0
         self.trunk_views=[]
+        self.aim_history=[]
         self.view_until=0
         self.view_skip={}
         self.log_hits=Counter()
@@ -552,9 +553,36 @@ class WoodSkills:
         if self.escape_yaw is not None and self.mem.decisions<self.escape_until and key==old:
             move=self.relocate(s,'绕障','保留树木坐标，先横向绕开障碍再接近')
             if move:return move
-        if ray.get('type')!='leaves' or self.mem.last_macro=='chop':
+        # A ray can alternate between leaves and empty sky while aiming at
+        # the same log. Track real camera poses across both targeting paths.
+        pos=tuple(s[k] for k in 'xyz')
+        if (old!=key or key[0]!='log' or not (self.mem.last_macro or "").startswith(('turn_', 'look_'))
+                or (self.aim_history and math.dist(pos,self.aim_history[-1][0])>.15)):
             self.trunk_views.clear()
+            self.aim_history.clear()
         visible=key[0]=='log' and n.note.get('tree_source')=='visible'
+        if key[0]=='log':
+            yaw,_,distance=target_angles(*delta(s,goal))
+            pose=(round(s['yaw'])%360,round(s['pitch']))
+            self.aim_history=(self.aim_history+[(pos,pose)])[-5:]
+            poses=[p0 for _,p0 in self.aim_history]
+            cycle=len(poses)==5 and poses[:3]==poses[2:]
+            if cycle:
+                n.note['replan']='camera_cycle'
+                self.aim_history.clear()
+                clear=self._clear_leaves(s,p,gathering=True)
+                if clear:return self.note('清障','瞄准往返，清理已确认的阻挡',clear)
+                if distance>1.2 and abs(wrap(yaw-s['yaw']))<=30 and not self.blocked:
+                    return self.walk(s,p,'接近树干','交替瞄准仍未命中，先换站位')
+                return self.detour(s,'瞄准往返，换侧面站位')
+            # Don't aim at a tiny gap before a hit is possible. Keep the
+            # existing checked stance search for the last reachable stride.
+            if distance>REACH+.5:
+                if abs(wrap(yaw-s['yaw']))>15:
+                    return self.note('接近树干','先转向远处树干的大致方向',self._turn_towards(s,yaw))
+                clear=self._clear_leaves(s,p,gathering=True)
+                if clear:return self.note('清障','清除近处挡路的树叶',clear)
+                return self.walk(s,p,'接近树干','远处树干先靠近，进入可触及范围再精瞄')
         # After leveling for a step, let a checked approach actually happen.
         # Discard the intent if another action or a different goal intervened.
         if (self.approach_once==(key,self.mem.decisions) and self.mem.last_macro=='look_level'

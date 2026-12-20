@@ -29,11 +29,39 @@ class ExitPlanner:
         self.branches=Branches()
         self.way_goal=None
         self.rock_start=None
+        self.return_key=None
+        self.return_best=math.inf
+        self.return_edges=[]
+        self.recover_until=0
 
     def clear(self):
         self.path=[]
         self.pending=None
         self.mode=None
+
+    def _track_return(self,e,s,edge):
+        # A successful stride can still close a loop. Measure progress against
+        # a fixed fork (or the departure point), never a sliding waypoint.
+        if e.exit_origin is None:return
+        fork=self.branches.fork
+        key=(e.exit_origin,fork,self.branches.outbound)
+        distance=math.dist(xy(s),horizontal(fork) if fork else e.exit_origin)
+        metric=distance if fork and not self.branches.outbound else -distance
+        if self.return_key!=key or metric<self.return_best-.6:
+            self.return_key=key
+            self.return_best=metric
+            self.return_edges=[]
+        now=e.mem.ticks
+        self.return_edges=[(a,t) for a,t in self.return_edges if now-t<=200]
+        if any(a==edge for a,_ in self.return_edges):
+            self.fail[edge]=now+128
+            self.recover_until=now+128
+            self.path=[]
+            self.return_edges=[]
+            e.exit_heading=None
+            e.step_note['return_cycle']=edge
+        else:
+            self.return_edges.append((edge,now))
 
     def feedback(self,e,s):
         now=e.mem.ticks
@@ -44,7 +72,14 @@ class ExitPlanner:
                 self.fail[edge]=now+160
                 self.path=[]
                 e.step_note['blocked_edge']=edge
+            elif (self.mode=='loop' and e.mem.last_macro==op and not e.swimming
+                  and e.terrain and e.exit_origin is not None):
+                self._track_return(e,s,edge)
             self.pending=None
+        if e.exit_origin is None or e.swimming:
+            self.return_key=None
+            self.return_edges=[]
+            self.recover_until=0
         self.branches.observe(e,s)
         if e.swimming or not e.terrain:
             self.clear()
@@ -66,9 +101,10 @@ class ExitPlanner:
         heap=[(0.,start)]
         candidates=[]
         rock=mode=='rock'
-        if rock:
+        escape_cut=mode=='loop' and now<self.recover_until and goal_hint is not None
+        if rock or escape_cut:
             from mc_rl.rock_path import opening
-            work={start:0}
+        if rock:work={start:0}
         armed=mode=='defense'
         anchor=e.exit_origin if not armed and e.exit_origin else xy(s)
         while heap:
@@ -100,12 +136,16 @@ class ExitPlanner:
                     # visible, cross the edge of the repeatedly rejected zone.
                     score+=sum(-3*max(0,5-math.dist(loc,p)) for p,end in e.field.failed_zones if end>now)
                     if ready:score+=100-2*g
+                # A safe route all the way to the requested waypoint beats
+                # pacing along a low-cost stretch on the wrong side of a ledge.
+                if mode=='loop' and goal_hint and q==goal_hint and not e.guard.risk(loc,now):
+                    score+=100
                 candidates.append((score,q))
             if radius>=7.5:continue
             for dx,dz in ((0,1),(1,0),(-1,0),(0,-1)):
                 nxt,problem=t._step(q,a+dx,b+dz)
                 dig=0
-                if rock and problem=='wall':
+                if (rock or (escape_cut and q==start)) and problem=='wall':
                     edge=opening(e,s,q,a+dx,b+dz)
                     if not edge:continue
                     nxt,_,dig=edge
@@ -176,6 +216,19 @@ class ExitPlanner:
         t=e.terrain
         nxt=self.path[0]
         target=horizontal(nxt)
+        if mode=='loop' and e.mem.ticks<self.recover_until and goal:
+            # Re-validate actual support and ray on each turn or swing.
+            from mc_rl.rock_path import opening, clear_path
+            _,issue=t._step(t.start,nxt[0],nxt[2])
+            if issue=='wall':
+                edge=opening(e,s,t.start,nxt[0],nxt[2])
+                if edge and edge[0]==nxt and (t.start,nxt) not in self.fail:
+                    move=clear_path(e,s,edge[1][0])
+                    if move:
+                        if move=='chop':self.clear()
+                        return move
+                self.clear()
+                return
         if not t.stand(*nxt) or (t.start,nxt) in self.fail:
             self.clear()
             return
@@ -206,6 +259,8 @@ class ExitPlanner:
                 if goal[1]>t.start[1] and height<t.start[1]:continue
             if mode=='rock' and goal:
                 cost+=1.55*math.dist(end,horizontal(goal))
+            if mode=='loop' and goal and nxt[1]>t.start[1] and cells[0]==nxt:
+                cost-=1.5
             cost+=abs(d)/160
             if threat:cost-=.55*(math.dist(end,threat)-math.dist(here,threat))
             options.append((cost,d,cells))

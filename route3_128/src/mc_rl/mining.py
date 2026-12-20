@@ -87,6 +87,8 @@ class Mining:
         self.probe_origin = None
         self.probe_count = self.probe_deadline = 0
         self.align_visits = Counter()
+        self.cover_target = None
+        self.cover_until = 0
         self.mine_reason=''
 
     def _finish_mine(self,s,reason):
@@ -420,6 +422,51 @@ class Mining:
         self.probe_origin=None
         self.probe_count=0
 
+    def _uncover_stone(self,s,p,cell):
+        """Only follow a stone confirmed by a ray. Remove loose cover top first."""
+        from mc_rl.rock_path import clear_path, safe_cut
+        from mc_rl.woodcraft import target_angles
+        x,y,z=cell
+        now=self.mem.ticks
+        t=self.terrain
+        if (not t or self.swimming or self.landing or self.guard.visible or s['life']<=10
+                or self.field.committed or not s['wooden_pickaxe'] or dark(s)
+                or not t.stand(*t.start) or abs(t.start[1]-s['y'])>.12
+                or (x,z)==(t.start[0],t.start[2]) or not t.start[1]<=y<=t.start[1]+1
+                or t.block(*cell)!=5 or math.hypot(x+.5-s['x'],z+.5-s['z'])>2.55):
+            self.cover_target=None
+            return
+        if self.cover_target!=cell:
+            self.cover_target=cell
+            self.cover_until=now+240
+        top=y
+        while t.block(x,top+1,z)==9:
+            top+=1
+        # Never open liquid pockets, unstable stacks or an unobserved ceiling.
+        safe=(now<self.cover_until and t.block(x,top+1,z)==1
+              and all(t.block(x+i,h,z+j) not in (0,7,8,12)
+                      for h in range(y,top+1) for i,j,_ in AXES))
+        if safe and top>y:
+            target=(x,top,z)
+            if safe_cut(self,s,target):
+                move=clear_path(self,s,target)
+                if move:
+                    self.step_note['cover_top']=target
+                    self.step_note['covered_stone']=cell
+                    return self.note('清理沙壁','先从顶层清理松沙，逐块复查支撑与邻水',move)
+        if safe and top==y:
+            ray=p.get('ray') or {}
+            if (ray.get('type')=='stone' and 0<ray.get('distance',99)<4
+                    and face_cell(s,ray)==cell):
+                self.cover_target=None
+                return self._try_stone(s,p,ray_only=True)
+            yaw,pitch,_=target_angles(x+.5-s['x'],y+.5-s['y'],z+.5-s['z'])
+            move=self._turn_towards(s,yaw) or self._pitch_towards(s,pitch,8)
+            if move:return self.note('复查石面','沙层已清，重新确认原石面',move)
+        self.cover_target=None
+        self.stone_samples[cell]=now+160
+        self.step_note['cover_refused']=cell
+
     def _try_stone(self, s, p, *, ray_only=False, continuing=False):
         """Test a single exposed block before navigation treats it as a wall."""
         if not s['wooden_pickaxe'] or dark(s):
@@ -446,6 +493,8 @@ class Mining:
             low_edge=(continuing and self.cell(s,*cell)==5 and cell[1]==feet and y>feet)
             if (feet+.08<y or low_edge) and y<=feet+3 and abs(s['pitch'])<=55 and fresh(hit) and cell not in self.stone_samples:
                 a,b,c=face_cell(s,ray)
+                if self.cell(s,a,b+1,c)==9 and not self.wall and self.exit_origin is None:
+                    return self._uncover_stone(s,p,cell)
                 # A remembered wall cannot authorise cutting the floor,
                 # a block holding sand, or the side of a liquid pocket.
                 if (b>=feet and (a,c)!=(math.floor(s['x']),math.floor(s['z']))
@@ -513,16 +562,23 @@ class Mining:
             if move:return move
         if self.wall:
             return self._bore(s,p)
+        # Direct coal and active tunnels retain priority. A retreat also
+        # owns the interval between routes, not only the cached fork path.
+        if self.exit_origin is not None and not self.landing:
+            self.cover_target=self.stone_target=None
+            self.probe_origin=None
+            move=self.leave_loop(s)
+            if move:return move
+            if self.exit_origin is not None:
+                return self._break_isolation(s) or self.explore_route(s,p,'撤离换位')
+        if self.cover_target:
+            move=self._uncover_stone(s,p,self.cover_target)
+            if move:return move
         if self.probe_origin:
             move=self._extend_probe(s,p)
             if move:return move
         if self.field.outcrops.sites and self.landing:
             move=self.relocate(s,'离岸','先走出水边，再找干地入口')
-            if move:return move
-        # A confirmed coal vein and an active mine still take precedence.
-        # A new speculative stone probe cannot cancel a committed retreat.
-        if not self.field.outcrops.select(self,s) and self.exit_origin is not None and self.guard.exits.branches.route:
-            move=self.leave_loop(s)
             if move:return move
         if self.grid is not None:
             visible=p.get('observed',{})

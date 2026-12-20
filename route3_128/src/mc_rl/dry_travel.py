@@ -121,6 +121,7 @@ class DryTravel:
             for d in range(-165,181,15):
                 cells,problem=self.terrain.straight(s,s['yaw']+d,1.85,{})
                 if not cells or problem or self._wet_ahead(s,d):continue
+                if (self.terrain.start,cells[0]) in self.guard.exits.fail:continue
                 dest=project(s,d,4.2)
                 score=math.dist(dest,self.exit_origin)-self.trail_cost(s,d)-abs(d)/65
                 score+=2*(cells[-1][1]-self.terrain.start[1])-self.terrain.bank_cost(cells[-1])
@@ -135,7 +136,8 @@ class DryTravel:
         if turn:
             return self.note('离开环路','避开最近走过的通道，转向可落脚的另一侧',turn)
         cells,problem=self.terrain.straight(s,s['yaw'],1.85,{})
-        if not cells or problem or self._wet_ahead(s):
+        if (not cells or problem or self._wet_ahead(s)
+                or (self.terrain.start,cells[0]) in self.guard.exits.fail):
             self.exit_heading=None
             return
         self.lane=s['yaw']

@@ -1,0 +1,128 @@
+"""Search and retreat regressions on synthetic geometry. No game seeds in the policy."""
+import math
+import pytest
+from tests.test_port20 import scene, k, choose
+from tests.test_single_stone import scene as stone_scene, step
+from mc_rl.terrain import Terrain
+
+
+def test_far_trunk_ignore_aim_sliver():
+    env,g=scene()
+    e,s=env.expert,env.state
+    s.update(x=.121,y=64.,z=.266,yaw=210.,pitch=15.)
+    g[k(3,-1,-5)]=2
+    choose(env)
+    e.grove.lock=None
+    e.escape_yaw=None
+    ray=dict(hit='block',type='leaves',distance=3.90)
+    p=dict(ray=ray,logs=[(3.379,-.5,-4.766)],log_aim={(3,63,-5):(-139.69,24.18)})
+    assert e.wood_route(s,p) in ('forward','forward_jump')
+    assert e.grove.lock==('log',3,63,-5)
+
+
+def test_close_log_alternating_leaf_and_air_does_not_repeat(monkeypatch):
+    env,g=scene()
+    e,s=env.expert,env.state
+    choose(env)
+    key=('log',0,65,3)
+    e.grove.lock=key
+    e.escape_yaw=None
+    monkeypatch.setattr(e,'wood_stance',lambda *a:None)
+    p=dict(logs=[(0,1.5,3)],log_aim={(0,65,3):(11,0)})
+    # Interleaving a missed ray must not clear the pose history.
+    for yaw in [0,15,0,15,0]:
+        s.update(yaw=yaw,pitch=0)
+        p['ray']=None if yaw else dict(hit='block',type='leaves',distance=2.5)
+        env.mem.last_macro='turn_left' if not yaw else 'turn_right'
+        op=e.wood_route(s,p)
+        if op in ('forward','forward_jump','chop'):break
+    assert op in ('forward','forward_jump','chop')
+    env.reset('wood',9)
+    assert not e.aim_history
+
+
+def test_cover_clear_top_first_then_verify_rock():
+    env=stone_scene()
+    s,g=env.state,env.priv['grid']
+    e=env.expert
+    s.update(hand='wooden_pickaxe')
+    for h in (1,2,3):g[k(0,h,2)]=5 if h==1 else 9
+    assert step(env)=='look_up'
+    assert e.step_note['cover_top']==(0,67,2)
+    for h,pitch in [(3,-45.),(2,-15.)]:
+        s.update(pitch=pitch)
+        env.priv['ray']=dict(hit='block',type='sand',distance=1.5/math.cos(math.radians(pitch)))
+        if h==3:
+            assert step(env)=='equip_pickaxe'
+            s.update(hand='air')
+        assert step(env)=='chop'
+        assert e.step_note['cover_top']==(0,64+h,2)
+        g[k(0,h,2)]=1
+        env.mem.ticks+=48
+    env.priv['ray']=None
+    assert step(env)=='look_down'
+    s.update(pitch=0.)
+    env.priv['ray']=dict(hit='block',type='stone',distance=1.5)
+    assert step(env)=='equip_pickaxe'
+    s.update(hand='wooden_pickaxe')
+    assert step(env)=='chop'
+    assert e.step_note['probe_cell']==(0,65,2)
+
+
+@pytest.mark.parametrize('danger',[7,8,0,12])
+def test_refuse_unstable_cover(danger):
+    env=stone_scene()
+    g=env.priv['grid']
+    g[k(0,1,2)]=5
+    g[k(0,2,2)]=9
+    g[k(1,2,2)]=danger
+    step(env)
+    assert not env.expert.cover_target
+    assert env.expert.step_note.get('cover_refused')==(0,65,2)
+
+
+def test_no_mining_during_exit_even_without_fork():
+    env=stone_scene()
+    env.priv['grid'][k(0,1,2)]=5
+    e=env.expert
+    e.exit_origin=(.5,.5)
+    e.exit_until=300
+    assert not e.guard.exits.branches.route
+    assert step(env) not in ('chop','equip_pickaxe')
+    assert e.route_phase in ('沿出口撤离','离开环路')
+
+
+def test_reject_back_and_forth_with_real_motion():
+    env,g=scene('explore')
+    e,s=env.expert,env.state
+    choose(env)
+    planner=e.guard.exits
+    e.exit_origin=(.5,-4.5)
+    e.exit_until=500
+    b=planner.branches
+    b.fork=(-4,64,2)
+    b.route=[b.fork]
+    b.until=500
+    for i,(a,c) in enumerate([(2,1),(1,0),(0,1),(1,2),(2,1)]):
+        env.mem.ticks+=8
+        env.mem.last_macro='forward'
+        planner.mode='loop'
+        planner.pending=(.5,a+.5),((0,64,a),(0,64,c)),'forward'
+        s['z']=c+.5
+        e.terrain=Terrain(s,g)
+        planner.feedback(e,s)
+    assert ((0,64,2),(0,64,1)) in planner.fail
+    assert 'return_cycle' in e.step_note
+    assert not planner.path
+    assert b.fork==(-4,64,2)
+
+
+def test_dry_fork_beats_pacing_even_if_revisited():
+    env,g=scene('explore')
+    e,s=env.expert,env.state
+    choose(env)
+    planner=e.guard.exits
+    e.exit_origin=(.5,-6.)
+    for x in range(-6,0):planner.visits[(x,64,0)]=(4,300)
+    planner.plan(e,s,'loop',None,(-5,64,0))
+    assert planner.path[-1]==(-5,64,0)
