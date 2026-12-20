@@ -1,0 +1,69 @@
+{
+  "verified": true,
+  "valid": true,
+  "active": 1092,
+  "marks": [
+    [
+      "原木入包",
+      14
+    ],
+    [
+      "木板",
+      26
+    ],
+    [
+      "工作台",
+      32
+    ],
+    [
+      "放工作台",
+      35
+    ],
+    [
+      "木剑",
+      36
+    ],
+    [
+      "木镐",
+      37
+    ],
+    [
+      "煤入包",
+      257
+    ],
+    [
+      "制火把",
+      264
+    ],
+    [
+      "下挖",
+      1100
+    ],
+    [
+      "井内封顶",
+      1102
+    ],
+    [
+      "放火把",
+      1106
+    ],
+    [
+      "活到23800刻",
+      2593
+    ]
+  ],
+  "error": "",
+  "task": "survive_day",
+  "seed": 46788173,
+  "steps": 2618,
+  "legacy_pick": false,
+  "success": true,
+  "success_key": "t24000",
+  "success_step": 2593,
+  "full_chain": true,
+  "died": false,
+  "alive_end": true,
+  "evidence": true,
+  "reason": "",
+  "unique_frames": 1107
+}

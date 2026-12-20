@@ -1,14 +1,14 @@
 {
-  "completed": 4,
+  "completed": 5,
   "total": {
-    "seen": 1,
-    "coal": 1,
-    "made": 1,
-    "sealed": 2,
-    "lit": 0,
-    "stable": 0,
-    "day": 3,
-    "chain": 0
+    "seen": 2,
+    "coal": 2,
+    "made": 2,
+    "sealed": 3,
+    "lit": 1,
+    "stable": 1,
+    "day": 4,
+    "chain": 1
   },
   "results": [
     {
@@ -541,6 +541,187 @@
         "采煤与拾取": "ORE4.html",
         "深坑边缘反应": "EDGE4.html",
         "最长连续原地转向": "SPIN4.html"
+      }
+    },
+    {
+      "order": 5,
+      "seed": 46788173,
+      "steps": 2618,
+      "ticks": 23999,
+      "seconds": 545.13,
+      "life": 20.0,
+      "food": 20.0,
+      "died": false,
+      "death": null,
+      "seen": true,
+      "coal": true,
+      "made": true,
+      "sealed": true,
+      "lit": true,
+      "stable": true,
+      "chain": true,
+      "day": true,
+      "stone_attempts": 16,
+      "ore_attempts": 2,
+      "inventory": {
+        "log": 4.0,
+        "crafting_table": 1.0,
+        "planks": 16.0,
+        "stick": 8.0,
+        "wooden_sword": 1.0,
+        "wooden_pickaxe": 2.0,
+        "cobblestone": 3.0,
+        "coal": 1.0,
+        "torch": 4.0,
+        "dirt": 45.0
+      },
+      "torch_count": 4,
+      "light": [
+        {
+          "placed": 1106,
+          "stock": [
+            4.0,
+            3.0,
+            3.0
+          ],
+          "returned": null,
+          "at_end": 42.2,
+          "baseline": 7.2,
+          "later": 42.2,
+          "stable": true
+        }
+      ],
+      "events": {
+        "原木入包": {
+          "step": 14,
+          "tick": 192
+        },
+        "木板": {
+          "step": 26,
+          "tick": 544
+        },
+        "工作台": {
+          "step": 32,
+          "tick": 592
+        },
+        "放工作台": {
+          "step": 35,
+          "tick": 624
+        },
+        "木剑": {
+          "step": 36,
+          "tick": 640
+        },
+        "木镐": {
+          "step": 37,
+          "tick": 656
+        },
+        "煤入包": {
+          "step": 257,
+          "tick": 3280
+        },
+        "制火把": {
+          "step": 264,
+          "tick": 3344
+        },
+        "下挖": {
+          "step": 1100,
+          "tick": 11784
+        },
+        "井内封顶": {
+          "step": 1102,
+          "tick": 11864
+        },
+        "放火把": {
+          "step": 1106,
+          "tick": 11904
+        },
+        "活到23800刻": {
+          "step": 2593,
+          "tick": 23800
+        },
+        "备木": {
+          "step": 25,
+          "tick": 536
+        },
+        "双镐": {
+          "step": 38,
+          "tick": 672
+        },
+        "挖煤动作": {
+          "step": 256,
+          "tick": 3232
+        },
+        "挖煤入包": {
+          "step": 257,
+          "tick": 3280
+        },
+        "选址": {
+          "step": 1096,
+          "tick": 11704
+        },
+        "封顶照明": {
+          "step": 1106,
+          "tick": 11904,
+          "luma": [
+            7.2,
+            41.9
+          ]
+        },
+        "全天": {
+          "step": 2618,
+          "tick": 23999
+        },
+        "持续照明": {
+          "step": 1106,
+          "tick": 11904
+        },
+        "感知岩石": {
+          "step": 165,
+          "tick": 1808
+        },
+        "发现煤矿": {
+          "step": 255,
+          "tick": 3176
+        },
+        "锁定煤矿": {
+          "step": 255,
+          "tick": 3176
+        },
+        "最长原地转向": {
+          "step": 955,
+          "tick": 10464
+        }
+      },
+      "stats": {
+        "seen_steps": 6,
+        "coal_goal": 1,
+        "coal": 1,
+        "torch": 4
+      },
+      "cuts": [],
+      "remembered": 3,
+      "spin": 6,
+      "reversals": 2,
+      "drop": 0,
+      "risk": {
+        "floor": 73
+      },
+      "edge_steps": 73,
+      "rim_moves": 0,
+      "escaped": 0,
+      "post_life_steps": 0,
+      "post_life_ore": 0,
+      "verified": true,
+      "images": 1107,
+      "spawn": [
+        44.5,
+        66.0,
+        212.5
+      ],
+      "clips": {
+        "采煤与拾取": "ORE5.html",
+        "封顶后点灯": "LIGHT5.html"
       }
     }
   ]

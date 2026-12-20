@@ -4,6 +4,8 @@
 
 [新五图结果及回放](evidence/README.md) · [十项教师准备度](READINESS.md) · [源码树](src/mc_rl/teachers/) · [分工及训练预算](../TEAM_HANDOFF.md)
 
+五张新图中有 4 局全天存活，但只有 1 局完成从采煤到封顶照明的完整过程。组员排查坑沿转向时可运行 `python route3_128/inspect_edge.py`，无需启动游戏。
+
 ## 在仓库根目录执行
 
 使用已装好课程依赖的 Linux 或 WSL 环境，Python 3.8。实机需要课程提供的 MineRL wheel、Java 及 xvfb-run，按[作业环境说明](src/Homework2-Minecraft.md)配置。本目录没有重新分发安装包、运行时或模型权重。
