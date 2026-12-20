@@ -1,0 +1,4 @@
+snapshot,run,spawn_x,spawn_y,spawn_z,ticks,steps,seconds,hp,food,logs,first_log_tick,fourth_log_tick,table,sword,picks,second_pick_tick,meat,initial_turns,initial_stationary_turns,max_turns,max_turn_from,max_turn_to,cover_top_steps,stone_chops,coal,torch,sealed,decisions_sha256
+52299fa,route3-128-day-8101001-20261220-01,189.5,72.0,-130.5,23997,2855,699.66,20.0,20.0,4,2712,3008,1,1,2,3136,2,42,42,42,165,206,0,2,0,0,True,309774788f86857856d4010aa7474512996730acdd13472dabbc4856c2632399
+0618b90,route3-128-recovery-8101001-20261220-01,186.5,72.0,-133.5,23999,2868,1040.26,20.0,20.0,4,2216,2584,1,1,2,2744,2,6,5,11,605,615,0,0,0,0,False,f1b1abdf44eb2bef7ca4df5c010d9c6231f8803a8b5c4d55211a86c8ed5f46d0
+f3e1b65,route3-128-recovery-8101001-20261220-02,186.5,72.0,-130.5,23999,2859,1746.41,20.0,20.0,4,584,4928,1,1,2,5064,2,6,6,1537,1323,2859,0,0,0,0,False,361a2e3ba70e260116a8361315cb42252c26f0f9a6c0f50c5e6859d9b886f6fb
