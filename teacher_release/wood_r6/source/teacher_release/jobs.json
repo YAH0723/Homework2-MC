@@ -1,0 +1,10 @@
+[
+  {
+    "task": "wood",
+    "seed": 7526,
+    "steps": 1200,
+    "split": "dev",
+    "goal_logs": 3,
+    "validation_group": "new_seed_3logs"
+  }
+]
