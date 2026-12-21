@@ -1,5 +1,11 @@
 # 路线三 · 128 画面与 33 个宏动作
 
+## 第二批 · 同地图换任务与训练开局实验
+
+**先完成各自的第一批 03 版。** 第二批用独立新目录，每人 30 局，前 4 局包含在内。训练图尝试换点，验证图自然出生。改点数据单列，未进入训练。请直接打开自己的任务卡看逐图分工、命令、复核重点和交回要求。
+
+[第二批总说明](team02/README.md) · [A 本机](team02/A.md) · [B 组员一](team02/B.md) · [C 组员二](team02/C.md) · [下载第二批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team02/MC-Team02.zip) · [开局实测](team02/SMOKE.md)
+
 ## 三机采集 · 树冠脱困版 03 · 第一批全量重采
 
 [下载同版 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [B、C 组操作说明](BATCH01.md) · [校验值](MC-Team01-run.zip.sha256) · [90 局分工](schedule.csv)
