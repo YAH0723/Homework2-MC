@@ -2,6 +2,7 @@
 import csv, hashlib, html, json, os, shutil, sys, time, traceback
 from pathlib import Path
 from runner.liveutil import atomic
+from capture_version import REFERENCE, batch
 
 base = Path(__file__).resolve().parent
 names = dict(zip('explore wood craft tools hunt eat shelter torch nightfall survive_day'.split(),
@@ -47,13 +48,21 @@ def render(machine,run,target,state):
         if (folder/'ready.json').is_file():
             s=read(folder/'summary.json'); c=read(folder/'checked.json')
             assert c['verified'] and (name,seed,machine)==(s['task'],s['seed'],s['machine'])
+            assert s['snapshot']==REFERENCE and s['batch']==batch(machine)
+            motion=read(folder/'motion.json')
             mirror(folder,target/rel)
             n+=1;hits+=int(c['valid']);steps+=s['steps'];ticks+=s['ticks']
             url=rel.as_posix()+'/REVIEW.html#step='
             label='达标' if c['valid'] else ('死亡' if c['died'] else '未达标')
             line+=f'<td><a class="{"ok" if c["valid"] else "bad"}" href="{url}1" target="_blank">{label} · 回放</a></td><td>{s["steps"]:,}</td><td>{s["ticks"]:,}</td><td>{s["episode"]["score"]:g}</td><td>'
             line+=' '.join(f'<a target="_blank" href="{url}{i}">{html.escape(k)}</a>' for k,i in c['marks'])+'</td>'
-        elif state=='running' and (name,seed)==(cur.get('task'),cur.get('seed')):
+            tags=[]
+            for key,caption in [('hold','连蹲'), ('still','静止'), ('local','局部停留')]:
+                count,idx=motion['best'][key]
+                if key in motion['flags']:
+                    tags.append(f'<a class="bad" href="{url}{max(1,idx-2)}" target="_blank">{caption} {count} 步</a>')
+            if tags:line+='<br>待复核　'+' · '.join(tags)
+        elif state=='running'  and (name,seed)==(cur.get('task'),cur.get('seed')):
             line+='<td colspan="5">正在采集</td>'
             panel=f'第 {j["order"]} 局 · {names[name]} {seed} · 重置地图或核验中'
             if seed==now.get('seed') and name==now.get('task'):
@@ -70,17 +79,18 @@ def render(machine,run,target,state):
         table.append(line+'</tr>')
     label={'running':'运行中','finished':'结束','interrupted':'中断，请查看 run.log','paused':'已暂停'}[state]
     refresh='<meta http-equiv="refresh" content="5">' if state=='running' else ''
-    title=f'第 1 批 · {machine} 组教师示范 · 已筛查出生点'
+    version=REFERENCE[:12]
+    title=f'{machine} 组 · 树冠脱困版 03 · 全 30 局重采 · {version}'
     page=f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">{refresh}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
     <style>body{{max-width:1180px;margin:auto;padding:22px;background:#f4f5ee;color:#153d35;font:16px/1.6 "Microsoft YaHei",sans-serif}}h1,h2,p{{margin:6px 0}}small{{color:#526460}}main,section{{background:white;border:1px solid #dce1dc;border-radius:14px;padding:18px;margin:16px 0;overflow:auto}}main{{display:flex;gap:24px;align-items:center}}img{{image-rendering:pixelated;border-radius:8px}}table{{border-collapse:collapse;font-size:14px;width:100%}}td,th{{text-align:left;padding:8px;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3ebe5}}td:last-child{{white-space:normal;min-width:165px}}a{{display:inline-block;color:#196959;text-decoration:underline;text-underline-offset:3px}}.ok,.bad{{font-weight:bold}}.bad{{color:#a14616}}progress{{width:100%;accent-color:#247c5e}}@media(max-width:720px){{main{{flex-wrap:wrap}}img{{max-width:100%;height:auto}}}} </style>
     <small>路线三 / 128×128 / 33 个宏动作 / 重复 8　·　{time.strftime('%Y-%m-%d %H:%M:%S')}　·　{label}</small>
     <h1>{title}</h1><b>已核验 {n}/30　目标达标 {hits}　已完成 {steps:,} 步 / {ticks:,} 刻</b>
     <progress value="{n}" max="30"></progress><main>{panel or ('切换地图或复核回放中' if state=='running' else label)}</main>
-    <small>运行时每 5 秒刷新。点击回放或里程碑跳转。计数包含失败轨迹，未筛选。火把放置事件需另查回包。</small>
+    <small>运行时每 5 秒刷新。点击回放或里程碑跳转。计数包含失败轨迹，未筛选。已排除封顶等待。未封顶时连续原地蹲伏 ≥8 步、静止 ≥48 步或 3×3 格内停留 ≥96 步会标出复核入口。停留可能是挖矿等正常动作。</small>
     <section><table><tr><th>局</th><th>任务</th><th>种子</th><th>用途</th><th>完整回放</th><th>决策</th><th>刻</th><th>分数</th><th>里程碑</th></tr>{''.join(table)}</table></section></html>"""
     atomic(run/'PROGRESS.html',page)
     if target!=run:
-        for name in ('jobs.json','progress.json','batch.state'):
+        for name in ('jobs.json','progress.json','batch.state','version.json'):
             if (run/name).is_file():atomic(target/name,(run/name).read_text())
         atomic(target/'PROGRESS.html',page)
 

@@ -1,14 +1,16 @@
 """Team01, one frozen teacher and three disjoint queues. No student training."""
-import argparse, csv, fcntl, hashlib, json, os, sys, time
+import argparse, csv, fcntl, json, os, sys, time
 from pathlib import Path
 from collections import Counter
 from collect import (Pilot, Expert, make_base_factory, TEACHERS, MACROS, EVAL_SEEDS,
                      jobs_for, capture, build, checked, store)
 
 from gate_rules import require_clearance
-LEGACY='64e15d714b6df0573440ff615c548b392207750bd91c72e1d66fc2d071acddcd'
+from quality import annotate
+from capture_version import check_capture, batch, digest
 HERE=Path(__file__).resolve().parent
-ID=hashlib.sha256((HERE/'frozen.sha256').read_bytes()).hexdigest()
+ID=check_capture()
+PACKAGE=digest(HERE/'frozen.sha256')
 def read(f):return json.loads(f.read_text(encoding='utf-8'))
 def table(name):
     with (HERE/name).open(encoding='utf-8-sig') as f:return list(csv.DictReader(f))
@@ -30,17 +32,20 @@ def roster(machine):
     assert [int(r['order']) for r in part]==list(range(1,31))
     assert [r['task'] for r in part if r['stage']=='pilot']==['wood','tools','eat','torch']
     return [dict(task=r['task'],seed=int(r['seed']),round=int(r['order']),split=r['split'],
-                 stage=r['stage'],machine=machine,batch='Team01',snapshot=ID) for r in part]
+                 stage=r['stage'],machine=machine,batch=batch(machine),snapshot=ID) for r in part]
 
 def folder(run,j):return run/'demo'/(j['task']+'-'+str(j['seed']))
 def resume(p,j,deep=False):
     if not (p/'ready.json').is_file():return False
     meta=read(p/'summary.json')
     stored=read(p/'ready.json')['job']
-    assert stored in (j,dict(j,snapshot=LEGACY)) and all(meta[k]==v for k,v in stored.items()),p
+    assert stored == j and all(meta[k]==v for k,v in stored.items()),p
     assert all((p/n).is_file() for n in ('demo.npz','actions.jsonl','decisions.jsonl','REVIEW.html','replays/teacher.npz')),p
     audit=read(p/'checked.json')
     assert audit['verified'] and audit['seed']==j['seed'] and audit['task']==j['task']
+    if deep:
+        from quality import inspect
+        assert read(p/'motion.json')==inspect(p/'decisions.jsonl')
     if deep:assert json.loads(json.dumps(checked(p)))==audit,p
     return True
 
@@ -61,18 +66,25 @@ def inventory(run,jobs,deep=False):
     return done
 
 def run_team(mode,name,jobs,run):
+    plan=run/'jobs.json'
+    if (plan.exists() and read(plan)!=jobs) or (not plan.exists() and (run/'demo').exists()):
+        raise SystemExit(f'{run} 已存在旧版或不匹配的原片。请将新版解压到全新目录，保留旧 results。')
     if mode=='check':
+        print('树冠脱困版 03',batch(name),'共享采集快照',ID,'启动包清单',PACKAGE)
         print('出生资源筛查与清单核验通过',name,'128×128 / 33 / repeat=8','教师和清单',ID)
         for j in jobs:print(j['round'],j['stage'],j['task'],j['seed'])
         return
     if mode=='verify':
         if not run.is_dir():raise SystemExit('没有待核验的目录')
-        inventory(run,jobs,True)
+        done=inventory(run,jobs,True)
+        if len(done)!=len(jobs):
+            print('部分核验，尚未完成全组采集')
         return
-    plan=run/'jobs.json'
     if mode=='rest' and not all(resume(folder(run,j),j) for j in jobs[:4]):
         raise SystemExit('请先完成本机首四局')
     run.mkdir(parents=True,exist_ok=True)
+    store(run/'version.json',dict(batch=batch(name),snapshot=ID,
+                                  source=digest(HERE/'source.sha256'),package=PACKAGE))
     os.chdir(run)
     if plan.exists():assert read(plan)==jobs,'本目录对应另一版清单'
     else:store(plan,jobs)
@@ -98,6 +110,7 @@ def run_team(mode,name,jobs,run):
             assert all(s[k]==v for k,v in j.items()),p
             if not (p/'REVIEW.html').exists():build(p)
             v=checked(p,write=True)
+            annotate(p)
             store(p/'ready.json',dict(job=j,verified=True,valid=v['valid'],end=time.time()))
             inventory(run,jobs)
     finally:

@@ -16,7 +16,7 @@
   607
  ],
  "known_overlap": 0,
- "teacher_manifest_sha256": "f438fd84dbb85ac7b60f1533aa6c5bba04d4399da56e16996a0afee025cdc80a",
+ "teacher_manifest_sha256": "3d7995808c4e90b63f6fba89f11f7077e476b71328250d29db318aea80387d33",
  "plan_sha256": "2849f01d1ef1bd933a331250cdbeefa908e805e37680e0aa32288ace75e55eab",
  "screen": {
   "scanned": 90,
@@ -37,5 +37,8 @@
  "previous_plan": "5096d5fea7578861f3b89a02a20ba40a13395ee1804d464780c95c0481cc3215",
  "replacement_rng": 2026122117,
  "resources_sha256": "b964d71717f58d0648dd00f258e9e40bda34fbd7a068359438993a12c9d7ca92",
- "screening_sha256": "ab04942c68ee0ec790b423e00cdda9c3ea7db3df9d192fd3bdbaece922c2cc8e"
+ "screening_sha256": "ab04942c68ee0ec790b423e00cdda9c3ea7db3df9d192fd3bdbaece922c2cc8e",
+ "screening_teacher_manifest_sha256": "f438fd84dbb85ac7b60f1533aa6c5bba04d4399da56e16996a0afee025cdc80a",
+ "capture_reference": "c8bd282e27788bf5efcd5625171a4a2227dff58b21a19c43b5690469e07ad3d2",
+ "source_manifest_sha256": "44967244ac350c76567822c6c7306ca5368d68bfac02a05eb2649ae7f4787182"
 }

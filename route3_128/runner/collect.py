@@ -70,7 +70,7 @@ def capture(env,job,out):
                 ox,oy,oz=terrain.origin
                 edge=dict(origin=terrain.origin,support=terrain.rim,
                           ground=terrain.block(ox,oy-1,oz))
-                if terrain.rim or edge['ground']==1 or 'veto_risk' in teacher.step_note or 'rim_exit' in teacher.step_note:
+                if teacher.route_phase in ('主动下树','逐层下树','重选出口') or terrain.rim or edge['ground']==1 or 'veto_risk' in teacher.step_note or 'rim_exit' in teacher.step_note:
                     # The full collision grid is kept separately, aligned by pre-action step.
                     import base64,zlib
                     edge['grid8']=base64.b64encode(zlib.compress(np.asarray(terrain.grid,dtype=np.int8).tobytes())).decode('ascii')

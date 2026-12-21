@@ -9,6 +9,7 @@ from mc_rl.woodcraft import WoodSkills, face_cell
 from mc_rl.approach import Approach
 from mc_rl.terrain import Terrain
 from mc_rl.contact import veto
+from mc_rl.canopy import Descent
 from mc_rl.day_safety import roof_action, roof_face, LavaRetreat, ShaftLight, airborne, safe_motion, rim_departure
 from mc_rl.fieldwork import Field, shaft_site, site_search, shaft_layers, roof_stock, SHAFT_FLOOR
 from mc_rl.site_choice import Workbench, landing_check
@@ -56,6 +57,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.roof_turns=0
         self.roof_lowered=False
         self.lava=LavaRetreat()
+        self.descent=Descent()
         self.rim_heading=None
         self.sight=TeacherSight()
         self.prev=self.at_start=None
@@ -433,6 +435,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.guard.note={}
         self.prev_no_gain=self.prev is not None and s['log']<=self.prev['log']
         before, prior_lock, prior_ray = self.prev, self.grove.lock, self.aim_log
+        self.descent.observe(self,s,before,self.route_phase)
         self.observe_result(s,mem)
         self.confirm_strike()
         self.at_start=before
@@ -505,6 +508,9 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         elif (self.rim_heading or (self.still>=4 and self.terrain and self.terrain.rim)) and (recovery:=rim_departure(self,s)):
             self.teacher.plan='先从边缘回到有支撑的地面'
             move=recovery
+        elif (descent:=self.descent.choose(self,s,p)):
+            self.teacher.plan='脱离树冠后恢复原任务'
+            move=descent
         elif name in ('nightfall','survive_day'):
             move=self.survival_strategy(s,p,mem,t,bool(s['food']<19 and s['meat']))
         else:
@@ -533,6 +539,8 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
                 move=self.note('庇护复核','留在井内复查状态','sneak')
             else:
                 move=self.teacher.travel(s) or self.explore_route(s,p,'调整站位')
+        if self.descent.holds>=2 and move=='sneak' and self.route_phase=='脱困':
+            move=self.descent.replan(self,s)
         retreat=self.lava.choose(self,s,p,move)
         if retreat:
             self.teacher.plan='避开可见岩浆，确认安全后再恢复任务'

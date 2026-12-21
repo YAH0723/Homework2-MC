@@ -31,7 +31,7 @@ def jump_risk(t,s,length):
     return None
 
 
-def shelf_stop(t,s,offset,*,allow_step=False):
+def shelf_stop(t,s,offset,*,allow_step=False,settled=False):
     """Cardinal walk to a supported shelf, never a jump out over a void.
 
     The body must already touch this exact shelf. For a one-block riser
@@ -43,7 +43,10 @@ def shelf_stop(t,s,offset,*,allow_step=False):
     dx,dz=round(-math.sin(math.radians(yaw))),round(math.cos(math.radians(yaw)))
     x,y,z=t.origin
     side=s['z']-z if dx else s['x']-x
-    if not .32<=side<=.68:return False
+    # Preserve drift clearance on risers and moving starts. For a settled
+    # approach into a full-height stop, the body needs 0.30 on either side.
+    narrow = not .32<=side<=.68
+    if narrow and (not settled or not .301<=side<=.699):return False
     a,b=x+dx,z+dz
     if (a,y,b) not in t.rim or not t.stand(a,y,b):return False
     if not all(t.block(x,y+h,z)==1 for h in (0,1)):return False
@@ -53,7 +56,7 @@ def shelf_stop(t,s,offset,*,allow_step=False):
     hard=(2,4,5,6,9)
     if t.block(a+dx,y,b+dz) not in hard:return False
     if t.block(a+dx,y+1,b+dz) not in hard:
-        if not allow_step or not t.stand(a+dx,y+1,b+dz):return False
+        if narrow or not allow_step or not t.stand(a+dx,y+1,b+dz):return False
         if t.block(a+2*dx,y,b+2*dz) not in hard or not t.stand(a+2*dx,y+1,b+2*dz):return False
         if t.block(a,y+2,b)!=1:return False
     if encounter(t,s,offset,2.3) or lava_contact(t,s,offset,2.3):return False
@@ -90,6 +93,11 @@ def _dry_exit(t,s,offset):
     return True
 
 
+def _settled(e,s):
+    last = getattr(e,'at_start',None)
+    return bool(last and e.still>=4 and all(abs(last[k]-s[k])<.001 for k in 'xyz'))
+
+
 def rim_departure(e,s):
     """A short, revalidated turn commitment, never an exception for the next pit."""
     t=e.terrain
@@ -106,7 +114,7 @@ def rim_departure(e,s):
         until=now+64
         candidates=[0]+[v for n in range(15,181,15) for v in (n,-n)]
     for offset in candidates:
-        shelf=shelf_stop(t,s,offset,allow_step=True)
+        shelf=shelf_stop(t,s,offset,allow_step=True,settled=_settled(e,s))
         if not shelf and not _dry_exit(t,s,offset):continue
         x,z=project(s,offset,1.0 if shelf else 1.7)
         if e.guard.risk((x,z),now):continue
@@ -267,11 +275,17 @@ def safe_motion(e,s,move):
     # even as its centre crosses another empty column at a corner.
     if (move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop'
             and (_dry_exit(t,s,180 if move=='back' else 0)
-                 or (move=='forward' and e.step_note.get('rim_shelf') and shelf_stop(t,s,0,allow_step=True)))):
+                 or (move=='forward' and e.step_note.get('rim_shelf') and shelf_stop(t,s,0,allow_step=True,settled=_settled(e,s))))):
         e.step_note.update(rim_exit=True,rim_support=t.rim)
         return move
     risk=stride_risk(t,s,move)
     if not risk:return move
+    if (risk==('drop',(t.origin[0],t.origin[2])) and t.rim
+            and e.step_note.get('tree_move')==move):
+        from mc_rl.canopy import check_path
+        if check_path(t,s,0,move=='forward_jump')==e.step_note.get('tree_landing'):
+            e.step_note['rim_exit']=True
+            return move
     if risk==('drop',(t.origin[0],t.origin[2])) and t.rim:
         escape=rim_departure(e,s)
         if escape:return escape

@@ -1,10 +1,17 @@
 # Minecraft 生存课程小组项目
 
-## 三机采集 · 第一批 90 张出生地均已筛查
+## 三机采集 · 树冠脱困版 03 · 第一批全量重采
 
-[操作说明与迁移](route3_128/BATCH01.md) · [下载筛查版采集包](https://github.com/YAH0723/Homework2-MC/raw/refs/heads/main/route3_128/MC-Team01-run.zip) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [分工](route3_128/schedule.csv) · [资源表](route3_128/resources.csv)
+[下载同版 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [B、C 组操作说明](route3_128/BATCH01.md) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [90 局分工](route3_128/schedule.csv)
 
-重新下载并解压进入 MC-Team01-screened。请停用旧版 64e15d714b6d，在新目录用 `bash team.sh check B` 或 `bash team.sh check C` 校验。新版本号以 aca2f6ff2f2f 开头。已采过的组员先看迁移说明。各自只跑一组，A 本机、B 组员一、C 组员二，各 30 张。解压后在课程环境执行 `bash batch01.sh B` 或 `bash batch01.sh C`。打开 results/组别/PROGRESS.html 看进度和回放。后续 270 局尚未启动。
+**A 组已启动。B、C 组各从第 1 局重跑 30 局。** 旧程序先在地图之间停下，保留旧目录。把新包单独解压，进入 `MC-Team01-canopy03`，在已配置好的课程 Linux 或 WSL 终端运行自己的一条命令。
+
+|组别|启动|实时进度和回放|
+|---|---|---|
+|B 组员一|`bash batch01.sh B`|`results/B/PROGRESS.html`|
+|C 组员二|`bash batch01.sh C`|`results/C/PROGRESS.html`|
+
+三组共享快照前缀 **`c8bd282e2778`**。只保留本批新版作为训练候选。不要导入旧结果，不启动训练或后续批次。
 
 ## 以下为历史交接与单项开发说明
 
