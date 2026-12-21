@@ -1,73 +1,20 @@
-# Minecraft 生存课程小组项目
+# 第三批 · C 组先行包 · 100 局
 
-## 采集版 04 · B 组接着第 5 局跑
+[下载 MC-Team03-C.zip](https://raw.githubusercontent.com/YAH0723/Homework2-MC/team03-first-c/route3_128/team03-first/MC-Team03-C.zip) · [下载校验文件](https://raw.githubusercontent.com/YAH0723/Homework2-MC/team03-first-c/route3_128/team03-first/MC-Team03-C.zip.sha256) · [100 张正式分工表](https://raw.githubusercontent.com/YAH0723/Homework2-MC/team03-first-c/route3_128/team03-first/C.csv) · [预筛明细](https://raw.githubusercontent.com/YAH0723/Homework2-MC/team03-first-c/route3_128/team03-first/screening.csv)
 
-**已采完的局全部保留，包括任务未达标的完整记录。** 04 只补充已有火把时的进食计划文字。全天和入夜都使用这个修复。已完成整批的同学不要重跑。
+仅限 C 组。已经真实预筛 155 张图，原计划保留 60 张，补换 40 个位置。全部自然出生，共 78 张训练候选图、22 张验证图。教师 04，128×128，33 个宏动作，重复 8。组清单指纹 0e20fa5315fb。第一局 wood / 991627291。
 
-[第一批下载与续采步骤](route3_128/BATCH01.md) · [第一批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [校验文件](route3_128/MC-Team01-run.zip.sha256) · [90 局分工](route3_128/schedule.csv)
-
-B 组请保留整个 `MC-Team01-canopy03`。把新包解压到它旁边，在新目录 `MC-Team01-canopy04` 中执行 `bash resume-B.sh`。脚本先核验前 4 局，再从第 5 局 `survive_day / 458710851` 开头重采。找不到旧目录、局数不等于 4 或校验失败都会停止。**首次迁移不要直接执行普通启动命令。** 其他进度或目录名请看[接续说明](route3_128/BATCH01.md)。
-
-新采集快照 `2bd7a9b0ee8b`，保留局仍标 `c8bd282e2778`。分组、任务、地图、128×128、33 宏动作和重复 8 均不变。不要在含结果的旧目录原地覆盖工具。
-
-## 第二批 · 同地图换任务与训练开局实验
-
-**先完成各自的第一批。** 第二批用独立新目录，每人 30 局，前 4 局包含在内。训练图尝试换点，验证图自然出生。改点数据单列，未进入训练。请直接打开自己的任务卡看逐图分工、命令、复核重点和交回要求。
-
-[第二批总说明](route3_128/team02/README.md) · [A 本机](route3_128/team02/A.md) · [B 组员一](route3_128/team02/B.md) · [C 组员二](route3_128/team02/C.md) · [下载第二批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team02/MC-Team02.zip) · [开局实测](route3_128/team02/SMOKE.md)
-
-## 以下为历史交接与单项开发说明
-
-**2026-12-20 · 接手请先看 [路线三教师与采集入口](route3_128/README.md) 和 [小组分工](TEAM_HANDOFF.md)。** 当前开发版本使用十个独立教师、原生 128×128 和 33 个宏动作。拉取后先运行 `python route3_128/verify.py`，再按任务小批试采。仓库根目录仍保留此前的模型与工具。
-
-[新五图结果及回放](route3_128/evidence/README.md) · [十项准备度](route3_128/READINESS.md) · [进度](PROJECT_STATUS.md) · [P4 正式评测](P4_EVALUATION.md)
-
-## 历史教师与学生入口
-
-以下根目录操作、脚本和模型属于前期版本。新采集统一使用上面的 route3_128 入口。
-
-[第 16 版实际路线](runs/day-nav-17/ROUTE_16.html) · [完整中文解说](runs/day-nav-16/NARRATED.html) · [下载各版原始数据](TEACHER_ARCHIVES.md) · [全部进度](PROJECT_STATUS.md)
-
-在已经配置好课程环境的 Linux 或 WSL 中，运行 `bash scripts/run_day_teacher.sh 86243` 可新开一局开发图，自动保留回放。只看旧回放请直接打开本地 HTML。
-
-[44 局教师回放](TEACHER_EPISODES.md) · [路线 3 训练方案](ROUTE3_TRAINING_PLAN.md) · [采集与实测](ROUTE3_CAPTURE.md) · [正式结果](P4_EVALUATION.md) · [组员基线](results/public_baselines_ar1_4483053/BASELINE_REPORT.md)
-
-## 本地启动
-
-在 Linux x86_64 或 WSL2 的 Linux 家目录克隆仓库，按课程说明准备 Python 3.8 及依赖。运行真实 MineRL 时，从课程渠道获取对应 wheel。单元测试和 Mock 可先于真实环境安装运行。[课程安装说明](Homework2-Minecraft.md)
+把 ZIP 和同名 SHA256 放到一个新的 Linux 或 WSL 空目录，激活之前的课程环境，结束其他 Java 游戏，预留 12 GiB，按顺序执行。
 
 ```bash
-git clone https://github.com/YAH0723/Homework2-MC.git
-cd Homework2-MC
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python scripts/mcrl.py --help
+sha256sum -c MC-Team03-C.zip.sha256 &&
+unzip -n MC-Team03-C.zip &&
+cd MC-Team03-C/team03 &&
+bash batch03.sh C
 ```
 
-先运行 `python -m scripts.verify_handoff` 离线核对数据。下面仅演示历史 P3.3 和旧部署入口，正式模型请按交接说明加载。
+在这个目录执行 `explorer.exe .`，打开 `results/C/PROGRESS.html` 看实时画面和回放。已核验失败局计入 100 局。不要覆盖旧目录，不要运行父目录的第一批脚本，不用再预筛。只有预筛合格才能入选，实际开局仍可能不同。
 
-```bash
-python - <<'PY'
-from mc_rl.models import load_checkpoint
-from submission import agent
-
-model, meta = load_checkpoint("runs/p3-3-1796575603611/dagger/bc.pt", device="cpu")
-print("P3.3 candidate:", type(model).__name__)
-print("Submission entry point:", type(agent).__name__)
-PY
-```
-
-## 项目文件
-
-| 内容 | 位置 |
-|---|---|
-| 训练入口、策略和环境封装 | [scripts/mcrl.py](scripts/mcrl.py)、[mc_rl](mc_rl/)、[survive_day](survive_day/) |
-| 默认提交入口及其权重 | [submission.py](submission.py)、[weights/policy.pt](weights/policy.pt) |
-| P3.3 综合 DAgger 候选 | [候选权重](runs/p3-3-1796575603611/dagger/bc.pt)、[聚合示范](runs/p3-3-1796575603611/dagger/aggregated.npz) |
-| 训练、评估和候选选择依据 | [实验目录](runs/p3-3-1796575603611/)、[实验分析](P3_3_ANALYSIS.md) |
-| 自动教师与样本审核 | [采集](scripts/collect_route3.py)、[配对导出](scripts/export_route3.py)、[验收](scripts/check_route3.py)、[最新回放](runs/day-nav-16/NARRATED.html) |
-| 小组人工示范采集 | [人工采集指南](HUMAN_DEMO_GUIDE.md)、[启动器](scripts/start_human_capture.sh)、[采集窗口](scripts/collect_human.py)、[数据验收](scripts/check_human_demo.py) |
-
-`runs/` 保留研究代码、训练数据、评估记录和代表性回放。部分历史脚本记录原开发机的绝对路径，复跑时需使用自己的环境路径与新实验目录。P3.3 独立实机记录截至 22,643 刻，结果的计时限制和回放情况见分析文档。[P3.3 分析](P3_3_ANALYSIS.md)
-
-组员接受仓库邀请后即可使用上述地址克隆。提交修改时可以从 `main` 建立个人分支，推送后发起 Pull Request。
+- 暂停用 `touch results/C/STOP_AFTER_MAP`，等待当前局结束。恢复前把暂停文件改名，在原目录重新运行 `bash batch03.sh C`。已核验的成功和失败局会跳过，中断前缀留档。
+- 跑完后自动核验，再执行 `bash batch03.sh C pack`。交回 results 中的 4 个 TAR 包及各自的 SHA256，每包 25 局，使用组内渠道传输。
+- 全组版本发布后继续使用本包和原目录，本组任务和版本指纹一致，不重跑这 100 局。不训练模型，不按得分换图。
