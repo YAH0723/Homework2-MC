@@ -5,6 +5,8 @@ from collections import Counter
 from collect import (Pilot, Expert, make_base_factory, TEACHERS, MACROS, EVAL_SEEDS,
                      jobs_for, capture, build, checked, store)
 
+from gate_rules import require_clearance
+LEGACY='64e15d714b6df0573440ff615c548b392207750bd91c72e1d66fc2d071acddcd'
 HERE=Path(__file__).resolve().parent
 ID=hashlib.sha256((HERE/'frozen.sha256').read_bytes()).hexdigest()
 def read(f):return json.loads(f.read_text(encoding='utf-8'))
@@ -12,6 +14,7 @@ def table(name):
     with (HERE/name).open(encoding='utf-8-sig') as f:return list(csv.DictReader(f))
 def roster(machine):
     rows=table('schedule.csv')
+    require_clearance(rows,table('resources.csv'))
     reserve=table('reserved.csv')
     assert len(rows)==90 and len(reserve)==10
     nums=[int(r['seed']) for r in rows+reserve]
@@ -33,7 +36,8 @@ def folder(run,j):return run/'demo'/(j['task']+'-'+str(j['seed']))
 def resume(p,j,deep=False):
     if not (p/'ready.json').is_file():return False
     meta=read(p/'summary.json')
-    assert read(p/'ready.json')['job']==j and all(meta[k]==v for k,v in j.items()),p
+    stored=read(p/'ready.json')['job']
+    assert stored in (j,dict(j,snapshot=LEGACY)) and all(meta[k]==v for k,v in stored.items()),p
     assert all((p/n).is_file() for n in ('demo.npz','actions.jsonl','decisions.jsonl','REVIEW.html','replays/teacher.npz')),p
     audit=read(p/'checked.json')
     assert audit['verified'] and audit['seed']==j['seed'] and audit['task']==j['task']
@@ -47,7 +51,8 @@ def inventory(run,jobs,deep=False):
         if not resume(p,j,deep):continue
         a=read(p/'checked.json')
         s=read(p/'summary.json')
-        done.append(dict(**j,steps=s['steps'],ticks=s['ticks'],score=s['episode']['score'],
+        recorded=dict(j,snapshot=s['snapshot'])
+        done.append(dict(**recorded,steps=s['steps'],ticks=s['ticks'],score=s['episode']['score'],
                          valid=a['valid'],marks=a['marks'],seconds=s['seconds']))
     print(run.name,len(done),'/ 30 已核验，任务达标',sum(x['valid'] for x in done),
           '原始步数',sum(x['steps'] for x in done),'实际进食局数',sum('进食' in dict(x['marks']) for x in done),
@@ -57,7 +62,7 @@ def inventory(run,jobs,deep=False):
 
 def run_team(mode,name,jobs,run):
     if mode=='check':
-        print('离线检查通过',name,'128×128 / 33 / repeat=8','教师和清单',ID)
+        print('出生资源筛查与清单核验通过',name,'128×128 / 33 / repeat=8','教师和清单',ID)
         for j in jobs:print(j['round'],j['stage'],j['task'],j['seed'])
         return
     if mode=='verify':
@@ -66,7 +71,7 @@ def run_team(mode,name,jobs,run):
         return
     plan=run/'jobs.json'
     if mode=='rest' and not all(resume(folder(run,j),j) for j in jobs[:4]):
-        raise SystemExit('请先完成本机首四局并核对三台机器的回放和清单')
+        raise SystemExit('请先完成本机首四局')
     run.mkdir(parents=True,exist_ok=True)
     os.chdir(run)
     if plan.exists():assert read(plan)==jobs,'本目录对应另一版清单'

@@ -10,6 +10,10 @@ exec 8>results/.batch.lock
 flock -n 8 || { echo '本目录已有采集进程'; exit 3; }
 export PYTHONDONTWRITEBYTECODE=1
 bash team.sh check "$m"
+if [[ -f "$out/jobs.json" ]] && grep -q '64e15d714b6d' "$out/jobs.json"; then
+    echo "检测到旧版已采目录。请在新目录解压并按说明导入，勿覆盖旧结果。" >&2
+    exit 1
+fi
 echo "实时进度 $PWD/$out/PROGRESS.html"
 state() { printf '%s\n' "$1" > "$out/.state"; mv "$out/.state" "$out/batch.state"; }
 if [[ -e "$out/STOP_AFTER_MAP" ]]; then echo "暂停中，请先改名 STOP_AFTER_MAP"; exit 0; fi

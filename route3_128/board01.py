@@ -70,7 +70,7 @@ def render(machine,run,target,state):
         table.append(line+'</tr>')
     label={'running':'运行中','finished':'结束','interrupted':'中断，请查看 run.log','paused':'已暂停'}[state]
     refresh='<meta http-equiv="refresh" content="5">' if state=='running' else ''
-    title=f'第 1 批 · {machine} 组教师示范'
+    title=f'第 1 批 · {machine} 组教师示范 · 已筛查出生点'
     page=f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">{refresh}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
     <style>body{{max-width:1180px;margin:auto;padding:22px;background:#f4f5ee;color:#153d35;font:16px/1.6 "Microsoft YaHei",sans-serif}}h1,h2,p{{margin:6px 0}}small{{color:#526460}}main,section{{background:white;border:1px solid #dce1dc;border-radius:14px;padding:18px;margin:16px 0;overflow:auto}}main{{display:flex;gap:24px;align-items:center}}img{{image-rendering:pixelated;border-radius:8px}}table{{border-collapse:collapse;font-size:14px;width:100%}}td,th{{text-align:left;padding:8px;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3ebe5}}td:last-child{{white-space:normal;min-width:165px}}a{{display:inline-block;color:#196959;text-decoration:underline;text-underline-offset:3px}}.ok,.bad{{font-weight:bold}}.bad{{color:#a14616}}progress{{width:100%;accent-color:#247c5e}}@media(max-width:720px){{main{{flex-wrap:wrap}}img{{max-width:100%;height:auto}}}} </style>
     <small>路线三 / 128×128 / 33 个宏动作 / 重复 8　·　{time.strftime('%Y-%m-%d %H:%M:%S')}　·　{label}</small>

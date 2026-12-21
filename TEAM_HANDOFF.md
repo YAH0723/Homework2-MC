@@ -1,12 +1,10 @@
-> **第 1 批暂缓启动，正在复核出生点资源。** 请先不要使用旧版 64e15d714b6d 的队列或下载包。已启动的 B、C 组可在自己的 results/B 或 results/C 目录新建空文件 STOP_AFTER_MAP，本局结束后暂停。保留原片，等待本页的筛查结果和新清单。
-
 # 小组交接
 
-## 第一批 90 局 · 三机采集
+## 三机采集 · 第一批 90 张出生地均已筛查
 
-[操作说明与分工](route3_128/BATCH01.md) · [直接下载采集包](https://github.com/YAH0723/Homework2-MC/raw/refs/heads/main/route3_128/MC-Team01-run.zip) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [全部种子](route3_128/schedule.csv)
+[操作说明与迁移](route3_128/BATCH01.md) · [下载筛查版采集包](https://github.com/YAH0723/Homework2-MC/raw/refs/heads/main/route3_128/MC-Team01-run.zip) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [分工](route3_128/schedule.csv) · [资源表](route3_128/resources.csv)
 
-在课程 Linux 环境解压并进入 MC-Team01，或进入本次提交的 route3_128。每人只跑自己的命令。A 本机用 `bash batch01.sh A`，组员 B 用 `bash batch01.sh B`，组员 C 用 `bash batch01.sh C`。每人 30 张不同地图，原生 128×128，33 宏动作。打开 results/对应字母/PROGRESS.html 看实时进度和回放。批次结束后只回传自己组的原始结果给汇总人。后续 270 局尚未开采。
+重新下载并解压进入 MC-Team01-screened。请停用旧版 64e15d714b6d，在新目录用 `bash team.sh check B` 或 `bash team.sh check C` 校验。新版本号以 aca2f6ff2f2f 开头。已采过的组员先看迁移说明。各自只跑一组，A 本机、B 组员一、C 组员二，各 30 张。解压后在课程环境执行 `bash batch01.sh B` 或 `bash batch01.sh C`。打开 results/组别/PROGRESS.html 看进度和回放。后续 270 局尚未启动。
 
 ## 以下为历史交接与单项开发说明
 
