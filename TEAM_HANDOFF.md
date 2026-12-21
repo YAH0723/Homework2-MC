@@ -1,4 +1,12 @@
-# 小组交接 · 2026-12-20
+# 小组交接
+
+## 第一批 90 局 · 三机采集
+
+[操作说明与分工](route3_128/BATCH01.md) · [直接下载采集包](https://github.com/YAH0723/Homework2-MC/raw/refs/heads/main/route3_128/MC-Team01-run.zip) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [全部种子](route3_128/schedule.csv)
+
+在课程 Linux 环境解压并进入 MC-Team01，或进入本次提交的 route3_128。每人只跑自己的命令。A 本机用 `bash batch01.sh A`，组员 B 用 `bash batch01.sh B`，组员 C 用 `bash batch01.sh C`。每人 30 张不同地图，原生 128×128，33 宏动作。打开 results/对应字母/PROGRESS.html 看实时进度和回放。批次结束后只回传自己组的原始结果给汇总人。后续 270 局尚未开采。
+
+## 以下为历史交接与单项开发说明
 
 **[海岸复测、故障回放和组员实验存档](route3_128/evidence/coast/README.md)** · 日常开发用 33 动作主线。两套不同动作协议的独立教师已移出 main，原始代码和实验记录见链接。
 

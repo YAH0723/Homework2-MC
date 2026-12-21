@@ -33,6 +33,8 @@ class HuntLock:
         self._pending_meat = None
         self._swing_at = None
         self._swings = 0
+        self._strike_anchor = None
+        self._fixed_swings = 0
         self._pursuit_start = 0
         self._last_seen = None
         self._lead = (0., 0.)
@@ -112,28 +114,47 @@ class HuntLock:
         self._last_seen = None
         self._lead = (0., 0.)
         self._swings = 0
+        self._strike_anchor = None
+        self._fixed_swings = 0
         self._swing_at = self._pending_meat = None
         self._seen_tick = getattr(self.mem,'ticks',0)
         self._strike_tick = None
         self._hunt_best = float('inf')
         self.hunt_event = '锁定掉落物' if name in MEAT_DROPS else '锁定猎物'
 
+    def _recent_lead(self, s):
+        if self._preparation:
+            when, target = self._preparation
+            if (self.mem.ticks-when <= 640 and
+                    _distance(tuple(s[k] for k in 'xyz'), target[1]) <= 14):
+                return target
+            self._preparation = None
+
     def remember_during_craft(self, s, p):
-        # A sighting is a lead, not permission to track an invisible mob.
-        seen = self.hunt_candidate(s, p)
+        # Refresh the same animal, even if a second one comes closer.
+        lead = self._recent_lead(s)
+        if lead:
+            seen = self._match_hunt_lead(lead, _visible(s, p))
+        else:
+            seen = self.hunt_candidate(s, p)
         if seen:
             self._preparation = (self.mem.ticks, seen)
 
+    @staticmethod
+    def _match_hunt_lead(lead, visible):
+        name, point, uid = lead
+        matches = [v for v in visible if v[0] == name and
+                   (v[2] == uid if uid is not None else _distance(point, v[1]) <= 2.5)]
+        return min(matches, key=lambda v: _distance(point, v[1]), default=None)
+
     def check_sighting(self, s, p):
-        if not self._preparation or self.prey:
+        if self.prey or not self._recent_lead(s):
             return
         when, target = self._preparation
         self._preparation = None
-        if (not self.hunt_candidate(s, p) and self.mem.ticks - when <= 640
-                and _distance(tuple(s[k] for k in 'xyz'), target[1]) <= 14):
-            self._start_hunt(target, self.hunt_steps)
-            self._seen_tick = when
-            self.prey_until = self.hunt_steps + LOST_STEPS
+        self._start_hunt(target, self.hunt_steps)
+        self._seen_tick = when
+        self.prey_until = self.hunt_steps + LOST_STEPS
 
     def confirm_strike(self):
         # Use the executed macro, not merely the teacher proposal. Capture
@@ -144,11 +165,28 @@ class HuntLock:
             self._hunt_proposal = -100
             self._swing_at = self.prey[1]
             self._swings += 1
+            # Count actual strikes against an unchanged spot only. Do not
+            # count proposals, a moving chase, or a long safety interruption.
+            if (self._strike_anchor is None or _distance(self._strike_anchor,self.prey[1])>.45
+                    or getattr(self.mem,'ticks',0)-(self._strike_tick or 0)>64):
+                self._strike_anchor = self.prey[1]
+                self._fixed_swings = 0
+            self._fixed_swings += 1
             self._strike_tick = getattr(self.mem,'ticks',0)
             self._last_seen = None
             self._lead = (0., 0.)
             # The previous closest approach says nothing about a new chase.
             self._hunt_best = float('inf')
+
+    def _hunt_detour(self,s,phase,reason):
+        # _new_course chooses a heading. relocate also needs a live window
+        # to execute the turn and the subsequent stride.
+        if not getattr(self,'terrain',None) or self.landing:
+            return
+        if self.escape_yaw is None or self.mem.decisions >= self.escape_until:
+            self._new_course(s,False,True)
+            self.escape_until=self.mem.decisions+6
+        return self.relocate(s,phase,reason)
 
     def _chase_level(self,s,point,seen):
         # Use only the last observed position, never the hidden animal table.
@@ -251,14 +289,42 @@ class HuntLock:
             self._last_seen = self.mem.decisions, point
         ray = p.get('ray') or {}
         turn = self._turn_towards(s, math.degrees(math.atan2(-x, z)))
+        equip = (not drop and s['wooden_sword'] and s['hand'] != 'wooden_sword'
+                 and not (getattr(self,'feedback',None) and self.feedback.blocked('equip_sword')))
         identified = self.prey_id is not None and ray.get('id') is not None
         aligned = (ray['id'] == self.prey_id if identified else
                    not turn and abs(d - ray.get('distance', 99)) <= 1.2)
+        if seen and aligned and not identified and not drop:
+            # Without an entity ID a ray alone cannot disambiguate two
+            # overlapping animals. Keep the lock but do not swing blindly.
+            for other, q, uid in _visible(s,p):
+                if other != name or (other,q,uid) == seen:
+                    continue
+                dx,dz = q[0]-s['x'], q[2]-s['z']
+                if (not self._turn_towards(s,math.degrees(math.atan2(-dx,dz)))
+                        and abs(math.hypot(dx,dz)-ray.get('distance',99)) <= 1.2):
+                    aligned = False
+                    self.hunt_event += '·准星歧义'
+                    move=self._hunt_detour(s,phase,'两只动物在准星附近重叠，换站位复核原目标')
+                    if move:return move
+                    break
         if (seen and not drop and aligned
                 and ray.get('type') == name
                 and ray.get('distance', 99) <= 3.15):
-            if s['wooden_sword'] and s['hand'] != 'wooden_sword':
+            if equip:
                 return self.note(phase, '先装备木剑，保留同一目标', 'equip_sword')
+            if (self._fixed_swings >= (6 if s['hand']=='wooden_sword' else 12)
+                    and _distance(self._strike_anchor,point)<=.45
+                    and getattr(self,'terrain',None) and not self.landing):
+                self._fixed_swings=0
+                self.step_note['hunt_reposition']=self.prey_id
+                self.hunt_event+='·复查站位'
+                cells,bad=self.terrain.straight(s,s['yaw']+180,2.4,{})
+                if (not bad and cells and all(self.terrain.stand(*c) for c in cells)
+                        and not self.hazard(s,180) and not self._wet_ahead(s,180)):
+                    return self.note(phase,'同一位置连续挥击，退一步复核原目标','back')
+                move=self._hunt_detour(s,phase,'后方不安全，换角度复核原目标')
+                if move:return move
             self.low_roof = None
             self._hunt_proposal = self.mem.decisions
             self.hunt_event += '·攻击'
@@ -290,10 +356,8 @@ class HuntLock:
             # fresh sighting has priority over the movement watchdog.
             self._hunt_progress=now
             self.hunt_event+='·换位'
-            if getattr(self,'terrain',None):
-                self._new_course(s,False,True)
-                move=self.relocate(s,phase,'接近受阻，换个角度继续追同一目标')
-                if move:return move
+            move=self._hunt_detour(s,phase,'接近受阻，换个角度继续追同一目标')
+            if move:return move
         if getattr(self,'low_roof',None) is not None:
             # Recheck the original animal and corresponding drop on EVERY
             # clearance frame. Don't consume the chase in a nested terrain loop.
@@ -305,7 +369,7 @@ class HuntLock:
             else:
                 move=self.clear_low_roof(s)
                 if move:return move
-        if not drop and s['wooden_sword'] and s['hand'] != 'wooden_sword':
+        if equip:
             return self.note(phase, '先装备木剑，保留同一目标', 'equip_sword')
 
         if not (seen and d<=2.5 and abs(y)<2.1) and (seen or self._hunt_lost<=24):
@@ -380,4 +444,9 @@ class HuntLock:
             aim = self._pitch_towards(s, math.degrees(math.atan2(height - y, max(d, .25))), 9)
             if aim:
                 return self.note(phase, '瞄准锁定动物的身体', aim)
+            # walk() levels steep cameras. If the body is already centred but
+            # the ray still misses, levelling just undoes the previous aim.
+            if abs(s['pitch'])>27 and getattr(self,'terrain',None):
+                move=self._hunt_detour(s,phase,'已对准但准星未确认猎物，换位复核')
+                if move:return move
         return self.walk(s, p, phase, '跟随同一猎物，按移动方向靠近，准星确认后出剑')

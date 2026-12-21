@@ -1,0 +1,21 @@
+{
+  "random_seed": 2026122103,
+  "files_checked": 528,
+  "npz_with_groups": 66248,
+  "npz_read_errors": [],
+  "excluded_official": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "known_overlap": 0,
+  "teacher_manifest_sha256": "f438fd84dbb85ac7b60f1533aa6c5bba04d4399da56e16996a0afee025cdc80a",
+  "plan_sha256": "5096d5fea7578861f3b89a02a20ba40a13395ee1804d464780c95c0481cc3215"
+}

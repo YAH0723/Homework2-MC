@@ -550,14 +550,15 @@ class Mining:
                 return self.note('对准裸石','只调整俯仰角，确认是石头再切镐',look)
         return None
 
-    def prospect(self,s,p):
+    def prospect(self,s,p,*,stone_only=False):
         ray=p.get('ray') or {}
         self.mine_reason=''
-        strike=self.field.access.direct(self,s,ray)
-        if strike:return strike
+        if not stone_only:
+            strike=self.field.access.direct(self,s,ray)
+            if strike:return strike
         # Search only observed surfaces. No scan of the unfiltered ore grid.
         if self.wall and self.wall.stage=='return':return self._bore(s,p)
-        if self.grid is not None:
+        if self.grid is not None and not stone_only:
             move=self.field.closest_ore(self,s,p)
             if move:return move
         if self.wall:

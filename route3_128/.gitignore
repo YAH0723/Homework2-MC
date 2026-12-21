@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 !evidence/**/*.json
+!audit.json
+.team.lock
+Team01-*.tar*

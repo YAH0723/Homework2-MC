@@ -3,3 +3,8 @@ runner/** text eol=lf
 *.sha256 text eol=lf
 *.py text eol=lf
 evidence/** -text
+*.sh text eol=lf
+/*.csv -text whitespace=cr-at-eol
+audit.json -text
+course-commit.txt -text
+*.zip binary

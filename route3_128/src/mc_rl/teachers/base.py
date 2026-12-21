@@ -1,8 +1,32 @@
 """Reusable skill calls. The current teacher decides when to use each one."""
+from mc_rl.privileged import MEAT_DROPS
+
+
 class TaskTeacher:
+    local_wood_only = False
+
     def __init__(self, expert):
         self.e = expert
         self.plan = ''
+        self.rest = None
+
+    def recover_health(self, s, threshold):
+        # A final-step health requirement cannot be fixed after TaskEnv
+        # terminates. Pause only on verified dry ground with food to heal.
+        e = self.e
+        now = e.mem.ticks
+        if s['life'] >= threshold:
+            self.rest = None
+            return
+        if (s['food'] < 18 or e.prey or e.landing or e.guard.visible
+                or not e.terrain or e.terrain.rim or e.guard.active_zones(now)
+                or e.task.horizon-now < 200 or not e.terrain.stand(*e.terrain.start)):
+            return
+        if self.rest is None or s['life'] > self.rest[0]:
+            self.rest = (s['life'], now)
+        # No regeneration observed within a normal healing window: resume.
+        if now-self.rest[1] < 96:
+            return e.note('恢复生命', '安全地面短暂停留，检查生命是否恢复', 'sneak')
 
     def travel(self, s):
         """Recover during free movement only, never before choosing a task."""
@@ -53,11 +77,22 @@ class TaskTeacher:
         if e.cut_goal and ray.get('type')!='log':
             move=e.continue_cut(s)
             if move:return move
-        return e.wood_route(s, p)
+        return e.wood_route(s, p, local_only=self.local_wood_only)
 
     def build(self, s, p, t, recipe):
         e = self.e
         return e.workshop(s, p, t, recipe)
+
+    def hunt_ready(self, s, p):
+        # Do not leave dropped meat or an ongoing pursuit to make a new sword.
+        e = self.e
+        candidate = e.hunt_candidate(s,p)
+        if e.prey or (candidate and candidate[0] in MEAT_DROPS):
+            e._preparation = None
+            self.plan = '继续锁定原目标或拾取肉'
+            return self.pursue(s,p)
+        if not s['wooden_sword']:
+            e.remember_during_craft(s,p)
 
     def pursue(self, s, p):
         e = self.e

@@ -37,7 +37,7 @@ def test_danger_boundary_and_independent_low_health():
 @pytest.mark.parametrize('task',['shelter','survive_day','nightfall'])
 def test_still_on_rim_move_then_recheck_before_dig(task):
     env,g=flat(task)
-    env.mem.ticks=11700 if task == "survive_day" else 10500
+    env.mem.ticks=11700 if task in ("survive_day","nightfall") else 10500
     env.state.update(x=.09,z=.34,yaw=0.)
     g[k(0,-1,0)]=1
     # Only the rear is dry. No underground block observations are changed

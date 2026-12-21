@@ -91,7 +91,7 @@ class TaskEnv:
 
     # ------------------------------------------------------------ 观测
     def observation(self, raw):
-        if raw.get("pov") is not None and self.expert is not None and self.task.name in ("torch", "survive_day"):
+        if raw.get("pov") is not None and self.expert is not None and self.task.name in ("torch", "nightfall", "survive_day"):
             # Real pixels, not the often-zero light reading under an overhang.
             # Teacher metadata only. No change to the feature vector or mask.
             rgb = np.asarray(raw["pov"])[::3, ::3, :3]

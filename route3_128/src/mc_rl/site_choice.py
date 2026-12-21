@@ -47,7 +47,13 @@ def footprint(s,d=0):
 def candidate(t,s,d):
     # The player occupies a 0.6-wide box. Do not place on the edge of the hit face.
     a,y,b=footprint(s,d)
-    if not t.stand(a,y,b) or t.block(a,y-1,b) not in (2,4,5,6,9):return
+    # Full leaf cubes accept a table on top. Only use them from within a
+    # canopy and prefer durable supports. A failed placement still bans this cell.
+    support=t.block(a,y-1,b)
+    if not t.stand(a,y,b):return
+    if support==3:
+        if t.block(math.floor(s['x']),y-1,math.floor(s['z']))!=3:return
+    elif support not in (2,4,5,6,9):return
     if abs(a+.5-s['x'])<.82 and abs(b+.5-s['z'])<.82:return
     x,z=project(s,d,1.62/math.tan(math.radians(50)))
     margin=min(x%1,1-x%1,z%1,1-z%1)
@@ -94,6 +100,7 @@ class Workbench:
             if not c or c[:3] in self.failed:continue
             x,y,z,margin=c
             score=margin*2.2-abs(d)/110-.18*t.bank_cost((x,y,z))
+            if t.block(x,y-1,z)==3:score-=4
             if c[:3]==self.goal:score+=4
             choices.append((score,d,c[:3]))
         if choices and stable(e,s):
@@ -108,13 +115,16 @@ class Workbench:
             return e.note('工作台','复核低头 50 度落点与身体不重叠，放置后检查消耗','place_table')
         self.goal=None
         self.scans+=1
+        # Both directions can be walkable while neither endpoint permits
+        # placement. Bound unsuccessful probes *before* returning a stride.
+        if self.scans>=5:
+            self.scans=0
+            e.step_note['table_escape']=t.start
+            return e.detour(s,'连续换位仍无可放位置，改走侧面')
         # Move to a different standing position only over a checked stride.
         for d,op in ((0,'forward'),(180,'back')):
             cells,bad=t.straight(s,s['yaw']+d,1.85,{})
             if (cells and not bad and not e._wet_ahead(s,d) and not e.blocked
                     and all(q[1]==t.start[1] and t.stand(*q) for q in cells)):
                 return e.note('放台换位','没有合适支撑面，走到另一处平地再检查',op)
-        if self.scans>=5:
-            self.scans=0
-            return e.detour(s,'周围放置空间不足，离开拥挤处')
         return e.note('放台换位','先转向再检查侧面落脚点','turn_right_big')

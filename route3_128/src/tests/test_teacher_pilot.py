@@ -38,7 +38,7 @@ def test_table_failure_is_bounded():
     assert 'back' in history and 'craft_table' in history
     assert history[:3]==['craft_sword','craft_sword','back']
 
-def test_separate_clocks_and_safety():
+def test_shared_day_clock_and_safety():
     def choice(name,tick):
         env=setup_route(name)
         env.mem.ticks=tick
@@ -46,10 +46,9 @@ def test_separate_clocks_and_safety():
         env.tracker.events['table_placed']=1
         env.state.update(wooden_pickaxe=1,wooden_sword=1,hand='wooden_pickaxe',log=2)
         return env.expert.act(env.state,{},env.mem,env.tracker)
-    assert choice('survive_day',2400)!='dig_down'
-    assert choice('nightfall',7500)=='dig_down'
-    assert choice('survive_day',10800)!='dig_down'
-    assert choice('survive_day',12000)=='dig_down'
+    for tick in (2400,7500,9700,10800,11999):
+        assert choice('nightfall',tick)==choice('survive_day',tick)!='dig_down'
+    assert choice('nightfall',12000)==choice('survive_day',12000)=='dig_down'
 
 def test_real_grid_and_mask():
     for name in ('wood','explore','craft','tools','hunt','eat','torch','shelter','nightfall','survive_day'):

@@ -1,6 +1,6 @@
 """Teacher only: inspect local footing and prioritize already exposed resources."""
 import math
-from collections import Counter
+from mc_rl.region_memory import RegionMemory, zone
 from mc_rl.dry_travel import project,xy
 from mc_rl.terrain import DIRECTIONS
 from mc_rl.outcrop import Outcrops
@@ -95,7 +95,7 @@ def site_release(e,s):
         return e.note('主动涉水','已复核短水道、对岸支撑和跳跃落点','forward_jump')
 
 
-def site_search(e,s,why):
+def site_search(e,s,why,*,prefer_three=False):
     e.ground_search+=1
     e.step_note['site_reject']=why
     t=e.terrain
@@ -156,12 +156,14 @@ def site_search(e,s,why):
         cells,bad=t.straight(s,s['yaw']+d,1.85,{})
         if bad or not cells or any(not t.stand(*q) for q in cells):continue
         goal=cells[-1]
-        if goal in f.site_blocked or (t.start,cells[0]) in e.guard.exits.fail:continue
+        if goal in f.site_blocked or goal in f.failed_digs or (t.start,cells[0]) in e.guard.exits.fail:continue
         jump=any(y>t.origin[1] for _,y,_ in cells)
         if jump:
             beyond,bad=t.straight(s,s['yaw']+d,2.55,{})
             if bad or any(not t.stand(*q) for q in beyond):continue
         transit=bool(shaft_site(t,goal,pick,roof_stock(s)))
+        if prefer_three and not pick and t.block(goal[0],goal[1]-3,goal[2]) in (5,6):
+            transit=True
         loose=not transit and any(9 in layer for layer in shaft_layers(t,goal))
         locked=bool(f.site_heading and now<f.site_heading[1]
                     and abs(wrap(s['yaw']+d-f.site_heading[0]))<8)
@@ -188,14 +190,10 @@ def site_search(e,s,why):
     return e.explore_route(s,{},'寻找安全地面')
 
 
-def zone(xz):
-    return tuple(math.floor(v/8) for v in xz)
-
-
 class Field:
     def __init__(self):
-        self.visited=Counter()
-        self.last_zone=None
+        self.regions=RegionMemory()
+        self.visited=self.regions.visited
         self.last_rock=None
         self.last_progress=0
         self.started=None
@@ -208,6 +206,7 @@ class Field:
         self.site_heading=None
         self.site_attempt=None
         self.site_blocked={}
+        self.failed_digs={}
         self.rejections=0
         self.evac_origin=None
         self.evac_until=0
@@ -218,6 +217,7 @@ class Field:
         self.reason=''
         self.places={}
         self.last_drop=None
+        self.defer_lighting=None
         # World block -> (last seen tick, viewpoint). Never inspect buried blocks.
         self.seams={}
         self.outcrops=Outcrops()
@@ -350,16 +350,12 @@ class Field:
 
     def observe(self,e,s,p):
         now=e.mem.ticks
-        z=zone(xy(s))
-        if z!=self.last_zone:
-            self.visited[z]+=1
-            self.last_zone=z
         visible=dict(e.sight.around)
         visible.update(p.get('observed',{}))
         self.places={q:v for q,v in visible.items() if v in (5,6)}
         self.access.feedback(e,s)
         self.remember(e,s,visible)
-        if e.task.name in ('survive_day','torch'):
+        if e.task.name in ('survive_day','nightfall','torch'):
             self.outcrops.observe(e,s,self.places)
         for q,v in self.places.items():
             key=(q[0]//4,q[1]//4,q[2]//4,v)
@@ -383,16 +379,12 @@ class Field:
         unsuitable=shaft_site(t,t.origin,bool(s['wooden_pickaxe']),roof_stock(s))
         dry_miss=self.started is not None and now-self.last_progress>=2200
         risk=e.guard.active_zones(now) or s['life']<16
-        ready=s['torch'] and (s['meat'] or s['food']>=18)
         reserve=0
-        day = e.task.name == 'survive_day'
         # Base cutoff leaves 600 ticks until 12600. Allow extra travel
         # on a poor site, but keep daylight even if supplies are ready.
-        if unsuitable or e.landing:reserve+=300 if day else 850
+        if unsuitable or e.landing:reserve+=300
         if risk:reserve+=800
-        # A long dry spell calls for continued scouting, not earlier shelter.
-        if not day and dry_miss and not e.wall and 6 not in self.places.values():reserve+=1450
-        if not day and ready:reserve+=1800
+        # Reserve time to leave the drift. Supplies alone never end daylight.
         if e.wall and e.wall.start:reserve+=min(600,80+24*int(e.wall.depth))
         cutoff=max(6200,deadline-reserve)
         e.step_note.update(shelter_base=deadline,shelter_reserve=reserve,shelter_trigger=cutoff,site_risk=unsuitable,
@@ -414,11 +406,20 @@ class Field:
             if e.wall.start and e.wall.along(s)>e.wall.entry_offset+.3:
                 return e._retreat(s,'到达选址时间，先退出水平矿道')
             e.wall=None
-        if s['coal'] and s['stick'] and not s['torch'] and not e.shaft_anchor and s['life']>10:
+        # A failed site can clear the shaft anchor. Do not retry the same
+        # failed recipe at every replacement site. The sealed shaft has its
+        # own lighting controller and another chance after cover is confirmed.
+        stock=(s['coal'],s['stick'],s['torch'])
+        if e.feedback.blocked('craft_torch'):
+            self.defer_lighting=stock
+        elif self.defer_lighting!=stock:
+            self.defer_lighting=None
+        if (s['coal'] and s['stick'] and not s['torch'] and not e.shaft_anchor
+                and s['life']>10 and self.defer_lighting is None):
             return e.note('准备照明','保留火把供封顶后照明','craft_torch')
         return e.teacher.protect(s,p,t)
 
-    def closest_ore(self,e,s,p):
+    def pickup_coal(self,e,s,p):
         now=e.mem.ticks
         # An item observed in the real field of view outranks another seam.
         items=[m for m in p.get('entities',()) if m['name']=='coal' and abs(m['dy'])<2]
@@ -432,6 +433,11 @@ class Field:
                 if turn:return e.note('拾取煤','转向看见的煤掉落物',turn)
                 if not e.hazard(s) and not e._wet_ahead(s):
                     return e.walk(s,p,'拾取煤','先确认煤入包，再寻找下一处')
+
+    def closest_ore(self,e,s,p):
+        pickup=self.pickup_coal(e,s,p)
+        if pickup:return pickup
+        now=e.mem.ticks
         self.fail={k:v for k,v in self.fail.items() if v>now}
         ores=[q for q,v in self.places.items() if v==6 and self.safe_seam(e,q)]
         locked=self.access.lock
@@ -456,6 +462,10 @@ class Field:
 
     def frontier(self,e,s,p):
         if not e.terrain or e.swimming:return
+        drift=self.regions.steer(e,s,p,'搜索煤矿')
+        if drift:
+            self.next_scan=self.hold=0
+            return drift
         now=e.mem.ticks
         if now>=self.next_scan or e.blocked:
             options=[]

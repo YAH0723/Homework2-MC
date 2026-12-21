@@ -16,8 +16,9 @@ from mc_rl.mining import Mining
 from mc_rl.hunt_lock import HuntLock
 from mc_rl.meal_run import MealRun
 from mc_rl.navigation import Navigation
-from mc_rl.privileged import GRID_MIN, GRID_MAX, grid_index
+from mc_rl.privileged import BLOCK_CODES, GRID_MIN, GRID_MAX, grid_index
 from mc_rl.teacher_sight import TeacherSight
+from mc_rl.teacher_feedback import ActionFeedback
 from mc_rl.macros import MACRO_INDEX, action_mask
 
 
@@ -49,6 +50,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.teacher = controller(self) if controller else ExtensionTeacher(self)
         self.guard=Defense()
         self.field=Field()
+        self.feedback=ActionFeedback()
         self.lamp=ShaftLight()
         self.roof_misses=set()
         self.roof_turns=0
@@ -72,7 +74,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.placed_fail=0
         self.new_table=False
         self.at_table=0
-        self.sealed_fail=self.dig_failed=self.light_attempts=0
+        self.sealed_fail=self.dig_failed=0
         self.reset_mine()
         self.lane=None
         self.scan_index=0
@@ -91,6 +93,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         a=self.prev
         # DAgger can execute a student action instead of our previous proposal.
         m=mem.last_macro
+        self.feedback.observe(a,s,mem,self.step_note)
         moved=math.hypot(s['x']-a['x'],s['z']-a['z'])
         self.still=self.still+1 if moved<.15 else 0
         self.looks=self.looks+1 if m.startswith(('turn_','look_')) else 0
@@ -132,14 +135,14 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
                 self.roof_misses.clear()
                 self.roof_turns=0
             self.sealed_fail=self.sealed_fail+1 if s['sealed']<=a['sealed'] else 0
-        if s['sealed']:
+        if s['sealed'] or self.task.name=='torch':
             self.lamp.observe(self,s)
-        if m=='place_torch':
-            self.light_attempts+=1
         if s['log']>a['log']:
             self.release_tree()
             self.pickup=None
             self.pickup_until=0
+            # Entity telemetry can still contain the item just collected.
+            self.pickup_cooldown=max(self.pickup_cooldown,mem.ticks+8)
             self.chip=0
             self.looks=0
         if s['meat']>a['meat']:
@@ -207,6 +210,9 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         return self.note(phase,why,'sprint_jump' if run else 'forward')
 
     def explore_route(self,s,p,phase='探索',run=False):
+        if phase in ('探索','探索地形','巡查地形','找树','寻找动物','结束追踪'):
+            drift=self.field.regions.steer(self,s,p,phase)
+            if drift:return drift
         if self.lane is None:
             self.lane=s['yaw']
         # The distance task rewards displacement, so do not turn on a timer.
@@ -224,11 +230,12 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         return self.walk(s,p,phase,'沿可走地形前进，观察下一段',run)
 
     def workshop(self,s,p,t,kind):
-        """Sequence recipes using actual material counts; return None once equipped."""
+        """Return None when equipped or when the day can pursue another skill."""
         tools=kind!='craft'
         sword=kind in ('tools','hunt','eat','day')
         pick=kind in ('tools','torch','day')
-        if kind=='tools' and s['wooden_sword'] and s['hand']!='wooden_sword':
+        if (kind=='tools' and s['wooden_sword'] and s['hand']!='wooden_sword'
+                and not t.events.get('hold_sword') and not self.feedback.blocked('equip_sword')):
             return self.note('装备','木剑已入包，切换主手','equip_sword')
         need_sword=sword and not s['wooden_sword']
         target = (self.teacher.pick_target or 2) if kind == 'day' else int(pick)
@@ -238,16 +245,34 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         if not tools and t.events.get('table_placed'):
             return None
         placed=bool(t.events.get('table_placed')) and not self.new_table
-        logs = 4 if kind == 'day' and target == 2 else 3
-        if t.collected['log']<logs and not placed and not s['crafting_table'] and s['planks']<8:
+        # The craft/tools lessons enforce log3 themselves. For hunt/eat,
+        # two fresh logs are enough to finish the sword recipe.
+
+        def materials(picks):
+            sticks=2*picks+need_sword+int(kind in ('craft','torch','day'))
+            batches=math.ceil(max(0,sticks-s['stick'])/4)
+            boards=2*need_sword+3*picks+2*batches
+            if not placed and not s['crafting_table']:
+                boards+=4
+            return boards,sticks
+
+        boards,sticks=materials(need_pick)
+        available=s['planks']+4*s['log']
+        if kind in ('hunt','eat','torch') and available<boards and not placed and not s['crafting_table']:
             return self.teacher.gather(s,p)
-        sticks=2*need_pick+need_sword
-        if kind in ('craft','torch','day'):
-            sticks+=1
-        batches = math.ceil(max(0, sticks - s['stick']) / 4)
-        boards=2*need_sword+3*need_pick+2*batches
-        if not placed and not s['crafting_table']:
-            boards+=4
+        if kind=='day' and available<boards:
+            # A second pick is optional. Only travel to an actual local target.
+            move=self.teacher.gather(s,p)
+            if move:return move
+            basic=max(0,1-int(s['wooden_pickaxe']))
+            boards,sticks=materials(basic)
+            if target!=2 or available<boards:
+                return None
+            need_pick=basic
+            self.teacher.pick_target=target=1
+            self.teacher.plan='附近没有可采木材，取消备用镐，用现有材料制作工具'
+            self.step_note.update(pick_target=1,spare_skipped='no_local_wood')
+            if not (need_pick or need_sword):return None
         if s['planks']<boards:
             if s['log']:
                 return self.note('合成','木板不足，消耗原木制作木板','craft_planks')
@@ -262,7 +287,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             if not self.hazard(s,180):
                 return self.note('调整站位','合成没有产出，后退重试','back')
             return self.note('调整站位','合成没有产出，侧转重试','turn_right')
-        if s['table_near']<.5:
+        if s['table_near']<=.5:
             off=s.get('table_offset')
             if off and math.hypot(off[0],off[2])<6 and self.station_timer<6:
                 self.station_timer+=1
@@ -283,10 +308,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
 
     def light(self,s,p,t,day=False):
         if s['torch']:
-            if self.light_attempts>=3:
-                self.light_attempts=0
-                return self.note('照明','上次放置未成功，另找支撑面','turn_right_big')
-            return self.note('照明','尝试把火把放在近处支撑面','place_torch')
+            return self.lamp.place_outside(self,s)
         if s['coal']:
             if s['stick']:
                 return self.note('火把','煤和木棍齐备，合成火把','craft_torch')
@@ -300,7 +322,7 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
     def cover(self,s,p,t):
         depth=self.shaft_depth(s)
         if depth is not None and depth>=2 and not s['sky'] and s['sealed']>=1:
-            if s['meat'] and s['food']<18:
+            if s['meat'] and s['food']<18 and not self.feedback.blocked(self.eat(s)):
                 return self.note('庇护进食','封顶后恢复饥饿值',self.eat(s))
             illumination=self.lamp.choose(self,s)
             if illumination:return illumination
@@ -313,11 +335,24 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             if tgrid:
                 cell=tgrid.start
                 reason=shaft_site(tgrid,cell,bool(s['wooden_pickaxe']),roof_stock(s))
+                failed=self.field.failed_digs
+                for q,until in list(failed.items()):
+                    if until<=self.mem.ticks:del failed[q]
+                if cell in failed:
+                    reason='此格连续下挖无位移，先换位置'
                 self.step_note.update(site_probe=cell,site_layers=shaft_layers(tgrid,cell),
                                       site_result=reason or '可选',roof_stock=roof_stock(s))
                 if reason:
                     self.stopping=0
                     return site_search(self,s,reason)
+                # The official tracker anchors the first actual dig for the
+                # episode. Before digging, prefer a reachable three-layer site.
+                if (self.task.name=='shelter' and not s['wooden_pickaxe']
+                        and tgrid.block(cell[0],cell[1]-3,cell[2]) in (5,6)
+                        and t.dig_anchor is None and self.field.rejections < 4
+                        and s['life']>10 and self.mem.ticks+600 < self.task.horizon):
+                    self.step_note['prefer_three']=True
+                    return site_search(self,s,'第三层需镐，优先换到能手挖三层的井位',prefer_three=True)
             hold=landing_check(self,s)
             if hold:return hold
             # Stable implies origin == start. This observation, including
@@ -330,6 +365,10 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             self.roof_lowered=False
             depth=0
         if depth>(6.1 if self.roof_lowered else 5) or (self.dig_failed>=3 and depth<2):
+            if self.terrain and self.dig_failed>=3 and depth<2:
+                cell=self.terrain.start
+                self.field.failed_digs[cell]=self.mem.ticks+320
+                self.step_note['failed_dig_site']=cell
             self.shaft_anchor=None
             self.committed=False
             self.sealed_fail=self.dig_failed=self.ground_search=0
@@ -387,6 +426,10 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.teacher.plan=''
         self.step_goal=None
         self.step_note={}
+        if hasattr(t,'done'):
+            self.step_note['pending_skills']=[m.key for m in self.task.milestones
+                                              if not m.at_end and m.key not in t.done]
+            self.step_note['end_checks']={m.key:bool(m.check(t)) for m in self.task.milestones if m.at_end}
         self.guard.note={}
         self.prev_no_gain=self.prev is not None and s['log']<=self.prev['log']
         before, prior_lock, prior_ray = self.prev, self.grove.lock, self.aim_log
@@ -395,6 +438,14 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
         self.at_start=before
         self.prev=dict(s)
         self.grid=raw.get('grid')
+        # Only normalize explicitly observed thin layers in the teacher's
+        # collision grid. Holes, water and unknown support remain unchanged.
+        layer=BLOCK_CODES['snow_layer']
+        if self.grid is not None and layer in self.grid:
+            self.grid=self.grid.copy()
+            self.grid[self.grid==layer]=BLOCK_CODES['air']
+            raw=dict(raw,grid=self.grid)
+            self.step_note['thin_snow']=True
         # Symbolic test worlds have no terrain. Use their native target list.
         # No more sensor scans while actually inside a sealed, occupied shaft.
         depth=self.shaft_depth(s)
@@ -426,6 +477,8 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
             self.blocked=0
             self.track.steps.clear()
         self.update_navigation(s,mem,p)
+        if self.terrain:
+            self.field.regions.observe(s,mem.decisions)
         self.guard.watch(self,s,p,before)
         if name in ('survive_day','nightfall','torch') and self.terrain:
             self.field.outcrops.work_clock(self,s,before,prior_ray,cleared)
@@ -473,6 +526,13 @@ class PilotRoute(WoodSkills, Mining, HuntLock, Navigation, MealRun):
                 move=self.note('收镐','先收镐，下一步复核清障目标','equip_pickaxe')
         # Keep the task's observations, timeouts and inventory bookkeeping alive.
         # Override the proposed action before committing it to the environment.
+        # Never replace an emergency movement with a free scouting action.
+        if self.feedback.blocked(move) and not self.guard.note.get('mode') and not self.swimming:
+            self.step_note['deferred_action']=move
+            if self.shaft_anchor or self.field.committed:
+                move=self.note('庇护复核','留在井内复查状态','sneak')
+            else:
+                move=self.teacher.travel(s) or self.explore_route(s,p,'调整站位')
         retreat=self.lava.choose(self,s,p,move)
         if retreat:
             self.teacher.plan='避开可见岩浆，确认安全后再恢复任务'

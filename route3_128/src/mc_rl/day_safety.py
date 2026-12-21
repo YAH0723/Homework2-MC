@@ -31,11 +31,11 @@ def jump_risk(t,s,length):
     return None
 
 
-def shelf_stop(t,s,offset):
-    """Cardinal walk into a solid two-high wall across one dry support cell.
+def shelf_stop(t,s,offset,*,allow_step=False):
+    """Cardinal walk to a supported shelf, never a jump out over a void.
 
-    The player's 0.6-wide body must already overlap the same shelf. A step,
-    a diagonal slide, or a landing requiring a jump is not a wall stop.
+    The body must already touch this exact shelf. For a one-block riser
+    also require a solid continuation in case the player steps up.
     """
     if not t.rim or abs(s['y']-t.origin[1])>.025:return False
     yaw=(s['yaw']+offset)%360
@@ -50,7 +50,12 @@ def shelf_stop(t,s,offset):
     if t.block(a,y-1,b) not in (2,4,5,6,9):return False
     # Full blocks in the same column arrest horizontal travel. Require a
     # flat, straight approach and reject all ambiguous or hazardous ends.
-    if any(t.block(a+dx,y+h,b+dz) not in (2,4,5,6,9) for h in (0,1)):return False
+    hard=(2,4,5,6,9)
+    if t.block(a+dx,y,b+dz) not in hard:return False
+    if t.block(a+dx,y+1,b+dz) not in hard:
+        if not allow_step or not t.stand(a+dx,y+1,b+dz):return False
+        if t.block(a+2*dx,y,b+2*dz) not in hard or not t.stand(a+2*dx,y+1,b+2*dz):return False
+        if t.block(a,y+2,b)!=1:return False
     if encounter(t,s,offset,2.3) or lava_contact(t,s,offset,2.3):return False
     return True
 
@@ -101,7 +106,7 @@ def rim_departure(e,s):
         until=now+64
         candidates=[0]+[v for n in range(15,181,15) for v in (n,-n)]
     for offset in candidates:
-        shelf=shelf_stop(t,s,offset)
+        shelf=shelf_stop(t,s,offset,allow_step=True)
         if not shelf and not _dry_exit(t,s,offset):continue
         x,z=project(s,offset,1.0 if shelf else 1.7)
         if e.guard.risk((x,z),now):continue
@@ -114,7 +119,7 @@ def rim_departure(e,s):
         e.step_note['rim_exit']=True
         if shelf:
             e.step_note['rim_shelf']=True
-            return e.note('边缘脱困','朝已踩住的干地直走，前方两格高实墙限位','forward')
+            return e.note('边缘脱困','沿已踩住的干地直走，遇实墙或安全台阶后复查','forward')
         return e.note('边缘脱困','整步都能踩到实地，步行离开边缘','forward')
 
 
@@ -262,7 +267,7 @@ def safe_motion(e,s,move):
     # even as its centre crosses another empty column at a corner.
     if (move in ('forward','back') and t.rim and exposed(t,*t.origin)=='drop'
             and (_dry_exit(t,s,180 if move=='back' else 0)
-                 or (move=='forward' and e.step_note.get('rim_shelf') and shelf_stop(t,s,0)))):
+                 or (move=='forward' and e.step_note.get('rim_shelf') and shelf_stop(t,s,0,allow_step=True)))):
         e.step_note.update(rim_exit=True,rim_support=t.rim)
         return move
     risk=stride_risk(t,s,move)
@@ -271,6 +276,11 @@ def safe_motion(e,s,move):
         escape=rim_departure(e,s)
         if escape:return escape
     e.step_note.update(veto_risk=risk,avoid_macro=move)
+    # Discard the approach that requested the unsafe stride. Marking just
+    # the edge is insufficient because _bore would immediately face it again.
+    if (e.wall and e.wall.stage=='approach' and e.route_phase=='锁定石壁'
+            and move in ('forward','forward_jump')):
+        e._finish_mine(s,'入口直行落点危险')
     e.queue.clear()
     e.guard.exits.pending=None
     e.field.site_heading=None
@@ -366,6 +376,11 @@ class ShaftLight:
         if s['torch']>=count:
             self.failed.append(aim)
             e.step_note['light_result']='火把回包或未消耗'
+        elif e.task.name=='torch' and not s['sealed']:
+            # Daylight makes brightness an unreliable check outdoors.
+            if age<24:return
+            self.confirmed=True
+            e.step_note['light_result']='专项放置后库存未回升'
         elif age<80:return
         elif before and bright and bright[0]<before[0]+10 and s['light']<=1:
             self.failed.append(aim)
@@ -374,6 +389,46 @@ class ShaftLight:
             self.confirmed=True
             e.step_note['light_result']='库存稳定并复核照明'
         self.pending=None
+
+    def place_outside(self,e,s):
+        # The macro looks down 60 degrees. A close wall struck at eye level
+        # can put the torch in mid-air. Aim for a dry floor or a low wall,
+        # with a solid floor under the torch even on a side hit.
+        t=e.terrain
+        if not t:return e.note('照明','放置后复核库存','place_torch')
+        if s['pitch'] < -59:
+            return e.note('照明对准','从仰视回正，确保动作能向下瞄准','look_level')
+        self.align+=1
+        y=t.origin[1]
+        choices=[]
+        if abs(s['y']-y)<.025 and self.align<=10:
+            for d in range(-165,181,15):
+                yaw=s['yaw']+d
+                if any(abs((yaw-h+180)%360-180)<40 for h in self.failed):continue
+                # Check both sides of the head/feet boundary. Reject grazing
+                # edges and unstable supports rather than risking an instant drop.
+                for r in (.18,.36,.48,.6,.75,.93):
+                    x,z=project(s,d,r)
+                    a,b=math.floor(x),math.floor(z)
+                    if t.block(a,y+1,b)!=1:break
+                    if t.block(a,y,b)!=1:break
+                    if r==.93 and t.block(a,y-1,b) in (2,4,5,9):
+                        margin=min(x%1,1-x%1,z%1,1-z%1)
+                        if margin>=.04:choices.append((abs(d),-margin,d))
+        if choices:
+            _,_,d=min(choices)
+            turn=e._turn_towards(s,s['yaw']+d)
+            if turn:return e.note('照明对准','避开贴脸墙面，瞄准有支撑的地面',turn)
+            return e.note('照明','朝干燥的实心地面放置，下一步核对库存','place_torch')
+        if (not choices and self.align<=10 and t.block(*t.origin)==1
+                and t.block(t.origin[0],y-1,t.origin[2]) in (2,4,5,6,9)):
+            # A narrow pit has no exposed adjacent floor. Reuse the shaft
+            # placement geometry instead of aiming at the nearest upper wall.
+            op=self.choose(e,s)
+            if op:return op
+        self.align=0
+        self.failed.clear()
+        return e.detour(s,'附近没有稳定的火把落点，换位后再检查')
 
     def choose(self,e,s):
         if self.confirmed:return

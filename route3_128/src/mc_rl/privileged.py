@@ -38,13 +38,17 @@ BLOCK_CODES = {
     "gravel": 9,
     "cactus": 12,
     "minecraft:cactus": 12,
+    # A thin snow layer occupies the feet cell but is not a full block.
+    # Never flatten full snow, ice or unknown material into air.
+    "snow_layer": 13,
+    "minecraft:snow_layer": 13,
     "tallgrass": 1,
     "double_plant": 1,
     "red_flower": 1,
     "yellow_flower": 1,
 }
 CODE_NAMES = {0: "other", 1: "air", 2: "log", 3: "leaves", 4: "dirt", 5: "stone",
-              6: "coal_ore", 7: "water", 8: "lava", 9: "sand", 12: "cactus"}
+              6: "coal_ore", 7: "water", 8: "lava", 9: "sand", 12: "cactus", 13: "snow_layer"}
 
 ENTITY_CODES = {
     "coal": 19,

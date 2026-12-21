@@ -308,14 +308,14 @@ class WoodSkills:
         if self.prev_no_gain and self.pickup_until<n.now:
             self.pickup_until=n.now+64
 
-    def recent_drop(self,s,p):
+    def recent_drop(self,s,p,*,allow_visible=False):
         """Prefer a visible dropped item. A missing target only warrants a short check."""
         now=self.mem.ticks
-        if now>=self.pickup_until or now<self.pickup_cooldown:
-            self.pickup=None
-            return
         visible=[e for e in p.get('entities',()) if e['name'] in ('log','log2')
                  and abs(e['dy'])<=1.6 and math.hypot(e['dx'],e['dz'])<=4]
+        if now<self.pickup_cooldown or (now>=self.pickup_until and not (allow_visible and visible)):
+            self.pickup=None
+            return
         if visible:
             obj=min(visible,key=lambda e:math.hypot(e['dx'],e['dz']))
             self.pickup=world(s,(obj['dx'],obj['dy'],obj['dz']))
@@ -336,7 +336,7 @@ class WoodSkills:
             return
         return self.walk(s,p,'拾取原木','走近原木掉落物' if visible else '原木方块已消失，靠近原位置复查背包')
 
-    def survey_tree(self,s,p):
+    def survey_tree(self,s,p,*,support=()):
         """Use a peripheral cue only to aim. Do not navigate until seen in front."""
         n=self.grove
         now=n.now
@@ -346,7 +346,7 @@ class WoodSkills:
             self.view_hint=None
         options=[]
         for k,c in self.sight.around.items():
-            if c not in (2,3) or self.view_skip.get(k,0)>now:continue
+            if c not in (2,3) or k in support or self.view_skip.get(k,0)>now:continue
             kind='log' if c==2 else 'leaves'
             if self.approach.excludes(s,(kind,*k)):continue
             if (kind,*k) in n.avoid or k in p.get('observed',{}):continue
@@ -492,9 +492,20 @@ class WoodSkills:
         self.exit_until=self.mem.ticks+160
         self.exit_note='多次尝试接近仍未缩短距离，暂时避开同侧入口'
 
-    def wood_route(self,s,p):
+    def wood_route(self,s,p,*,local_only=False):
+        """For the day plan return None rather than roaming after the last local cue."""
         n=self.grove
         ray=p.get('ray') or {}
+        logs=p.get('logs',[])
+        support=set()
+        if self.terrain:
+            # Single lessons must also preserve the block supporting our feet.
+            support={(x,y-1,z) for x,y,z in [self.terrain.origin,*self.terrain.rim]}
+            if ray.get('type')=='log' and face_cell(s,ray) in support:
+                ray={}
+            logs=[v for v in logs if tuple(map(math.floor,world(s,v))) not in support]
+            if n.lock and n.lock[1:] in support:self.release_tree()
+            if self.view_hint in support:self.view_hint=None
         # A log at contact can block the last metre to a dropped item.
         # Cut the actual obstacle before attempting to walk through it.
         contact=ray.get('type')=='log' and 0<ray.get('distance',99)<=1.35
@@ -504,7 +515,7 @@ class WoodSkills:
                     and math.dist((s['x'],s['z']),self.escape_origin)<.35):
                 step=self.relocate(s,'绕障','先试走选定的绕障方向，再复查原木掉落位置')
                 if step:return step
-            drop=self.recent_drop(s,p)
+            drop=self.recent_drop(s,p,allow_visible=True)
             if drop:return drop
         if ray.get('type')=='log' and ray['distance']<=REACH:
             cell=face_cell(s,ray)
@@ -521,7 +532,6 @@ class WoodSkills:
             self.log_hits.pop(cell,None)
             self.release_tree()
             return self.detour(s,'同一个原木方块连续挥击未改变，换位复核')
-        logs=p.get('logs',[])
         if self.terrain and not self.landing and self.approach.stalled(s,n.lock,self.loop_event):
             self.reject_entry(s,n.lock,'approach_loop')
         if self.approach.exit:
@@ -531,13 +541,16 @@ class WoodSkills:
                 self.approach.note['leaving']=True
                 return self.leave_loop(s) or self._break_isolation(s)
         if not logs and (not n.lock or n.lock[0]=='leaves'):
-            turn=self.survey_tree(s,p)
+            turn=self.survey_tree(s,p,support=support)
             if turn:return turn
         elif logs:
             self.view_hint=None
         old=n.lock
         tree=self._wood_goal(s,p,logs)
         self.tree=tree[1] if tree else None
+        if not tree and local_only:
+            self.step_note['wood_local_empty']=True
+            return None
         if not tree:
             if self.approach.exit:
                 return self.leave_loop(s) or self._break_isolation(s)
