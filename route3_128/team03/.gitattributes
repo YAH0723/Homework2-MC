@@ -1,0 +1,6 @@
+*.csv -text whitespace=cr-at-eol
+*.md text eol=lf
+*.sha256 text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.zip binary

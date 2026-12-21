@@ -1,5 +1,11 @@
 # Minecraft 生存课程小组项目
 
+## 第三批 · A、B、C 每人 100 张自然出生新图
+
+[下载第三批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team03/MC-Team03.zip) · [SHA256](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team03/MC-Team03.zip.sha256) · [操作与交回说明](route3_128/team03/README.md) · [预筛结果](route3_128/team03/PREFLIGHT.md) · [A](route3_128/team03/A.csv) · [B](route3_128/team03/B.csv) · [C](route3_128/team03/C.csv)
+
+第三批已通过资源预筛。使用独立新目录，解压后进入 `MC-Team03/team03`，只运行自己的一组，如 `bash batch03.sh B` 或 `bash batch03.sh C`。看板在 `results/组别/PROGRESS.html`。旧批次请保留在原目录。仅采教师示范，不训练，不按成败重跑。前两批未完成时先按原说明续采。下方为历史批次说明。
+
 ## 采集版 04 · B 组接着第 5 局跑
 
 **已采完的局全部保留，包括任务未达标的完整记录。** 04 只补充已有火把时的进食计划文字。全天和入夜都使用这个修复。已完成整批的同学不要重跑。

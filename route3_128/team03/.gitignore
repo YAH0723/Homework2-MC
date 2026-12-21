@@ -1,0 +1,5 @@
+results/
+*.part
+*.log
+*.tar
+*.tar.sha256

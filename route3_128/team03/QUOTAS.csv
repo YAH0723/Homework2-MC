@@ -1,0 +1,11 @@
+﻿task,name,per_person,train_per_person,validation_per_person,all_groups
+explore,探索,7,6,1,21
+wood,采木,7,5,2,21
+craft,合成,7,5,2,21
+tools,工具,7,5,2,21
+hunt,狩猎,17,13,4,51
+eat,进食,13,10,3,39
+shelter,庇护,6,5,1,18
+torch,火把,20,16,4,60
+nightfall,入夜,6,5,1,18
+survive_day,全天生存,10,8,2,30
