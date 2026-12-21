@@ -1,3 +1,3 @@
-"""The canopy03 batch requires fresh recordings in a separate directory."""
+"""Use the version-gated importer instead of the retired pre-03 path."""
 if __name__ == '__main__':
-    raise SystemExit('树冠脱困版 03 不导入旧结果。请保留旧目录，使用新目录从第 1 局重采。')
+    raise SystemExit('03 版已完成的原片请用 bash team.sh resume03，B 组首四局见 BATCH01.md。')

@@ -2,6 +2,7 @@
 import os,sys,time,html,traceback
 from pathlib import Path
 from board01 import read,items
+from upgrade03 import OLD
 from liveutil import atomic
 import csv
 def render(m,run,phase):
@@ -19,6 +20,7 @@ def render(m,run,phase):
         line=f"<tr><td>{j['order']}</td><td>{seed}</td><td>{j['first_cn']} → {j['second_cn']}</td>"
         if info:
             mark='达标' if info['valid'] else '未达标'
+            if info['teacher_snapshot']==OLD:mark+=' · 03 留用'
             label={'natural_validation':'自然验证','natural_fallback':'自然回退','shifted':'改点实验'}[info['spawn']]
             line+=f"""<td><a href="{sub}/spawn.json">{label}</a> {info.get('distance') or '—'}</td>
 <td>{info['steps']} / {info['ticks']}</td><td><a href="{sub}/REVIEW.html">{mark} · 回放</a>　"""

@@ -7,6 +7,7 @@ from collect import (Pilot, Expert, make_base_factory, TEACHERS, MACROS, EVAL_SE
 
 from gate_rules import require_clearance
 from quality import annotate
+from upgrade03 import effective
 from capture_version import check_capture, batch, digest
 HERE=Path(__file__).resolve().parent
 ID=check_capture()
@@ -38,10 +39,12 @@ def folder(run,j):return run/'demo'/(j['task']+'-'+str(j['seed']))
 def resume(p,j,deep=False):
     if not (p/'ready.json').is_file():return False
     meta=read(p/'summary.json')
-    stored=read(p/'ready.json')['job']
+    ready=read(p/'ready.json')
+    stored=ready['job']
     assert stored == j and all(meta[k]==v for k,v in stored.items()),p
     assert all((p/n).is_file() for n in ('demo.npz','actions.jsonl','decisions.jsonl','REVIEW.html','replays/teacher.npz')),p
     audit=read(p/'checked.json')
+    assert ready['verified'] is True and ready['valid']==audit['valid'],p
     assert audit['verified'] and audit['seed']==j['seed'] and audit['task']==j['task']
     if deep:
         from quality import inspect
@@ -65,12 +68,18 @@ def inventory(run,jobs,deep=False):
     if deep or run.exists():store(run/'progress.json',done)
     return done
 
+def release(jobs, imported=0):
+    return dict(batch=jobs[0]['batch'],snapshot=ID,source=digest(HERE/'source.sha256'),
+                package=PACKAGE,imported03=imported)
+
 def run_team(mode,name,jobs,run):
+    current=jobs
+    jobs=effective(run,current)
     plan=run/'jobs.json'
     if (plan.exists() and read(plan)!=jobs) or (not plan.exists() and (run/'demo').exists()):
         raise SystemExit(f'{run} 已存在旧版或不匹配的原片。请将新版解压到全新目录，保留旧 results。')
     if mode=='check':
-        print('树冠脱困版 03',batch(name),'共享采集快照',ID,'启动包清单',PACKAGE)
+        print('进食计划修复版 04',batch(name),'共享采集快照',ID,'启动包清单',PACKAGE)
         print('出生资源筛查与清单核验通过',name,'128×128 / 33 / repeat=8','教师和清单',ID)
         for j in jobs:print(j['round'],j['stage'],j['task'],j['seed'])
         return
@@ -83,8 +92,7 @@ def run_team(mode,name,jobs,run):
     if mode=='rest' and not all(resume(folder(run,j),j) for j in jobs[:4]):
         raise SystemExit('请先完成本机首四局')
     run.mkdir(parents=True,exist_ok=True)
-    store(run/'version.json',dict(batch=batch(name),snapshot=ID,
-                                  source=digest(HERE/'source.sha256'),package=PACKAGE))
+    store(run/'version.json',release(current, sum(j['snapshot']!=ID for j in jobs)))
     os.chdir(run)
     if plan.exists():assert read(plan)==jobs,'本目录对应另一版清单'
     else:store(plan,jobs)
@@ -93,6 +101,7 @@ def run_team(mode,name,jobs,run):
         for j in (jobs[:4] if mode=='pilot' else jobs[4:]):
             p=folder(run,j)
             if resume(p,j):continue
+            assert j['snapshot']==ID, '不能用当前代码重录旧版本'
             if (run/'STOP_AFTER_MAP').exists():
                 print('已在地图间暂停');break
             if not (p/'summary.json').is_file():

@@ -1,25 +1,37 @@
-# 树冠脱困版 03 · 第一批 B、C 组重采
+# 第一批 · 04 版续采指南
 
 [下载采集包](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [ZIP 校验值](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip.sha256) · [组别和地图](schedule.csv) · [资源筛查表](resources.csv)
 
-**每人只运行自己的一组，从第 1 局到第 30 局。** A 已经在采。不改变 90 张地图的任务、顺序和训练验证划分。首四局已计入 30 局。后续 270 局未启动。
+**保留旧目录和所有已核验的原片。整批已完成就直接交回原包，未达标也不要重跑。** 只在 03 版未跑完时迁移。不要把 04 解压进旧目录，不要删除断言、篡改哈希或改写旧的 ready.json。
 
-## 先停旧版，保留全部旧数据
+## B 组从第 5 局继续
 
-1. 如果还在跑旧版，在旧目录下新建空文件 `results/B/STOP_AFTER_MAP` 或 `results/C/STOP_AFTER_MAP`，等当前地图完成、进程退出。没启动的直接跳过。
-2. 下载新 ZIP，在新的空目录解压。解压后的顶层文件夹是 **MC-Team01-canopy03**。不要覆盖旧目录、复制旧 results 或使用旧版导入命令。保留旧版 `64e15d714b6d` 和 `aca2f6ff2f2f` 的数据作对照。
-3. 用课程 Linux 或 WSL 终端进入新文件夹，激活原先能跑 Minecraft 的 Python 环境。需要课程 MineRL、Java 和 xvfb-run，见[课程说明](src/Homework2-Minecraft.md)。包内不含运行环境。若直接用 Git 源码，进入干净副本的 `route3_128` 目录。
+1. 等旧程序退出，保留整个 `MC-Team01-canopy03`。第 5 局中断部分仍留在里面，供故障复核。不要在旧目录继续运行。若还在采其他局，在旧组别目录放一个 `STOP_AFTER_MAP` 文件，等当前局结束。
+2. 下载上面的 ZIP 和同名校验文件，放在旧目录的**上一级**。打开原有 Linux 或 WSL 课程环境，激活原来的 Python 环境。以下命令在这个上一级目录执行，任一步失败即停止。
 
-## 只执行自己的一条命令
+```bash
+sha256sum -c MC-Team01-run.zip.sha256 &&
+unzip -n MC-Team01-run.zip &&
+cd MC-Team01-canopy04 &&
+bash resume-B.sh
+```
 
-|组别|启动并自动核验|浏览器打开|
-|---|---|---|
-|B 组员一|`bash batch01.sh B`|`results/B/PROGRESS.html`|
-|C 组员二|`bash batch01.sh C`|`results/C/PROGRESS.html`|
+3. 若旧目录名称或位置不同，进入全新的 `MC-Team01-canopy04` 后使用 `bash resume-B.sh "/旧目录的绝对路径/results/B"`。路径指向含 jobs.json、version.json 和 demo 的组目录。用 Git 源码时请用新副本的 route3_128 目录并指定绝对路径。
+4. 看到“已保留 4 局”和“下一局 5 survive_day 458710851”后会自动启动。旧火把局 409762398 即使没达标也计入四局。第五局从出生重新录，不能在第 1097 步拼接。不会启动训练、第二批或上传原片。
+5. 浏览器打开新目录 `results/B/PROGRESS.html`，旧局显示“03 留用”。若迁移已成功，之后暂停或技术中断只需在**同一个新目录**执行 `bash batch01.sh B`。不要反复导入。完成后按下方说明核验打包。
 
-脚本先核验源码、固定种子排除、分组、版本及资源筛查，再启动单环境。保持终端运行、电脑不睡眠。WSL 中可在同目录的另一个终端执行 `explorer.exe .` 找到看板。页面每 5 秒刷新。每局完成并通过数据校验后，可点击回放或里程碑。失败、死亡也保留原片，禁止只提交成功局。
+## C 组及其他进度
 
-首次启动核对共享快照前缀 **c8bd282e2778**。若只想预检，执行 `bash team.sh check B` 或 `bash team.sh check C`。看板应显示自己的字母、版本和 30 局，B 第 1 局采木 412902688，C 第 1 局采木 547027480。分组不符及时停下。
+- 已满 30 局的 03 版无需迁移，按原版核验打包。尚未开始的组直接在新包执行 `bash batch01.sh C`，按组别替换字母。
+- 部分完成的 03 版用以下命令，替换组别及旧目录。可在旧路径后再填预期已完成局数。迁移命令只复制和核验，不启动游戏。按顺序续采，已核验局自动跳过。
+
+```bash
+bash team.sh resume03 C "/旧包/results/C" && bash batch01.sh C
+```
+
+只接受原 03 版同组同批、从首局连续完成的原片。核对旧清单、版本和逐局数据，重算动作、回放和质量检查，复制前后逐文件比较 SHA256。导入目录必须是新的。若已结算但缺 ready.json、编号有空洞、数据有损坏或来源版本不符会停止，请保留现场。预留完整复制旧原片和后续采集、打包的空间。不要把第二批记录导入第一批。
+
+进度页面每 5 秒更新，可点回放和里程碑。单独预检用 `bash team.sh check B`。新教师快照为 `2bd7a9b0ee8b`，旧版为 `c8bd282e2778`。
 
 ## 首四张训练候选图
 
@@ -57,28 +69,29 @@
 
 ## 版本和质量
 
-- A 组原始冻结清单为 [A-reference.sha256](A-reference.sha256)。三组每局 `summary.json` 的 `snapshot` 均为 `c8bd282e27788bf5efcd5625171a4a2227dff58b21a19c43b5690469e07ad3d2`。各组 `machine` 和 `batch` 分别记录自己的字母和 `Team01-字母-canopy03`。
-- 共用的教师、宏动作、采集器、回放工具、质检和分工表逐项与 A 对照。[source.sha256](source.sha256) 清单指纹为 `44967244ac350c76567822c6c7306ca5368d68bfac02a05eb2649ae7f4787182`。通用启动器支持三组，取消了 A 本机专用路径，看板按实际组别显示。启动包清单和 ZIP 另行校验，详见 [capture_version.py](capture_version.py)。B、C 的 `version.json` 同时记录这两个版本层次。
+- [教师参考清单](A-reference.sha256) 为 `2bd7a9b0ee8b8b5863cac95e69e6da758d4ac22d2aad338f29cb95ed4c21a6fc`，[源码清单](source.sha256) 为 `dbc9c7c19763d559561214ca44af39a7ea2eb083d1d654cfef93684d962a82b3`。第一批新局的批号为 `Team01-组别-canopy04`。
+- 只有已有火把、可以进食、没有更优先目标时新增一行 self.plan。教师动作、掩码、任务和采集断言不变。03 的旧版清单保存在 Git 的 5067488 提交。
+- 迁移后 `import03.json` 记录旧版本、保留数量和文件摘要。`version.json` 记录当前程序版本和 imported03。汇总以 `jobs.json` 和逐局 `ready.json`、`summary.json` 为准。不要把所有局统一标成 04。
 - 原生 128×128，67 维状态，33 个宏动作，action_repeat=8。仅进食专项初始饥饿 18、饱和度 0。只采规则教师，禁止混入正式十种子、学生训练或开发重试。
 - 03 版增加[树冠脱困与逐层下降](src/mc_rl/canopy.py)，沿支撑返回、寻找较低落点，在确定下层可靠时才挖。看板会链接到疑似停滞的片段。排除已封顶等待后，连续原地蹲伏至少 8 步、静止至少 48 步或 3×3 格内停留至少 96 步会标记复核。合成和挖矿也可能触发。标记不修改游戏或删除数据。
 - 检查 `checked.json` 的 verified 和 valid，前者指数据一致性，后者包含成功证据。另查 `motion.json`、`decisions.jsonl` 和回放。进食要核对肉的消耗和饥饿变化。火把放置、掉落回包和持续照明分开记录，结算后不足 24 刻的片段不据此认定稳定照明。
 
 ## 暂停、恢复和回传
 
-- 新版要暂停时使用新版目录下的 `results/组别/STOP_AFTER_MAP`。等停稳后将此文件改名，再用同一条命令继续。程序只跳过同组、同版本且已核验的完整局，中断记录放在 interrupted。若发现旧版目录冲突，请换到全新目录，勿改哈希或强行合并。
+- 新版要暂停时使用新版目录下的 `results/组别/STOP_AFTER_MAP`。等停稳后将此文件改名，再用同一条命令继续。程序跳过同组且与逐局版本清单一致的完整局，中断记录放在 interrupted。若发现旧版目录冲突，请换到全新目录，勿改哈希或强行合并。
 - 结束后看终端和看板是否已核验 30/30。需要复核时运行 `bash team.sh verify B` 或 `bash team.sh verify C`。每组保留完整 results 子目录，包括原始 NPZ、逐步日志、回放、任务摘要、版本和质量检查。实验前单独筛选有效片段。
-- 回传示例见下方。压缩包与哈希文件通过组内渠道交接，原片和个人机器日志不要发布到 GitHub。汇总时每个组只接收一套新版 30 局。
+- 回传示例见下方。压缩包与哈希文件通过组内渠道交接，原片和个人机器日志不要发布到 GitHub。汇总时每个组只接收一套已核验的 30 局。
 
 ```bash
 # B 组
-tar -cf Team01-B-canopy03.tar results/B
-sha256sum Team01-B-canopy03.tar > Team01-B-canopy03.tar.sha256
+tar -cf Team01-B-canopy04.tar results/B
+sha256sum Team01-B-canopy04.tar > Team01-B-canopy04.tar.sha256
 ```
 
 ```bash
 # C 组
-tar -cf Team01-C-canopy03.tar results/C
-sha256sum Team01-C-canopy03.tar > Team01-C-canopy03.tar.sha256
+tar -cf Team01-C-canopy04.tar results/C
+sha256sum Team01-C-canopy04.tar > Team01-C-canopy04.tar.sha256
 ```
 
 ## 原始地图筛查记录

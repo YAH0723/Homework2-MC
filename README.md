@@ -1,23 +1,20 @@
 # Minecraft 生存课程小组项目
 
+## 采集版 04 · B 组接着第 5 局跑
+
+**已采完的局全部保留，包括任务未达标的完整记录。** 04 只补充已有火把时的进食计划文字。全天和入夜都使用这个修复。已完成整批的同学不要重跑。
+
+[第一批下载与续采步骤](route3_128/BATCH01.md) · [第一批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [校验文件](route3_128/MC-Team01-run.zip.sha256) · [90 局分工](route3_128/schedule.csv)
+
+B 组请保留整个 `MC-Team01-canopy03`。把新包解压到它旁边，在新目录 `MC-Team01-canopy04` 中执行 `bash resume-B.sh`。脚本先核验前 4 局，再从第 5 局 `survive_day / 458710851` 开头重采。找不到旧目录、局数不等于 4 或校验失败都会停止。**首次迁移不要直接执行普通启动命令。** 其他进度或目录名请看[接续说明](route3_128/BATCH01.md)。
+
+新采集快照 `2bd7a9b0ee8b`，保留局仍标 `c8bd282e2778`。分组、任务、地图、128×128、33 宏动作和重复 8 均不变。不要在含结果的旧目录原地覆盖工具。
+
 ## 第二批 · 同地图换任务与训练开局实验
 
-**先完成各自的第一批 03 版。** 第二批用独立新目录，每人 30 局，前 4 局包含在内。训练图尝试换点，验证图自然出生。改点数据单列，未进入训练。请直接打开自己的任务卡看逐图分工、命令、复核重点和交回要求。
+**先完成各自的第一批。** 第二批用独立新目录，每人 30 局，前 4 局包含在内。训练图尝试换点，验证图自然出生。改点数据单列，未进入训练。请直接打开自己的任务卡看逐图分工、命令、复核重点和交回要求。
 
 [第二批总说明](route3_128/team02/README.md) · [A 本机](route3_128/team02/A.md) · [B 组员一](route3_128/team02/B.md) · [C 组员二](route3_128/team02/C.md) · [下载第二批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team02/MC-Team02.zip) · [开局实测](route3_128/team02/SMOKE.md)
-
-## 三机采集 · 树冠脱困版 03 · 第一批全量重采
-
-[下载同版 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [B、C 组操作说明](route3_128/BATCH01.md) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [90 局分工](route3_128/schedule.csv)
-
-**A 组已启动。B、C 组各从第 1 局重跑 30 局。** 旧程序先在地图之间停下，保留旧目录。把新包单独解压，进入 `MC-Team01-canopy03`，在已配置好的课程 Linux 或 WSL 终端运行自己的一条命令。
-
-|组别|启动|实时进度和回放|
-|---|---|---|
-|B 组员一|`bash batch01.sh B`|`results/B/PROGRESS.html`|
-|C 组员二|`bash batch01.sh C`|`results/C/PROGRESS.html`|
-
-三组共享快照前缀 **`c8bd282e2778`**。只保留本批新版作为训练候选。不要导入旧结果，不启动训练或后续批次。
 
 ## 以下为历史交接与单项开发说明
 

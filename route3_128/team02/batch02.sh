@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ ${2:-} == resume03 && $# -ge 3 && $3 != /* ]]; then
+    set -- "$1" "$2" "$PWD/$3" "${@:4}"
+fi
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-[[ $# -ge 1 && $# -le 2 && $1 =~ ^[ABC]$ ]] || { echo '用法 bash batch02.sh B [check|test|pilot|rest|verify|pack|all]'; exit 2; }
+[[ $# -ge 1 && ( $# -le 2 || ${2:-} == resume03 ) && $1 =~ ^[ABC]$ ]] || { echo '用法 bash batch02.sh B [check|test|pilot|rest|verify|pack|all|resume03 旧组目录]'; exit 2; }
 m=$1
 mode=${2:-all}
 unset PYTHONOPTIMIZE MC_RL_WALK_TURNS MC_TEAM_MIRROR
@@ -10,6 +13,7 @@ sha256sum -c --quiet plan.sha256
 sha256sum -c --quiet ref.sha256
 (cd .. && sha256sum -c --quiet frozen.sha256)
 case "$mode" in
+resume03) shift 2; exec python -u ../upgrade03.py 02 "$m" "$@";;
 check) exec python -u run02.py check "$m";;
 test) exec python -u test_shift.py;;
 all|pilot|rest|verify|pack) ;;

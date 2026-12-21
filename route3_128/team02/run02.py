@@ -5,6 +5,7 @@ from pathlib import Path
 from gate_rules import reasons
 from team import (roster as original, folder, resume, read, checked, annotate, capture, build,
                   store, make_base_factory, Expert, MACROS, TEACHERS, jobs_for, digest, ID)
+from upgrade03 import effective
 from shifted import BatchPilot, verify_spawn, same
 HERE=Path(__file__).resolve().parent
 VERSION=digest(HERE/'plan.sha256')
@@ -62,7 +63,7 @@ def pack(run,jobs):
     if dest.exists():raise SystemExit('已存在 '+str(dest)+'，请先保留并改名旧包。')
     tmp=dest.with_suffix('.tar.part')
     with tarfile.open(tmp,'w') as tar:
-        for file in ['jobs.json','progress.json','version.json','PROGRESS.html','run.log']:
+        for file in ['jobs.json','progress.json','version.json','import03.json','PROGRESS.html','run.log']:
             if (run/file).is_file():tar.add(run/file,arcname=suffix+'/'+file)
         for j in jobs:
             p=folder(run,j)
@@ -76,11 +77,16 @@ def pack(run,jobs):
     dest.with_suffix('.tar.sha256').write_text(h.hexdigest()+'  '+dest.name+'\n')
     print('交回文件',dest,'及同名 .sha256。保留本机原数据。')
 
+def release(jobs, imported=0):
+    return dict(batch=jobs[0]['batch'],teacher=ID,manifest=VERSION,training_enabled=False,imported03=imported)
+
 def main(mode,m):
     if not __debug__ or m not in 'ABC' or len(m)!=1:raise SystemExit('invalid group or -O')
     jobs=roster(m)
     run=HERE/'results'/m
-    print('Team02',m,VERSION[:12],'03 教师',ID[:12],len(jobs),'局',Counter(j['split'] for j in jobs))
+    current=jobs
+    jobs=effective(run,current)
+    print('Team02',m,VERSION[:12],'04 教师',ID[:12],len(jobs),'局',Counter(j['split'] for j in jobs))
     if mode=='check':
         import scipy.ndimage
         for j in jobs:print(j['round'],j['task'],j['seed'],j['spawn_policy'])
@@ -97,7 +103,7 @@ def main(mode,m):
         raise SystemExit('先完成本组首四局')
     run.mkdir(parents=True,exist_ok=True)
     if not plan.exists():store(plan,jobs)
-    store(run/'version.json',dict(batch=jobs[0]['batch'],teacher=ID,manifest=VERSION,training_enabled=False))
+    store(run/'version.json',release(current, sum(j['snapshot']!=VERSION for j in jobs)))
     os.chdir(run)
     inventory(run,jobs)
     env=None
@@ -106,6 +112,7 @@ def main(mode,m):
             if (run/'STOP_AFTER_MAP').exists():break
             p=folder(run,j)
             if resume(p,j):continue
+            assert j['snapshot']==VERSION, '不能用当前代码重录旧版本'
             if not (p/'summary.json').exists():
                 if p.exists():
                     save=run/'interrupted'/str(time.time_ns())

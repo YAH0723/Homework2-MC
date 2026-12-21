@@ -1,8 +1,22 @@
 # 第二批 · 同图换任务与训练出生点实验
 
-**先完成自己的第一批 03 版。不要停止正在采的局，不要覆盖旧目录。** 第二批每人 30 局。只采集、核验并交回，不运行学生训练、正式评测或第三批。改点示范独立标记，暂不混进正式训练。
+**先完成自己的第一批。不要停止正在采的局，不要覆盖旧目录。** 第二批每人 30 局。只采集、核验并交回，不运行学生训练、正式评测或第三批。改点示范独立标记，暂不混进正式训练。
 
 [下载第二批独立 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team02/MC-Team02.zip) · [ZIP 校验值](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team02/MC-Team02.zip.sha256) · [一览表](PLAN.csv) · [真实开局验证](SMOKE.md) · [第一批原说明](../BATCH01.md)
+
+## 第二批已有进度时
+
+**先看批次。第一批 B 组 458710851 中断请用[第一批接续工具](../BATCH01.md)。** 本页只适用于第二批。已满 30 局的 03 版原包直接保留，不用重跑或改名。
+
+第二批已经采到一部分的同学，等旧程序退出，将新 ZIP 解压到独立目录。先进入 `MC-Team02-plan04/team02`，用以下命令代替首次 pilot。把 B 换成本组，旧路径指向原第二批的组目录。导入失败时不要启动空队列。首次迁移成功后可用 `bash batch02.sh B all` 恢复，再执行 pack。
+
+```bash
+bash batch02.sh B resume03 "/旧包/MC-Team02/team02/results/B" &&
+bash batch02.sh B all &&
+bash batch02.sh B pack
+```
+
+旧局保留 03 快照与原始 spawn.json。导入会核对实际开局和动作前第一帧坐标，包中保留 import03.json 及逐局版本。04 补丁只增加进食计划文字。任务和换点规则不变。下方首次采集步骤仅适用于未开始的组。
 
 ## 1　每个人只点自己这一行
 
@@ -24,14 +38,14 @@ B、C 沿用第一批分工。各人都跑十项任务，专长分工只针对�
 
 ## 2　组员上机步骤
 
-沿用第一批能跑的 Linux 或 WSL 课程环境和 Java 8。原生 128×128，33 宏动作，重复 8。树冠 03 教师共享快照 c8bd282e2778。建议将 ZIP 解压在 WSL 家目录新文件夹，给原始数据和打包留至少 6 GB 空间。预计每人 2.5–3.5 小时。旧的同任务配额中位耗时加总约 126 分钟，另需多次地图重置及复核，具体看机器和落点。CSV 的 median_seconds 没含换点开销。
+沿用第一批能跑的 Linux 或 WSL 课程环境和 Java 8。原生 128×128，33 宏动作，重复 8。04 教师共享快照 2bd7a9b0ee8b，第二批新清单 6bd79495c67f。建议将 ZIP 解压在 WSL 家目录新文件夹，给原始数据和打包留至少 6 GB 空间。预计每人 2.5–3.5 小时。旧的同任务配额中位耗时加总约 126 分钟，另需多次地图重置及复核，具体看机器和落点。CSV 的 median_seconds 没含换点开销。
 
 下载上方 ZIP 和同名 .sha256 到同一目录，在已激活课程 Python 环境的终端中执行。以 B 为例，A、C 只替换组别。使用 Git 源码时进入干净副本的 route3_128/team02，跳过下载和解压。不要在正在写第一批结果的目录中切换版本。
 
 ```bash
 sha256sum -c MC-Team02.zip.sha256
 unzip -n MC-Team02.zip
-cd MC-Team02/team02
+cd MC-Team02-plan04/team02
 bash batch02.sh B check
 bash batch02.sh B test
 bash batch02.sh B pilot

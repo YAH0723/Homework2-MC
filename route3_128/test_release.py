@@ -12,7 +12,7 @@ from capture_version import REFERENCE, batch, check_capture, digest
 
 def test_frozen_source_and_rosters():
     assert check_capture() == team.ID == REFERENCE
-    assert digest(team.HERE/'source.sha256')=='44967244ac350c76567822c6c7306ca5368d68bfac02a05eb2649ae7f4787182'
+    assert digest(team.HERE/'source.sha256')=='dbc9c7c19763d559561214ca44af39a7ea2eb083d1d654cfef93684d962a82b3'
     seeds = set()
     for m in 'ABC':
         jobs=team.roster(m)

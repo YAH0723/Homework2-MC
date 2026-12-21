@@ -3,6 +3,7 @@ import csv, hashlib, html, json, os, shutil, sys, time, traceback
 from pathlib import Path
 from runner.liveutil import atomic
 from capture_version import REFERENCE, batch
+from upgrade03 import OLD
 
 base = Path(__file__).resolve().parent
 names = dict(zip('explore wood craft tools hunt eat shelter torch nightfall survive_day'.split(),
@@ -48,12 +49,14 @@ def render(machine,run,target,state):
         if (folder/'ready.json').is_file():
             s=read(folder/'summary.json'); c=read(folder/'checked.json')
             assert c['verified'] and (name,seed,machine)==(s['task'],s['seed'],s['machine'])
-            assert s['snapshot']==REFERENCE and s['batch']==batch(machine)
+            legacy=s['snapshot']==OLD and s['batch']==f'Team01-{machine}-canopy03'
+            assert legacy or (s['snapshot']==REFERENCE and s['batch']==batch(machine))
             motion=read(folder/'motion.json')
             mirror(folder,target/rel)
             n+=1;hits+=int(c['valid']);steps+=s['steps'];ticks+=s['ticks']
             url=rel.as_posix()+'/REVIEW.html#step='
             label='达标' if c['valid'] else ('死亡' if c['died'] else '未达标')
+            if legacy:label+=" · 03 留用"
             line+=f'<td><a class="{"ok" if c["valid"] else "bad"}" href="{url}1" target="_blank">{label} · 回放</a></td><td>{s["steps"]:,}</td><td>{s["ticks"]:,}</td><td>{s["episode"]["score"]:g}</td><td>'
             line+=' '.join(f'<a target="_blank" href="{url}{i}">{html.escape(k)}</a>' for k,i in c['marks'])+'</td>'
             tags=[]
@@ -80,7 +83,7 @@ def render(machine,run,target,state):
     label={'running':'运行中','finished':'结束','interrupted':'中断，请查看 run.log','paused':'已暂停'}[state]
     refresh='<meta http-equiv="refresh" content="5">' if state=='running' else ''
     version=REFERENCE[:12]
-    title=f'{machine} 组 · 树冠脱困版 03 · 全 30 局重采 · {version}'
+    title=f'{machine} 组 · 04 版 · 30 局 · {version}'
     page=f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">{refresh}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
     <style>body{{max-width:1180px;margin:auto;padding:22px;background:#f4f5ee;color:#153d35;font:16px/1.6 "Microsoft YaHei",sans-serif}}h1,h2,p{{margin:6px 0}}small{{color:#526460}}main,section{{background:white;border:1px solid #dce1dc;border-radius:14px;padding:18px;margin:16px 0;overflow:auto}}main{{display:flex;gap:24px;align-items:center}}img{{image-rendering:pixelated;border-radius:8px}}table{{border-collapse:collapse;font-size:14px;width:100%}}td,th{{text-align:left;padding:8px;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3ebe5}}td:last-child{{white-space:normal;min-width:165px}}a{{display:inline-block;color:#196959;text-decoration:underline;text-underline-offset:3px}}.ok,.bad{{font-weight:bold}}.bad{{color:#a14616}}progress{{width:100%;accent-color:#247c5e}}@media(max-width:720px){{main{{flex-wrap:wrap}}img{{max-width:100%;height:auto}}}} </style>
     <small>路线三 / 128×128 / 33 个宏动作 / 重复 8　·　{time.strftime('%Y-%m-%d %H:%M:%S')}　·　{label}</small>

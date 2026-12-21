@@ -113,6 +113,7 @@ class SurviveDayTeacher(TaskTeacher):
             if target:
                 return self.prepare_hunt(s,p,t,target)
             if can_eat:
+                self.plan = '已有照明材料，利用食物补充饥饿缺口'
                 return e.note('进食','有食物且饥饿值出现缺口',e.eat(s))
             self.plan='白天巡查'
             return self.travel(s) or e.explore_route(s,p,'巡查地形',run=True)
