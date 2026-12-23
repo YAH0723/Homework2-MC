@@ -1,5 +1,11 @@
 # Minecraft 生存课程小组项目
 
+## 备选路线四 · R2 协作入口
+
+[开发总方案与接口](ROUTE4_TEAM_PLAN.md) · [B 组员先做控制与上岸封顶](route4/B.md) · [C 组员先做数据与技能策略](route4/C.md) · [R0 / R1 / R2 消融验收](route4/EVAL.md)
+
+路线三由组长独立推进。B、C 先按总方案检查 33 动作与 67 维原始输入，再并行开发。下方是历史采集资料，无需重新采集。这次发布的是计划和已验证的只读检查，R2 模型、实现与成绩待交付。
+
 ## 第三批 · A、B、C 每人 100 张自然出生新图
 
 [下载第三批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team03/MC-Team03.zip) · [SHA256](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team03/MC-Team03.zip.sha256) · [操作与交回说明](route3_128/team03/README.md) · [预筛结果](route3_128/team03/PREFLIGHT.md) · [A](route3_128/team03/A.csv) · [B](route3_128/team03/B.csv) · [C](route3_128/team03/C.csv)
