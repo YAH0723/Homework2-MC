@@ -1,5 +1,9 @@
 # 路线三 · 128 画面与 33 个宏动作
 
+## 当前交接已转到 V7
+
+[模型、数据和实机复核入口](../route3_v7/README.md)。三批采集已经完成。以下为当时的采集与版本记录，复核 V7 请使用独立交接包，勿混用此目录的采集源码。
+
 ## 第三批 · A、B、C 每人 100 张自然出生新图
 
 [下载第三批 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team03/MC-Team03.zip) · [SHA256](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/team03/MC-Team03.zip.sha256) · [操作与交回说明](team03/README.md) · [预筛结果](team03/PREFLIGHT.md) · [A](team03/A.csv) · [B](team03/B.csv) · [C](team03/C.csv)

@@ -1,0 +1,4 @@
+label,games,n,ok,log,wooden_sword,wooden_pickaxe,meat,roof,table_used,ate_verified,torch,periodic,idle,broad,moves,low_jump,different,logs,tables,avg,max_attack_run,max_turn_run,max_longest,max_left_big_run
+确定性,12,1624,2,10,3,0,0,1,3,0,0,343,548,569,742,74,0,6,3,24.58,0,68,128,4
+标准采样,12,1541,3,17,7,1,0,1,6,0,0,47,150,160,587,7,396,7,6,28.33,1,11,20,4
+温度 0.7,12,1533,5,17,6,1,0,1,5,0,0,87,263,152,684,41,274,7,5,39.58,1,24,68,24

@@ -1,5 +1,11 @@
 # Minecraft 生存课程小组项目
 
+## 路线三 V7 · 2026-12-24 最新交接
+
+[组员从这里开始](route3_v7/README.md) · [权重、复核工具与同步回放](https://github.com/YAH0723/Homework2-MC/releases/tag/route3-v7-ft02-handoff) · [逐局结果](route3_v7/comparison.csv) · [三组数据入口](route3_v7/README.md#数据入口与下一步)
+
+480 局原始示范已核验，V7 完成 BC、恢复微调和同权重三种动作选择对照。FT02 标准采样在一张开发图上满血生存 23,995 刻，90 分。尚未验证跨图稳定性，未更换正式策略。下方采集说明仅供追溯，不用按旧清单重采。
+
 ## 备选路线四 · R2 协作入口
 
 [开发总方案与接口](ROUTE4_TEAM_PLAN.md) · [B 组员先做控制与上岸封顶](route4/B.md) · [C 组员先做数据与技能策略](route4/C.md) · [R0 / R1 / R2 消融验收](route4/EVAL.md)

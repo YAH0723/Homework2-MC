@@ -1,5 +1,15 @@
 # 小组交接
 
+## 2026-12-24 · 接手优先看这里
+
+[路线三 V7 交接](route3_v7/README.md) · [下载模型与回放](https://github.com/YAH0723/Homework2-MC/releases/tag/route3-v7-ft02-handoff) · [路线四 R2 分工](ROUTE4_TEAM_PLAN.md)
+
+- A 负责路线三。先复核 FT02 同图三种动作选择，下一步候选是标准采样多图生存验证。未启动新 DAgger 或 PPO。
+- [B 负责控制与实机](route4/B.md)。打开回放包中 v7_decode01/SYNC.html，第 13 局重点看接近仙人掌、挖井和封顶后的等待。
+- [C 负责数据与策略](route4/C.md)。看第 05、07、09、12 局，检查做出工具后如何切换技能、如何处理放置失败。保留训练验证划分，开发回放不进训练集。
+
+三人各 160 局的原始教师数据已核验。下面为历史记录，采集、重跑和训练旧指令均不自动执行。
+
 ## 三机采集 · 树冠脱困版 03 · 第一批全量重采
 
 [下载同版 ZIP](https://raw.githubusercontent.com/YAH0723/Homework2-MC/main/route3_128/MC-Team01-run.zip) · [B、C 组操作说明](route3_128/BATCH01.md) · [校验值](route3_128/MC-Team01-run.zip.sha256) · [90 局分工](route3_128/schedule.csv)
