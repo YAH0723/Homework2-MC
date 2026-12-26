@@ -1,0 +1,9 @@
+*.log
+random10/R*/
+random10/*.mp4
+random10/index.html
+random10/index.part
+!weights.json
+!excluded_train_seeds.json
+!random10/seeds.json
+!reference/*.json
