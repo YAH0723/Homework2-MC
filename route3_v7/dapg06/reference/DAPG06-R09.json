@@ -1,0 +1,75 @@
+{
+  "uid": "R09-1909145813",
+  "seed": 1909145813,
+  "rng": 821991243,
+  "deadline": 11600,
+  "privileged": false,
+  "sha": {
+    "student.py": "1f239d384859694dc18069532efb448a58c7973ba47ccabe127dfd6dd7d20e91",
+    "mine.py": "6e72ffbb67d5efd8ce3506f051a2d4ac86900c6bc1f121aa22d31aa6cffc8857",
+    "day.py": "be8867ee9dea3ab750ed82d6fe3cef400bc75e34ec3b5ed9d1b141c9aabcaedb",
+    "ore.py": "716e623db2dc741e66816bd32b09a6ebcac396798d10a318d4a4347a027278f1",
+    "round3.pt": "98f11f6d1cab1438879d814e4d1c22798e0f2a4d127c47e58f0919f3650cb0eb",
+    "mine.pt": "1eac59b661b97324d9a21337ebadd36a6e035c5d0900750a9e00cb057d392c99",
+    "ore.pt": "11f5a19b6308f303c6342e022656614f0637654a03b138bbf6702d0ba812dfcb",
+    "sight3.pt": "8f59f7cd76bc7e4e1c7c104b7e7a39edfb6ff0be0ad607d663b1aa4eef696b3d",
+    "roof.npy": "4ad2d89c217f004d73bbd86dccbdd20465480400132b83fdff8248408304e9c1",
+    "supply.py": "f8eee6ad9d3841cf476774369619791d962b715dd4fc888e07f2140a6dd88e6c",
+    "reserve.py": "21783379d6eabe41444909dc7e394351453a7b88d51dc0dc40e1da75115fae1f",
+    "probe.py": "37a90306dc8b411f82c62cd066dfddb2233e98c3e9091b6b231f328e5c682300",
+    "joint.py": "1744828c6c1729a49c6936e33f07568cffc5ba303c4071eec87e08f26c759426",
+    "terrain_guard.py": "d3c6febc65d2c15430be15fa192e21101ce1113e361316c6acca16d562776f59",
+    "forest.py": "add498d593381105c34b855bb73d93ae0a90fb11f4d6d2bab1092216090f5b3a",
+    "trees.py": "a5f9c8b51033f899a96f2525673607c7f639ba7d55479b9bbb58e62694a7b6f3",
+    "trees.pt": "a814d03674137e00e134d19a9ad4113a18c26247dbd92aa142d3723792bbf1df",
+    "landmarks.py": "612b80a7461ab110e5a91606a2e0eec27e8db0055e4c444b76f0d686bbf30e22",
+    "tracking.py": "17efc2f52b920c89930386f224ac370bb3d2c96d5ee021ffe67e5fdc796d8106",
+    "stem.py": "e3590e62a15c6b40f27109406b803202a1232feef55cbefaf6a7c1813ff6419b",
+    "hunt.py": "85f16a818037df829087ade9bf9132c7e397bb69d32d7ac9bf3e6df4e5b8f67b"
+  },
+  "episode": {
+    "task": "survive_day",
+    "score": 10.0,
+    "success": false,
+    "milestones": {
+      "log1": 264,
+      "table": 696
+    },
+    "collected": {
+      "log": 3.0,
+      "crafting_table": 1.0,
+      "planks": 12.0,
+      "stick": 4.0,
+      "wooden_sword": 1.0,
+      "wooden_pickaxe": 1.0
+    },
+    "events": {
+      "torch_sealed": 0,
+      "table_placed": 1,
+      "hold_sword": 65
+    },
+    "reward_parts": {
+      "alive": 2.34,
+      "damage": -31.0,
+      "death": -40.0,
+      "hunger": 0.0,
+      "night_exposed": 0.0,
+      "night_sheltered": 0.0,
+      "approach": 0.0,
+      "milestone": 5.0,
+      "achievement": 0.0
+    },
+    "shaft_depth": 0.0,
+    "max_dist": 24.262728613572847,
+    "achievements": {},
+    "seed": 1909145813,
+    "survival_steps": 1873,
+    "decisions": 183,
+    "full_chain": false,
+    "died": true,
+    "death_cause": "other",
+    "life": 0.0,
+    "food": 17.0,
+    "return_": -63.66
+  }
+}
