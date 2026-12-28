@@ -1,5 +1,11 @@
 # H13e 生存智能体与十张地图回放
 
+## 211 号定向复测成功案例
+
+[查看时间点与物品变化](cases/211/README.md) · [四倍速录像](https://github.com/YAH0723/Homework2-MC/releases/download/h13e-211-success/H13e-211-4x.mp4) · [播放器和日志包](https://github.com/YAH0723/Homework2-MC/releases/download/h13e-211-success/H13e-211-case.zip)
+
+同一局获得猪肉和煤，制作火把、封顶、照明并烤熟两块猪肉，存活 23,981 刻。此局从重复尝试中选出，未替换固定十图中的 211 号首轮结果。
+
 ## H13e 固定十图评测（含 11 号成功重试）
 
 [查看存活时间和技能完成情况](evaluation/README.md) · [逐局原始 JSON](evaluation/raw/) · [汇总 JSON](evaluation/evaluation.json) · [技能 CSV](evaluation/skills.csv) · [下载评测包](01_H13e_evaluation.zip?raw=true)
