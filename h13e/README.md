@@ -1,5 +1,15 @@
 # H13e 生存智能体与十张地图回放
 
+## 训练过程
+
+[训练方法、示范来源、网络结构和规模](training/README.md) · [下载 23 个训练材料文件](03_training.zip?raw=true) · [准确率曲线](training/curves/accuracy.png) · [交叉熵曲线](training/curves/loss.png)
+
+H13e 沿用 H13d 的学习权重。我们用 DAPG24 的 30 局示范做监督模仿学习，另用 10 局验证。上层用 LightGBM 预测任务，下层用多层感知机预测采矿、庇护选址和竖井施工动作。保留已有的视觉与动作模型，并用规则检查动作合法性和安全性。
+
+学习曲线根据原始数据与冻结参数复算。上层按树的轮次计算，下层按原随机种子复现训练，9 个网络的最终参数完全一致。查看[上层逐轮数据](training/curves/planner.csv)、[下层逐轮数据](training/curves/skills.csv)和[复算核验记录](training/curves/reproduction.json)。训练脚本依赖原工作区特征缓存，压缩包不含全量游戏示范。
+
+## 推理与回放
+
 [下载 H13e 推理包](https://github.com/YAH0723/Homework2-MC/releases/download/h13e-showcase/H13e.zip) · [全部视频和播放器](https://github.com/YAH0723/Homework2-MC/releases/tag/h13e-showcase) · [推理源码和权重](agent/) · [逐局数据与 SHA-256](videos.json)
 
 推荐先看 **211** 的采煤、火把和烤肉，再看 **307** 的追猎与拾取。点击下表种子可单独下载视频。将 [watch.html](https://github.com/YAH0723/Homework2-MC/releases/download/h13e-showcase/watch.html) 和十个 MP4 按原文件名放在同一目录，用浏览器打开即可连播，点击事件按钮可跳到该动作前约两秒。

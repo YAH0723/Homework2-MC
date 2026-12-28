@@ -1,0 +1,11 @@
+{
+  "sha": "a4fc3053416bf7c5174c9197a0026f64a182f9a25ed83115756e161f53a7aac8",
+  "counts": {
+    "trainmine": 1484,
+    "trainsite": 593,
+    "trainshaft": 809,
+    "valmine": 333,
+    "valsite": 133,
+    "valshaft": 201
+  }
+}

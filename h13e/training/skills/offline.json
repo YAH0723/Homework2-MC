@@ -1,0 +1,183 @@
+{
+  "results": {
+    "mine": {
+      "train": 1484,
+      "val": 333,
+      "worlds": 3,
+      "correct": 310,
+      "accepted": 318,
+      "hit": 306,
+      "threshold": 0.85,
+      "majority": [
+        "look_down",
+        138
+      ],
+      "per_action": {
+        "chop": [
+          76,
+          61,
+          70,
+          61
+        ],
+        "forward": [
+          31,
+          31,
+          31,
+          31
+        ],
+        "look_down": [
+          138,
+          136,
+          138,
+          136
+        ],
+        "look_level": [
+          33,
+          28,
+          25,
+          24
+        ],
+        "sneak": [
+          52,
+          51,
+          51,
+          51
+        ],
+        "turn_left": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn_right": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "look_up": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "site": {
+      "train": 593,
+      "val": 133,
+      "worlds": 3,
+      "correct": 95,
+      "accepted": 122,
+      "hit": 86,
+      "threshold": 0.89,
+      "majority": [
+        "turn_right_big",
+        50
+      ],
+      "per_action": {
+        "forward_jump": [
+          32,
+          31,
+          25,
+          25
+        ],
+        "sneak": [
+          12,
+          11,
+          10,
+          10
+        ],
+        "turn_left": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn_right": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "turn_left_big": [
+          37,
+          6,
+          37,
+          6
+        ],
+        "turn_right_big": [
+          50,
+          46,
+          49,
+          45
+        ],
+        "look_level": [
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "shaft": {
+      "train": 809,
+      "val": 201,
+      "worlds": 9,
+      "correct": 188,
+      "accepted": 192,
+      "hit": 186,
+      "threshold": 0.83,
+      "majority": [
+        "scan",
+        96
+      ],
+      "per_action": {
+        "center": [
+          5,
+          5,
+          4,
+          4
+        ],
+        "dig": [
+          40,
+          31,
+          34,
+          31
+        ],
+        "settle": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "scan": [
+          96,
+          95,
+          94,
+          94
+        ],
+        "side_gap": [
+          11,
+          9,
+          11,
+          9
+        ],
+        "cap": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "pick": [
+          1,
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "sha": "73fe17fb68d72a459fe708d3d52d2ce40255c09476802e01e4da7ff76dfb60b2",
+  "dataset": "a4fc3053416bf7c5174c9197a0026f64a182f9a25ed83115756e161f53a7aac8"
+}
