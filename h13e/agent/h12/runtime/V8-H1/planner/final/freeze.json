@@ -1,0 +1,72 @@
+{
+  "checkpoint": "e0d3164e54331fa64d67dbed133c1b10779b9c0915f1454e0eaa9eec87e6604e",
+  "config": "286406d1582c75cfdb8cdfce95d67b11ca5389a9cabff3a448bbbd1f661c606d",
+  "selection": "4117bccb9f8564e449324c67332a6784b6829184d40bd34123b6ff7f597dba8f",
+  "choice": {
+    "kind": "context",
+    "epoch": 6,
+    "selection": 0.631002,
+    "internal24": {
+      "epoch": 6,
+      "loss": 0.68729,
+      "accuracy": 0.81243,
+      "macro_f1": 0.80665,
+      "switch_accuracy": 0.42439,
+      "change_f1": 0.2432,
+      "balanced": 0.608899
+    },
+    "internal30": {
+      "epoch": 6,
+      "loss": 0.64203,
+      "accuracy": 0.82507,
+      "macro_f1": 0.82926,
+      "switch_accuracy": 0.47317,
+      "change_f1": 0.28986,
+      "balanced": 0.640475
+    }
+  },
+  "train": "acac2452510b7b99bc34b9d373bda101111394bd45489d7abf7c50e5ccf53e09",
+  "teacher": "bfaeb0bdf666aec77954e83a81669714339193a3642194c52247e3b96aa8f8fe",
+  "train_seeds": [
+    1626768119,
+    1719024819,
+    1619405204,
+    1830676504,
+    1340837903,
+    1652467459,
+    1955391500,
+    1954325271,
+    1902014102,
+    1405063377,
+    1313183165,
+    1394181185,
+    1588629799,
+    1454568451,
+    1822363913,
+    1271337941,
+    1676219083,
+    1790571987,
+    1820610522,
+    1406021878,
+    1662146367,
+    1664874839,
+    1601080457,
+    1772024146,
+    1918984726,
+    1786084330,
+    1771198882,
+    1697262159,
+    1498812320,
+    1941005761
+  ],
+  "sources": {
+    "context_features.py": "46d6f9e3b3c876d27b22470de58a67cb7596f43fc806b84559644df87a8219a6",
+    "encode.py": "5bcae84bea381fdb6ed0aca68609d351533317081ec22df3153a90db68473a25",
+    "fit.py": "5784419b86d464fd55e74414ea040d2181cb3616e1b58d1d951d888c73f7f583",
+    "net.py": "dec2f90823459d9fe0ad95bc409ecb3ee3b5682cc9053ad0fbf3fa7e6f10e4f4",
+    "pipeline.py": "2aeb3e72cf764a67f36ddc2b27b656ec4bbdff185d9de90f7a701bb0e7dfb919",
+    "predict.py": "d5efb7454f33ac20fa4642482463e1cff0c8dd159f105a3fb82a1d01144f851e",
+    "targets.py": "f134742579dd21d52a470192f3aa14645a4705ec2d26aace36e864f3d2370d85"
+  },
+  "when": "2026-12-27 18:00:56"
+}
