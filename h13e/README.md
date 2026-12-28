@@ -6,6 +6,12 @@
 
 11 号首轮死亡，本页仅收录成功重试。所选十局均存活全天，不能据此宣称首轮十图全胜。下方视频是另行选取的展示集。
 
+## 关闭全部学习组件的十图消融
+
+[消融结果与配置](ablation/README.md) · [NoLearn 原始 JSON](ablation/raw/) · [配对表](ablation/pairs.csv) · [下载消融结果包](02_NoLearn_ablation.zip?raw=true)
+
+按每图首局配对，完整组和全关闭组均有 9 局存活全天。完整组沿用 11 号首次死亡记录，与上方展示用的重试口径分开。完整组 9 局剑镐齐备、6 局获肉，全关闭组分别为 1 局和 0 局。
+
 ## 训练过程
 
 [训练方法、示范来源、网络结构和规模](training/README.md) · [下载 23 个训练材料文件](03_training.zip?raw=true) · [准确率曲线](training/curves/accuracy.png) · [交叉熵曲线](training/curves/loss.png)

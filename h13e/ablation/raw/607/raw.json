@@ -1,0 +1,25 @@
+{
+  "episodes": [
+    {
+      "seed": 607,
+      "survival_steps": 2073,
+      "survived_day": false,
+      "life": 0.0,
+      "food": 17,
+      "alive": false,
+      "completed_day": false
+    }
+  ],
+  "median_survival_steps": 2073.0,
+  "survived_day_count": 0,
+  "completed_day_count": 0,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    607
+  ],
+  "pov_size": [
+    128,
+    128
+  ]
+}

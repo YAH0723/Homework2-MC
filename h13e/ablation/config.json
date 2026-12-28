@@ -1,0 +1,63 @@
+{
+  "base_commit": "5d69ac7fd305c8b2fe48112d99b9722f46fd742d",
+  "published_agent": "2c3dc1ba8bdb0e59286bbff2acbd8d38bcd4d00d",
+  "course": {
+    "constants.py": "e99e080caaea3bb0380147259071c9f1306c280fa3cba388373bf3c31f1771bd",
+    "eval.py": "084554a93a3f513a8fd90e9f4faf50de7c1d7047044a7092dba519ff67a7de74",
+    "scoring.py": "fa3aaa418910e7a35f507911d22b4edeaa50179e84219f1cb4c7367b81cee166",
+    "survive_specs.py": "3985c9bfd500d7693fdea2d939fec651b873f3124c0a084d388aaa402bc1d7fc",
+    "wrappers.py": "e66c2f7aa184acc6fa8b1bdb6e4ccfc1cabb2cb8e23c887d1441456a39036cc6",
+    "__init__.py": "c7e82a29303d18b0b242f6b1d4b999dce32a1239039d24063a04092653dab852"
+  },
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "action_repeat": 1,
+  "pov_size": [
+    128,
+    128
+  ],
+  "sampling_seed": 18,
+  "arms": {
+    "H13e": {
+      "port": 29300,
+      "sha": "265dc004760ff858eb0fdef22fb3c587483f9ab23b5421239dc728ddd381c5e8",
+      "changed": []
+    },
+    "NoLearn": {
+      "port": 29500,
+      "sha": "d050766c25226dee32d2817cbd5064d5bb3cddad70e79809c4f727e2cd08b9a9",
+      "changed": [
+        "h12/entry.py",
+        "h12/runtime/V8-H4/skills/submission.py",
+        "h12/hybrid13.py"
+      ]
+    }
+  },
+  "disabled": [
+    "learned planner and wall residual",
+    "visual neural predictors",
+    "H10 / H11 learned action heads",
+    "H13 mine, site, shaft",
+    "learned mine scores and roof weights",
+    "DAPG policy logits"
+  ],
+  "retained": [
+    "fixed inventory/time planner",
+    "rule-based detection and memory",
+    "safety and legal masks",
+    "rule-based preferences",
+    "macro execution, construction and placement confirmations"
+  ],
+  "fixed_shelter_tick": 11120,
+  "death_retries": 0
+}
