@@ -1,0 +1,122 @@
+{
+  "episodes": [
+    {
+      "seed": 11,
+      "survival_steps": 23965,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 23,
+      "survival_steps": 23999,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 47,
+      "survival_steps": 23991,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 83,
+      "survival_steps": 23976,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 149,
+      "survival_steps": 23945,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 211,
+      "survival_steps": 23960,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 307,
+      "survival_steps": 23994,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 401,
+      "survival_steps": 23999,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 503,
+      "survival_steps": 23979,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    },
+    {
+      "seed": 607,
+      "survival_steps": 23970,
+      "survived_day": true,
+      "life": 20.0,
+      "food": 20,
+      "alive": true,
+      "completed_day": true
+    }
+  ],
+  "median_survival_steps": 23977.5,
+  "survived_day_count": 10,
+  "completed_day_count": 10,
+  "completion_threshold": 23800,
+  "max_episode_steps": 24000,
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "pov_size": [
+    128,
+    128
+  ],
+  "selection": {
+    "note": "11 号首轮死亡，选用第一次重试的全天存活记录。其余九图各取 H13e 首次完整记录。此汇总用于展示，不能作为十图首轮存活率或配对消融基准。",
+    "replayed_seeds": [
+      11
+    ],
+    "first_attempt_only": false
+  }
+}

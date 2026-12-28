@@ -1,0 +1,16 @@
+{
+  "episode": {
+    "seed": 401,
+    "survival_steps": 23999,
+    "survived_day": true,
+    "life": 20.0,
+    "food": 20,
+    "alive": true,
+    "completed_day": true
+  },
+  "sha": "265dc004760ff858eb0fdef22fb3c587483f9ab23b5421239dc728ddd381c5e8",
+  "lane": 1,
+  "elapsed": 697.679018497467,
+  "trace": "42e82c87ee9a712e8dd697bcf0355d00bd8f82fd0781c6db8bd826e7235898dc",
+  "frames": 6000
+}

@@ -1,5 +1,11 @@
 # H13e 生存智能体与十张地图回放
 
+## H13e 固定十图评测（含 11 号成功重试）
+
+[查看存活时间和技能完成情况](evaluation/README.md) · [逐局原始 JSON](evaluation/raw/) · [汇总 JSON](evaluation/evaluation.json) · [技能 CSV](evaluation/skills.csv) · [下载评测包](01_H13e_evaluation.zip?raw=true)
+
+11 号首轮死亡，本页仅收录成功重试。所选十局均存活全天，不能据此宣称首轮十图全胜。下方视频是另行选取的展示集。
+
 ## 训练过程
 
 [训练方法、示范来源、网络结构和规模](training/README.md) · [下载 23 个训练材料文件](03_training.zip?raw=true) · [准确率曲线](training/curves/accuracy.png) · [交叉熵曲线](training/curves/loss.png)

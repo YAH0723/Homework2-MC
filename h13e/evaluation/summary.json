@@ -1,0 +1,37 @@
+{
+  "version": "H13e",
+  "selection": "11 号首轮死亡，选用第一次重试的全天存活记录。其余九图各取 H13e 首次完整记录。此汇总用于展示，不能作为十图首轮存活率或配对消融基准。",
+  "seeds": [
+    11,
+    23,
+    47,
+    83,
+    149,
+    211,
+    307,
+    401,
+    503,
+    607
+  ],
+  "median_survival_steps": 23977.5,
+  "median_game_seconds": 1198.875,
+  "completed_day_count": 10,
+  "skill_episode_counts": {
+    "log": 9,
+    "tools": 9,
+    "meat": 6,
+    "mine_swings": 7,
+    "cobblestone": 9,
+    "coal": 0,
+    "torch": 0,
+    "closed": 10,
+    "furnace_near": 9,
+    "cooked": 6
+  },
+  "agent_sha256": "265dc004760ff858eb0fdef22fb3c587483f9ab23b5421239dc728ddd381c5e8",
+  "action_repeat": 1,
+  "pov_size": [
+    128,
+    128
+  ]
+}
